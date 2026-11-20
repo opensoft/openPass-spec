@@ -25,3 +25,11 @@ navigation; authority travels in grants, and a project that keeps spec and
 code in one repository is reviewed identically.
 
 Topic: `xf-project-openpass`.
+
+## Product design
+
+- [Brainstorm overview](ideation/brainstorm/openpass-overview.md)
+- [Agent Credential Broker MVP](specs/001-agent-credential-broker/spec.md)
+- [Implementation plan](specs/001-agent-credential-broker/plan.md)
+- [Ordered tasks](specs/001-agent-credential-broker/tasks.md)
+- [OpenSpec proposal](openspec/changes/add-agent-credential-broker/proposal.md)

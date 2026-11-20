@@ -1,0 +1,10 @@
+## 1. Plan and implement the pilot
+
+- [ ] 1.1 Review the [Speckit specification](../../../specs/001-agent-credential-broker/spec.md), [plan](../../../specs/001-agent-credential-broker/plan.md), and [task sequence](../../../specs/001-agent-credential-broker/tasks.md).
+- [ ] 1.2 Implement the fixed delegated read and operator vault in the code leg using the Speckit task order.
+- [ ] 1.3 Implement version lifecycle, revocation, and interruption recovery.
+
+## 2. Accept the pilot
+
+- [ ] 2.1 Run the [synthetic acceptance](../../../specs/001-agent-credential-broker/quickstart.md) independently and retain its exact source and results.
+- [ ] 2.2 Record the separate Key Vault qualification before any live-account pilot.

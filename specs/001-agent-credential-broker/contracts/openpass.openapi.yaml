@@ -1,0 +1,627 @@
+openapi: 3.1.0
+info:
+  title: openPass MVP API
+  version: 0.1.0-draft
+  description: One credentialed status read and a metadata-only operator vault. Tenant
+    scope comes from verified identity.
+paths:
+  /v1/agent/uses:
+    post:
+      operationId: runStatusRead
+      security:
+      - WorkloadToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UseRequest'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UseResult'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/items:
+    get:
+      operationId: listItems
+      security:
+      - OperatorSession: []
+      parameters:
+      - name: query
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemPage'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+    post:
+      operationId: enrollItem
+      security:
+      - OperatorSession: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Enrollment'
+      responses:
+        '201':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/items/{itemId}/rotations:
+    post:
+      operationId: rotateItem
+      security:
+      - OperatorSession: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rotation'
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/items/{itemId}/disable:
+    post:
+      operationId: disableItem
+      security:
+      - OperatorSession: []
+        Csrf: []
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/items/{itemId}/grants:
+    get:
+      operationId: listGrants
+      security:
+      - OperatorSession: []
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrantPage'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+    post:
+      operationId: assignGrant
+      security:
+      - OperatorSession: []
+        Csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GrantAssignment'
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '201':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grant'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/items/{itemId}/grants/{grantId}/revoke:
+    post:
+      operationId: revokeGrant
+      security:
+      - OperatorSession: []
+        Csrf: []
+      parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: grantId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Grant'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /v1/operator/audit:
+    get:
+      operationId: listAudit
+      security:
+      - OperatorSession: []
+      parameters:
+      - name: item_id
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 256
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditPage'
+        '400':
+          $ref: '#/components/responses/SafeError'
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '403':
+          $ref: '#/components/responses/SafeError'
+        '409':
+          $ref: '#/components/responses/SafeError'
+        '502':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+components:
+  securitySchemes:
+    WorkloadToken:
+      type: http
+      scheme: bearer
+    OperatorSession:
+      type: apiKey
+      in: cookie
+      name: __Host-openpass-session
+    Csrf:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+  responses:
+    SafeError:
+      description: Stable error and correlation ID
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    UseRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - item_id
+      - grant_id
+      - operation
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        item_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        grant_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        operation:
+          type: string
+          enum:
+          - service-status
+    UseResult:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - status
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+          - ready
+          - degraded
+    Enrollment:
+      type: object
+      additionalProperties: false
+      required:
+      - label
+      - secret
+      properties:
+        label:
+          type: string
+          minLength: 1
+          maxLength: 128
+        secret:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          writeOnly: true
+    Rotation:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_version_id
+      - secret
+      properties:
+        expected_version_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        secret:
+          type: string
+          minLength: 1
+          maxLength: 4096
+          writeOnly: true
+    Item:
+      type: object
+      additionalProperties: false
+      required:
+      - item_id
+      - label
+      - status
+      - active_version_id
+      - last_used_at
+      properties:
+        item_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        label:
+          type: string
+          minLength: 1
+          maxLength: 128
+        status:
+          type: string
+          enum:
+          - staged
+          - active
+          - disabled
+        active_version_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+        last_used_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    ItemPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Item'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+    GrantPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Grant'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+    AuditPage:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - next_cursor
+      properties:
+        items:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+    GrantAssignment:
+      type: object
+      additionalProperties: false
+      required:
+      - issuer_grant_reference
+      properties:
+        issuer_grant_reference:
+          type: string
+          minLength: 1
+          maxLength: 256
+    Grant:
+      type: object
+      additionalProperties: false
+      required:
+      - grant_id
+      - holder_id
+      - composition_id
+      - operation
+      - status
+      - expires_at
+      properties:
+        grant_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        holder_id:
+          type: string
+          minLength: 1
+          maxLength: 256
+        composition_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        operation:
+          type: string
+          enum:
+          - service-status
+        status:
+          type: string
+          enum:
+          - active
+          - revoked
+          - expired
+        expires_at:
+          type: string
+          format: date-time
+    AuditEvent:
+      type: object
+      additionalProperties: false
+      required:
+      - event_id
+      - request_id
+      - item_id
+      - grant_id
+      - actor_id
+      - action
+      - outcome
+      - occurred_at
+      properties:
+        event_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        request_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        item_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+        grant_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 256
+        actor_id:
+          type: string
+          minLength: 1
+          maxLength: 256
+        action:
+          type: string
+          enum:
+          - enroll
+          - assign
+          - use
+          - rotate
+          - disable
+          - revoke
+        outcome:
+          type: string
+          enum:
+          - denied
+          - admitted
+          - succeeded
+          - failed
+          - unknown
+        occurred_at:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - request_id
+      - code
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          enum:
+          - invalid_request
+          - unauthenticated
+          - access_refused
+          - conflict
+          - upstream_failure
+          - dependency_unavailable
