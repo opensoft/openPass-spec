@@ -1,29 +1,40 @@
 # T023 Key Vault and OIDC qualification receipt
 
-**Status** Prepared. Open for SC-006 and the operator OIDC checks.
+**Status** Synthetic qualification passed. Live SC-006 and live operator OIDC remain open.
 **Procedure** [T023 runbook](../qualification.md)
-**Baseline** `52c1a3bcffca60dc2c93009d9e096885c1b40264`
+**Code commit** [e22082b1e3b4b2dc671cb80f53aad756391b7b94](https://github.com/opensoft/openPass-code/commit/e22082b1e3b4b2dc671cb80f53aad756391b7b94)
+**Code tree** `21d9bb0fc515f48490e33d9af15d00ad260ddf1f`
+**Date** 2026-11-20
 
-The [local synthetic receipt](local-pilot.md) records 22 passing tests,
-typecheck, and the browser vault flow. That run injected Key Vault clients
-and supplied a session via the test assertion seam. The baseline contains
-no browser OIDC callback. No Azure tenant or live issuer was contacted to
-prepare this receipt.
+## Synthetic evidence
 
-## Evidence to attach during qualification
+Node.js 24.21.0 ran typecheck and all 54 tests with zero failures, skips or
+cancellations. The [original local pilot receipt](local-pilot.md) remains the
+record for the earlier snapshot. The qualification includes six Key Vault
+tests, 24 OIDC checks including subtests, and two runtime checks.
 
-- Tested code and harness commits, runtime version, protected configuration
-  revision, approved environment alias, reviewer, and UTC window.
-- For each row, expected and observed result, elapsed time, safe evidence
-  reference, and any required follow-up. Leave unavailable rows pending or
-  blocked and record the reason.
-- Only aliases, statuses, sanitized diagnostic categories, and comparison
-  results belong here. Keep environment identifiers, raw diagnostics and
-  credentials in the applicable protected system.
-
-| Cases | Status | Current evidence |
+| Cases | Synthetic result | Evidence |
 |---|---|---|
-| KV-01 through KV-06 | Pending | Local injected-client tests cover the adapter contract and exact-version behavior. Live identity, role, network, diagnostics and recovery checks are outstanding. |
-| OIDC-01 through OIDC-04 | Pending | Local tests cover signed operator assertions, expiry and nonce checking, and protected vault routes. The callback, provider integration and true browser sign-in are outstanding. |
+| KV-01 through KV-04 | Pass | The adapter used separate injected reader and writer clients, pinned the exact version across staging, failure and activation, refused missing and disabled versions, and made no upstream call on the unavailable custody path. |
+| KV-05 and KV-06 | Pass | Sanitized application evidence correlated the admission and custody outcome. A restored disposable SQLite snapshot reconciled a newer revocation before reopening, and access remained denied. |
+| OIDC-01 | Pass | The HTTPS fake issuer performed the code exchange with S256 PKCE and a nonce-bound ID token. Chrome for Testing 156.0.8078.4 completed a user-style click from a distinct-site issuer page. The callback's clean same-origin completion page preserved the Strict session. The browser enrolled a disposable credential with CSRF proof. No session cookie was injected. |
+| OIDC-02 through OIDC-04 | Pass | Tests refused wrong-browser, expired and replayed transactions, invalid PKCE, invalid assertions, and provider failures. The provider timeout was bounded. The session respected assertion expiry and a fifteen-minute cap, and artifact scans found no token or disposable credential in observed application output. |
+| Runtime composition | Pass | The protected configuration selects the Key Vault adapter, TLS and pinned OIDC setup. It refuses mismatched identity settings and stale or future grant snapshots. Expiry before admission leaves a denial record and no admitted use. |
 
-The current preparation does not close T023.
+GPT-6.2 Astra independently rechecked both the grant freshness and cross-site
+completion corrections and passed all 26 runtime and OIDC checks on the
+clean candidate. GPT-6.2 Sol passed the Chromium flow on the same commit.
+
+## Live evidence to attach
+
+Record the exact code and harness commits, protected configuration revision,
+approved environment alias, reviewer, UTC window, expected and observed
+results, elapsed time, and sanitized evidence reference for each case.
+
+| Gate | Status | Outstanding |
+|---|---|---|
+| SC-006 and KV-01 through KV-06 | Open | Approved disposable vault and identities, effective Azure roles, network enforcement, Azure diagnostics and environment recovery. |
+| OIDC-01 through OIDC-04 | Open | Independently approved issuer and client configuration and browser qualification against that issuer. |
+
+This qualification contacted no Azure tenant or live OIDC issuer and used no
+real credentials. T023 remains unchecked for live acceptance.

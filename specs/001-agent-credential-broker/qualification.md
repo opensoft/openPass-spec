@@ -1,10 +1,10 @@
 # T023 Key Vault and OIDC qualification
 
-**Status** Prepared. Live qualification is open.
-**Verified baseline** [openPass-code commit 52c1a3b](https://github.com/opensoft/openPass-code/commit/52c1a3bcffca60dc2c93009d9e096885c1b40264)
+**Status** Synthetic qualification passed. Live qualification is open.
+**Synthetic candidate** [openPass-code commit e22082b](https://github.com/opensoft/openPass-code/commit/e22082b1e3b4b2dc671cb80f53aad756391b7b94)
 **Evidence** [Local synthetic pilot receipt](receipts/local-pilot.md) and [T023 receipt](receipts/key-vault-test.md)
 
-The baseline passed typecheck, 22 synthetic tests and the Chromium operator flow. It uses injected Key Vault clients and creates the browser's session through an in-process assertion helper. The default entrypoint supplies only an operator origin and a database path. A browser OIDC login and cloud custody are still separate from that tested path.
+The configured runtime selects separate managed identities for Key Vault, one pinned operator OIDC issuer, and one fixed HTTPS connector. Startup without protected configuration stays on the disabled loopback path. The candidate's local tests use injected Key Vault clients and a disposable HTTPS issuer. Real identity, Azure diagnostics, and cloud recovery remain environment checks.
 
 ## Entry criteria
 
@@ -30,17 +30,17 @@ Key Vault version creation and activation are separate operations. The upstream 
 
 ## Operator OIDC qualification
 
-A future candidate needs a login route and authorization code callback. Configure one trusted issuer and client, with an exact HTTPS redirect and S256 PKCE. Use a short-lived, single-use transaction that binds state, nonce and the PKCE verifier to the initiating browser. Exchange the code server-side at the configured issuer's token endpoint using the registered client authentication method. Validate the returned ID token before issuing the existing app session. The current verifier expects ES256, one exact audience and the enrolled subject, tenant and role. If Keycloak is selected, verify its signing and mapper configuration against that contract. Any future changes to verifier policy get their own review and qualification. [OIDC core authorization code flow](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth) · [OAuth security BCP](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1) · [Keycloak OIDC endpoints](https://www.keycloak.org/securing-apps/oidc-layers)
+The candidate serves `/auth/login`, `/auth/callback`, and a clean `/auth/complete` page. Configure one trusted issuer and a public authorization code client, with an exact HTTPS redirect and S256 PKCE. Use a short-lived, single-use transaction that binds state, nonce and the PKCE verifier to the initiating browser. Exchange the code server-side at the configured issuer's token endpoint with the registered public client and PKCE. A confidential client needs a separate adapter change and qualification. Validate the returned ID token before issuing the existing app session. The current verifier expects ES256, one exact audience and the enrolled subject, tenant and role. If Keycloak is selected, verify its signing and mapper configuration against that contract. Any future changes to verifier policy get their own review and qualification. [OIDC core authorization code flow](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth) · [OAuth security BCP](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.1) · [Keycloak OIDC endpoints](https://www.keycloak.org/securing-apps/oidc-layers)
 
 | ID | Exercise | Required evidence |
 |---|---|---|
-| OIDC-01 | Start sign-in from a fresh browser and authenticate as the enrolled disposable operator. | The real callback redeems the code, issues the `__Host-openpass-session` cookie with Secure, HttpOnly, SameSite=Strict and Path=/, and redirects to a same-origin URL with no authentication artifacts. Verify the session expiry cap and that one protected mutation succeeds with same-origin CSRF proof. |
+| OIDC-01 | Start sign-in from a fresh browser and authenticate as the enrolled disposable operator. | The real callback redeems the code, issues the `__Host-openpass-session` cookie with Secure, HttpOnly, SameSite=Strict and Path=/, and redirects to the clean same-origin completion page. That document starts a fresh same-origin navigation to the vault so an interactive cross-site login can retain the Strict session cookie. Verify the session expiry cap and that one protected mutation succeeds with same-origin CSRF proof. |
 | OIDC-02 | Run callback transaction refusals in an HTTPS fake-issuer/browser test. | Missing, expired, reused or wrong-browser transaction and code-exchange rejection leave the browser without a session. A temporary transaction cookie can allow the top-level callback while the app session remains Strict. |
 | OIDC-03 | Compare configured issuer and key metadata and run signed fixture refusals. | Wrong issuer, signing key or algorithm, audience, nonce, invalid time, wrong tenant, wrong role, and unenrolled subject produce no session. Check authorized-party rules where applicable. |
 | OIDC-04 | Observe provider error, provider timeout, and operator cookie expiry. | Failures are bounded and sanitized. Subsequent protected requests without a current session are denied. The code, assertion, tokens, cookies, verifier and nonce stay out of application logs and receipts. |
 
-Run the deterministic fake-issuer cases before the approved environment check. The previous browser test injected the session cookie for its protected-route checks. Proof of OIDC qualification requires session establishment through the actual callback in the selected candidate.
+Run the deterministic fake-issuer cases before the approved environment check. The synthetic Chromium run starts on an actual distinct-site issuer document and establishes the session through the callback without cookie injection. The selected live issuer must prove the same flow in its approved environment.
 
 ## Record and disposition
 
-For each case record the outcome as Pending, Pass, Fail or Blocked, the exact code and harness heads, safe environment reference, clock and elapsed duration, reviewer, and sanitized evidence location. Keep failed and interrupted attempts. The receipt may close only after independent review confirms every required case and the app operates through the configured Key Vault and OIDC paths. SC-006 and T023 remain open at the verified synthetic baseline.
+For each case record the outcome as Pending, Pass, Fail or Blocked, the exact code and harness heads, safe environment reference, clock and elapsed duration, reviewer, and sanitized evidence location. Keep failed and interrupted attempts. The receipt may close only after independent review confirms every required case and the app operates through the configured Key Vault and OIDC paths. SC-006 and T023 remain open after synthetic qualification.

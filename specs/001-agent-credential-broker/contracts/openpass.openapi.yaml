@@ -330,6 +330,38 @@ paths:
           $ref: '#/components/responses/SafeError'
         '503':
           $ref: '#/components/responses/SafeError'
+  /auth/login:
+    get:
+      operationId: beginOperatorSignIn
+      summary: Begin operator OIDC sign-in with a browser-bound transaction
+      security: []
+      responses:
+        '303':
+          description: Redirect to the configured authorization endpoint and set the
+            temporary correlation cookie.
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /auth/callback:
+    get:
+      operationId: completeOperatorCodeExchange
+      summary: Redeem a browser-bound OIDC authorization code
+      security: []
+      responses:
+        '303':
+          description: Clear the correlation cookie, issue the operator session cookie
+            and redirect to /auth/complete.
+        '401':
+          $ref: '#/components/responses/SafeError'
+        '503':
+          $ref: '#/components/responses/SafeError'
+  /auth/complete:
+    get:
+      operationId: continueToOperatorVault
+      summary: Continue from a clean same-origin document to the operator vault
+      security: []
+      responses:
+        '200':
+          description: Unauthenticated continuation page without authentication artifacts.
 components:
   securitySchemes:
     WorkloadToken:
