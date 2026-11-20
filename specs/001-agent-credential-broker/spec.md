@@ -54,7 +54,7 @@ The operator replaces a token without silently activating an invalid version and
 ## Requirements
 
 - **FR-001** — Limit the pilot to one tenant, one operator role with one enrolled operator, one enrolled agent composition, one configured upstream, and one read-only operation.
-- **FR-002** — Verify workload identity and require an issuer-verified openWallet grant bound to holder, composition, tenant, item, operation, audience, destination, expiry, and current revocation state.
+- **FR-002** — Verify workload identity and require an issuer-verified openWallet grant bound to holder, composition, tenant, item, operation, audience, destination, expiry, and current revocation state. Verify a fresh audience-wallet signature over the exact request before admission. Distinguish missing and invalid proof in the internal audit.
 - **FR-003** — Keep an opaque identifier and a version pointer in the item record. Store the actual secret version in Azure Key Vault.
 - **FR-004** — Present one agent operation that accepts only approved identifiers. Use only the registered API request and return a bounded, typed result and request reference.
 - **FR-005** — Keep credential values, proof tokens, authorization headers, and untrusted upstream content out of tool responses, management read responses, logs, and audit.

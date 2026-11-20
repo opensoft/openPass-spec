@@ -49,7 +49,7 @@ code/
 
 ## Execution and lifecycle
 
-1. Authenticate the agent with an issuer-backed workload proof. The approved enrollment maps authenticated workload evidence to the openWallet holder and composition. Resolve and verify the assigned issuer grant. The synthetic issuer supplies reproducible signed fixtures until a live identity integration is separately accepted.
+1. Authenticate the agent with an issuer-backed workload proof. The approved enrollment maps authenticated workload evidence to the openWallet holder and composition. Resolve and verify the assigned issuer grant. Verify proof of possession from the enrolled audience wallet over the broker audience, tenant, holder, wallet, composition, assignment, item, operation, destination, and request UUID. The pilot signs the exact claims using ES256 JWS with a lifetime of at most 60 seconds. The synthetic issuer supplies reproducible signed fixtures until a live identity integration is separately accepted.
 2. In one metadata transaction, validate the current item, verified grant and active enrollment, reject duplicate request IDs, record admission, and capture the active version. Any earlier refusal records only sanitized categories. Admission is the boundary after which revocation may leave a call in flight.
 3. Retrieve only the stored version. The connector sends the configured read using a bounded deadline, disabled redirects and retries, expected TLS origin, and scoped egress. It accepts the declared response shape and reconstructs the finite output. Error paths return stable categories.
 4. Persist success, refusal, or failure evidence. A crash between admission and durable outcome leaves a visible unresolved state. The same request ID cannot dispatch again, including after restart.

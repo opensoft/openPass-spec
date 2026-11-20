@@ -2,7 +2,7 @@
 
 ### Requirement: Exact agent authorization
 
-The broker SHALL verify the enrolled workload identity and openWallet grant against the applicable issuer, active composition, tenant, item, action, audience, destination, freshness, and revocation state before admitting the fixed operation.
+The broker SHALL verify the enrolled workload identity and openWallet grant against the applicable issuer, active composition, tenant, item, action, audience, destination, freshness, and revocation state before admitting the fixed operation. The broker SHALL require fresh proof of possession by the audience wallet over that exact use request.
 
 #### Scenario: An authorized read
 
@@ -11,7 +11,7 @@ The broker SHALL verify the enrolled workload identity and openWallet grant agai
 
 #### Scenario: Denied authorization
 
-- **WHEN** the proof or grant is invalid, revoked, expired, out of scope, or bound to a different composition
+- **WHEN** the wallet proof is missing or invalid, or the grant is invalid, revoked, expired, out of scope, or bound to a different composition
 - **THEN** the broker refuses before secret access or outbound dispatch and records a sanitized outcome
 
 ### Requirement: Managed custody and operation-specific disclosure

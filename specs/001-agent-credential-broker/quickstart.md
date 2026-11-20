@@ -4,7 +4,7 @@ This is the acceptance runbook to implement with the feature. It describes a dis
 
 ## Prepare fixtures
 
-- Create a synthetic operator and one workload identity registered to a known composition. Use a signed local issuer and grants with isolated, disposable signing material or the test issuer's built-in fixture keys.
+- Create a synthetic operator and one workload identity registered to a known composition. Use a signed local issuer and separate per-run audience-wallet proof keys. Sign each exact synthetic use request. Include missing proof and wrong wallet, correlation ID, and destination in the denied matrix.
 - Start the HTTPS test upstream with a fixed `GET /v1/status`. Record outbound attempts and support valid, redirect, echo, timeout, and malformed cases. Keep the fixture loopback or isolated within the test network.
 - Start openPass with an isolated metadata store and the fake versioned custody adapter for the deterministic suite. Configure the single connector and operator issuer.
 - Register only one synthetic canary token. Capture tool responses, sanitized app logs and audit exports for the checks.

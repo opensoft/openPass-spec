@@ -10,6 +10,7 @@ paths:
       operationId: runStatusRead
       security:
       - WorkloadToken: []
+        WalletProof: []
       requestBody:
         required: true
         content:
@@ -35,6 +36,8 @@ paths:
           $ref: '#/components/responses/SafeError'
         '503':
           $ref: '#/components/responses/SafeError'
+      description: The audience wallet signs the exact request and its fixed destination
+        in a fresh ES256 JWS, separately from the workload token.
   /v1/operator/items:
     get:
       operationId: listItems
@@ -340,6 +343,12 @@ components:
       type: apiKey
       in: header
       name: X-CSRF-Token
+    WalletProof:
+      type: apiKey
+      in: header
+      name: X-OpenPass-Wallet-Proof
+      description: Exact request proof from the enrolled openWallet key, with an expiry
+        no greater than 60 seconds.
   responses:
     SafeError:
       description: Stable error and correlation ID
@@ -562,6 +571,7 @@ components:
       - action
       - outcome
       - occurred_at
+      - version_id
       properties:
         event_id:
           type: string
@@ -606,6 +616,11 @@ components:
         occurred_at:
           type: string
           format: date-time
+        version_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 128
     Error:
       type: object
       additionalProperties: false

@@ -10,7 +10,7 @@
 
 ## Workload identity and grants
 
-**Decision** — Verify a workload proof against an explicitly configured issuer and audience. Resolve the enrolled holder and approved composition from authenticated evidence. Verify the grant's issuer and effective scope and check local assignment status. Support one directly issued grant shape in the pilot.
+**Decision** — Verify a workload proof against an explicitly configured issuer and audience. Resolve the enrolled holder and approved composition from authenticated evidence. Verify the grant's issuer and effective scope, validate an exact request signature from the enrolled audience wallet, and check local assignment status. Support one directly issued grant shape in the pilot.
 
 **Rationale** — Identity verifies who calls. The grant binds the permitted act to a tenant, item, operation and destination. A caller-provided ID or composition hash cannot establish the caller's authority.
 
