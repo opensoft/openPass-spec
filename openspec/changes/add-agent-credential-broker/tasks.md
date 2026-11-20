@@ -7,4 +7,4 @@
 ## 2. Accept the pilot
 
 - [x] 2.1 Run the [synthetic acceptance](../../../specs/001-agent-credential-broker/quickstart.md) independently and retain its exact source and results.
-- [ ] 2.2 Record the separate Key Vault qualification before any live-account pilot.
+- [ ] 2.2 Record the separate [Key Vault and operator OIDC qualification](../../../specs/001-agent-credential-broker/qualification.md) before any live-account pilot.

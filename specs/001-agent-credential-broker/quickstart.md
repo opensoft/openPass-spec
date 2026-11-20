@@ -20,4 +20,4 @@ This is the acceptance runbook to implement with the feature. It describes a dis
 | SC-005 | Replay a request ID and interrupt after durable admission. Restart against the same metadata. | At most one outbound dispatch per ID, and the interrupted admission is visible for review. |
 | SC-006 | Run an independently approved non-production Key Vault integration check with disposable data. | Correct read/write role separation, pinned-version behavior, sanitized diagnostics, and recovery readiness. |
 
-Record the source commit, fixture versions, and elapsed results. Keep real tokens, tenant identifiers, and live upstream access outside development artifacts. The deterministic suite closes local acceptance. The Key Vault environment check is required before a live-account pilot.
+Record the source commit, fixture versions, and elapsed results. Keep real tokens, tenant identifiers, and live upstream access outside development artifacts. The deterministic suite closes local acceptance. The [T023 runbook](qualification.md) governs Key Vault and OIDC environment checks before a live-account pilot.

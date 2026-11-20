@@ -51,7 +51,7 @@ Tasks marked `[P]` can run in parallel once their phase prerequisites are met. P
 
 - [X] T021 [P] [S] Document incident revoke, issuer-side retirement, recovery, and minimum Key Vault roles in `code/docs/pilot-operations.md`. — files: `docs/pilot-operations.md` — verify: `test -f docs/pilot-operations.md && npm test`
 - [X] T022 [O] Add and independently run the whole synthetic workflow and canary scan in `code/tests/acceptance/pilot.test.ts`. Record exact commit, cases and outcomes in `spec/specs/001-agent-credential-broker/receipts/local-pilot.md`. — files: `tests/acceptance/pilot.test.ts` — verify: `test -f tests/acceptance/pilot.test.ts && npm test`
-- [ ] T023 [O] Document the separate authorized Key Vault qualification in `spec/specs/001-agent-credential-broker/receipts/key-vault-test.md`. Close it only after observing SC-006 in the dedicated test environment. — files: `docs/key-vault-qualification.md` — verify: `test -f docs/key-vault-qualification.md && test -f ../spec/specs/001-agent-credential-broker/receipts/key-vault-test.md`
+- [ ] T023 [O] Prepare and record Key Vault and operator OIDC qualification in `spec/specs/001-agent-credential-broker/qualification.md` and its linked receipt. Close it after independent evidence for SC-006 and the OIDC callback cases in the approved test environment. — files: `docs/key-vault-qualification.md` — verify: `test -f docs/key-vault-qualification.md && test -f ../spec/specs/001-agent-credential-broker/receipts/key-vault-test.md`
 
 ## Dependencies & Execution Order
 
@@ -68,5 +68,4 @@ GPT-6.2 Sol at high effort handles scoped setup, UI, and operations documentatio
 ## Local acceptance
 
 [Local pilot receipt](receipts/local-pilot.md) records the accepted code
-snapshot. [Key Vault qualification](receipts/key-vault-test.md) stays open
-until an approved environment can verify the intended identities and roles.
+snapshot. [T023 qualification](qualification.md) is prepared. Its [receipt](receipts/key-vault-test.md) stays open until an approved environment verifies Key Vault and operator OIDC.
