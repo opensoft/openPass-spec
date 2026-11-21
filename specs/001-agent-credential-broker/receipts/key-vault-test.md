@@ -42,6 +42,26 @@ The runner used a disposable issuer and injected Key Vault clients.
 Effective Azure role scope and the browser callback via the approved
 private QA route remain live evidence requirements.
 
+## Approved QA attempt on 2026-11-21 UTC
+
+**Disposition** Partial live evidence. T023 and SC-006 remain open.
+**Candidate** [openPass-code df13123](https://github.com/opensoft/openPass-code/commit/df131233b8f2393f9054b8d3307a577864758c77)
+**Environment** Isolated openPass QA, disposable fixture and dedicated QA runner.
+**Independent review** Pending.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Live issuer callback registration | Pass | The live Keycloak client accepted the exact registered HTTPS callback and an S256 authorization request. With `prompt=none`, it redirected with `login_required` and the original state. |
+| Successful browser callback | Open | The imported operator and non-operator fixtures had no sign-in credentials. A disposable operator sign-in and the broker’s successful callback, session and CSRF-protected mutation still need qualification. |
+| Live Key Vault data plane | Pass for standalone fixture checks | Both QA managed identities authenticated. The reader retrieved the pinned original and replacement versions, and a missing version returned HTTP 404. The writer created one disposable replacement. The reverse operations both returned HTTP 403 with `ForbiddenByRbac`. |
+| Azure Key Vault audit delivery | Pass for standalone fixture checks | The configured workspace recorded three successful reader gets, one missing-version get, one denied reader set, one denied writer get, and one successful writer set. The query was confined to the approved fixture and the two runtime identities. |
+| Configured broker and SC-006 | Open | The isolated QA runner could not download the pinned Linux Node runtime. The Key Vault evidence used a standalone REST probe. The broker, fixed upstream, signed grant, application audit correlation, rotation and recovery still require integrated live qualification. |
+
+The initial REST probe accepted only the URI form of the token audience.
+After verifying Microsoft’s Azure Key Vault application ID in Entra, the
+probe accepted that GUID form as well and completed the live fixture checks.
+The QA VM was deallocated after the checks.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
@@ -53,5 +73,4 @@ results, elapsed time, and sanitized evidence reference for each case.
 | SC-006 and KV-01 through KV-06 | Open | Approved disposable secret scope and identities, effective Azure roles, network enforcement, Azure diagnostics and environment recovery. |
 | OIDC-01 through OIDC-04 | Open | Independently approved issuer and client configuration and browser qualification against that issuer. |
 
-This qualification contacted no Azure tenant or live OIDC issuer and used no
-real credentials. T023 remains unchecked for live acceptance.
+T023 remains unchecked pending the successful live browser callback, integrated Key Vault qualification, and independent review.
