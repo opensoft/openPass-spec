@@ -109,6 +109,22 @@ The previously recorded synthetic OIDC checks and configured Key Vault
 evidence still apply. The live browser run did not reach Key Vault or
 execute the rotation and recovery checks. T023 and SC-006 remain open.
 
+## Refreshed fixture sign-ins on 2026-11-21 UTC
+
+Both freshly saved Eagle handoff files decrypted for the intended disposable
+accounts. The protected packet was validated on the QA runner before use.
+Azure briefly omitted the VM power state during startup. The first attempt
+cleaned up and the harness was corrected to wait for the reported state.
+
+The pinned Linux runtime and Chromium then reached the approved private
+issuer. Keycloak returned the invalid sign-in message for the refreshed
+operator password. The realm's login audit resolved the operator fixture
+to an existing user and recorded `invalid_user_credentials`. A separate
+browser run submitted only the refreshed non-operator password and received
+the same invalid sign-in message. Neither attempt received an OIDC code.
+The operator callback and authenticated non-operator refusal remain open.
+No fixture vault operation was performed by these browser runs.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
