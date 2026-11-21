@@ -164,6 +164,23 @@ the live callback. T023 remains open for the refreshed operator and
 non-operator browser checks and independent qualification. The test command
 was removed and the QA VM was deallocated.
 
+## Eagle desktop handoff and live sign-in recheck on 2026-11-21 UTC
+
+An interactive Eagle PowerShell window under the intended Windows account
+saved a new DPAPI-protected pair at 19:33:36 UTC. The private QA runner
+validated the protected payload before opening Keycloak in Chromium.
+The pinned application candidate remained `df131233b8f2393f9054b8d3307a577864758c77`.
+
+The browser submitted the refreshed disposable operator sign-in. The QA
+realm resolved the operator account and recorded `invalid_user_credentials`.
+It issued no authorization code, so this run did not reach the openPass
+callback or the authenticated non-operator check. The 33 deterministic
+checks and the configured synthetic pilot passed in parallel.
+
+The temporary relay and Run Command were removed, and the QA VM was
+deallocated. T023 remains open for a disposable Keycloak sign-in that the
+realm accepts, the subsequent live callback and independent review.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
