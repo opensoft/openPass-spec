@@ -125,6 +125,45 @@ the same invalid sign-in message. Neither attempt received an OIDC code.
 The operator callback and authenticated non-operator refusal remain open.
 No fixture vault operation was performed by these browser runs.
 
+## Live Key Vault lifecycle recheck on 2026-11-21 UTC
+
+The pinned code candidate `df131233b8f2393f9054b8d3307a577864758c77` ran
+on the approved QA VM with Node 24.21.0 and the production Key Vault SDK
+adapter. The temporary harness used a disposable HTTPS issuer and
+the same fixed, read-only synthetic upstream. Its SHA-256 was
+`4cb097fa09371b464a5e9d33eecc28a18b564315484b8986318f7d9ae234898d`.
+The successful fixture exercise ran from 17:26:35.667 to 17:26:37.119
+UTC. An earlier run stopped after checking the pointer through an
+unsupported harness route. The harness now reads the supported item list.
+
+- Reverified each managed identity has one direct assignment scoped to the
+  approved fixture object, with no group memberships. The reader has only
+  `getSecret/action` and the writer has only `setSecret/action`.
+- The fixed status read used the signed fixture grant. Application audit
+  matched the request, item, grant and workload at admission and success.
+- A rejected rotation kept the old pointer. A successful rotation activated
+  the replacement. A stale rotation request returned a conflict. The
+  reader retrieved both enabled versions by exact version.
+- Missing and disabled backing versions returned a bounded HTTP 503 and
+  sent no upstream request. The app resumed using the same active version
+  after the test pointers were restored.
+- A real fixture write whose acknowledgement was withheld in the harness
+  left the staged rotation unconfirmed. Restoring the disposable SQLite
+  snapshot retained the active version, excluded the unconfirmed version,
+  and replayed the later revocation. The reopened broker denied that grant
+  without contacting the upstream.
+
+Audit forwarding was still enabled to the existing QA workspace. The
+workspace did not return the current window’s version-correlated rows
+during the bounded readback. Historical fixture audit evidence remains
+recorded above. Cloud log correlation for this run is pending.
+
+Both encrypted files still matched the modification times of the previously
+tested handoff. This run used no Keycloak password and did not exercise
+the live callback. T023 remains open for the refreshed operator and
+non-operator browser checks and independent qualification. The test command
+was removed and the QA VM was deallocated.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
