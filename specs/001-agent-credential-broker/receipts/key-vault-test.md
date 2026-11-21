@@ -85,6 +85,30 @@ remaining live rotation, recovery, and independent acceptance checks. The
 encrypted disposable Keycloak sign-in handoff was pending. The temporary
 relays were removed and the VM was deallocated with the staged test runtime.
 
+## Private Chromium and Keycloak recheck on 2026-11-21 UTC
+
+The Eagle handoff contained both disposable fixture accounts. The files
+decrypted under the intended Windows account. The approved QA runner again
+verified the private HTTPS issuer, S256 discovery and the ES256 signing key.
+The first attempt stopped on the Linux credential input stream. After that
+was corrected, Chromium crashed when it first rendered Keycloak text.
+The browser process identified a Fontconfig failure. A checksum-verified
+open-source Abel font and a process-local Fontconfig file fixed the text
+rendering check. The code candidate remained `df131233b8f2393f9054b8d3307a577864758c77`.
+
+The corrected headless browser opened the actual Keycloak sign-in page
+and submitted the disposable operator form. Keycloak recorded
+`LOGIN_ERROR` with `invalid_user_credentials`. A bounded retry verified the
+serialized disposable handoff byte-for-byte on the runner before use. The
+Keycloak form returned HTTP 200 with the same invalid sign-in message and
+issued no callback code. The non-operator sign-in and live openPass
+callback remain pending.
+
+**OIDC-01 disposition** Blocked at the disposable operator sign-in.
+The previously recorded synthetic OIDC checks and configured Key Vault
+evidence still apply. The live browser run did not reach Key Vault or
+execute the rotation and recovery checks. T023 and SC-006 remain open.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
