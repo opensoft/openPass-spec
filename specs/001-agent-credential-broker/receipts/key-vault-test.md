@@ -62,6 +62,29 @@ After verifying Microsoft’s Azure Key Vault application ID in Entra, the
 probe accepted that GUID form as well and completed the live fixture checks.
 The QA VM was deallocated after the checks.
 
+## Pinned QA runtime follow-up on 2026-11-21 UTC
+
+The isolated QA VM verified and unpacked the checksum-verified Linux Node
+24.21.0 and npm 11.19.0 bundle over the approved VM-only HTTPS route.
+The archive included the code candidate's locked production dependencies.
+Chromium 156.0.8078.4 launched as the QA Linux user in a disposable profile
+and rendered a local page after the matching Ubuntu libraries were staged
+in the scratch directory.
+
+The pinned code candidate ran its configured loopback broker with the
+production Key Vault adapter and the two fixture-only Azure identities.
+A disposable fallback issuer established the operator session for this
+check. Enrollment succeeded, duplicate enrollment returned a conflict,
+and a signed openWallet fixture grant allowed one agent read of the fixed
+synthetic HTTPS status API. Application audit readback matched the request,
+credential, grant and workload. Azure Monitor recorded one successful SDK
+write and two successful SDK reads for the approved fixture.
+
+T023 remains open for the successful live Keycloak browser callback and
+remaining live rotation, recovery, and independent acceptance checks. The
+encrypted disposable Keycloak sign-in handoff was pending. The temporary
+relays were removed and the VM was deallocated with the staged test runtime.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
