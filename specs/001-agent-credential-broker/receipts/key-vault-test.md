@@ -25,6 +25,23 @@ GPT-6.2 Astra independently rechecked both the grant freshness and cross-site
 completion corrections and passed all 26 runtime and OIDC checks on the
 clean candidate. GPT-6.2 Sol passed the Chromium flow on the same commit.
 
+## Configured synthetic pilot with one pre-created secret
+
+**Code commit** [df13123](https://github.com/opensoft/openPass-code/commit/df131233b8f2393f9054b8d3307a577864758c77)
+**Code tree** `71fae35eff0cb80906a1602ffe41dc663018f408`
+**Runtime** Node.js 24.21.0 and npm 11.19.0 on Windows
+
+Typecheck and all 55 tests passed. `node tests/qualification/run-pilot.ts`
+completed an HTTPS operator sign-in with S256 PKCE, one named fixture
+enrollment, a signed openWallet grant, one signed agent read of the fixed
+synthetic API, and audit verification with a canary scan. Concurrent
+enrollments produced one vault write and one conflict. A separate restart
+test confirmed that an unconfirmed write keeps its fixture reservation.
+
+The runner used a disposable issuer and injected Key Vault clients.
+Effective Azure role scope and the browser callback via the approved
+private QA route remain live evidence requirements.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
@@ -33,7 +50,7 @@ results, elapsed time, and sanitized evidence reference for each case.
 
 | Gate | Status | Outstanding |
 |---|---|---|
-| SC-006 and KV-01 through KV-06 | Open | Approved disposable vault and identities, effective Azure roles, network enforcement, Azure diagnostics and environment recovery. |
+| SC-006 and KV-01 through KV-06 | Open | Approved disposable secret scope and identities, effective Azure roles, network enforcement, Azure diagnostics and environment recovery. |
 | OIDC-01 through OIDC-04 | Open | Independently approved issuer and client configuration and browser qualification against that issuer. |
 
 This qualification contacted no Azure tenant or live OIDC issuer and used no
