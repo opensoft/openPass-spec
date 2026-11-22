@@ -314,7 +314,7 @@ AuditEvent forwarding remained enabled for the approved QA workspace. The bounde
 **Disposable browser harness SHA-256** `6aa21fc5c40d338b694a0a1b7a080e9ab1155beabf3429a4608a7d5b47511daa`
 **Accepted custody window (UTC)** `2026-11-22T19:03:49.055Z` through `2026-11-22T19:03:50.419Z`.
 
-Azure recorded the quota reset at `2026-11-22T17:59:59.6346575Z`. The workspace reported `RespectQuota` before the first rerun. The first post-reset AppMetrics event available in Log Analytics was generated at `2026-11-22T18:48:11.4855599Z`. The daily cap remained 0.1 GB. The vault continued forwarding `AuditEvent` in dedicated mode to `law-opensoft-ledgerlinc-qa`.
+Azure recorded the quota reset at `2026-11-22T17:59:59.6346575Z`. The workspace reported `RespectQuota` before the first rerun. The first post-reset AppMetrics event available in Log Analytics was generated at `2026-11-22T18:48:11.4855599Z`. The daily cap remained 0.1 GB. The vault continued forwarding `AuditEvent` in dedicated mode to the approved QA workspace.
 
 The application checks passed in the earlier post-reset windows beginning `2026-11-22T18:02:30.435Z` and `2026-11-22T18:24:55.992Z`. Queries found zero matching Azure audit rows for those windows. The first run after new AppMetrics arrived began at `2026-11-22T18:51:03.934Z` and returned eight matching audit records. The final run during sustained ingestion returned all 19 authenticated fixture operations expected from the harness.
 

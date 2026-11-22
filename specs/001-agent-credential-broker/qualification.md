@@ -1,10 +1,10 @@
 # T023 Key Vault and OIDC qualification
 
-**Status** Synthetic qualification passed. Live qualification is open.
-**Configured pilot candidate** [openPass-code commit df13123](https://github.com/opensoft/openPass-code/commit/df131233b8f2393f9054b8d3307a577864758c77)
-**Evidence** [Local synthetic pilot receipt](receipts/local-pilot.md) and [T023 receipt](receipts/key-vault-test.md)
+**Status** Synthetic qualification and live disposable QA qualification passed. Qualify each target environment separately before a real-account pilot.
+**Qualified code candidate** [openPass-code commit 7066284](https://github.com/opensoft/openPass-code/commit/70662846fe082c0f169d8cc0666d2213b34041ec)
+**Evidence** [Local synthetic pilot receipt](receipts/local-pilot.md) · [Live T023 acceptance](receipts/key-vault-test.md#t023-acceptance-cases) · [Final KV-05 audit correlation](receipts/key-vault-test.md#kv-05-disposable-azure-audit-correlation-after-ingestion-resumed)
 
-The configured runtime selects separate managed identities for Key Vault, one pinned operator OIDC issuer, and one fixed HTTPS connector. Startup without protected configuration stays on the disabled loopback path. The candidate's local tests use injected Key Vault clients and a disposable HTTPS issuer. Real identity, Azure diagnostics, and cloud recovery remain environment checks.
+The configured runtime selects separate managed identities for Key Vault, one pinned operator OIDC issuer, and one fixed HTTPS connector. Startup without protected configuration stays on the disabled loopback path. The candidate's local tests use injected Key Vault clients and a disposable HTTPS issuer. The disposable QA evidence covers live identity, Azure diagnostics, and broker recovery from a disposable SQLite snapshot.
 
 ## Entry criteria
 
