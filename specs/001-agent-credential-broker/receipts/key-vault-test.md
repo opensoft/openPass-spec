@@ -1,6 +1,6 @@
 # T023 Key Vault and OIDC qualification receipt
 
-**Status** Synthetic qualification passed. Live SC-006 and live operator OIDC remain open.
+**Status** All live and deterministic cases passed. Independent final evidence review is pending.
 **Procedure** [T023 runbook](../qualification.md)
 **Code commit** [e22082b1e3b4b2dc671cb80f53aad756391b7b94](https://github.com/opensoft/openPass-code/commit/e22082b1e3b4b2dc671cb80f53aad756391b7b94)
 **Code tree** `21d9bb0fc515f48490e33d9af15d00ad260ddf1f`
@@ -252,18 +252,42 @@ The authenticated non-operator callback refusal remains blocked at provider
 sign-in. Both browser attempts that started the runner removed the protected
 command and temporary relay and deallocated the QA VM.
 
-## Live evidence to attach
+## Authenticated non-operator refusal on 2026-11-22 UTC
 
-Record the exact code and harness commits, protected configuration revision,
-approved environment alias, reviewer, UTC window, expected and observed
-results, elapsed time, and sanitized evidence reference for each case.
+**Candidate** `df131233b8f2393f9054b8d3307a577864758c77`
+**Environment** Approved private QA, separate disposable fixture and the dedicated QA runner.
+**Viewer harness SHA-256** `f639339b5774c2fde8963fd97aa223a51088c98f444f456fcdc69309f98a2a4d`
+**Host run window** `2026-11-22T13:26:24.1121583Z` through `2026-11-22T13:28:53.7437118Z` (149.6 seconds, including runner setup and cleanup).
 
-| Gate | Status | Outstanding |
+The first launch stopped before starting the VM because the original QA
+relay had expired. The disposable runner copied the active replacement
+blueprint and retained the same fixture-only OIDC routes and QA policies.
+The original viewer harness then saw Keycloak accept the password and
+redirect, which stopped before the expected callback.
+
+The next bounded run identified Keycloak's `VERIFY_PROFILE` action. It filled
+only blank standard profile fields for the disposable non-operator using
+synthetic values. The harness verified the signed `viewer` identity and used
+that subject in the broker's verifier configuration to isolate the role
+check. A fresh browser completed live Keycloak sign-in and reached the
+actual openPass callback. The callback returned HTTP 401, issued no operator
+session cookie, and the protected item endpoint returned HTTP 401. The
+synthetic upstream recorded zero requests. The protected command and
+temporary network relay were removed and the QA VM was deallocated.
+
+## T023 acceptance cases
+
+| Case | Result | Evidence |
 |---|---|---|
-| SC-006 and KV-01 through KV-06 | Pending | Integrated live custody, Azure audit and fixture recovery evidence are recorded above. Independent acceptance review is pending. |
-| OIDC-01 | Pass | The live callback established a secure operator session and authorized a same-origin protected mutation. |
-| OIDC-02 through OIDC-04 | Pass (synthetic) | The deterministic transaction, assertion and provider refusal evidence is recorded above. |
-| Authenticated non-operator callback refusal | Blocked | Keycloak must accept the separate fixture sign-in before the broker's role refusal can be observed. |
-| Independent live qualification review | Pending | Review the evidence against every required case before closing T023. |
+| KV-01 | Pass | The integrated product adapter used the fixture reader and exact version for the signed-grant status read. |
+| KV-02 / SC-006 | Pass | The fixture reader and writer each had an object-scoped role with one allowed data action. Both authenticated reverse-operation probes returned `ForbiddenByRbac`. |
+| KV-03 | Pass | The operator run verified rotation, stale selection refusal, exact-version reads and missing or disabled version refusal. |
+| KV-04 | Pass | The missing and disabled custody paths returned bounded errors, preserved the selected pointer and made zero upstream requests. |
+| KV-05 | Pass | The live response and application audit passed canary checks. Azure matched reader versions, writer operations and the same fixture and UTC window. |
+| KV-06 | Pass | The disposable SQLite restoration preserved the confirmed pointer, excluded the uncertain write and restored the revocation before reopening. |
+| OIDC-01 | Pass | Live Keycloak issued a code, the callback redirected to the clean completion page, and the secure Strict session allowed the protected same-origin mutation. |
+| OIDC-02 | Pass | Deterministic HTTPS issuer tests refused invalid, replayed, expired and cross-browser transactions and code-exchange failures. |
+| OIDC-03 | Pass | Deterministic signed assertion refusals and the live authenticated non-operator check verified that invalid assertions and the separate viewer receive no session. |
+| OIDC-04 | Pass | Deterministic tests checked bounded provider failure, timeout, redaction and expiry. The live operator session enforced the fifteen-minute cap. |
 
-T023 remains unchecked pending the authenticated non-operator callback refusal and independent review.
+**Independent review** Pending for the complete evidence above.
