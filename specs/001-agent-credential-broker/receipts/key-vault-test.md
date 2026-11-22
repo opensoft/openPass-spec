@@ -306,3 +306,30 @@ temporary network relay were removed and the QA VM was deallocated.
 - **Affected live flow passed.** Live Keycloak established the operator session. The browser proved same-origin CSRF, signed-grant use, exact-version read, rotation, and revocation after disposable SQLite restore. The protected command and temporary relay were removed. The QA VM was deallocated.
 
 AuditEvent forwarding remained enabled for the approved QA workspace. The bounded query found no rows for this run’s window. The app’s audit assertions passed. The prior T023 Azure correlation above remains the recorded Azure delivery evidence.
+
+## KV-05 disposable Azure audit correlation after ingestion resumed
+
+**Code candidate** [`7066284`](https://github.com/opensoft/openPass-code/commit/70662846fe082c0f169d8cc0666d2213b34041ec)
+**Code tree** `cfff95f6dd9ba210cc9ab8a1c90e29dab14f8024`
+**Disposable browser harness SHA-256** `6aa21fc5c40d338b694a0a1b7a080e9ab1155beabf3429a4608a7d5b47511daa`
+**Accepted custody window (UTC)** `2026-11-22T19:03:49.055Z` through `2026-11-22T19:03:50.419Z`.
+
+Azure recorded the quota reset at `2026-11-22T17:59:59.6346575Z`. The workspace reported `RespectQuota` before the first rerun. The first post-reset AppMetrics event available in Log Analytics was generated at `2026-11-22T18:48:11.4855599Z`. The daily cap remained 0.1 GB. The vault continued forwarding `AuditEvent` in dedicated mode to `law-opensoft-ledgerlinc-qa`.
+
+The application checks passed in the earlier post-reset windows beginning `2026-11-22T18:02:30.435Z` and `2026-11-22T18:24:55.992Z`. Queries found zero matching Azure audit rows for those windows. The first run after new AppMetrics arrived began at `2026-11-22T18:51:03.934Z` and returned eight matching audit records. The final run during sustained ingestion returned all 19 authenticated fixture operations expected from the harness.
+
+The accepted run completed the live QA Keycloak operator callback, signed-grant use, first-enrollment retry, rotation, missing and disabled custody refusal, and disposable SQLite restoration with revocation. Application admission and terminal audit entries matched the selected versions, and the canary exposure checks passed. The protected command and temporary relay were removed, and the QA VM was deallocated.
+
+The bounded Log Analytics query matched the approved vault, fixture, runtime principal aliases, and UTC window, with 20 seconds of margin on each side. The query matched the reader records to the harness's exact-version hashes. Azure returned object-level writer records linked by role, operation, fixture and time. The query's latest matching event arrived at `2026-11-22T19:05:44.1345447Z`.
+
+| Runtime role | Azure operation | Version alias | HTTP status | Events |
+|---|---|---|---:|---:|
+| Reader | SecretGet | Rejected first enrollment | 200 | 1 |
+| Reader | SecretGet | First | 200 | 4 |
+| Reader | SecretGet | Active | 200 | 5 |
+| Reader | SecretGet | Missing | 404 | 1 |
+| Reader | SecretGet | Disabled | 403 | 1 |
+| Reader | SecretGet | Other exact version | 200 | 1 |
+| Writer | SecretSet | Fixture object | 200 | 6 |
+
+**KV-05 result** Pass for code `7066284`. Azure audit delivery and correlation are verified on the revised candidate. The openPass product was exercised only on the temporary QA runner with disposable fixtures. The diagnostic route and cap were unchanged.
