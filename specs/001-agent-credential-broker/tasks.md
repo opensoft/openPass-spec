@@ -51,7 +51,7 @@ Tasks marked `[P]` can run in parallel once their phase prerequisites are met. P
 
 - [X] T021 [P] [S] Document incident revoke, issuer-side retirement, recovery, and minimum Key Vault roles in `code/docs/pilot-operations.md`. — files: `docs/pilot-operations.md` — verify: `test -f docs/pilot-operations.md && npm test`
 - [X] T022 [O] Add and independently run the whole synthetic workflow and canary scan in `code/tests/acceptance/pilot.test.ts`. Record exact commit, cases and outcomes in `spec/specs/001-agent-credential-broker/receipts/local-pilot.md`. — files: `tests/acceptance/pilot.test.ts` — verify: `test -f tests/acceptance/pilot.test.ts && npm test`
-- [ ] T023 [O] Wire the configured Key Vault runtime and operator OIDC callback, run synthetic qualification, then verify SC-006 and the callback in the approved test environment. — files: `.env.example`, `README.md`, `docs/pilot-operations.md`, `src/runtime.ts`, `src/server.ts`, `src/auth/`, `src/api/operator-items.ts`, `src/custody/rotate.ts`, `src/storage/versions.ts`, `src/policy/admit-use.ts`, `tests/lifecycle/credential-lifecycle.test.ts`, `tests/fixtures/pilot.ts`, `tests/fixtures/oidc.ts`, `tests/fixtures/oidc-issuer.ts`, `tests/qualification/` — verify: `node --test tests/qualification/*.test.ts` and `node tests/qualification/run-pilot.ts`
+- [x] T023 [O] Wire the configured Key Vault runtime and operator OIDC callback, run synthetic qualification, then verify SC-006 and the callback in the approved test environment. — files: `.env.example`, `README.md`, `docs/pilot-operations.md`, `src/runtime.ts`, `src/server.ts`, `src/auth/`, `src/api/operator-items.ts`, `src/custody/rotate.ts`, `src/storage/versions.ts`, `src/policy/admit-use.ts`, `tests/lifecycle/credential-lifecycle.test.ts`, `tests/fixtures/pilot.ts`, `tests/fixtures/oidc.ts`, `tests/fixtures/oidc-issuer.ts`, `tests/qualification/` — verify: `node --test tests/qualification/*.test.ts` and `node tests/qualification/run-pilot.ts`
 
 ## Dependencies & Execution Order
 
@@ -68,4 +68,4 @@ GPT-6.2 Sol at high effort handles scoped setup, UI, and operations documentatio
 ## Local acceptance
 
 [Local pilot receipt](receipts/local-pilot.md) records the accepted code
-snapshot. [T023 qualification](qualification.md) passed synthetically. Its [receipt](receipts/key-vault-test.md) stays open until an approved environment verifies Key Vault and operator OIDC.
+snapshot. The [T023 qualification receipt](receipts/key-vault-test.md) records accepted live Key Vault and operator OIDC evidence from the approved QA environment.

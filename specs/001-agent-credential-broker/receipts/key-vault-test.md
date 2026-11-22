@@ -1,6 +1,6 @@
 # T023 Key Vault and OIDC qualification receipt
 
-**Status** All live and deterministic cases passed. Independent final evidence review is pending.
+**Status** Accepted in the approved QA environment for SC-006 and operator OIDC.
 **Procedure** [T023 runbook](../qualification.md)
 **Code commit** [e22082b1e3b4b2dc671cb80f53aad756391b7b94](https://github.com/opensoft/openPass-code/commit/e22082b1e3b4b2dc671cb80f53aad756391b7b94)
 **Code tree** `21d9bb0fc515f48490e33d9af15d00ad260ddf1f`
@@ -290,4 +290,4 @@ temporary network relay were removed and the QA VM was deallocated.
 | OIDC-03 | Pass | Deterministic signed assertion refusals and the live authenticated non-operator check verified that invalid assertions and the separate viewer receive no session. |
 | OIDC-04 | Pass | Deterministic tests checked bounded provider failure, timeout, redaction and expiry. The live operator session enforced the fifteen-minute cap. |
 
-**Independent review** Pending for the complete evidence above.
+**Independent review** Hosted Codex reported no major issues on the exact [code candidate](https://github.com/opensoft/openPass-code/pull/1#issuecomment-7072609509) and the exact [complete case evidence](https://github.com/opensoft/openPass-spec/pull/1#issuecomment-7079877086) at `4733ad8d5c8a30c7dd93a163c4ab6e3526caaf55`. The approved QA evidence meets SC-006, the operator OIDC requirement, and the authenticated non-operator refusal. T023 is complete.
