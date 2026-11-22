@@ -200,6 +200,58 @@ test input. The QA realm credential is managed in Keycloak.
 The run removed the protected command and private relay and deallocated the
 QA VM.
 
+## Live operator callback and Key Vault audit on 2026-11-22 UTC
+
+**Candidate** `df131233b8f2393f9054b8d3307a577864758c77`
+**Environment** Approved isolated QA, one disposable vault object and one dedicated QA runner.
+**Operator harness SHA-256** `27b43642f7d42135052f9d2d976fdc729982569a191393ef567db4921170e592`
+**Live custody window** `2026-11-22T01:08:11.712Z` through `2026-11-22T01:08:13.412Z` (1.700 seconds).
+**Independent review** Pending.
+
+- OIDC-01 passed. The enrolled operator signed in through live Keycloak in
+  pinned Chromium. The actual broker exchanged the code and returned HTTP
+  303 to the clean completion page. The browser reached the operator vault
+  with the Secure, HttpOnly, SameSite=Strict session, root path and a
+  lifetime within the fifteen-minute cap.
+- The protected enrollment refused a mutation without CSRF proof. The
+  same-origin mutation enrolled the single disposable object. Duplicate
+  enrollment returned a conflict.
+- A valid signed fixture grant admitted the synthetic workload to the
+  fixed read-only HTTPS status operation. The product adapter read the
+  selected Key Vault version. Application admission and outcome matched
+  the item, grant, workload and operation.
+- Failed and staged rotations kept the active pointer. Successful
+  activation changed the exact version. An enabled previous version
+  remained readable through the reader principal. Missing and disabled
+  active references returned bounded failures with no upstream dispatch.
+- The temporary SQLite restore replayed a later revocation, retained the
+  confirmed active pointer and excluded a staged write with a modeled
+  lost acknowledgement. The reopened broker refused the revoked grant.
+  The exercise covered broker reconciliation within the disposable
+  runner and fixture.
+- Azure audit delivery matched the application window and named runtime
+  roles. The version hashes identified each exact-version read. Azure
+  reported object-level write events, correlated by role, operation,
+  fixture and UTC window. The earlier authenticated reverse-operation
+  RBAC denials are recorded above.
+
+| Runtime role | Azure operation | Version alias | HTTP status | Events |
+|---|---|---|---|---:|
+| Reader | SecretGet | First | 200 | 4 |
+| Reader | SecretGet | Active | 200 | 5 |
+| Reader | SecretGet | Missing | 404 | 1 |
+| Reader | SecretGet | Disabled | 403 | 1 |
+| Writer | SecretSet | Fixture object | 200 | 5 |
+
+The separate non-operator harness (`SHA-256 dce003ec233f36757eb20f193225ed530b4a2e67a623bb17e177ded0a08b48e7`)
+stopped before sign-in on a source checkout timeout. The retry used a
+verified Windows checkout at the same candidate head. The browser submitted
+the disposable non-operator sign-in in the approved private realm.
+Keycloak recorded `invalid_user_credentials` before issuing a code.
+The authenticated non-operator callback refusal remains blocked at provider
+sign-in. Both browser attempts that started the runner removed the protected
+command and temporary relay and deallocated the QA VM.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
@@ -208,7 +260,10 @@ results, elapsed time, and sanitized evidence reference for each case.
 
 | Gate | Status | Outstanding |
 |---|---|---|
-| SC-006 and KV-01 through KV-06 | Open | Approved disposable secret scope and identities, effective Azure roles, network enforcement, Azure diagnostics and environment recovery. |
-| OIDC-01 through OIDC-04 | Open | Independently approved issuer and client configuration and browser qualification against that issuer. |
+| SC-006 and KV-01 through KV-06 | Pending | Integrated live custody, Azure audit and fixture recovery evidence are recorded above. Independent acceptance review is pending. |
+| OIDC-01 | Pass | The live callback established a secure operator session and authorized a same-origin protected mutation. |
+| OIDC-02 through OIDC-04 | Pass (synthetic) | The deterministic transaction, assertion and provider refusal evidence is recorded above. |
+| Authenticated non-operator callback refusal | Blocked | Keycloak must accept the separate fixture sign-in before the broker's role refusal can be observed. |
+| Independent live qualification review | Pending | Review the evidence against every required case before closing T023. |
 
-T023 remains unchecked pending the successful live browser callback, integrated Key Vault qualification, and independent review.
+T023 remains unchecked pending the authenticated non-operator callback refusal and independent review.
