@@ -181,6 +181,25 @@ The temporary relay and Run Command were removed, and the QA VM was
 deallocated. T023 remains open for a disposable Keycloak sign-in that the
 realm accepts, the subsequent live callback and independent review.
 
+## Fresh operator handoff and QA sign-in refusal
+
+On 2026-11-22 UTC, Eagle saved a new encrypted handoff for the disposable
+operator. The approved private QA runner used code head
+`df131233b8f2393f9054b8d3307a577864758c77` and harness SHA-256
+`27b43642f7d42135052f9d2d976fdc729982569a191393ef567db4921170e592`.
+
+The pinned browser reached the configured Keycloak issuer and submitted the
+fixture sign-in. The provider returned its invalid-credentials form and the
+QA realm log confirmed `LOGIN_ERROR` with `invalid_user_credentials` for the
+disposable operator. The test stopped before Keycloak issued an authorization
+code. OIDC-01 remains blocked at provider sign-in. The integrated callback,
+fixture custody and audit checks still need a run with the password currently
+set for the operator in the QA realm. Saving a password on Eagle prepares the
+test input. The QA realm credential is managed in Keycloak.
+
+The run removed the protected command and private relay and deallocated the
+QA VM.
+
 ## Live evidence to attach
 
 Record the exact code and harness commits, protected configuration revision,
