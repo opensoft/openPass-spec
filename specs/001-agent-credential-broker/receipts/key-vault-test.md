@@ -291,3 +291,18 @@ temporary network relay were removed and the QA VM was deallocated.
 | OIDC-04 | Pass | Deterministic tests checked bounded provider failure, timeout, redaction and expiry. The live operator session enforced the fifteen-minute cap. |
 
 **Independent review** Hosted Codex reported no major issues on the exact [code candidate](https://github.com/opensoft/openPass-code/pull/1#issuecomment-7072609509) and the exact [complete case evidence](https://github.com/opensoft/openPass-spec/pull/1#issuecomment-7079877086) at `4733ad8d5c8a30c7dd93a163c4ab6e3526caaf55`. The approved QA evidence meets SC-006, the operator OIDC requirement, and the authenticated non-operator refusal. T023 is complete.
+
+## Merge-readiness recheck
+
+**Candidate** [`7066284`](https://github.com/opensoft/openPass-code/commit/70662846fe082c0f169d8cc0666d2213b34041ec)
+**Code tree** `cfff95f6dd9ba210cc9ab8a1c90e29dab14f8024`
+**Disposable browser harness SHA-256** `6aa21fc5c40d338b694a0a1b7a080e9ab1155beabf3429a4608a7d5b47511daa`
+**Live custody window** `2026-11-22T15:42:07.389Z` through `2026-11-22T15:42:09.273Z`.
+
+- **Synthetic checks passed.** Node 24.21.0 passed typecheck, all 58 tests, and the configured synthetic pilot. Targeted regressions confirmed one winner for concurrent retry, refusal after an unconfirmed first write, audit version IDs after restart, and input bounds. The OpenAPI bounds check passed.
+- **Scoped first enrollment passed.** After the first Key Vault write, the synthetic upstream refused its value. The broker retained the failed version and staged item. The next enrollment reused the original item ID and activated a different version. Duplicate enrollment returned HTTP 409.
+- **Audit versions passed.** The operator audit reported the admitted and succeeded version before and after rotation. It reported the selected app version on the admitted and failed events when Key Vault refused missing or disabled versions. The upstream received no request on those failures.
+- **Operator limits passed.** The browser showed the 128-character limits. The API accepted 128-character search, item cursor, and issuer grant reference inputs and refused overlong inputs. The audit cursor accepted 15 digits and refused 16.
+- **Affected live flow passed.** Live Keycloak established the operator session. The browser proved same-origin CSRF, signed-grant use, exact-version read, rotation, and revocation after disposable SQLite restore. The protected command and temporary relay were removed. The QA VM was deallocated.
+
+AuditEvent forwarding remained enabled for the approved QA workspace. The bounded query found no rows for this run’s window. The app’s audit assertions passed. The prior T023 Azure correlation above remains the recorded Azure delivery evidence.

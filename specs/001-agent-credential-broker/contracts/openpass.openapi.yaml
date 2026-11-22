@@ -48,14 +48,13 @@ paths:
         in: query
         schema:
           type: string
-          minLength: 1
-          maxLength: 256
+          maxLength: 128
       - name: cursor
         in: query
         schema:
           type: string
-          minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^(?:[A-Za-z0-9][A-Za-z0-9:_-]{0,127})?$'
       responses:
         '200':
           description: Successful operation
@@ -77,6 +76,8 @@ paths:
           $ref: '#/components/responses/SafeError'
     post:
       operationId: enrollItem
+      description: A scoped enrollment can retry a staged item after confirmed validation failure.
+        Concurrent, active, and unconfirmed attempts return a conflict.
       security:
       - OperatorSession: []
         Csrf: []
@@ -124,7 +125,8 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       responses:
         '200':
           description: Successful operation
@@ -157,7 +159,8 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       responses:
         '200':
           description: Successful operation
@@ -189,13 +192,14 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       - name: cursor
         in: query
         schema:
           type: string
-          minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^(?:[A-Za-z0-9][A-Za-z0-9:_-]{0,127})?$'
       responses:
         '200':
           description: Successful operation
@@ -233,7 +237,8 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       responses:
         '201':
           description: Successful operation
@@ -266,14 +271,16 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       - name: grantId
         in: path
         required: true
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       responses:
         '200':
           description: Successful operation
@@ -304,13 +311,15 @@ paths:
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
       - name: cursor
         in: query
         schema:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 15
+          pattern: '^[0-9]{1,15}$'
       responses:
         '200':
           description: Successful operation
@@ -510,7 +519,8 @@ components:
           type:
           - string
           - 'null'
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
     GrantPage:
       type: object
       additionalProperties: false
@@ -527,7 +537,8 @@ components:
           type:
           - string
           - 'null'
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
     AuditPage:
       type: object
       additionalProperties: false
@@ -544,7 +555,8 @@ components:
           type:
           - string
           - 'null'
-          maxLength: 256
+          maxLength: 15
+          pattern: '^[0-9]{1,15}$'
     GrantAssignment:
       type: object
       additionalProperties: false
@@ -554,7 +566,8 @@ components:
         issuer_grant_reference:
           type: string
           minLength: 1
-          maxLength: 256
+          maxLength: 128
+          pattern: '^[A-Za-z0-9][A-Za-z0-9:_-]{0,127}$'
     Grant:
       type: object
       additionalProperties: false
@@ -653,6 +666,7 @@ components:
           - string
           - 'null'
           maxLength: 128
+          description: Item version selected for admitted uses and their outcomes, when recorded.
     Error:
       type: object
       additionalProperties: false

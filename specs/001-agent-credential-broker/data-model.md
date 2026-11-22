@@ -16,7 +16,7 @@
 
 ## Transitions
 
-- **Item** — staged → active → disabled. An item becomes active after its first version validates. A disabled item cannot admit another use. Re-enrollment is explicit.
+- **Item** — staged → active → disabled. An item becomes active after its first version validates. A disabled item cannot admit another use. A scoped first enrollment may retry the same staged item after confirmed validation failures. In-progress and unconfirmed writes block retry.
 - **Grant** — active → revoked or expired. A changed composition or unverified issuer state causes refusal. Expiry derives from the verified grant and current time.
 - **Version** — staged → active, failed, or write unconfirmed. A successful expected-version update retires the prior version. A failed, concurrent or interrupted attempt keeps the selected version intact. Preserve pending facts for reconciliation.
 - **Use** — denied, or admitted → succeeded / failed / outcome unknown. The operator sees outcome unknown if an old admission has no terminal event after interruption. No automatic redispatch for that request ID.
