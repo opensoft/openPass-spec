@@ -56,7 +56,7 @@ On November 23, 2026, Brett Heap accepted all four Phase 2 operating assignments
 
 One human owns these four QA responsibilities. The issuer and wallet signer still use separate service identities, each scoped to signing with its own key. Keep both signing keys separate from the QA runner, openPass's credential reader and writer, and the GitHub App key. Record issuer and openPass operator actions under their respective roles.
 
-Brett owns Actions configuration and is the required environment reviewer. A different authorized person dispatches the staging workflow. Keep self-review blocked and verify the gate before a live run.
+Brett owns Actions configuration and explicitly approved using `brettheap` as both manual dispatcher and required environment reviewer for Phase 2 live QA. The job starts after Brett approves it. Limit the exception to `openpass-phase2-qa` and keep the independent observation requirement for the acceptance receipt.
 
 Keep resource references, effective permissions, the approved scope and window, and retirement or teardown details in the protected environment record. Link its opaque reference and a sanitized outcome in the qualification receipt. [GitHub environment rules](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) [Runner group access](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access) [GitHub App installation authority](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) [MVP QA approval procedure](../../../specs/001-agent-credential-broker/qualification.md)
 
@@ -64,13 +64,11 @@ Keep resource references, effective permissions, the approved scope and window, 
 
 On November 23, 2026, Azure readback confirmed Brett's custom custody role on exactly the two Phase 2 QA signing keys in the MVP QA vault. The role permits metadata read, rotation, and key attribute updates. It confers no signing operation. Metadata reads passed for both keys and vault-wide key listing returned `ForbiddenByRbac`. Both P-256 keys are non-exportable and disabled. Keep key references in the protected environment record. Provision and verify the distinct sign-only service identities before commissioning the issuer and exercise signer. [Azure Key Vault key permissions](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/security#microsoftkeyvault)
 
-The `openpass-phase2-qa` environment is configured in `openPass-code` with `brettheap` as its required reviewer, Prevent self-review enabled, and a deployment policy permitting only the `main` branch. GitHub readback verified all three settings. Run-time gate evidence remains pending until the approved staging workflow lands and a separate dispatcher starts it. [QA environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa) [GitHub deployment review](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments)
-
-Konstantin Cherepanov (`Skullman73`) is unavailable for dispatch. GitHub returned repository admin access for `NikitaFlimakov`, `scottdriscoll`, and `KCherepanovOpensoft`. Each is eligible to dispatch once the live workflow lands on `main`. A dispatcher and QA window are pending. Brett reviews the live run after the selected dispatcher starts it from their own account. [QA GitOps ownership](https://github.com/opensoft/Opensoft-Tenant/blob/d75a36d33498d5305cb3cd85ea3a4f104f072249/.github/CODEOWNERS#L32-L41) [GitHub manual dispatch requirements](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+GitHub readback on November 23, 2026 confirmed that `openpass-phase2-qa` requires review by `brettheap`, permits self-review, and permits deployments from `main` only. Brett dispatches and approves from his own account. Capture the pending approval and the approval review on the commissioned live workflow before treating the gate as exercised. [QA environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa) [GitHub deployment review](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments)
 
 ### Credential-free rehearsal result
 
-On November 23, 2026, Brett Heap dispatched rehearsal run #2 from `main` at `a12c46cb8c30ea7a254ba4c4e8de0fd3e7cf3e0c`. GitHub recorded `brettheap` approving the `openpass-phase2-rehearsal` environment, and the job succeeded. The rehearsal used a dedicated environment with self-review allowed and completed without credential or service operations. This evidence covers the solo rehearsal. Live QA uses `openpass-phase2-qa`, where self-review is blocked, and requires verification on the real staging workflow. [Successful run](https://github.com/opensoft/openPass-code/actions/runs/45274690540) [Rehearsal workflow PR](https://github.com/opensoft/openPass-code/pull/4)
+On November 23, 2026, Brett Heap dispatched rehearsal run #2 from `main` at `a12c46cb8c30ea7a254ba4c4e8de0fd3e7cf3e0c`. GitHub recorded `brettheap` approving the `openpass-phase2-rehearsal` environment, and the job succeeded. The rehearsal used a dedicated environment with self-review allowed and completed without credential or service operations. This evidence covers the solo rehearsal. The separate live QA environment still needs evidence from the commissioned staging workflow. [Successful run](https://github.com/opensoft/openPass-code/actions/runs/45274690540) [Rehearsal workflow PR](https://github.com/opensoft/openPass-code/pull/4)
 
 ## Risks / Trade-offs
 
@@ -87,5 +85,4 @@ On November 23, 2026, Brett Heap dispatched rehearsal run #2 from `main` at `a12
 
 ## Open Questions
 
-- Which eligible dispatcher will accept the assignment for the approved QA window?
 - Which QA signing resources and private route will Brett designate in the protected environment record? Confirm the exact GitHub subject and claims on the approved workflow.

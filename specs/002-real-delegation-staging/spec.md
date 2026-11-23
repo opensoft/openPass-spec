@@ -4,4 +4,4 @@
 
 The [OpenSpec delta](../../openspec/changes/integrate-real-delegation-staging/specs/agent-credential-broker/spec.md) defines behavior. One pinned GitHub Actions workload uses one authoritative QA issuer grant and an exact-request wallet proof to read the selected private repository. The broker returns only the request ID and a bounded status. The existing synthetic profile remains independently testable.
 
-Before live QA, confirm the runtime security boundaries, selected App and runner, dispatcher, exact execution commit, and approved window. Treat the solo rehearsal as evidence for its credential-free environment.
+Before live QA, confirm the runtime security boundaries, selected App and runner, exact execution commit, and approved window. Brett dispatches from `main` and approves the live environment before the job starts. Treat the solo rehearsal as evidence for its credential-free environment.
