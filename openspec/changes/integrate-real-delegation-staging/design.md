@@ -56,9 +56,17 @@ On November 23, 2026, Brett Heap accepted all four Phase 2 operating assignments
 
 One human owns these four QA responsibilities. The issuer and wallet signer still use separate service identities, each scoped to signing with its own key. Keep both signing keys separate from the QA runner, openPass's credential reader and writer, and the GitHub App key. Record issuer and openPass operator actions under their respective roles.
 
-Brett owns Actions configuration and may dispatch the staging workflow. The required environment review must come from a different person than the dispatcher. Keep self-review blocked and verify the gate before a live run. The reviewer and the live QA window are pending.
+Brett owns Actions configuration and is the required environment reviewer. A different authorized person dispatches the staging workflow. Keep self-review blocked and verify the gate before a live run.
 
 Keep resource references, effective permissions, the approved scope and window, and retirement or teardown details in the protected environment record. Link its opaque reference and a sanitized outcome in the qualification receipt. [GitHub environment rules](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) [Runner group access](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access) [GitHub App installation authority](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) [MVP QA approval procedure](../../../specs/001-agent-credential-broker/qualification.md)
+
+### Setup verification
+
+On November 23, 2026, Azure readback confirmed Brett's custom custody role on exactly the two Phase 2 QA signing keys in the MVP QA vault. The role permits metadata read, rotation, and key attribute updates. It confers no signing operation. Metadata reads passed for both keys and vault-wide key listing returned `ForbiddenByRbac`. Both P-256 keys are non-exportable and disabled. Keep key references in the protected environment record. Provision and verify the distinct sign-only service identities before commissioning the issuer and exercise signer. [Azure Key Vault key permissions](https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/security#microsoftkeyvault)
+
+The `openpass-phase2-qa` environment is configured in `openPass-code` with `brettheap` as its required reviewer, Prevent self-review enabled, and a deployment policy permitting only the `main` branch. GitHub readback verified all three settings. Run-time gate evidence remains pending until the approved staging workflow lands and a separate dispatcher starts it. [QA environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa) [GitHub deployment review](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments)
+
+Konstantin Cherepanov (`Skullman73`) is the proposed dispatcher based on QA GitOps ownership. GitHub returned repository admin access for Konstantin, `NikitaFlimakov`, `scottdriscoll`, and `KCherepanovOpensoft`. Each has the write access needed for manual dispatch once the workflow lands on `main`. Dispatcher acceptance and the QA window are pending. Brett reviews the run after the selected dispatcher starts it from their own account. [QA GitOps ownership](https://github.com/opensoft/Opensoft-Tenant/blob/d75a36d33498d5305cb3cd85ea3a4f104f072249/.github/CODEOWNERS#L32-L41) [GitHub manual dispatch requirements](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 
 ## Risks / Trade-offs
 
@@ -75,5 +83,5 @@ Keep resource references, effective permissions, the approved scope and window, 
 
 ## Open Questions
 
-- Who will review the staging job, separately from its dispatcher?
+- Which eligible dispatcher will accept the assignment for the approved QA window?
 - Which QA signing resources and private route will Brett designate in the protected environment record? Confirm the exact GitHub subject and claims on the approved workflow.
