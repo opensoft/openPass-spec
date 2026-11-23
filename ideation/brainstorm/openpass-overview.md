@@ -63,4 +63,4 @@ The MVP assumes openPass is a trusted broker that may handle plaintext inside it
 
 - Synthesis — [Delegated credential access](openpass-synthesis-delegated-access.md)
 - Atomic — [Wallet grants](openpass-wallet-grants.md), [fixed connector](openpass-credential-use.md), [human vault](openpass-human-vault.md), [browser and assurance](openpass-browser-assurance.md)
-- Planning — [Speckit MVP](../../specs/001-agent-credential-broker/spec.md) and [OpenSpec change](../../openspec/changes/add-agent-credential-broker/proposal.md)
+- Planning — [Speckit MVP](../../specs/001-agent-credential-broker/spec.md) and [OpenSpec change](../../openspec/changes/archive/2026-11-22-add-agent-credential-broker/proposal.md)

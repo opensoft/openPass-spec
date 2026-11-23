@@ -2,8 +2,8 @@
 
 **Feature**: `001-agent-credential-broker`
 **Created**: 2026-11-20
-**Status**: Draft for review
-**Governance**: [OpenSpec change](../../openspec/changes/add-agent-credential-broker/proposal.md)
+**Status**: Implemented and accepted in disposable QA
+**Governance**: [OpenSpec change](../../openspec/changes/archive/2026-11-22-add-agent-credential-broker/proposal.md)
 
 ## User Scenarios & Testing
 

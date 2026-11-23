@@ -19,7 +19,7 @@ The first openPass slice has one enrolled agent, one human operator, one tenant,
 - Use a dedicated Azure Key Vault and two service identities for connector reads and enrollment writes. Pin the exact secret version in app metadata. A broker with a defined trust boundary makes the initial pilot testable. User-held end-to-end encryption remains an alternative architecture.
 - Use verified workload identity plus an issuer-verified openWallet grant. Fixed operation mapping narrows authority to the one supported read. A general-purpose HTTP relay carries a wider authority surface.
 - Use a durable metadata and audit store for policy state and evidence. The operator sees opaque IDs and status. The model receives typed data and a request ID.
-- Use the [Speckit plan](../../../specs/001-agent-credential-broker/plan.md) for code leg structure and acceptance. Keep approval evidence and delegation checks distinct, following openSig's exact-operation design precedent.
+- Use the [Speckit plan](../../../../specs/001-agent-credential-broker/plan.md) for code leg structure and acceptance. Keep approval evidence and delegation checks distinct, following openSig's exact-operation design precedent.
 
 ## Risks / Trade-offs
 
@@ -34,4 +34,4 @@ The baseline is a new repository. Establish the synthetic pilot, validate the Ke
 
 ## Open Questions
 
-Pick the pilot workload issuer and isolated Key Vault environment during implementation preparation. Use the supplied synthetic fixture for reproducible development. Future openMFA and browser integration choices remain in [the brainstorm](../../../ideation/brainstorm/openpass-overview.md).
+Pick the pilot workload issuer and isolated Key Vault environment during implementation preparation. Use the supplied synthetic fixture for reproducible development. Future openMFA and browser integration choices remain in [the brainstorm](../../../../ideation/brainstorm/openpass-overview.md).
