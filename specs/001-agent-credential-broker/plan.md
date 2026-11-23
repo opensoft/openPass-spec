@@ -3,7 +3,7 @@
 **Feature**: `001-agent-credential-broker`
 **Date**: 2026-11-20
 **Spec**: [spec.md](spec.md)
-**Status**: Draft for review
+**Status**: Implemented and accepted in disposable QA
 
 ## Summary
 
@@ -58,6 +58,10 @@ code/
 ## Verification and rollout boundary
 
 The first independent run uses the [synthetic quickstart](quickstart.md). An Azure integration gate subsequently verifies limited Key Vault roles, exact-version retrieval, diagnostics and recovery in a dedicated test environment. Before any real-account pilot, select the issuer and upstream owner, verify operational permissions, and document issuer-side retirement and rollback. The feature plan makes no environment changes.
+
+## Landed implementation and acceptance
+
+The MVP landed in the code leg at [`089418a`](https://github.com/opensoft/openPass-code/commit/089418a794865ab5bd6bb55185e2c0e443e1d6cd) and was pinned in assembly [`2735546`](https://github.com/opensoft/openPass/commit/2735546af213a0f28196cb27e5444f993eb7a6bc). All 23 Speckit tasks are complete. The [QA receipt](receipts/key-vault-test.md) records live Keycloak operator sign-in, authenticated non-operator refusal, and scoped Key Vault lifecycle checks against disposable fixtures. The final live audit correlation used code `7066284`. The landed code includes a subsequent vault refresh correction covered by the 59-test synthetic suite. Qualify the target environment separately before enabling a real account.
 
 ## Later integration seams
 

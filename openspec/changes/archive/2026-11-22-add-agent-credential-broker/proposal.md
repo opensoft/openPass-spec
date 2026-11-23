@@ -21,4 +21,4 @@ None.
 
 ## Impact
 
-The spec leg holds the [Speckit feature](../../../specs/001-agent-credential-broker/spec.md). Future implementation will live in the code leg and depend on one identity issuer, Azure Key Vault, a metadata store, and a synthetic read-only test upstream. Product implementation, Azure provisioning, and live credentials require separate rollout work.
+The spec leg holds the [Speckit feature](../../../../specs/001-agent-credential-broker/spec.md). Future implementation will live in the code leg and depend on one identity issuer, Azure Key Vault, a metadata store, and a synthetic read-only test upstream. Product implementation, Azure provisioning, and live credentials require separate rollout work.

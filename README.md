@@ -32,4 +32,5 @@ Topic: `xf-project-openpass`.
 - [Agent Credential Broker MVP](specs/001-agent-credential-broker/spec.md)
 - [Implementation plan](specs/001-agent-credential-broker/plan.md)
 - [Ordered tasks](specs/001-agent-credential-broker/tasks.md)
-- [OpenSpec proposal](openspec/changes/add-agent-credential-broker/proposal.md)
+- [Canonical capability spec](openspec/specs/agent-credential-broker/spec.md)
+- [Archived OpenSpec proposal](openspec/changes/archive/2026-11-22-add-agent-credential-broker/proposal.md)
