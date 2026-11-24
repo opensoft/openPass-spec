@@ -82,7 +82,9 @@ Brett approved the successful credential-free private preflight. The runner obse
 
 The broker verified the disposable QA Keycloak issuer through a time-limited private TLS relay. The real operator authorization-code callback passed with a Strict session cookie. An unauthenticated request to the operator route was refused, and the private agent ingress denied operator paths. The new single-job runner reached the signer and broker over trusted TLS and both services denied requests without workload identity.
 
-The live exercise still needs the short-lived installation token enrolled through the operator route, the grant issued and assigned, and a confirmed exercise window. Record permissions, resource references and the window in the protected environment record. [Live environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa)
+The installation token was minted with only Metadata read on the private spec repository, verified through GitHub's installation API, and enrolled as the broker's active exact Key Vault version through the authenticated operator route. The QA issuer issued one grant for the enrolled item and the fixed repository metadata operation. The broker verified its signed snapshot and recorded the operator assignment. The separately pinned signer has that exact assignment, and a proof-of-custody check verified signing with its scoped Key Vault key.
+
+The exercise runner was online and privately reached both the broker and signer, which refused unauthenticated requests. The protected GitHub environment contains the matching item and assignment references. The grant allows exercise until `2026-11-24T00:39:07-04:00`, within the one-hour installation-token lifetime. Brett dispatches and approves the exercise on protected `main`. The exercise and teardown receipt remains open. [Protected Phase 2 environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa) [Live environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa)
 
 ## Risks / Trade-offs
 
