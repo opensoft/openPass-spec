@@ -78,7 +78,11 @@ The QA issuer and broker have separate private hosts. A broker-host probe verifi
 
 The dedicated Opensoft GitHub App installation was verified in GitHub settings. Its only selected repository is the private `opensoft/openPass-spec`, and its only permission is Metadata read. The settings show Contents at No access. GitHub's organization installation inventory independently confirmed selected-repository access, Metadata read, an empty event list, and an active installation. [GitHub installation settings](https://github.com/organizations/opensoft/settings/installations/185226033)
 
-Keep exercise pending until the preflight supplies the observed workload pins, the broker operator route is verified, and the short-lived installation token and assignment are enrolled. Record permissions, resource references and the exercise window in the protected environment record. [Live environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa)
+Brett approved the successful credential-free private preflight. The runner observed the immutable subject `repo:opensoft@638385/openPass-code@1464967780:environment:openpass-phase2-qa` and the workflow and execution SHA `a8d31ae9512542e8c16de53bcad1c2e9d08af69a`. The exercise broker and signer were staged with those pins. [Successful private preflight](https://github.com/opensoft/openPass-code/actions/runs/45317481344)
+
+The broker verified the disposable QA Keycloak issuer through a time-limited private TLS relay. The real operator authorization-code callback passed with a Strict session cookie. An unauthenticated request to the operator route was refused, and the private agent ingress denied operator paths. The new single-job runner reached the signer and broker over trusted TLS and both services denied requests without workload identity.
+
+The live exercise still needs the short-lived installation token enrolled through the operator route, the grant issued and assigned, and a confirmed exercise window. Record permissions, resource references and the window in the protected environment record. [Live environment](https://github.com/opensoft/openPass-code/deployments/activity_log?environments_filter=openpass-phase2-qa)
 
 ## Risks / Trade-offs
 
