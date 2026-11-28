@@ -1,0 +1,75 @@
+openapi: 3.1.0
+info:
+  title: openPass Phase 2 QA broker
+  version: 0.1.0
+paths:
+  /v1/agent/uses:
+    post:
+      summary: Exercise one operator assignment for the fixed repository metadata read
+      operationId: exerciseQaAssignment
+      security:
+        - githubWorkload: []
+          walletProof: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Exercise'
+      responses:
+        '200':
+          description: The fixed upstream authenticated the request and returned the enrolled repository identity.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [request_id, status]
+                additionalProperties: false
+                properties:
+                  request_id:
+                    type: string
+                    format: uuid
+                  status:
+                    const: ready
+        '400':
+          description: Invalid body or operation.
+        '401':
+          description: GitHub workload identity rejected.
+        '403':
+          description: Wallet proof, assignment, or current grant rejected.
+        '409':
+          description: Request ID already admitted.
+        '502':
+          description: The fixed upstream request failed.
+        '503':
+          description: The broker could not establish eligibility or complete the operation.
+components:
+  securitySchemes:
+    githubWorkload:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: GitHub Actions OIDC token with the broker audience urn:openpass:opensoft:qa:github-actions and the exact enrolled workflow and execution revisions.
+    walletProof:
+      type: apiKey
+      in: header
+      name: X-OpenPass-Wallet-Proof
+      description: ES256 proof from the separately trusted wallet key for the exact exercise body and fixed destination. The signer uses its own workload audience urn:openpass:opensoft:qa:wallet-signer.
+  schemas:
+    Exercise:
+      type: object
+      additionalProperties: false
+      required: [request_id, item_id, grant_id, operation]
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        item_id:
+          type: string
+          pattern: '^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,127}$'
+        grant_id:
+          type: string
+          pattern: '^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,127}$'
+          description: Broker assignment ID.
+        operation:
+          const: github-repository-metadata-read
