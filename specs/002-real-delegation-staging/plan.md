@@ -6,7 +6,7 @@ Build a narrow openWallet-owned QA authority adapter in the code leg for this in
 
 The wallet signer accepts the exact staging request from the same pinned workload with a distinct signer audience. Keep the issuer and signer behind separate service identity and key boundaries. Use a bounded Key Vault signing adapter with pinned key versions. A fixture-based end-to-end run precedes commissioning of the three processes and the approved private QA route.
 
-The [Phase 2 OpenSpec design](../../openspec/changes/integrate-real-delegation-staging/design.md) governs the approved rollout, commissioning and evidence.
+The [Phase 2 OpenSpec design](../../openspec/changes/archive/2026-11-28-integrate-real-delegation-staging/design.md) governs the approved rollout, commissioning and evidence.
 
 The [staging broker API contract](contracts/openpass-staging.openapi.yaml) specifies the single exercise request and its response. The issuer delivers a compact ES256 JWS with type `openpass-grant-snapshot+jwt`, signed revision and observation time, and either a single signed grant or a null active record. The broker checks its signature, binding and freshness, and commits the highest accepted revision with a digest of the active grant payload. Commissioning must provide authenticated delivery and atomically replace the broker's protected file.
 

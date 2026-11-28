@@ -1,6 +1,6 @@
 ## Context
 
-The [landed openPass code](https://github.com/opensoft/openPass-code/tree/001ae807560a0283220ff7e64ac13e06d9b971fe) verifies four independent ES256 trust roles. It reads grants from a protected local snapshot and uses one fixed `GET /v1/status` connector. The [MVP QA receipt](../../../specs/001-agent-credential-broker/receipts/key-vault-test.md) covers live Keycloak operator sign-in and Key Vault custody with fixture delegation. This design keeps those boundaries and replaces the fixture inputs in a separate QA profile.
+The [landed openPass code](https://github.com/opensoft/openPass-code/tree/001ae807560a0283220ff7e64ac13e06d9b971fe) verifies four independent ES256 trust roles. It reads grants from a protected local snapshot and uses one fixed `GET /v1/status` connector. The [MVP QA receipt](../../../../specs/001-agent-credential-broker/receipts/key-vault-test.md) covers live Keycloak operator sign-in and Key Vault custody with fixture delegation. This design keeps those boundaries and replaces the fixture inputs in a separate QA profile.
 
 ## Goals / Non-Goals
 
@@ -58,7 +58,7 @@ One human owns these four QA responsibilities. The issuer and wallet signer stil
 
 Brett owns Actions configuration and explicitly approved using `brettheap` as both manual dispatcher and required environment reviewer for Phase 2 live QA. The job starts after Brett approves it. Limit the exception to `openpass-phase2-qa` and keep the independent observation requirement for the acceptance receipt.
 
-Keep resource references, effective permissions, the approved scope and window, and retirement or teardown details in the protected environment record. Link its opaque reference and a sanitized outcome in the qualification receipt. [GitHub environment rules](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) [Runner group access](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access) [GitHub App installation authority](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) [MVP QA approval procedure](../../../specs/001-agent-credential-broker/qualification.md)
+Keep resource references, effective permissions, the approved scope and window, and retirement or teardown details in the protected environment record. Link its opaque reference and a sanitized outcome in the qualification receipt. [GitHub environment rules](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) [Runner group access](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access) [GitHub App installation authority](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) [MVP QA approval procedure](../../../../specs/001-agent-credential-broker/qualification.md)
 
 ### Setup verification
 
