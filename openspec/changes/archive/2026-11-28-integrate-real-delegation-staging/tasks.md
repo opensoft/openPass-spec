@@ -9,7 +9,7 @@
 - [x] 2.1 Use the recorded custody and reviewer configuration. Verify the runner and App scope and the live approval gate with Brett as dispatcher and required reviewer, and record the approved QA window. Link the opaque protected environment reference.
 - [x] 2.2 Attach [deterministic evidence](../../../specs/002-real-delegation-staging/tasks.md#local-qualification) for workload and key binding, grant freshness and revocation, fixed connector projection, exact-version custody, and synthetic profile compatibility.
 - [x] 2.3 Obtain the independently observed live QA receipt for the three acceptance cases and verify staging teardown. [Phase 2 QA receipt](https://github.com/opensoft/openPass-code/blob/98a54e640a9967b3b365011a00dab2d10b16915a/docs/phase2-live-qa-receipt.md) [PR evidence and teardown record](https://github.com/opensoft/openPass-spec/pull/3#issuecomment-7243467119)
-- [ ] 2.4 Reconcile the spec with the tested code, record deviations and the rollout decision, and pin both landed legs in the assembly before archiving this change.
+- [x] 2.4 Reconcile the approved specification with the qualified code, record the QA rollout decision, and pin both landed legs before archival. [Validated assembly pins](https://github.com/opensoft/openPass/pull/3)
 
 ## QA rollout decision
 
