@@ -1,0 +1,44 @@
+## Purpose
+
+Defines business administration, security hygiene, developer and agent access, and acceptance evidence for functional password-manager parity.
+
+## ADDED Requirements
+
+### Requirement: Security hygiene and organizational administration
+
+openPass SHALL support account and vault policy management, scoped administrative roles and groups, device and account recovery controls, SSO and provisioning, credential health monitoring, and audit and reporting interfaces. Health checks SHALL cover published parity baseline categories with results visible only to the authorized user or administrator.
+
+#### Scenario: Administrator deprovisions a user
+
+- **WHEN** a directory removes a user from an organization or from a vault's permitted group
+- **THEN** openPass SHALL apply the new permission to subsequent online access, enforce the configured offline limits, and record the result
+
+#### Scenario: An item has an actionable security finding
+
+- **WHEN** an authorized check finds a weak or reused password, a known breach, or an eligible stronger sign-in method
+- **THEN** openPass SHALL expose an actionable finding within scope and prevent disclosure of raw secret values in reporting
+
+### Requirement: Developer and workload access
+
+openPass SHALL support reviewed CLI, SDK, and developer integration workflows with explicit caller identity, operation and item scope, and auditable results. Brokered agent use SHALL require a verified workload identity, a current grant, and a wallet proof bound to the exact request under the existing agent credential broker capability.
+
+#### Scenario: Agent authority is missing in a standalone deployment
+
+- **WHEN** an agent requests a stored credential operation while the grant provider or required wallet-proof capability is unavailable or unconfigured
+- **THEN** openPass SHALL refuse admission with zero credential reads and zero upstream calls
+- **AND** openPass SHALL continue authorized human vault workflows
+
+#### Scenario: Agent requests a human vault item without agent enrollment
+
+- **WHEN** a workload asks to use a credential stored for human use without explicit agent enrollment and valid delegated scope
+- **THEN** openPass SHALL refuse access and retain the scoped denial evidence
+
+### Requirement: Evidence for 1Password parity
+
+The integrated openPass and openWallet release SHALL maintain a parity register against the published 1Password Personal, Families, Teams, Business, and Developer workflows. Each row SHALL identify its baseline source, applicable platforms and plans, owner, measurable acceptance criteria, and evidence or gap.
+
+#### Scenario: A release claims parity
+
+- **WHEN** maintainers prepare a parity claim
+- **THEN** they SHALL produce acceptance evidence for each claimed workflow on its supported platforms and identify outstanding baseline gaps
+- **AND** only a release with evidence for all required baseline workflows SHALL claim full parity

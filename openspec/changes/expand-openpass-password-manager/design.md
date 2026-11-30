@@ -1,0 +1,43 @@
+## Context
+
+Phase 3 qualifies a private credential broker for one pinned GitHub Actions workflow and one repository metadata operation. The current operator console provides write-only enrollment, credential metadata, grant assignment, lifecycle controls, and audit history. This change adds everyday human use and administration as well as broader developer workflows. The openWallet companion change supplies the passkey provider capability.
+
+## Goals
+
+- Ship a standalone human password manager with website and app autofill and independently supported sign-in, device enrollment, and recovery.
+- Reach functional 1Password feature parity across the integrated openPass and openWallet experience with recorded acceptance evidence.
+- Preserve auditable agent delegation as the way workloads use credentials under a holder's authority.
+- Support one login item that can show a password and an authorized openWallet passkey reference.
+
+## Decisions
+
+1. **Use distinct paths for human and agent use.** A human uses a vault session with item permissions, user verification for sensitive actions, and an authorized client. A workload uses the broker path with workload identity, a current grant, and an exact-request wallet proof. A human item becomes eligible for agent use only by an explicit enrollment and scoped grant. Each path keeps its own audit of actor, item, action, and result.
+2. **Support standalone openPass.** Sign-in, vault use, autofill, sync, sharing, migration, recovery, and non-wallet administration can be deployed without openWallet. Passkey sign-in to openPass works through a configured identity provider and its allowed passkey providers. If a workload grant or proof provider is unconfigured or unavailable, the broker denies agent use. The openWallet integration can supply those proofs from a separate managed signer.
+3. **Encrypt human vaults and isolate custody.** Define client-side encryption for vault secrets and sensitive metadata, scoped sharing keys, enrollment and recovery controls, offline unlock, and durable item versions. Keep workload custody and audit scoped to the broker profile. Select vault encryption, key recovery, and enterprise access policies in the foundation tranche and verify them before client rollout.
+4. **Keep passkey private material in openWallet.** Store only the wallet provider and contract version, an opaque credential reference, and authorized display and relying-party metadata in openPass. Protect those fields as vault metadata. OpenPass hands off to the wallet through a supported host integration. OpenWallet independently validates the caller, account, origin, and user interaction and completes the native passkey ceremony. Use the contract published by the openWallet assembly. A missing wallet or incompatible contract disables the integrated action and preserves vault access.
+5. **Give migration an explicit boundary.** OpenPass migrates supported non-passkey records and reports outcomes per item. Passkey transfer travels through an authorized provider-to-provider exchange handled by openWallet. Surface actionable steps for unsupported providers, nontransferable credentials, and incomplete migrations. Treat import retries as idempotent and avoid destructive replacements without confirmation.
+6. **Qualify functional parity with a maintained register.** Start with the published 1Password Individual, Families, Teams, Business, and Developer workflows reviewed November 30, 2026. Register each workflow with a source, plan and platform applicability, openPass or openWallet owner, acceptance test, and evidence. Update the register when the baseline changes. An outstanding baseline workflow remains a parity gap until it has verified evidence.
+
+### Parity coverage
+
+| Group | Workflows to inventory and qualify |
+| --- | --- |
+| Vaults and everyday use | Personal and shared vaults, collections and tags, search, favorites and archive, custom fields, secure notes, documents and attachments, addresses and payment information, login records and one-time codes, password generation, item history, trash and restoration |
+| Clients and devices | Browser extensions, desktop and mobile clients, accessible UI, offline unlock and sync, web and app autofill, device addition and removal, account sign-in and lock, supported OS and browser differences |
+| Safety and recovery | Client-side encryption, guided household and business recovery, emergency access material, travel controls, security alerts for breached sites and weak or reused credentials, key lifecycle, backup and restore |
+| Sharing and migration | Shared vault roles and guest access, scoped expiring item links and history, revocation, portable import and export, recovery and migration reports |
+| Organization administration | Teams and family roles, SSO, directory provisioning and deprovisioning, policy controls, reports, security integrations and SIEM event delivery |
+| Developer and agent use | CLI and SDKs, IDE, shell and CI/CD integrations, secret references and environments, service accounts, workload federation, SSH and Git signing, policy-controlled browser sign-in for agents, and audit |
+| Passkeys | Registration, assertion, selection, account linkage, device binding and eligible sync, sharing and transfer, recovery, and relying-party deregistration guidance through openWallet |
+
+Baseline references [Personal plans](https://1password.com/pricing/personal), [Business plans](https://1password.com/pricing/business), [password-manager features](https://1password.com/features), [passkeys](https://support.1password.com/save-use-passkeys/), and [Developer workflows](https://www.1password.dev/).
+
+## Risks / Trade-offs
+
+- An external wallet, browser provider, or platform can have limited capabilities. [Mitigation] Document tested combinations and track the affected baseline workflow until an equivalent passes.
+- Offline access, sharing, and recovery create competing key and session requirements. [Mitigation] Record the limits for observed revocation and lost-device recovery in the design for each client before enabling those features.
+- A combined account view can accidentally blur authority between the products. [Mitigation] Test origin, user, tenant, and grant isolation, including standalone operation and loss of the wallet integration.
+
+## Migration Plan
+
+Introduce the standalone human vault alongside existing broker storage. Test with disposable credentials and preserve existing broker bindings and audit meaning through migration. Qualify wallet linking after the standalone path works. Deploy the linked passkey action for the supported contract version and qualify each platform before enabling it. An operator can disable the wallet handoff while retaining ordinary vault workflows.
