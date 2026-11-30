@@ -1,0 +1,37 @@
+## 1. Verify the baseline and approve the foundation design
+
+- [ ] 1.1 Inventory published 1Password Personal, Families, Teams, Business, and Developer workflows. Verify every parity row names a source, plan, platform, owner, and test.
+- [ ] 1.2 Review human vault key ownership, sync, offline limits, device enrollment, and recovery. Record the agreed design and threat model.
+- [ ] 1.3 Define standalone and integrated profiles. Document how each profile rolls back and which acceptance suite it runs.
+
+## 2. Build the standalone human vault
+
+- [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data.
+- [ ] 2.2 Implement credential types, authorized reveal, search, and item history. Verify a representative create, edit, reveal, delete, and restore sequence.
+- [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor.
+- [ ] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection.
+- [ ] 2.5 Add desktop and mobile client support in separate platform slices. Run the applicable save, fill, unlock, and recovery tests for each client.
+- [ ] 2.6 Implement offline edits and synchronization. Test consistent reads after reconnection and recoverability of concurrent versions.
+- [ ] 2.7 Implement shared vault membership, scoped item links, and guest permissions. Test expiry, revocation, and audit.
+- [ ] 2.8 Implement supported import and export paths. Verify per-item outcomes, idempotent retries, and exact results for a mixed credential migration.
+- [ ] 2.9 Run standalone acceptance with openWallet unavailable. Record which human workflows passed through each normal client entry point.
+
+## 3. Complete business, developer, and agent workflows
+
+- [ ] 3.1 Implement organization roles, policies, SSO, and provisioning. Test deprovisioning, tenant isolation, and configured offline access limits.
+- [ ] 3.2 Implement security findings, reports, and audit delivery. Test scoped visibility, subscriber delivery, and absence of raw credentials from outputs.
+- [ ] 3.3 Implement audited CLI and SDK access and secret references. Verify narrow access and a representative IDE, shell, and CI integration.
+- [ ] 3.4 Implement SSH and Git signing and service credential use in separate slices. Test caller identity, signing scope, and audit in each slice.
+- [ ] 3.5 Implement policy-controlled browser sign-in for agents. Test refusal for unknown origins, missing authority, and requests outside an approved scope.
+- [ ] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls.
+
+## 4. Integrate openWallet passkeys
+
+- [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields.
+- [ ] 4.2 Add passkey linking and provider handoff to a login item. Test mismatched accounts and origins, unlinking, and provider outage.
+- [ ] 4.3 Run integrated acceptance for creation, use, eligible sync and sharing, migration, and recovery on each claimed platform.
+
+## 5. Qualify parity
+
+- [ ] 5.1 Link each claimed baseline workflow to platform-specific acceptance evidence and publish outstanding gaps in the parity register.
+- [ ] 5.2 Verify standalone and integrated release candidates with existing broker acceptance and security regressions.

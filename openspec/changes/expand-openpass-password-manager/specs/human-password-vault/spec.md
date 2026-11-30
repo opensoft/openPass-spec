@@ -1,0 +1,74 @@
+## Purpose
+
+Defines standalone human credential storage, sign-in, use, device continuity, sharing, and migration across supported clients.
+
+## ADDED Requirements
+
+### Requirement: Standalone human vault access
+
+openPass SHALL authenticate human users through its configured sign-in provider, accept provider-supported passkey sign-in, and enforce role and vault permissions. It SHALL provide ordinary vault workflows with openWallet absent or unreachable.
+
+#### Scenario: Standalone access with a provider-held passkey
+
+- **GIVEN** a human has an enrolled account and an allowed passkey at the sign-in provider
+- **WHEN** the human signs in and unlocks an authorized vault while openWallet is unavailable
+- **THEN** openPass SHALL allow the human to manage and use authorized vault items
+- **AND** openPass SHALL require only the configured sign-in and vault-unlock dependencies
+
+#### Scenario: Vault and tenant isolation
+
+- **WHEN** a signed-in human attempts to access an item outside their effective vault permissions or tenant
+- **THEN** openPass SHALL refuse item metadata and secret access and record the denial under the authorized audit policy
+
+### Requirement: Encrypted vaults and versioned items
+
+openPass SHALL support encrypted personal and shared vaults and typed items for logins, passwords, one-time codes, recovery codes, notes, sensitive records, documents, and attachments. It SHALL encrypt item values and sensitive metadata on the client and support search, organization, item history, archive, deletion, and recovery under documented policy.
+
+#### Scenario: Versioned editing and recovery
+
+- **WHEN** an authorized human edits an item and later restores an eligible version
+- **THEN** openPass SHALL retain its item identity, create a recoverable version history, and disclose secret values only through authorized client actions
+
+#### Scenario: Storage-only access
+
+- **WHEN** a storage administrator or service has only access to stored encrypted vault data
+- **THEN** openPass SHALL protect plaintext secrets and sensitive metadata with keys unavailable to that storage-only identity
+
+### Requirement: Human capture, autofill, and device continuity
+
+openPass SHALL provide supported browser, desktop, and mobile workflows for generating and saving credentials, authorized reveal, and filling a selected credential into an approved app or browser origin. It SHALL specify supported offline access and reconcile synchronization after concurrent edits.
+
+#### Scenario: Autofill is bound to a site
+
+- **WHEN** a user selects saved credentials on the approved relying site or app
+- **THEN** the openPass client SHALL fill only approved fields in that site or app
+- **AND** it SHALL withhold the same credential on a mismatched origin or app
+
+#### Scenario: Offline edits reconnect
+
+- **WHEN** an authorized device edits an item offline and reconnects after another device changed it
+- **THEN** openPass SHALL reconcile versions or show a conflict with both recoverable versions
+
+### Requirement: Scoped sharing and account recovery
+
+openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
+
+#### Scenario: Expiring or revoked share
+
+- **WHEN** a recipient requests a shared item after the share is revoked or expires
+- **THEN** openPass SHALL reject the new access and retain share history for an authorized operator
+
+#### Scenario: Recovery with openWallet unavailable
+
+- **WHEN** an eligible recovery actor completes the configured recovery procedure from a replacement device
+- **THEN** openPass SHALL restore eligible vault access using its standalone recovery policy
+
+### Requirement: Portable migration
+
+openPass SHALL provide authorization and format checks for importing and exporting supported non-passkey vault records, with outcomes reported per item. It SHALL handle retries without duplicating successful imports and coordinate eligible passkey migration through openWallet's provider-to-provider exchange.
+
+#### Scenario: A mixed password-manager export is imported
+
+- **WHEN** an authorized user starts a mixed migration containing vault items and passkeys
+- **THEN** openPass SHALL report each item as imported, already imported, handed off, unsupported, or failed with a recovery action
+- **AND** openPass SHALL persist only the authorized opaque references returned by openWallet for successful passkey transfers
