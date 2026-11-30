@@ -1,0 +1,96 @@
+# 1Password parity checklist
+
+Baseline reviewed November 30, 2026. This register covers functional workflows across Individual, Families, Teams Starter Pack, Business, and the published developer tools. Record results for each supported deployment profile and each applicable platform. One passing platform or one subset of a workflow does not close the row. Recheck the source and note any plan or platform eligibility changes when updating evidence.
+
+**Plan key.** I = Individual, F = Families, T = Teams Starter Pack, B = Business, D = Developer tools. “All” means I/F/T/B. D rows apply to the relevant tools and account entitlement. **Client key.** Desktop = Windows, macOS, Linux. Mobile = iOS and Android. Extension = Chrome, Edge, Safari, Firefox, and Brave, subject to vendor platform availability. Web = browser vault or admin console as applicable.
+
+Each test is an acceptance target. **Partial** means the first implementation covers a subset and requires more evidence. **Open** means no Phase 5 acceptance evidence is recorded.
+
+## Vaults and everyday use
+
+| ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| V01 | Personal and multiple vaults | All | Web, desktop, mobile, extension | openPass | Create, rename, lock and reopen multiple vaults with private owner isolation and no openWallet configured. | [Plans][personal] | Partial. One browser personal vault. |
+| V02 | Login, password, and custom fields | All | Web, desktop, mobile, extension | openPass | Create, edit, search and reveal representative records and custom field types without leaking data into logs. | [Features][features] | Partial. Browser login records with fixed fields. |
+| V03 | Notes, identity and sensitive record templates | All | Web, desktop, mobile, extension | openPass | Round-trip secure notes, identities and representative sensitive templates while retaining field types and masking secrets. | [Features][features] | Open |
+| V04 | Addresses and payment details | All | Web, desktop, mobile, extension | openPass | Save and fill representative shipping and payment forms only on the selected origin. | [Plans][personal] | Open |
+| V05 | One-time codes and recovery codes | All | Web, desktop, mobile, extension | openPass | Enroll a TOTP seed, match the expected code for the selected time step, and keep recovery codes masked until requested. | [Features][features] | Open |
+| V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Features][features] | Open |
+| V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Local title, username and website search. |
+| V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Features][features] | Partial. Version restore and trash in browser. |
+| V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal] | Open |
+| V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features] | Open |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business] | Open |
+
+## Security, device continuity, sharing and migration
+
+| ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S01 | End-to-end encryption of values and sensitive metadata | All | Web, desktop, mobile, extension, service | openPass | With database and backup access alone, recover zero plaintext or usable vault keys across all record and share types. Reject relabeled ciphertext. | [Plans][business] | Partial. Browser login fields and wrapped keys. |
+| S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security] | Partial. Separate OIDC and vault passphrase for one profile. |
+| S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal] | Partial. Synthetic OIDC, browser manual lock and session expiry. |
+| S04 | Trusted device enrollment, unlock and removal | All | Web, desktop, mobile | openPass | Add a device, unlock with a supported platform method, remove it, and verify its online and offline policy. | [Plans][business] | Open |
+| S05 | Emergency kit and lost-device recovery | All | Web, desktop, mobile | openPass | Recover a disposable vault from a replacement device with openWallet absent and refuse an unauthorized recovery actor. | [Account security][security] | Open |
+| S06 | Household and organization recovery | F, T, B | Web admin, desktop, mobile | openPass | Approve an eligible recovery and deny a cross-household or cross-tenant attempt, with audit showing the responsible actors. | [Plans][personal], [Account security][security] | Open |
+| S07 | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Open |
+| S08 | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Open |
+| S09 | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Plans][personal], [Plans][business] | Open |
+| S10 | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Plans][personal] | Open |
+| S11 | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Open |
+| S12 | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security] | Open |
+
+## Organization administration and operations
+
+| ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Plans][personal] | Open |
+| A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Plans][business] | Open |
+| A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Plans][business] | Open |
+| A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Plans][business] | Open |
+| A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Plans][business], [Developer][developer] | Open |
+| A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Plans][business] | Open |
+| A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Plans][personal], [Plans][business] | Open |
+
+## Developer and agent workflows
+
+| ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D01 | CLI, secret references and environments | D | Desktop terminals, CI | openPass | Resolve a scoped reference and inject a process secret without writing plaintext files or logs. | [Developer][developer] | Open |
+| D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [Developer][developer] | Open |
+| D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer] | Open |
+| D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Developer][developer] | Open |
+| D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer] | Open for Phase 5 qualification. Existing broker baseline applies. |
+| D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [Developer][developer] | Open |
+| D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Open |
+| D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Developer][developer] | Open |
+
+## Passkeys and wallet handoff
+
+| ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W04 | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Open |
+| W05 | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+
+## First standalone slice evidence
+
+On November 30, 2026, the local implementation passed the following checks with a disposable provider and database. This evidence qualifies the specific browser subset of V01, V02, V07, V08, S01, S02, and S03.
+
+- The normal standalone launcher passed a Chrome smoke run covering OIDC sign-in, personal-vault setup, lock and unlock, login save, search, explicit password reveal, edit, trash, version restore, and sign-out. The browser contacted only the standalone vault and the disposable identity provider. Vault writes contained encrypted envelopes.
+- The automated openPass-code test at `tests/acceptance/standalone-vault.test.ts` exercised the HTTPS callback and browser crypto module, rejected same-tenant and cross-tenant access, checked concurrent version conflicts, and found no plaintext values in SQLite or its write-ahead log. It also rejected a wrong passphrase and ciphertext reassigned to a different record, revision, or field group.
+- The implemented profile is for development. Shared roles, additional item types, the foundation design review, provider-held passkey sign-in, and standalone recovery acceptance remain open. Passkey storage and lifecycle belong to openWallet.
+
+
+[personal]: https://1password.com/pricing/personal
+[business]: https://1password.com/pricing/business
+[features]: https://1password.com/features
+[developer]: https://www.1password.dev/
+[security]: https://support.1password.com/account-security/
+[watchtower]: https://support.1password.com/watchtower/
+[travel]: https://support.1password.com/travel-mode/
+[export]: https://support.1password.com/export/
+[passkeys]: https://support.1password.com/save-use-passkeys/
+[webauthn]: https://www.w3.org/TR/webauthn-3/
+[fido]: https://fidoalliance.org/specifications-credential-exchange-specifications/
