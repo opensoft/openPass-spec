@@ -12,7 +12,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | V01 | Personal and multiple vaults | All | Web, desktop, mobile, extension | openPass | Create, rename, lock and reopen multiple vaults with private owner isolation and no openWallet configured. | [Plans][personal] | Partial. One browser personal vault. |
 | V02 | Login, password, and custom fields | All | Web, desktop, mobile, extension | openPass | Create, edit, search and reveal representative records and custom field types without leaking data into logs. | [Features][features] | Partial. Browser login records with fixed fields. |
-| V03 | Notes, identity and sensitive record templates | All | Web, desktop, mobile, extension | openPass | Round-trip secure notes, identities and representative sensitive templates while retaining field types and masking secrets. | [Features][features] | Open |
+| V03 | Notes, identity and sensitive record templates | All | Web, desktop, mobile, extension | openPass | Round-trip secure notes, identities and representative sensitive templates while retaining field types and masking secrets. | [Item categories][item-categories] | Partial. Secure notes, identities, and software licenses qualified in the web vault. |
 | V04 | Addresses and payment details | All | Web, desktop, mobile, extension | openPass | Save and fill representative shipping and payment forms only on the selected origin. | [Plans][personal] | Open |
 | V05 | One-time codes and recovery codes | All | Web, desktop, mobile, extension | openPass | Enroll a TOTP seed, match the expected code for the selected time step, and keep recovery codes masked until requested. | [Features][features] | Open |
 | V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Features][features] | Open |
@@ -82,10 +82,16 @@ On November 30, 2026, the local implementation passed the following checks with 
 - The automated openPass-code test at `tests/acceptance/standalone-vault.test.ts` exercised the HTTPS callback and browser crypto module, rejected same-tenant and cross-tenant access, checked concurrent version conflicts, and found no plaintext values in SQLite or its write-ahead log. It also rejected a wrong passphrase and ciphertext reassigned to a different record, revision, or field group.
 - The implemented profile is for development. Shared roles, additional item types, the foundation design review, provider-held passkey sign-in, and standalone recovery acceptance remain open. Passkey storage and lifecycle belong to openWallet.
 
+## Standalone typed item evidence
+
+On December 1, 2026, the standalone vault passed local Chrome acceptance against a disposable HTTPS identity provider. A user created secure notes, identities, and software licenses and found a note by its title. The browser showed protected values only after an explicit reveal or edit action and cleared them on conceal, selection, lock, and sign-out. Editing a note, restoring its original version from trash, and reopening an identity and software license preserved the record types and values. Requests went only to the vault and identity provider.
+
+The HTTPS acceptance test round-tripped all three types by item ID through create, edit, trash, and restore, read the existing login format, and verified that item types and values were absent from SQLite, its write-ahead log, and audit records. V03 remains partial for desktop, mobile, and extension acceptance. [Implementation](https://github.com/opensoft/openPass-code/pull/11). [Automated acceptance test](https://github.com/opensoft/openPass-code/blob/b182d5356d20626cc1ef44c3a4a62420faef28b5/tests/acceptance/standalone-vault.test.ts). [Hosted tests](https://github.com/opensoft/openPass-code/actions/runs/46656721124).
 
 [personal]: https://1password.com/pricing/personal
 [business]: https://1password.com/pricing/business
 [features]: https://1password.com/features
+[item-categories]: https://support.1password.com/item-categories/
 [developer]: https://www.1password.dev/
 [security]: https://support.1password.com/account-security/
 [watchtower]: https://support.1password.com/watchtower/
