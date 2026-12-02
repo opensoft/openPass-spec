@@ -9,7 +9,7 @@
 - [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data.
 - [ ] 2.2 Implement credential types, authorized reveal, search, and item history. Verify a representative create, edit, reveal, delete, and restore sequence.
 - [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor.
-- [ ] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection.
+- [x] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection. See the [V09 browser evidence](parity-checklist.md#standalone-password-workflow-evidence).
 - [ ] 2.5 Add desktop and mobile client support in separate platform slices. Run the applicable save, fill, unlock, and recovery tests for each client.
 - [ ] 2.6 Implement offline edits and synchronization. Test consistent reads after reconnection and recoverability of concurrent versions.
 - [ ] 2.7 Implement shared vault membership, scoped item links, and guest permissions. Test expiry, revocation, and audit.
