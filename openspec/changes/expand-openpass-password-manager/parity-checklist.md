@@ -17,7 +17,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V05 | One-time codes and recovery codes | All | Web, desktop, mobile, extension | openPass | Enroll a TOTP seed, match the expected code for the selected time step, and keep recovery codes masked until requested. | [Features][features] | Partial. Manual Base32 setup, TOTP generation, and masked recovery codes qualified in the web vault. |
 | V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
-| V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Features][features] | Partial. Version restore and trash in browser. |
+| V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal] | Open |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features] | Open |
 | V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business] | Open |
@@ -114,9 +114,16 @@ The HTTPS acceptance suite reopened an older login revision alongside an organiz
 
 This qualifies saved views in one personal web vault. Collections grouping eligible vaults across accounts and the desktop, mobile, and extension workflows remain open. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/15) · [Baseline collections, favorites, and tags](https://support.1password.com/getting-started-windows/)
 
+## Standalone archive and retention evidence
+
+On December 2, 2026, the standalone web vault retained the same item ID through archive, unarchive, history restore, and trash restore. Chromium confirmed that archived records were absent from normal search and Favorites, and a separate checkout run refused a card archived in another vault tab before fill. Downloads matched the saved bytes after restoration.
+
+The standalone API and storage tests verified owner-only archive changes, refusal at the 30-day deadline, and pruning of expired encrypted revisions and attachments on startup or item access. Legacy trash started its 30-day window on upgrade. The live database retained the audit records and an opaque marker that prevents reuse of the expired item ID. Archive retains history until the item is moved to trash and expires. This evidence covers the web vault. Desktop and mobile qualification remain open. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/16)
+
 [personal]: https://1password.com/pricing/personal
 [business]: https://1password.com/pricing/business
 [features]: https://1password.com/features
+[archive-delete]: https://support.1password.com/archive-delete-items/
 [files]: https://support.1password.com/files/
 [item-categories]: https://support.1password.com/item-categories/
 [developer]: https://www.1password.dev/
