@@ -8,7 +8,7 @@
 
 - [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data. See [S01 storage evidence](parity-checklist.md#standalone-storage-isolation-evidence) for the personal vault. Shared vaults and multi-role qualification remain open.
 - [ ] 2.2 Implement credential types, authorized reveal, search, and item history. Verify a representative create, edit, reveal, delete, and restore sequence.
-- [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor.
+- [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor. See [S03 provider assurance and lock evidence](parity-checklist.md#standalone-provider-assurance-and-lock-evidence) for the standalone browser slice.
 - [x] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection. See the [V09 browser evidence](parity-checklist.md#standalone-password-workflow-evidence).
 - [ ] 2.5 Add desktop and mobile client support in separate platform slices. Run the applicable save, fill, unlock, and recovery tests for each client.
 - [ ] 2.6 Implement offline edits and synchronization. Test consistent reads after reconnection and recoverability of concurrent versions. The [V10 browser evidence](parity-checklist.md#standalone-offline-login-evidence) covers the personal login slice. Other item types and production client qualification remain open.
