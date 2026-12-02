@@ -20,7 +20,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation and explicit Chromium capture, update, and origin-bound fill for supported forms. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business] | Open |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. |
 
 ## Security, device continuity, sharing and migration
 
@@ -138,7 +138,22 @@ The automated tests cover the exact 24-hour boundary, backwards clock refusal, w
 
 The browser-clock limit applies to an ordinary browser profile. A disconnected copy cannot observe server revocation, and a person who controls the device or extracted ciphertext can bypass the client timer. Restoring access or uploading drafts requires the same vault and a live session. Broader offline item and attachment handling, native and extension qualification, device enrollment, and enterprise revocation remain open. Passkey storage belongs to openWallet.
 
+
+## Standalone accessible client evidence
+
+The Chromium development profile used a disposable identity provider, HTTPS vault, and login page with openWallet absent. The browser test used keyboard navigation to enter the vault, set a passphrase, search, edit and cancel, restore an item from trash, lock, and detect an incorrect passphrase. It verified result counts and keyboard focus, and checked the status and error state in Chromium's accessibility tree. axe reported zero violations for the selected WCAG A and AA rules on the exercised views. The test verified reflow at 320 CSS pixels and a 44 CSS pixel lock target. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/19) · [WCAG 2.2][wcag22]
+
+| Client | Verified in this slice | Open qualification |
+| --- | --- | --- |
+| Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation, lost-device recovery, and provider account recovery. |
+| Chromium development extension | A user-assignable activation command is registered. A loopback fixture invoked the toolbar handler and the browser test verified keyboard selection and fill approval. | Manual toolbar or shortcut invocation and real screen-reader operation. |
+| Additional browsers, desktop, mobile, and watchOS where applicable | Development evidence is limited to Chromium. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
+
+Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[system-requirements]: https://support.1password.com/system-requirements/
+[wcag22]: https://www.w3.org/TR/WCAG22/
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business

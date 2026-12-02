@@ -14,7 +14,7 @@
 - [ ] 2.6 Implement offline edits and synchronization. Test consistent reads after reconnection and recoverability of concurrent versions. The [V10 browser evidence](parity-checklist.md#standalone-offline-login-evidence) covers the personal login slice. Other item types and production client qualification remain open.
 - [ ] 2.7 Implement shared vault membership, scoped item links, and guest permissions. Test expiry, revocation, and audit.
 - [ ] 2.8 Implement supported import and export paths. Verify per-item outcomes, idempotent retries, and exact results for a mixed credential migration.
-- [ ] 2.9 Run standalone acceptance with openWallet unavailable. Record which human workflows passed through each normal client entry point.
+- [ ] 2.9 Run standalone acceptance with openWallet unavailable. Record which human workflows passed through each normal client entry point. See [V11 browser evidence](parity-checklist.md#standalone-accessible-client-evidence) for the verified development profile and remaining client checks.
 
 ## 3. Complete business, developer, and agent workflows
 
