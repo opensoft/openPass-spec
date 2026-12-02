@@ -20,6 +20,24 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **WHEN** a signed-in human attempts to access an item outside their effective vault permissions or tenant
 - **THEN** openPass SHALL refuse item metadata and secret access and record the denial under the authorized audit policy
 
+
+### Requirement: Provider assurance and vault lock
+
+A configured provider assurance policy SHALL require a signed ID token that reports an approved authentication context class and a recent authentication time. Supported clients SHALL enforce the configured idle lock and session expiry and clear decrypted material from the active view on lock or sign-out.
+
+#### Scenario: Provider assurance is required
+
+- **GIVEN** the standalone vault requires approved assurance classes from its configured provider
+- **WHEN** the provider returns a signed token for the enrolled user
+- **THEN** openPass SHALL establish a session only if the token contains an approved class and a fresh authentication time
+- **AND** the provider SHALL retain responsibility for MFA and provider-held passkey ceremonies
+
+#### Scenario: Vault locks and signs out
+
+- **WHEN** a supported client reaches its inactivity deadline
+- **THEN** the client SHALL lock and clear decrypted values while preserving encrypted records and drafts
+- **AND** explicit sign-out SHALL invalidate the current online session and clear open vault views in the same browser profile
+
 ### Requirement: Encrypted vaults and versioned items
 
 openPass SHALL support encrypted personal and shared vaults and typed items for logins, passwords, one-time codes, recovery codes, notes, sensitive records, documents, and attachments. It SHALL encrypt item values and sensitive metadata on the client and support search, organization, item history, archive, deletion, and recovery under documented policy.

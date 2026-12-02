@@ -28,7 +28,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S01 | End-to-end encryption of values and sensitive metadata | All | Web, desktop, mobile, extension, service | openPass | With database and backup access alone, recover zero plaintext or usable vault keys across all record and share types. Reject relabeled ciphertext. | [Plans][business], [Security model][security-model] | Partial. Storage-only checks cover all implemented standalone personal-vault item types, collections, attachments, and Chromium offline login storage. |
 | S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security], [Secret Key][secret-key] | Partial. Separate OIDC and vault passphrase, signed passphrase changes for newly created personal vaults, and two-profile Chromium continuity. |
-| S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal] | Partial. Synthetic OIDC, browser manual lock and session expiry. |
+| S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal], [OIDC Core][oidc-core], [Auto-lock][auto-lock] | Partial. Signed synthetic provider assurance, web and offline idle lock, and same-browser sign-out. |
 | S04 | Trusted device enrollment, unlock and removal | All | Web, desktop, mobile | openPass | Add a device, unlock with a supported platform method, remove it, and verify its online and offline policy. | [Plans][business] | Open |
 | S05 | Emergency kit and lost-device recovery | All | Web, desktop, mobile | openPass | Recover a disposable vault from a replacement device with openWallet absent and refuse an unauthorized recovery actor. | [Account security][security] | Open |
 | S06 | Household and organization recovery | F, T, B | Web admin, desktop, mobile | openPass | Approve an eligible recovery and deny a cross-household or cross-tenant attempt, with audit showing the responsible actors. | [Plans][personal], [Account security][security] | Open |
@@ -169,7 +169,18 @@ Two disposable Chromium profiles exercised the normal vault setup and passphrase
 
 The slice changes the passphrase that wraps an existing data key. Previously copied wraps can still be unlocked with the previous passphrase. A disconnected browser can only observe a change on reconnect. Older vault enrollment, an independently reviewed device-bound factor, data-key replacement, lost-device recovery, and production platform qualification remain open. Passkey storage belongs to openWallet.
 
+
+## Standalone provider assurance and lock evidence
+
+The standalone HTTPS fixture requested an explicit provider ACR allowlist and a maximum authentication age of 300 seconds. It created a session after a signed response with an approved ACR and a fresh authentication time. It refused missing or unapproved ACR, an AMR-only response, missing or malformed authentication time, stale or future timestamps, a timestamp after token issuance, and a replayed callback. The opt-in policy exercised the existing OIDC authorization code and PKCE flow. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/22) · [OpenID Connect Core][oidc-core]
+
+Chromium exercised the configured synthetic assertion with openWallet absent. Trusted keyboard activity extended the idle window. Online and disconnected offline vault views locked at the five-minute inactivity boundary. A synthetic event did not extend the offline deadline. Lock cleared displayed protected fields and left encrypted offline edits intact. Explicit sign-out cleared a peer tab in the same browser profile and refused its old session.
+
+A synthetic passkey assurance class exercises the relying party policy. A configured production provider still needs qualification for its actual MFA and passkey ceremonies and class mapping. Desktop and mobile lock behavior, device enrollment, and lost-device recovery remain open. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[oidc-core]: https://openid.net/specs/openid-connect-core-1_0.html
+[auto-lock]: https://support.1password.com/auto-lock/
 [secret-key]: https://support.1password.com/secret-key-security/
 [security-model]: https://support.1password.com/1password-security/
 [sqlite-backup]: https://www.sqlite.org/backup.html
