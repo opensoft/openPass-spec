@@ -15,7 +15,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V03 | Notes, identity and sensitive record templates | All | Web, desktop, mobile, extension | openPass | Round-trip secure notes, identities and representative sensitive templates while retaining field types and masking secrets. | [Item categories][item-categories] | Partial. Secure notes, identities, and software licenses qualified in the web vault. |
 | V04 | Addresses and payment details | All | Web, desktop, mobile, extension | openPass | Save and fill representative shipping and payment forms only on the selected origin. | [Plans][personal] | Partial. Encrypted web records and selected-origin development Chromium fill. |
 | V05 | One-time codes and recovery codes | All | Web, desktop, mobile, extension | openPass | Enroll a TOTP seed, match the expected code for the selected time step, and keep recovery codes masked until requested. | [Features][features] | Partial. Manual Base32 setup, TOTP generation, and masked recovery codes qualified in the web vault. |
-| V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Features][features] | Open |
+| V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Local title, username and website search. |
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Features][features] | Partial. Version restore and trash in browser. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal] | Open |
@@ -100,9 +100,16 @@ On December 1, 2026, the standalone web vault accepted a manual Base32 setup key
 
 The automated suite passed all 18 RFC 6238 Appendix B vectors for SHA-1, SHA-256, and SHA-512. The HTTPS acceptance test exercised both encrypted record types through editing, trash, and restore, and checked SQLite, its write-ahead log, and audit rows for plaintext markers. QR or setup-URI enrollment and desktop, mobile, and extension qualification remain open. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/13) · [RFC 6238 test vectors](https://www.rfc-editor.org/rfc/rfc6238.html#appendix-B)
 
+## Standalone document and attachment evidence
+
+On December 1, 2026, the standalone web vault saved and downloaded a document and a file attached to an existing secure note with openWallet absent. Chromium verified the exact filename and bytes, preservation after a title edit, removal from the current version, historical downloads, and restoration after trash. It also refused an oversized file and changed ciphertext and cleared a pending file selection when locked.
+
+The HTTPS and storage tests accepted a 1 MiB file, rejected a larger ciphertext and other users' reads, and refused decryption under an unrelated key or a changed vault, item, or revision. They checked for plaintext filenames and file markers in storage and enforced the 16 MiB retained ciphertext quota atomically. Older versions and trash retain their files and count against that limit. Each version supports one attachment. Desktop and mobile acceptance and the broader file-size and attachment workflows remain open. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/14)
+
 [personal]: https://1password.com/pricing/personal
 [business]: https://1password.com/pricing/business
 [features]: https://1password.com/features
+[files]: https://support.1password.com/files/
 [item-categories]: https://support.1password.com/item-categories/
 [developer]: https://www.1password.dev/
 [security]: https://support.1password.com/account-security/
