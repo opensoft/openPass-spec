@@ -19,7 +19,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation and explicit Chromium capture, update, and origin-bound fill for supported forms. |
-| V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features] | Open |
+| V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
 | V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business] | Open |
 
 ## Security, device continuity, sharing and migration
@@ -129,7 +129,17 @@ The browser tests rejected a different HTTPS origin, prior document after same-o
 
 This qualifies one development Chromium flow using a single top-level HTML form with explicitly labeled fields. Automatic capture prompts, inline password suggestions, multi-step and other unsupported form layouts, production extension qualification, and desktop and mobile support remain open. Passkey storage belongs to openWallet.
 
+
+## Standalone offline login evidence
+
+On December 2, 2026, two disposable Chromium profiles signed in to the same standalone vault with openWallet absent. One opted in, disconnected, reopened the offline page from its static cache, rejected a wrong passphrase, and saved two encrypted edits locally. The other changed one of the same logins online. On reconnect the independent edit synchronized, the concurrent server revision remained intact, and the local conflict could be opened and saved as a separate login. Both profiles then read the same resulting records. The browser retried an already committed write after its reply was interrupted and created only one copy.
+
+The automated tests cover the exact 24-hour boundary, backwards clock refusal, wrong-vault sync refusal, exact ciphertext replay, concurrent version checks, and archived, attached, trashed, or expired items. Browser storage held encrypted envelopes and a wrapped vault key. Cached responses were limited to the static offline page and its assets. Both explicit sign-out and an authentication denial in a separate online tab cleared visible values and suspended offline unlock even after a subsequent disconnect. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/18)
+
+The browser-clock limit applies to an ordinary browser profile. A disconnected copy cannot observe server revocation, and a person who controls the device or extracted ciphertext can bypass the client timer. Restoring access or uploading drafts requires the same vault and a live session. Broader offline item and attachment handling, native and extension qualification, device enrollment, and enterprise revocation remain open. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
 [features]: https://1password.com/features
