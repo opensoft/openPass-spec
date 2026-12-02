@@ -18,6 +18,13 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 5. **Give migration an explicit boundary.** OpenPass migrates supported non-passkey records and reports outcomes per item. Passkey transfer travels through an authorized provider-to-provider exchange handled by openWallet. Surface actionable steps for unsupported providers, nontransferable credentials, and incomplete migrations. Treat import retries as idempotent and avoid destructive replacements without confirmation.
 6. **Qualify functional parity with a maintained register.** Start with the published 1Password Individual, Families, Teams, Business, and Developer workflows reviewed November 30, 2026. Register each workflow with a source, plan and platform applicability, openPass or openWallet owner, acceptance test, and evidence. Update the register when the baseline changes. An outstanding baseline workflow remains a parity gap until it has verified evidence.
 
+
+### Standalone offline development profile
+
+Offline access is opt-in and tied to one personal vault in the browser profile. The service worker serves a versioned static page within its offline scope. It leaves sign-in and API requests on the network. The local database retains the wrapped vault key, encrypted active login envelopes without attachments, encrypted pending revisions, and sync metadata. Unlock requires the vault passphrase. The 24-hour offline window starts at the last successful online snapshot refresh.
+
+Sync uses a current signed-in session for the same vault and submits the encrypted edit against its expected item revision. Exact retries can acknowledge a previously committed revision. Rejected drafts remain encrypted locally and can be recovered as separate items while the online version remains in its normal history. Observed sign-out or authorization denial suspends offline unlock while preserving unsynced ciphertext. This development policy cannot revoke a copy before the device learns of revocation or defend the timer against browser profile tampering. Production device and recovery policy still requires foundation review.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
