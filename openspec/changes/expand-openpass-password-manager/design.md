@@ -32,6 +32,12 @@ Offline access is opt-in and tied to one personal vault in the browser profile. 
 
 Sync uses a current signed-in session for the same vault and submits the encrypted edit against its expected item revision. Exact retries can acknowledge a previously committed revision. Rejected drafts remain encrypted locally and can be recovered as separate items while the online version remains in its normal history. Observed sign-out or authorization denial suspends offline unlock while preserving unsynced ciphertext. This development policy cannot revoke a copy before the device learns of revocation or defend the timer against browser profile tampering. Production device and recovery policy still requires foundation review.
 
+### Standalone browser enrollment
+
+An owner explicitly enables offline access from a signed-in browser and unlocks with the vault passphrase before the client requests enrollment. The service generates a random proof and stores only its hash alongside an opaque identifier and enrollment time. The browser keeps the proof in IndexedDB with the wrapped key and encrypted snapshot. The proof is scoped to offline refresh and sync for the authenticated owner's vault. The service applies the same-origin write checks, serializes enrollment removal with offline revisions, and records enrollment and removal in the vault audit. Existing encrypted drafts survive upgrade and require one online enrollment before the new browser client permits offline unlock.
+
+The owner can review and remove enrolled profiles from the standalone offline page. Removed proofs cannot refresh access or submit offline revisions. The client rechecks on open, unlock, sync, reconnect, and at 30-second intervals while the offline view is open and connected. Observed removal clears the working key and visible values, suspends offline unlock, and preserves encrypted drafts. The original disconnected lease is subject to the local 24-hour deadline. Another profile and ordinary provider-authenticated online sessions continue independently. Re-enrollment is explicit and still requires the passphrase. This browser model relies on profile integrity. Platform-backed local unlock, stronger device trust and lost-device recovery are separate qualification work. Passkey custody remains with openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

@@ -87,6 +87,24 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** openPass SHALL provide accessible control names and state, visible focus where applicable, and predictable focus after view changes
 - **AND** the client SHALL expose task feedback to assistive technology without announcing protected credential values as status messages
 
+### Requirement: Standalone browser enrollment and removal
+
+The standalone browser vault SHALL require explicit enrollment for offline access. It SHALL require a current owner session and a profile-specific proof to renew offline access or submit offline revisions. It SHALL require the vault passphrase to decrypt locally cached records. openPass SHALL support this workflow while openWallet is unavailable.
+
+#### Scenario: Enroll and unlock an offline browser
+
+- **GIVEN** an authorized owner has signed in to their personal vault from a browser profile they control
+- **WHEN** the owner enables offline access and unlocks with the current vault passphrase
+- **THEN** openPass SHALL enroll the profile and prepare an encrypted local copy under the documented offline limit
+- **AND** another account or a profile without the enrollment proof SHALL be unable to act on that enrollment
+
+#### Scenario: Remove an offline browser
+
+- **WHEN** the authorized vault owner removes an enrolled browser
+- **THEN** the server SHALL deny later offline renewal and synchronization using the removed proof
+- **AND** a browser that observes removal SHALL lock the offline vault and preserve encrypted edits
+- **AND** a disconnected browser SHALL be limited by its previously issued local access window until it learns of removal
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
