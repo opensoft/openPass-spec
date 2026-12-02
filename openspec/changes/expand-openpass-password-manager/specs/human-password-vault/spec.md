@@ -49,6 +49,14 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **WHEN** an authorized device edits an item offline and reconnects after another device changed it
 - **THEN** openPass SHALL reconcile versions or show a conflict with both recoverable versions
 
+
+#### Scenario: Accessible core vault workflow
+
+- **GIVEN** an authorized person uses a supported human client and its platform accessibility features
+- **WHEN** the person navigates sign-in, vault unlock, search, item actions, and applicable fill or recovery without a pointer
+- **THEN** openPass SHALL provide accessible control names and state, visible focus where applicable, and predictable focus after view changes
+- **AND** the client SHALL expose task feedback to assistive technology without announcing protected credential values as status messages
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
