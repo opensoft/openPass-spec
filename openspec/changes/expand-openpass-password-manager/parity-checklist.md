@@ -27,7 +27,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S01 | End-to-end encryption of values and sensitive metadata | All | Web, desktop, mobile, extension, service | openPass | With database and backup access alone, recover zero plaintext or usable vault keys across all record and share types. Reject relabeled ciphertext. | [Plans][business], [Security model][security-model] | Partial. Storage-only checks cover all implemented standalone personal-vault item types, collections, attachments, and Chromium offline login storage. |
-| S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security] | Partial. Separate OIDC and vault passphrase for one profile. |
+| S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security], [Secret Key][secret-key] | Partial. Separate OIDC and vault passphrase, signed passphrase changes for newly created personal vaults, and two-profile Chromium continuity. |
 | S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal] | Partial. Synthetic OIDC, browser manual lock and session expiry. |
 | S04 | Trusted device enrollment, unlock and removal | All | Web, desktop, mobile | openPass | Add a device, unlock with a supported platform method, remove it, and verify its online and offline policy. | [Plans][business] | Open |
 | S05 | Emergency kit and lost-device recovery | All | Web, desktop, mobile | openPass | Recover a disposable vault from a replacement device with openWallet absent and refuse an unauthorized recovery actor. | [Account security][security] | Open |
@@ -160,7 +160,17 @@ Chromium verified that its offline login snapshot and pending edit contain encry
 
 This evidence covers storage access in the standalone development profile. Shared vaults and item links, production client qualification, and independent security review remain open. Backup and recovery operations are tracked separately in S12. An attacker who can control the client or its delivered code can access data when the user unlocks it. Passkey storage belongs to openWallet.
 
+
+## Standalone vault passphrase rotation evidence
+
+The standalone personal vault uses a vault passphrase separate from provider sign-in. The HTTPS fixture verified that a different credential cannot unlock the stored wrap and that an authenticated owner session cannot submit a replacement without the current vault signer. A signed modification is specific to the vault, generation, salt, nonce, and ciphertext. The fixture refused a changed payload, cross-account request, legacy rotation request, and stale replay. Concurrent valid replacements produced one committed generation. The old passphrase failed against the latest wrap, and the new passphrase unlocked existing data. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/21)
+
+Two disposable Chromium profiles exercised the normal vault setup and passphrase-change flow with openWallet absent. A second browser reconnected, refused the old passphrase, unlocked with the new one, and synced an encrypted draft retained from before the change. Existing development vaults remain readable and keep their prior unlock format.
+
+The slice changes the passphrase that wraps an existing data key. Previously copied wraps can still be unlocked with the previous passphrase. A disconnected browser can only observe a change on reconnect. Older vault enrollment, an independently reviewed device-bound factor, data-key replacement, lost-device recovery, and production platform qualification remain open. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[secret-key]: https://support.1password.com/secret-key-security/
 [security-model]: https://support.1password.com/1password-security/
 [sqlite-backup]: https://www.sqlite.org/backup.html
 [system-requirements]: https://support.1password.com/system-requirements/

@@ -37,6 +37,15 @@ openPass SHALL support encrypted personal and shared vaults and typed items for 
 - **AND** databases, journals, and backups SHALL retain only ciphertext for vault-protected content and wrapped forms of vault keys
 - **AND** authenticated decryption SHALL reject ciphertext relabeled to another vault, item, revision, or field group as applicable
 
+
+#### Scenario: Replace a vault passphrase
+
+- **GIVEN** an authorized person has a vault enrolled for key rotation
+- **WHEN** that person changes the passphrase using the current vault key material
+- **THEN** the client SHALL rewrap the data key locally and prove authority for the exact replacement and current generation
+- **AND** the service SHALL deny an account-only, altered, or stale replacement
+- **AND** a reconnecting client SHALL be able to unlock existing data and resume authorized sync under the current passphrase
+
 ### Requirement: Human capture, autofill, and device continuity
 
 openPass SHALL provide supported browser, desktop, and mobile workflows for generating and saving credentials, authorized reveal, and filling a selected credential into an approved app or browser origin. It SHALL specify supported offline access and reconcile synchronization after concurrent edits.
