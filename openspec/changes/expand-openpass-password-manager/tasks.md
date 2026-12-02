@@ -6,7 +6,7 @@
 
 ## 2. Build the standalone human vault
 
-- [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data.
+- [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data. See [S01 storage evidence](parity-checklist.md#standalone-storage-isolation-evidence) for the personal vault. Shared vaults and multi-role qualification remain open.
 - [ ] 2.2 Implement credential types, authorized reveal, search, and item history. Verify a representative create, edit, reveal, delete, and restore sequence.
 - [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor.
 - [x] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection. See the [V09 browser evidence](parity-checklist.md#standalone-password-workflow-evidence).

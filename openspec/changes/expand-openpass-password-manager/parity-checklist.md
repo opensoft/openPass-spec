@@ -26,7 +26,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S01 | End-to-end encryption of values and sensitive metadata | All | Web, desktop, mobile, extension, service | openPass | With database and backup access alone, recover zero plaintext or usable vault keys across all record and share types. Reject relabeled ciphertext. | [Plans][business] | Partial. Browser login fields and wrapped keys. |
+| S01 | End-to-end encryption of values and sensitive metadata | All | Web, desktop, mobile, extension, service | openPass | With database and backup access alone, recover zero plaintext or usable vault keys across all record and share types. Reject relabeled ciphertext. | [Plans][business], [Security model][security-model] | Partial. Storage-only checks cover all implemented standalone personal-vault item types, collections, attachments, and Chromium offline login storage. |
 | S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security] | Partial. Separate OIDC and vault passphrase for one profile. |
 | S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal] | Partial. Synthetic OIDC, browser manual lock and session expiry. |
 | S04 | Trusted device enrollment, unlock and removal | All | Web, desktop, mobile | openPass | Add a device, unlock with a supported platform method, remove it, and verify its online and offline policy. | [Plans][business] | Open |
@@ -151,7 +151,18 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
+
+## Standalone storage isolation evidence
+
+An HTTPS test used a disposable standalone vault with all implemented personal item types, saved collections, and attachment history. It inspected the SQLite database, live write-ahead log, and a consistent snapshot from the SQLite Online Backup API. Fixture field markers and raw vault key bytes were absent from all three. The owner reopened a login, a collection, and an attachment from the snapshot using the same vault passphrase. A wrong key and relabeled ciphertext failed authenticated decryption. New and previously wrapped vault keys both unlock with the existing format. The working browser key is non-extractable. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/20) · [SQLite Online Backup API][sqlite-backup]
+
+Chromium verified that its offline login snapshot and pending edit contain encrypted fields and a wrapped key. The application storage did not retain the test session or CSRF values. The service worker cached the static offline page and assets. The service requires access to operational metadata such as owner and tenant identifiers, opaque item identifiers, sizes, revisions, lifecycle state, and audit events.
+
+This evidence covers storage access in the standalone development profile. Shared vaults and item links, production client qualification, and independent security review remain open. Backup and recovery operations are tracked separately in S12. An attacker who can control the client or its delivered code can access data when the user unlocks it. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[security-model]: https://support.1password.com/1password-security/
+[sqlite-backup]: https://www.sqlite.org/backup.html
 [system-requirements]: https://support.1password.com/system-requirements/
 [wcag22]: https://www.w3.org/TR/WCAG22/
 [sync]: https://support.1password.com/sync/
