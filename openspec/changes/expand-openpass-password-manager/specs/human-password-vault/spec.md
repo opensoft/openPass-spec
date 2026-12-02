@@ -32,7 +32,10 @@ openPass SHALL support encrypted personal and shared vaults and typed items for 
 #### Scenario: Storage-only access
 
 - **WHEN** a storage administrator or service has only access to stored encrypted vault data
+
 - **THEN** openPass SHALL protect plaintext secrets and sensitive metadata with keys unavailable to that storage-only identity
+- **AND** databases, journals, and backups SHALL retain only ciphertext for vault-protected content and wrapped forms of vault keys
+- **AND** authenticated decryption SHALL reject ciphertext relabeled to another vault, item, revision, or field group as applicable
 
 ### Requirement: Human capture, autofill, and device continuity
 
