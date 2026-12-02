@@ -18,7 +18,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
-| V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal] | Open |
+| V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation and explicit Chromium capture, update, and origin-bound fill for supported forms. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features] | Open |
 | V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business] | Open |
 
@@ -120,7 +120,17 @@ On December 2, 2026, the standalone web vault retained the same item ID through 
 
 The standalone API and storage tests verified owner-only archive changes, refusal at the 30-day deadline, and pruning of expired encrypted revisions and attachments on startup or item access. Legacy trash started its 30-day window on upgrade. The live database retained the audit records and an opaque marker that prevents reuse of the expired item ID. Archive retains history until the item is moved to trash and expires. This evidence covers the web vault. Desktop and mobile qualification remain open. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/16)
 
+
+## Standalone password workflow evidence
+
+On December 2, 2026, the disposable Chromium profile ran the standalone vault with openWallet absent. The login editor generated a password locally at the selected length and character settings. Chromium generated within a registration form's native length limits, saved an encrypted login, and filled the new-password field. It captured a populated login, reviewed and saved an update as a new version, and filled the current-password and username fields. Lock cleared an unsaved capture. The browser observed only encrypted item writes and no unexpected network requests.
+
+The browser tests rejected a different HTTPS origin, prior document after same-origin navigation, changed cross-origin form action, ambiguous forms, occupied password fields, and a mismatched username. Existing address and card fill passed in the same build. Automated tests covered exact HTTPS origin matching, generator bounds, and capture request scope, expiration, and replay. The disposable browser profile used a fixture-only loopback host permission to invoke the extension toolbar handler. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/17)
+
+This qualifies one development Chromium flow using a single top-level HTML form with explicitly labeled fields. Automatic capture prompts, inline password suggestions, multi-step and other unsupported form layouts, production extension qualification, and desktop and mobile support remain open. Passkey storage belongs to openWallet.
+
 [personal]: https://1password.com/pricing/personal
+[save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
 [features]: https://1password.com/features
 [archive-delete]: https://support.1password.com/archive-delete-items/
