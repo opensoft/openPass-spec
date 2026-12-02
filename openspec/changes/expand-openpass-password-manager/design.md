@@ -19,6 +19,13 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 6. **Qualify functional parity with a maintained register.** Start with the published 1Password Individual, Families, Teams, Business, and Developer workflows reviewed November 30, 2026. Register each workflow with a source, plan and platform applicability, openPass or openWallet owner, acceptance test, and evidence. Update the register when the baseline changes. An outstanding baseline workflow remains a parity gap until it has verified evidence.
 
 
+
+### Standalone passphrase rotation
+
+Enrollment creates a P-256 signing key for a new personal vault. The trusted browser stores the private signer under the encrypted vault data key and the service stores its public coordinates with the wrapped key. The service requires a signed update for the exact vault, current generation, and new wrapping bytes, in addition to an owner session and same-origin request validation. One transaction advances the key generation and records the audit event. Without a registered verifier, older vaults keep their existing unlock and the rotation endpoint refuses them.
+
+A passphrase change rewraps the original data key with a fresh salt and nonce. It preserves item ciphertext, encrypted drafts, and the rotation signer. A browser that sees a changed wrap must unlock with the current passphrase before resuming offline use or sync. Its offline cache need only retain the current wrapped data key. Earlier backups and disconnected copies can still contain the old wrap. Data-key replacement, a reviewed device-bound factor, and recovery require separate lifecycle decisions.
+
 ### Standalone offline development profile
 
 Offline access is opt-in and tied to one personal vault in the browser profile. The service worker serves a versioned static page within its offline scope. It leaves sign-in and API requests on the network. The local database retains the wrapped vault key, encrypted active login envelopes without attachments, encrypted pending revisions, and sync metadata. Unlock requires the vault passphrase. The 24-hour offline window starts at the last successful online snapshot refresh.
