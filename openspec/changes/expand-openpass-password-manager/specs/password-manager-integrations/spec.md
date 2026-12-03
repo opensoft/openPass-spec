@@ -18,6 +18,16 @@ openPass SHALL support account and vault policy management, scoped administrativ
 - **WHEN** an authorized check finds a weak or reused password, a known breach, or an eligible stronger sign-in method
 - **THEN** openPass SHALL expose an actionable finding within scope and prevent disclosure of raw secret values in reporting
 
+### Requirement: Managed travel authority
+
+A standalone deployment SHALL permit an explicitly configured business administrator to set managed travel for a selected member of the same issuer, tenant, and organization. It SHALL deny a regular member or an administrator from another scope. Effective restriction SHALL apply while either personal or managed travel is enabled. Management authority SHALL confer no access to the target's vault.
+
+#### Scenario: Activate or release managed travel
+
+- **WHEN** an authorized administrator changes a member's managed travel setting
+- **THEN** openPass SHALL apply the setting to that member and record the actor and target
+- **AND** the setting SHALL leave the member's personal travel choice independent
+
 ### Requirement: Developer and workload access
 
 openPass SHALL support reviewed CLI, SDK, and developer integration workflows with explicit caller identity, operation and item scope, and auditable results. Brokered agent use SHALL require a verified workload identity, a current grant, and a wallet proof bound to the exact request under the existing agent credential broker capability.
