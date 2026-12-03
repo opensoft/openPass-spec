@@ -38,6 +38,14 @@ An owner explicitly enables offline access from a signed-in browser and unlocks 
 
 The owner can review and remove enrolled profiles from the standalone offline page. Removed proofs cannot refresh access or submit offline revisions. The client rechecks on open, unlock, sync, reconnect, and at 30-second intervals while the offline view is open and connected. Observed removal clears the working key and visible values, suspends offline unlock, and preserves encrypted drafts. The original disconnected lease is subject to the local 24-hour deadline. Another profile and ordinary provider-authenticated online sessions continue independently. Re-enrollment is explicit and still requires the passphrase. This browser model relies on profile integrity. Platform-backed local unlock, stronger device trust and lost-device recovery are separate qualification work. Passkey custody remains with openWallet.
 
+### Standalone personal emergency kit
+
+A rotation-enrolled vault owner unlocks and prepares an emergency kit with their current vault passphrase. Chromium generates a random 256-bit code and a P-256 kit signer. The code wraps the existing vault data key and the kit signer's private key in an AES-GCM capsule bound to the vault ID and the kit public key. The owner downloads the code and instructions before explicitly activating the kit. The service stores the capsule and public verifier and requires the existing vault signer to approve the exact enrollment or retirement. The client retains a pending code only until activation, cancellation, or lock, apart from the file the owner downloads. The cryptographic operations use [Web Crypto](https://www.w3.org/TR/webcrypto/).
+
+A replacement browser signs in through the configured provider, opens the current capsule locally with the code, and signs the exact replacement key wrap with both the kit signer and the existing vault signer. A vault-generation check serializes kit activation, retirement, ordinary passphrase rotation, and recovery. Ordinary passphrase rotation preserves the active kit. Successful recovery preserves the original data key and versioned ciphertext. It commits the replacement wrap, consumes the kit, revokes all offline enrollments, and records the audit event together. The running standalone service then invalidates the owner's other openPass sessions. Provider accounts and their sign-in methods follow the provider's recovery policy.
+
+This development profile covers Chromium and rotation-enrolled personal vaults. A disconnected or previously copied vault can retain older encrypted copies, and recovery does not replace the underlying data key. Native clients, recovery of the identity-provider account, stronger key replacement, legacy vault enrollment, and household or organization recovery need separate qualification. Passkey storage remains with openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

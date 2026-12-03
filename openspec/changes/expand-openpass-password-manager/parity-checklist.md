@@ -30,7 +30,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | S02 | Independent account protection and key lifecycle | All | Web, desktop, mobile, extension | openPass | Verify protection against an offline storage copy even when the account password is known, using independent client-held key material or a reviewed equivalent. Verify rotation and authorized-device continuity. | [Account security][security], [Secret Key][secret-key] | Partial. Separate OIDC and vault passphrase, signed passphrase changes for newly created personal vaults, and two-profile Chromium continuity. |
 | S03 | Sign-in, lock and MFA | All | Web, desktop, mobile, extension | openPass | Verify configured provider sign-in and provider MFA including passkeys, standalone availability, autosession lock and manual sign-out. | [Plans][personal], [OIDC Core][oidc-core], [Auto-lock][auto-lock] | Partial. Signed synthetic provider assurance, web and offline idle lock, and same-browser sign-out. |
 | S04 | Trusted device enrollment, unlock and removal | All | Web, desktop, mobile | openPass | Add a device, unlock with a supported platform method, remove it, and verify its online and offline policy. | [Plans][business] | Partial. Chromium development profiles support enrollment, passphrase unlock, and removal that denies renewal and sync after revocation. |
-| S05 | Emergency kit and lost-device recovery | All | Web, desktop, mobile | openPass | Recover a disposable vault from a replacement device with openWallet absent and refuse an unauthorized recovery actor. | [Account security][security] | Open |
+| S05 | Emergency kit and lost-device recovery | All | Web, desktop, mobile | openPass | Recover a disposable vault from a replacement device with openWallet absent and refuse an unauthorized recovery actor. | [Account security][security] | Partial. A rotation-enrolled personal vault can be recovered from a replacement Chromium profile with owner sign-in and a saved kit. |
 | S06 | Household and organization recovery | F, T, B | Web admin, desktop, mobile | openPass | Approve an eligible recovery and deny a cross-household or cross-tenant attempt, with audit showing the responsible actors. | [Plans][personal], [Account security][security] | Open |
 | S07 | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Open |
 | S08 | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Open |
@@ -80,7 +80,7 @@ On November 30, 2026, the local implementation passed the following checks with 
 
 - The normal standalone launcher passed a Chrome smoke run covering OIDC sign-in, personal-vault setup, lock and unlock, login save, search, explicit password reveal, edit, trash, version restore, and sign-out. The browser contacted only the standalone vault and the disposable identity provider. Vault writes contained encrypted envelopes.
 - The automated openPass-code test at `tests/acceptance/standalone-vault.test.ts` exercised the HTTPS callback and browser crypto module, rejected same-tenant and cross-tenant access, checked concurrent version conflicts, and found no plaintext values in SQLite or its write-ahead log. It also rejected a wrong passphrase and ciphertext reassigned to a different record, revision, or field group.
-- The implemented profile is for development. Shared roles, additional item types, the foundation design review, provider-held passkey sign-in, and standalone recovery acceptance remain open. Passkey storage and lifecycle belong to openWallet.
+- The implemented profile is for development. Shared roles, additional item types, the foundation design review, provider-held passkey sign-in, and production recovery qualification remain open. Passkey storage and lifecycle belong to openWallet.
 
 ## Standalone typed item evidence
 
@@ -145,7 +145,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 | Client | Verified in this slice | Open qualification |
 | --- | --- | --- |
-| Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation, lost-device recovery, and provider account recovery. |
+| Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. A loopback fixture invoked the toolbar handler and the browser test verified keyboard selection and fill approval. | Manual toolbar or shortcut invocation and real screen-reader operation. |
 | Additional browsers, desktop, mobile, and watchOS where applicable | Development evidence is limited to Chromium. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
@@ -167,7 +167,7 @@ The standalone personal vault uses a vault passphrase separate from provider sig
 
 Two disposable Chromium profiles exercised the normal vault setup and passphrase-change flow with openWallet absent. A second browser reconnected, refused the old passphrase, unlocked with the new one, and synced an encrypted draft retained from before the change. Existing development vaults remain readable and keep their prior unlock format.
 
-The slice changes the passphrase that wraps an existing data key. Previously copied wraps can still be unlocked with the previous passphrase. A disconnected browser can only observe a change on reconnect. Older vault enrollment, an independently reviewed device-bound factor, data-key replacement, lost-device recovery, and production platform qualification remain open. Passkey storage belongs to openWallet.
+The slice changes the passphrase that wraps an existing data key. Previously copied wraps can still be unlocked with the previous passphrase. A disconnected browser can only observe a change on reconnect. Older vault enrollment, an independently reviewed device-bound factor, data-key replacement, and production platform qualification remain open. See [S05](#standalone-emergency-kit-evidence) for browser vault recovery. Passkey storage belongs to openWallet.
 
 
 ## Standalone provider assurance and lock evidence
@@ -176,7 +176,7 @@ The standalone HTTPS fixture requested an explicit provider ACR allowlist and a 
 
 Chromium exercised the configured synthetic assertion with openWallet absent. Trusted keyboard activity extended the idle window. Online and disconnected offline vault views locked at the five-minute inactivity boundary. A synthetic event did not extend the offline deadline. Lock cleared displayed protected fields and left encrypted offline edits intact. Explicit sign-out cleared a peer tab in the same browser profile and refused its old session.
 
-A synthetic passkey assurance class exercises the relying party policy. A configured production provider still needs qualification for its actual MFA and passkey ceremonies and class mapping. Desktop and mobile lock behavior and lost-device recovery remain open. See [S04](#standalone-trusted-browser-evidence) for browser enrollment. Passkey storage belongs to openWallet.
+A synthetic passkey assurance class exercises the relying party policy. A configured production provider still needs qualification for its actual MFA and passkey ceremonies and class mapping. Desktop and mobile lock and recovery behavior remain open. See [S04](#standalone-trusted-browser-evidence) for browser enrollment. Passkey storage belongs to openWallet.
 
 ## Standalone trusted browser evidence
 
@@ -184,7 +184,15 @@ The HTTPS fixture enrolled two browser profiles against one personal vault. It r
 
 The Chromium fixture covered explicit enrollment with the correct vault passphrase and normal disconnected unlock. A separate signed-in profile removed the enrollment. The device continued using its preexisting local window while disconnected. On reconnection it locked, preserved its encrypted draft, and denied the next offline unlock. Explicit re-enrollment with the passphrase opened the retained draft under a new registration.
 
-The browser development profile uses a vault passphrase and a profile proof for authenticated online renewal and sync. A disconnected browser cannot observe removal before reconnecting, and the local timer depends on profile integrity. Platform-backed local unlock, native desktop and mobile qualification, device-wide online session revocation, and lost-device recovery remain open. Passkey storage belongs to openWallet.
+The browser development profile uses a vault passphrase and a profile proof for authenticated online renewal and sync. A disconnected browser cannot observe removal before reconnecting, and the local timer depends on profile integrity. Platform-backed local unlock, native desktop and mobile qualification, and general device-wide online session revocation remain open. [S05](#standalone-emergency-kit-evidence) covers session and offline enrollment revocation during recovery. Passkey storage belongs to openWallet.
+
+## Standalone emergency kit evidence
+
+The Chromium fixture downloaded and explicitly activated a kit from an unlocked personal vault with openWallet absent. A fresh profile signed in to the same account and refused a wrong code without submitting a recovery request. It used the saved kit, chose a new passphrase, and then unlocked an existing item. The old passphrase failed and the kit was consumed.
+
+The HTTPS fixture refused missing sign-in, cross-account use, wrong origin, missing independent proofs, signed-request alteration, and replay. Concurrent submissions committed once. Ordinary passphrase rotation preserved the kit, and retirement and replacement prevented the old kit from opening the current capsule. Recovery invalidated old sessions and browser proofs without altering item revisions. The database and write-ahead log checks found neither the kit codes nor their decoded bytes. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/24)
+
+This evidence covers rotation-enrolled Chromium personal vaults and the standalone sign-in fixture. Identity-provider recovery, native platforms, legacy vault enrollment, and recovery with data-key replacement remain open. Older copied ciphertext and disconnected access still follow their existing encryption and offline limits. Passkeys stay in openWallet.
 
 [personal]: https://1password.com/pricing/personal
 [oidc-core]: https://openid.net/specs/openid-connect-core-1_0.html
