@@ -130,8 +130,9 @@ A standalone deployment SHALL allow a rotation-enrolled personal vault to requir
 
 - **GIVEN** a signed-in owner submits a recovery request for their current vault generation
 - **WHEN** a different signed-in approver from the same configured recovery scope approves it before expiry
-- **THEN** the owner SHALL be able to complete recovery by signing the exact replacement and approval identifier with both recovery proofs
-- **AND** openPass SHALL consume the approval with the emergency kit and record the requester, approver, and completing actor against the same request
+- **THEN** openPass SHALL release the encrypted recovery material only to the owner after checking current approval
+- **AND** the owner SHALL sign the exact replacement and approval identifier with both recovery proofs
+- **AND** openPass SHALL consume the approval with the emergency kit and audit the request, approval, material release, and completion against the same request
 
 #### Scenario: A request or approval is outside scope
 
