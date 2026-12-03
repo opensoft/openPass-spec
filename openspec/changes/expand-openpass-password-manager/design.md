@@ -46,6 +46,14 @@ A replacement browser signs in through the configured provider, opens the curren
 
 This development profile covers Chromium and rotation-enrolled personal vaults. A disconnected or previously copied vault can retain older encrypted copies, and recovery does not replace the underlying data key. Native clients, recovery of the identity-provider account, stronger key replacement, legacy vault enrollment, and household or organization recovery need separate qualification. Passkey storage remains with openWallet.
 
+### Standalone household and organization recovery approval
+
+The protected configuration assigns an account to at most one recovery scope. The issuer, tenant, group kind, and group ID must all match. The approver role can review requests for other current members of that scope. The browser displays only the requester identifier in the approval queue. The service checks both members' current configuration at approval and revalidates the approver when the owner completes recovery. A deployment that wants approvers to recover their own vaults needs another approver in that group.
+
+The owner requests approval from the locked recovery screen while signed in. The request names the vault's current key generation and expires after 24 hours. An exact retry returns the current request, and retries of an existing approval by the same approver are idempotent. Passphrase changes, kit replacement, and kit retirement supersede requests from the earlier generation. Ordinary vault and passphrase rotation responses report kit availability while keeping the managed capsule private. The service releases the capsule to the owner only after checking a current approval and audits that release. The member signs the exact recovery request, including the approval ID, with the kit signer and vault signer. The transaction consumes the request, commits the new wrap, retires the kit and trusted offline browsers, and records the completion against the same audit ID as request and approval events.
+
+This development profile adds an approval requirement to owner-held emergency kits. Approval grants no access to the member's vault or kit. Managing live directory membership, recovering without a saved kit, and qualifying native clients and shared vaults remain separate work. Passkeys stay in openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

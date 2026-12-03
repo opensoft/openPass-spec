@@ -122,6 +122,24 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **WHEN** a recovery request lacks the owner's session, the current kit proof, or the vault-key proof, or uses a stale generation or altered replacement
 - **THEN** openPass SHALL refuse recovery and leave the current vault state available to the owner
 
+### Requirement: Household and organization recovery approval
+
+A standalone deployment SHALL allow a rotation-enrolled personal vault to require recovery approval from its configured household or organization. Only a distinct approver in the owner's current issuer, tenant, group kind, and group ID SHALL be eligible. The owner SHALL still prove possession of the active emergency kit and vault-key authority to recover.
+
+#### Scenario: An authorized approver approves a member's recovery
+
+- **GIVEN** a signed-in owner submits a recovery request for their current vault generation
+- **WHEN** a different signed-in approver from the same configured recovery scope approves it before expiry
+- **THEN** openPass SHALL release the encrypted recovery material only to the owner after checking current approval
+- **AND** the owner SHALL sign the exact replacement and approval identifier with both recovery proofs
+- **AND** openPass SHALL consume the approval with the emergency kit and audit the request, approval, material release, and completion against the same request
+
+#### Scenario: A request or approval is outside scope
+
+- **WHEN** an unauthorized actor attempts to list or approve another group's request, approve their own request, or use an expired or stale approval
+- **THEN** openPass SHALL hide out-of-scope requests and refuse any unauthorized approval or recovery
+- **AND** the approval role SHALL confer no access to the member's vault data
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
