@@ -15,8 +15,24 @@ openPass SHALL support account and vault policy management, scoped administrativ
 
 #### Scenario: An item has an actionable security finding
 
-- **WHEN** an authorized check finds a weak or reused password, a known breach, or an eligible stronger sign-in method
+- **WHEN** an authorized check finds a weak, reused, or expiring password, a known site breach, or an eligible stronger sign-in method
 - **THEN** openPass SHALL expose an actionable finding within scope and prevent disclosure of raw secret values in reporting
+
+### Requirement: Standalone credential health
+
+The standalone online vault SHALL let an unlocked owner inspect active logins for weak and reused passwords and owner-supplied password expiry dates. It SHALL support a caller-selected local site catalog for breach notices and sign-in method eligibility. openPass SHALL calculate findings inside the browser and SHALL keep passwords, password comparison values, saved sites, catalog contents, and scan results out of outbound scan data. openPass SHALL treat eligibility and breach entries as site advisories and SHALL leave passkey custody with openWallet.
+
+#### Scenario: Scan the active personal vault
+
+- **WHEN** an unlocked owner scans the current active login revisions
+- **THEN** openPass SHALL show actionable per-item password findings using the latest encrypted revisions without exposing passwords in the report
+- **AND** it SHALL omit archived, deleted, and non-login items, and clear the report when the vault locks
+
+#### Scenario: Provide a local site catalog
+
+- **WHEN** the owner supplies a valid dated catalog covering a saved login's exact website hostname
+- **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
+- **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
 ### Requirement: Managed travel authority
 
