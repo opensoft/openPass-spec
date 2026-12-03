@@ -151,6 +151,22 @@ The standalone browser vault SHALL allow a signed-in owner to exclude their pers
 - **AND** the service SHALL retire the previous offline enrollments
 - **AND** after restrictions lift, the owner SHALL be able to unlock the original vault and explicitly enroll a new offline copy
 
+### Requirement: Standalone shared login vaults
+
+The standalone service SHALL require a current authenticated session and a vault-scoped role for shared login access. Shared vault contents SHALL be encrypted on the client. A vault owner SHALL be able to assign or remove roles for configured subjects in the same issuer and tenant. An editor SHALL be able to read and save logins. A viewer or guest SHALL be able to read logins. Membership management SHALL require the owner role.
+
+#### Scenario: Assign and enforce a guest role
+
+- **WHEN** an owner assigns a configured guest account to a shared vault
+- **THEN** openPass SHALL permit read-only online access to that vault
+- **AND** it SHALL deny access to private vault operations, other shared vaults, and attempts to assign a second active guest membership
+
+#### Scenario: Remove shared vault access
+
+- **WHEN** the owner removes a member
+- **THEN** openPass SHALL deny the member's subsequent reads and writes and clear open browser data when it observes the removal
+- **AND** it SHALL record role changes, removals, and scoped authorization denials in the protected audit
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.

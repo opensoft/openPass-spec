@@ -34,7 +34,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | S06 | Household and organization recovery | F, T, B | Web admin, desktop, mobile | openPass | Approve an eligible recovery and deny a cross-household or cross-tenant attempt, with audit showing the responsible actors. | [Plans][personal], [Account security][security] | Partial. The standalone web vault supports scoped household and organization approval before owner-held kit recovery. |
 | S07 | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Partial. Chromium can remove and restore its single personal vault. A separately configured same-organization administrator can apply managed travel to a member. |
 | S08 | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
-| S09 | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Plans][personal], [Plans][business] | Open |
+| S09 | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
 | S10 | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Plans][personal] | Open |
 | S11 | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Open |
 | S12 | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security] | Open |
@@ -216,6 +216,14 @@ Chromium checked weak and reused passwords, expired and upcoming dates, and repo
 
 The development slice covers active Chromium personal logins and a caller-provided catalog. Automatically updated coverage, known exposed password checks, notifications, organization and shared-vault reporting, and native and extension qualification remain open. Passkey storage remains in openWallet.
 
+## Standalone shared vault evidence
+
+The Chromium and HTTPS fixture created two shared vaults, assigned editor, viewer and guest roles, and verified an editor could change a login. The service denied writes by the viewer and guest, management by an editor, cross-tenant access, private-vault access by a guest, and a second active guest membership. Removing the guest blocked subsequent requests and a live browser recheck cleared the revealed password. The protected audit recorded the role, actor, target, vault and outcome. A storage check confirmed that the unlock codes and login values stayed outside server plaintext. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/28)
+
+This slice covers current shared login revisions in standalone Chromium. Key rotation after membership changes, recipient-specific key delivery, shared recovery and ownership transfer, organization group policies, scoped item links, additional item types, offline use and other clients remain open. Passkey storage remains in openWallet.
+
+[shared-vaults]: https://support.1password.com/create-share-vaults-teams/
+[shared-guests]: https://support.1password.com/guests-teams/
 [personal]: https://1password.com/pricing/personal
 [oidc-core]: https://openid.net/specs/openid-connect-core-1_0.html
 [auto-lock]: https://support.1password.com/auto-lock/

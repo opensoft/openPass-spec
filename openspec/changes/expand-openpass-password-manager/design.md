@@ -70,6 +70,14 @@ The scan makes one normal encrypted item-list request to the vault. The browser 
 
 This slice covers active personal logins in the Chromium online vault. Catalog maintenance and automatic updates, password exposure feeds, background alerting, organization and shared-vault reporting, and native and extension qualification remain open.
 
+### Standalone shared login vaults
+
+The service maintains shared vaults separately from personal vaults. Only the owner manages membership. A configured identity from the same issuer and tenant can be an editor or viewer in a specific vault. An account marked as a shared guest can be read-only in one shared vault at a time. Its personal vault and management endpoints are unavailable. The service checks current membership at every key, item or roster request, and checks roles and expected revisions inside write transactions. The existing per-account travel restriction applies to shared access.
+
+The browser generates a 256-bit unlock code when creating a vault. It uses the code to wrap a distinct AES-GCM data key and sends the wrapped key to the service. The owner exchanges the code with members through a separate trusted channel. Item ciphertext is bound to the vault, item, revision and field group. Signed-in access and the code are both required for normal use. The development UI displays vault references without storing user-facing names. Shared views run only online and clear working keys, editors and revealed values when they observe loss of access. The service denies without waiting for a browser to refresh. Successful membership changes and their audit records commit together. The protected audit retains scoped access denials without passwords or unlock codes.
+
+Membership removal revokes online access. A former member may retain a copy of the code or data obtained before removal. Key rotation with member-specific key delivery, recovery and ownership transfer, roles from organizational groups, item-links, shared offline use and client qualification remain open. Passkey storage stays in openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
