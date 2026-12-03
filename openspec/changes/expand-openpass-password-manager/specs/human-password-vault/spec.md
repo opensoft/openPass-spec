@@ -140,6 +140,17 @@ A standalone deployment SHALL allow a rotation-enrolled personal vault to requir
 - **THEN** openPass SHALL hide out-of-scope requests and refuse any unauthorized approval or recovery
 - **AND** the approval role SHALL confer no access to the member's vault data
 
+### Requirement: Standalone travel restrictions
+
+The standalone browser vault SHALL allow a signed-in owner to exclude their personal vault during travel. The service SHALL withhold the excluded vault, its keys, and data operations under the effective travel policy. A supported client SHALL lock and remove its stored copy of the excluded vault when it observes the restriction. The service SHALL preserve its encrypted revisions for restoration after the policy lifts.
+
+#### Scenario: Exclude and restore a personal vault
+
+- **WHEN** the owner enables travel restrictions and a browser receives the effective policy
+- **THEN** the browser SHALL clear visible vault data and remove the matching encrypted offline copy and pending drafts
+- **AND** the service SHALL retire the previous offline enrollments
+- **AND** after restrictions lift, the owner SHALL be able to unlock the original vault and explicitly enroll a new offline copy
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
