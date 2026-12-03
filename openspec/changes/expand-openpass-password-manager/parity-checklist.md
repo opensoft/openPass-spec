@@ -35,7 +35,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | S07 | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Partial. Chromium can remove and restore its single personal vault. A separately configured same-organization administrator can apply managed travel to a member. |
 | S08 | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
 | S09 | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
-| S10 | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Plans][personal] | Open |
+| S10 | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium shares an encrypted personal login copy with one configured recipient and supports expiry, revocation, and owner-visible history. |
 | S11 | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Open |
 | S12 | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security] | Open |
 
@@ -222,6 +222,13 @@ The Chromium and HTTPS fixture created two shared vaults, assigned editor, viewe
 
 This slice covers current shared login revisions in standalone Chromium. Key rotation after membership changes, recipient-specific key delivery, shared recovery and ownership transfer, organization group policies, scoped item links, additional item types, offline use and other clients remain open. Passkey storage remains in openWallet.
 
+## Standalone item link evidence
+
+Chromium created an encrypted snapshot and opened it as the selected recipient after signing in. A later edit preserved the original shared revision. The service denied other subjects, cross-tenant requests, and revocation through a different item's history. Owner revocation cleared a live receiving view on its next access check. Archiving the source withdrew active links, and the service rejected delivery at the expiry boundary. Owner history retained the recipient, revision, expiry, withdrawal and delivery count. The tests checked that request data and storage excluded the plaintext password and fragment key. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/29)
+
+This slice covers one standalone personal login and one configured recipient in Chromium. External and anonymous recipients, other items and attachments, shared-vault links, and additional clients remain open. Passkey storage remains in openWallet.
+
+[item-sharing]: https://support.1password.com/share-items/
 [shared-vaults]: https://support.1password.com/create-share-vaults-teams/
 [shared-guests]: https://support.1password.com/guests-teams/
 [personal]: https://1password.com/pricing/personal

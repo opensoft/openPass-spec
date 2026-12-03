@@ -167,6 +167,21 @@ The standalone service SHALL require a current authenticated session and a vault
 - **THEN** openPass SHALL deny the member's subsequent reads and writes and clear open browser data when it observes the removal
 - **AND** it SHALL record role changes, removals, and scoped authorization denials in the protected audit
 
+### Requirement: Recipient-scoped personal login links
+
+The standalone vault SHALL let an unlocked owner share one active personal login revision with a configured recipient in the same issuer and tenant. The browser SHALL encrypt a copy of the title, username, website and password using a fresh link key. The link key SHALL stay out of HTTP requests, service storage and audit. The recipient SHALL authenticate as the selected subject and present the complete link to decrypt the copy.
+
+#### Scenario: A link is forwarded or opened after expiry
+
+- **WHEN** a different account opens the link or the receiving account requests it at or after the expiry time
+- **THEN** openPass SHALL deny delivery without revealing the item or its encrypted copy
+
+#### Scenario: An owner inspects or ends a share
+
+- **WHEN** the owner views the selected item's links, revokes one, or archives or trashes the source item
+- **THEN** openPass SHALL scope the history to that item, retain the delivery and withdrawal metadata, and stop subsequent delivery for withdrawn links
+- **AND** restoring a source item SHALL leave retired links revoked
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
