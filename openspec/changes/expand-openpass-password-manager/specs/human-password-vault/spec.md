@@ -105,6 +105,23 @@ The standalone browser vault SHALL require explicit enrollment for offline acces
 - **AND** a browser that observes removal SHALL lock the offline vault and preserve encrypted edits
 - **AND** a disconnected browser SHALL be limited by its previously issued local access window until it learns of removal
 
+### Requirement: Standalone personal emergency recovery
+
+The standalone personal vault SHALL allow an authenticated owner to activate and retire an emergency kit using existing vault-key authority. A replacement client SHALL require both the owner's configured sign-in and the current kit to recover a forgotten vault passphrase. It SHALL prepare and use the kit locally and omit the recovery code, passphrase, and plaintext data key from service requests and storage.
+
+#### Scenario: Recover a vault on a replacement browser
+
+- **GIVEN** an owner has saved and activated an emergency kit and can sign in through the configured provider
+- **WHEN** the owner uses the current kit from a replacement browser and chooses a new vault passphrase while openWallet is unavailable
+- **THEN** the service SHALL authorize only the signed, current-generation replacement and consume the kit in the same transaction
+- **AND** the owner SHALL be able to unlock the original encrypted items with the new passphrase
+- **AND** the service SHALL revoke existing offline enrollments and peer sessions for the recovered account under the documented deployment policy
+
+#### Scenario: Refuse unauthorized or stale recovery
+
+- **WHEN** a recovery request lacks the owner's session, the current kit proof, or the vault-key proof, or uses a stale generation or altered replacement
+- **THEN** openPass SHALL refuse recovery and leave the current vault state available to the owner
+
 ### Requirement: Scoped sharing and account recovery
 
 openPass SHALL support scoped shared vaults, household and team membership, guests, and item sharing with explicit recipients, expiry and revocation controls, and audit history. It SHALL provide device enrollment, lost-device removal, and account recovery with documented actor and key access requirements.
