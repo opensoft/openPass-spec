@@ -86,6 +86,14 @@ The service checks both accounts' eligibility and travel policy at delivery and 
 
 This slice covers Chromium and one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery, and other clients remain open.
 
+### Standalone personal vault migration
+
+The unlocked Chromium personal vault accepts password CSV files and an openPass versioned JSON format for typed records. CSV maps the URL, username, password, optional title, tags and favorite fields. It reports archived rows and rows containing fields it cannot preserve. JSON accepts supported current typed records. The client validates each record with the normal vault rules, skips passkey records, and seals item fields with the existing vault data key. Results identify source row order and preserve existing items.
+
+The service returns encrypted items and import receipts with a marker covering the observed vault state. The browser compares normalized records locally and seals an exact-record fingerprint for each new item. The owner-scoped service compares the marker and commits item revisions and their encrypted receipts together. Receipts survive item changes, allowing the client to recognize imports after an interrupted response or later edits. An intervening write invalidates the batch and prompts a new comparison. The service receives ciphertext, opaque IDs, and the snapshot marker.
+
+The owner re-enters the vault passphrase to export and the browser verifies it against the current key wrap. The browser produces a local plaintext JSON download of supported current items and reports omitted records. The flow excludes passkeys, documents, attachments, archived and trashed items, older revisions, and shared vaults. There is no openWallet dependency for ordinary migration. Provider-specific archives, passkey handoff and broader client qualification remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

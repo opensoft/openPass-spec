@@ -205,3 +205,15 @@ openPass SHALL provide authorization and format checks for importing and exporti
 - **WHEN** an authorized user starts a mixed migration containing vault items and passkeys
 - **THEN** openPass SHALL report each item as imported, already imported, handed off, unsupported, or failed with a recovery action
 - **AND** openPass SHALL persist only the authorized opaque references returned by openWallet for successful passkey transfers
+
+#### Scenario: Import supported records into a standalone personal vault
+
+- **WHEN** an unlocked owner submits a supported migration file
+- **THEN** openPass SHALL validate and encrypt supported records in the browser and report an outcome for each parsed record
+- **AND** it SHALL skip passkeys, preserve existing items, and record the successful import transaction so retries cannot duplicate those records
+
+#### Scenario: Export the current standalone personal records
+
+- **WHEN** an unlocked owner verifies the current vault passphrase and requests a portable export
+- **THEN** openPass SHALL generate a local file for supported current non-passkey records and report omitted records
+- **AND** openPass SHALL keep plaintext export contents and passkey material outside the service
