@@ -78,6 +78,14 @@ The browser generates a 256-bit unlock code when creating a vault. It uses the c
 
 Membership removal revokes online access. A former member may retain a copy of the code or data obtained before removal. Key rotation with member-specific key delivery, recovery and ownership transfer, roles from organizational groups, item-links, shared offline use and client qualification remain open. Passkey storage stays in openWallet.
 
+### Standalone personal login links
+
+The owner creates an encrypted snapshot of the current active login. The service verifies the selected revision, configured recipient, issuer and tenant. The ciphertext covers the title, username, website and password. The browser generates a fresh 256-bit AES key for the snapshot and places it in the link fragment. The receiving page removes the fragment from its address bar and keeps it in memory. The recipient uses a separate tab to sign in when needed, then opens and decrypts the snapshot in the original tab. The owner sends the full link privately. Passkey custody stays in openWallet.
+
+The service checks both accounts' eligibility and travel policy at delivery and applies its own clock to expiry. It commits delivery counts and audit entries together. The owner sees scoped link history, including recipient, shared revision, expiry, revocation and ciphertext deliveries. The owner can withdraw a link, and archive or trash retires the affected links in the same transaction. Expired and revoked links refuse new requests. An open receiving page clears upon expiry, when it observes loss of access, or when it locks. Recipients can retain data they previously saved.
+
+This slice covers Chromium and one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery, and other clients remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
