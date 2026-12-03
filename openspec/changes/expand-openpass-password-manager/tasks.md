@@ -19,7 +19,7 @@
 ## 3. Complete business, developer, and agent workflows
 
 - [ ] 3.1 Implement organization roles, policies, SSO, and provisioning. Test deprovisioning, tenant isolation, and configured offline access limits. See [S06 scoped recovery evidence](parity-checklist.md#standalone-household-and-organization-recovery-evidence) for static recovery roles and [S07 travel evidence](parity-checklist.md#standalone-travel-evidence) for static travel management.
-- [ ] 3.2 Implement security findings, reports, and audit delivery. Test scoped visibility, subscriber delivery, and absence of raw credentials from outputs.
+- [ ] 3.2 Implement security findings, reports, and audit delivery. Test scoped visibility, subscriber delivery, and absence of raw credentials from outputs. See [S08 credential health evidence](parity-checklist.md#standalone-credential-health-evidence) for on-demand Chromium personal-vault checks.
 - [ ] 3.3 Implement audited CLI and SDK access and secret references. Verify narrow access and a representative IDE, shell, and CI integration.
 - [ ] 3.4 Implement SSH and Git signing and service credential use in separate slices. Test caller identity, signing scope, and audit in each slice.
 - [ ] 3.5 Implement policy-controlled browser sign-in for agents. Test refusal for unknown origins, missing authority, and requests outside an approved scope.

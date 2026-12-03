@@ -62,6 +62,14 @@ Turning on a restriction increments a per-account generation and retires offline
 
 A disconnected browser can only act when it learns about the policy. Existing offline limits still apply before that point. The workflow does not erase previously copied material or data elsewhere. This slice covers the Chromium web and offline vault, and managed settings for statically configured accounts. Per-vault safe-for-travel selection, shared vaults, directory-managed roles, native clients, and extension qualification remain open. Passkeys stay in openWallet.
 
+### Standalone credential health
+
+The unlocked Chromium online vault scans the current encrypted login list on demand. It checks password length and simple predictable patterns, deduplicates exact passwords using an ephemeral keyed comparison within the scan, and checks optional expiry dates encrypted in login summaries. A site catalog is a bounded, versioned JSON file selected by the owner. Hostname matches are local and exact. The catalog supplies a reported breach date and site support for MFA or passkeys. It cannot determine whether an account already enabled those methods or whether a particular password was exposed.
+
+The scan makes one normal encrypted item-list request to the vault. The browser does not send its comparison values, catalog, matched site names, or findings. Findings remain in the unlocked page and are cleared on lock, sign-out, and item changes. The browser reuses the connected vault's owner session, travel restrictions and lock controls. The scan does not require openWallet. Passkey custody and ceremonies stay in openWallet.
+
+This slice covers active personal logins in the Chromium online vault. Catalog maintenance and automatic updates, password exposure feeds, background alerting, organization and shared-vault reporting, and native and extension qualification remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
