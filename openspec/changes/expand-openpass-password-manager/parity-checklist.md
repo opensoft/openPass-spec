@@ -206,7 +206,7 @@ Scope membership comes from protected service configuration. Kit-independent del
 
 The HTTPS fixture withheld the member's vault, item data, recovery, and offline access while restricted. It refused managed changes by the member, a different organization, and a different tenant. It verified the independent personal and managed flags, actor and target audit records, retired enrollments, and restoration of the original encrypted item. A cache test checked that a copy invalidated during a missed travel window is discarded only for the matching vault. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/26)
 
-Chromium verified a disconnected profile's limited visibility, successful lock and removal of its encrypted copy and pending draft on reconnect, independent administrative and personal controls, online item restoration, and new explicit offline enrollment.
+Chromium verified that the initiating browser locks and clears its local copy using the acknowledged policy even when its next status request is unavailable. The fixture also verified a disconnected profile's limited visibility, successful lock and removal of its encrypted copy and pending draft on reconnect, independent administrative and personal controls, online item restoration, and new explicit offline enrollment.
 
 The development slice covers one personal vault in Chromium. Shared vaults, selecting vaults safe for travel, directory-managed roles, native clients, and extension qualification remain open. Passkey custody stays in openWallet.
 
