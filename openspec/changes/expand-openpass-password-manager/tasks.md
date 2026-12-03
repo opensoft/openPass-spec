@@ -12,7 +12,7 @@
 - [x] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection. See the [V09 browser evidence](parity-checklist.md#standalone-password-workflow-evidence).
 - [ ] 2.5 Add desktop and mobile client support in separate platform slices. Run the applicable save, fill, unlock, and recovery tests for each client.
 - [ ] 2.6 Implement offline edits and synchronization. Test consistent reads after reconnection and recoverability of concurrent versions. The [V10 browser evidence](parity-checklist.md#standalone-offline-login-evidence) covers the personal login slice. Other item types and production client qualification remain open.
-- [ ] 2.7 Implement shared vault membership, scoped item links, and guest permissions. Test expiry, revocation, and audit.
+- [ ] 2.7 Implement shared vault membership, scoped item links, and guest permissions. Test expiry, revocation, and audit. See [S09 shared vault evidence](parity-checklist.md#standalone-shared-vault-evidence) for online login sharing, single-vault guests, and revocation.
 - [ ] 2.8 Implement supported import and export paths. Verify per-item outcomes, idempotent retries, and exact results for a mixed credential migration.
 - [ ] 2.9 Run standalone acceptance with openWallet unavailable. Record which human workflows passed through each normal client entry point. See [V11 browser evidence](parity-checklist.md#standalone-accessible-client-evidence) for the verified development profile and remaining client checks.
 
