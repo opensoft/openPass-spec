@@ -168,6 +168,17 @@ openPass SHALL support reviewed CLI, SDK, and developer integration workflows wi
 - **WHEN** a workload asks to use a credential stored for human use without explicit agent enrollment and valid delegated scope
 - **THEN** openPass SHALL refuse access and retain the scoped denial evidence
 
+#### Scenario: Admit a single operation under current workload authority
+
+- **WHEN** a workload presents the enrolled identity, a current authoritative grant, and a current wallet proof for the exact request
+- **THEN** openPass SHALL admit that request once, read the exact active credential version, and call only the approved upstream operation
+- **AND** the admission and terminal audit entries SHALL correlate the request, grant, and credential version without secret material
+
+#### Scenario: Refuse expired or replayed workload authorization
+
+- **WHEN** the request repeats an already admitted request identifier or any required workload, grant, or proof deadline has expired
+- **THEN** openPass SHALL refuse it without a custody read or upstream call
+
 ### Requirement: Standalone developer environment CLI
 
 openPass SHALL support attended local developer environments independent of the human vault session and workload broker. Each named environment SHALL store its values in an authenticated encrypted file protected by an environment passphrase. The CLI SHALL resolve only explicit references to fields in the selected environment. It SHALL deliver the resolved values through the dedicated child environment and keep them out of arguments, plaintext files, and parent output.

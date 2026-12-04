@@ -59,7 +59,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [SDKs][developer-sdks], [Connect API][developer-connect], [Service accounts][developer-service-accounts] | Partial. The standalone loopback HTTPS API and Node client support scoped reads and application token rotation. |
 | D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer], [VS Code tasks][vs-code-tasks] | Partial. The standalone CLI offers a metadata plan and attended execution of a reviewed Node task with scoped secrets. |
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Service accounts][developer-service-accounts], [CI integrations][developer-ci] | Partial. A synthetic CI process uses expiring application credentials with exact alias scope, revocation and redacted audit. |
-| D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer] | Open for Phase 5 qualification. Existing broker baseline applies. |
+| D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer], [Private QA baseline][d05-qa-baseline] | Partial. Hosted synthetic broker checks qualify exact enrollment, expiry, replay, and denial alongside standalone vault access. |
 | D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [Developer][developer] | Open |
 | D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Open |
 | D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Developer][developer] | Open |
@@ -318,6 +318,12 @@ The HTTPS acceptance suite uses a separate Node job on the same host to read an 
 
 D04 remains partial for deployed CI runners, Kubernetes and IaC delivery, and external audit retention. The local service account works without openWallet. openWallet retains passkey custody.
 
+## Workload federation and time-limited access evidence
+
+The synthetic GitHub Actions profile verifies the exact enrollment, signed grant snapshot and request-bound wallet proof. Concurrent retries of one request produce one successful result and one 409 with one exact-version custody read and one fixed upstream call total. A controlled clock checks workload assertion and wallet proof expiry with zero reads or calls on denial. The existing signed grant expiry, stale feed, and revocation cases remain in the suite. Admission and terminal audit entries correlate the same request, assignment and credential version without raw credentials. The HTTPS human vault continues to decrypt the owner's item through its standalone session and refuses workload credentials and agent use on that listener. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/46)
+
+D05 remains partial until the intended Phase 5 profiles and live CI targets are qualified. Phase 2 private QA remains separate evidence, and the Phase 3 single-account live pilot remains separate work. openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -344,6 +350,7 @@ D04 remains partial for deployed CI runners, Kubernetes and IaC delivery, and ex
 [developer-connect]: https://www.1password.dev/connect/api-reference
 [developer-service-accounts]: https://www.1password.dev/service-accounts
 [developer-ci]: https://www.1password.dev/ci-cd
+[d05-qa-baseline]: https://github.com/opensoft/openPass-spec/pull/3#issuecomment-7265164361
 [secret-references]: https://www.1password.dev/cli/secret-references
 [run-command]: https://www.1password.dev/cli/reference/commands/run
 [developer-environments]: https://www.1password.dev/environments
