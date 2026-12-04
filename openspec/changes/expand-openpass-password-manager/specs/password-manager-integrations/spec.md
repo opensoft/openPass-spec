@@ -200,6 +200,22 @@ openPass SHALL provide a versioned loopback HTTPS API and Node application clien
 - **THEN** both credentials SHALL permit the same reads during the overlap
 - **AND** new requests with the retired credential SHALL be denied after its removal while the new credential retains its authorized access
 
+### Requirement: Attended standalone developer tasks
+
+openPass SHALL let a developer preview a protected task profile containing the exact developer environment, selected secret aliases and digest of a reviewed task script. The preview SHALL use only profile metadata. A terminal run SHALL authenticate the script bytes and request interactive approval before unlocking secrets. openPass SHALL deliver only approved values to the selected Node process, emit redacted decisions, and preserve the existing workload admission requirements.
+
+#### Scenario: Approve a task from a terminal or IDE task
+
+- **WHEN** the developer approves the displayed scope in an attended terminal with the environment passphrase
+- **THEN** openPass SHALL run the exact reviewed script with only the authorized task variables
+- **AND** it SHALL suppress child output, record the approved scope and exit status without values, and require no openWallet connection
+
+#### Scenario: A coding agent requests a task
+
+- **WHEN** a coding-agent sandbox requests the task plan
+- **THEN** openPass SHALL return the scoped metadata without opening the script or encrypted environment
+- **AND** an unattended run, altered script, or canceled approval SHALL leave the task unstarted
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.

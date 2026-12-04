@@ -57,7 +57,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D01 | CLI, secret references and environments | D | Desktop terminals, CI | openPass | Resolve a scoped reference and inject a process secret without writing plaintext files or logs. | [Secret references][secret-references], [Run command][run-command], [Environments][developer-environments] | Partial. The attended standalone CLI resolves exact references from an encrypted local environment into one subprocess. |
 | D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [SDKs][developer-sdks], [Connect API][developer-connect], [Service accounts][developer-service-accounts] | Partial. The standalone loopback HTTPS API and Node client support scoped reads and application token rotation. |
-| D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer] | Open |
+| D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer], [VS Code tasks][vs-code-tasks] | Partial. The standalone CLI offers a metadata plan and attended execution of a reviewed Node task with scoped secrets. |
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Developer][developer] | Open |
 | D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer] | Open for Phase 5 qualification. Existing broker baseline applies. |
 | D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [Developer][developer] | Open |
@@ -306,6 +306,12 @@ On December 4, 2026, a synthetic HTTPS server and Node client verified one scope
 
 D02 remains partial for remote application and CI qualification, workload identity, persistent external audit delivery, additional language SDKs and distributable SDK packaging. openPass works standalone, and openWallet retains passkey custody.
 
+## Attended developer task evidence
+
+On December 4, 2026, the standalone task fixture verified that a sandbox can obtain the plan without script or vault access and cannot run the task through non-interactive input. A denied digest and a canceled approval started no child. After approval, the child received only the named variable and executed the bytes already verified before the prompt. The audit recorded scope, task digest, and exit status without the secret values. A Windows terminal smoke run verified hidden approval and checked that child output and audit contained no secret value. The runbook includes a VS Code process task and a shell entry point. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/44)
+
+D03 remains partial for IDE UI acceptance, hosted coding-agent integration, and broader shell and platform coverage. The attended flow keeps openPass standalone and passkey custody in openWallet.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -327,6 +333,7 @@ D02 remains partial for remote application and CI qualification, workload identi
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
+[vs-code-tasks]: https://code.visualstudio.com/docs/debugtest/tasks
 [developer-sdks]: https://www.1password.dev/sdks
 [developer-connect]: https://www.1password.dev/connect/api-reference
 [developer-service-accounts]: https://www.1password.dev/service-accounts
