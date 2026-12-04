@@ -18,8 +18,15 @@
 - [ ] 3.3 Retain browser fixture and hosted check evidence. Update the V09 checklist with the supported scope and remaining platform gaps after acceptance passes. Verify the update makes no new passkey-custody claim.
 
 
+## 4. Field-side saved login picker
+
+- [x] 4.1 Show an accessible key control outside the password field. Verify that it appears on the approved fixture while unlocked and disappears after lock.
+- [x] 4.2 Verify that opening the picker presents only same-origin logins, fills the selected login, and leaves save or update review closed after an extension-initiated fill.
+- [ ] 4.3 Exercise the native browser popup invocation and toolbar fallback across supported Chrome versions. Extend the fixture coverage for invalidation during fill after navigation, a form change, permission withdrawal, or a stale item revision.
+
 ## Local implementation evidence
 
 - The Chromium accessibility run exercised keyboard access, the unlocked toolbar badge, exact-port site approval and withdrawal, new login save, same-origin versioned update, form replacement rejection, manual fill, and locking from the popup. The fixture used a standalone account and verified that test credentials stayed out of extension storage.
 - The headed loopback demo loaded the unpacked extension with the toolbar popup and confirmed the unlocked badge after the disposable vault was unlocked.
+- The inline picker browser fixture verified the control sits outside the password field, selects from matching logins, fills the selected account, does not start a save offer, and hides on lock. The fixture simulates the Chrome popup opening call and tests the extension UI that renders inside it.
 - The unchecked items retain broader verification cases for release qualification, including the remaining session-loss and retry cases and hosted evidence.
