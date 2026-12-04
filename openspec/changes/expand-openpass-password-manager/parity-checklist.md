@@ -43,7 +43,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Plans][personal] | Open |
+| A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
 | A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Plans][business] | Open |
 | A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Plans][business] | Open |
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Plans][business] | Open |
@@ -243,6 +243,14 @@ This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. S
 [item-sharing]: https://support.1password.com/share-items/
 [shared-vaults]: https://support.1password.com/create-share-vaults-teams/
 [shared-guests]: https://support.1password.com/guests-teams/
+## Standalone family membership evidence
+
+On December 3, 2026, the standalone Chromium development profile exercised in-app invitations, acceptance, delegation, and removal through the Family page. The separate browser profiles communicated only with openPass and the configured disposable identity provider. The HTTPS acceptance suite also checked cross-family and cross-tenant denials, invitation expiry, cancellation, stale invitation refusal, scoped audit, and continued personal-vault access after household removal. The backup drill verified that restore retires memberships and pending invitations while retaining audit events. [Implementation](https://github.com/opensoft/openPass-code/pull/33).
+
+The slice requires preconfigured identities and a bootstrap organizer. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
+
+[family-organizers]: https://support.1password.com/family-organizer/
+[family-membership]: https://support.1password.com/add-remove-family-members/
 [personal]: https://1password.com/pricing/personal
 [oidc-core]: https://openid.net/specs/openid-connect-core-1_0.html
 [auto-lock]: https://support.1password.com/auto-lock/
