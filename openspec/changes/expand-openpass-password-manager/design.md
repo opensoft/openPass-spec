@@ -180,6 +180,12 @@ An operator can give the D02 loopback HTTPS application API a dedicated applicat
 
 The hosted fixture uses only synthetic credentials and keeps the service and job process on the same runner. A deployment must separately qualify real CI, Kubernetes and IaC credential delivery and audit retention. Agent workloads keep their broker grant and proof requirements, and openWallet retains passkey custody.
 
+### Workload federation qualification
+
+The broker keeps the existing workload identity, authoritative grant, and exact-request proof checks. Admission selects one exact credential version and reserves the request before use. Synthetic acceptance exercises concurrent retries, expiry of the underlying workload assertion and the short proof, and the existing grant expiry and revocation checks. It correlates successful admission and terminal records and measures custody and upstream calls for refusals.
+
+The human vault continues to use its own session and client-held key. It has no broker admission route for a workload credential or human session. The hosted fixtures verify those boundaries without requiring an openWallet passkey provider. Live pilot and released integrated profile qualification remain separate.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

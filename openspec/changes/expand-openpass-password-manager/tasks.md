@@ -23,7 +23,7 @@
 - [ ] 3.3 Implement audited CLI and SDK access and secret references. Verify narrow access and a representative IDE, shell, and CI integration. See [D01 developer environment evidence](parity-checklist.md#standalone-developer-environment-evidence) for the attended local terminal slice and [D02 application API evidence](parity-checklist.md#standalone-application-api-evidence) for scoped Node reads and credential rotation. See [D03 attended developer task evidence](parity-checklist.md#attended-developer-task-evidence) for the metadata plan and approved subprocess.
 - [ ] 3.4 Implement SSH and Git signing and service credential use in separate slices. Test caller identity, signing scope, and audit in each slice. See [D04 service account evidence](parity-checklist.md#standalone-service-account-evidence) for the scoped CI fixture.
 - [ ] 3.5 Implement policy-controlled browser sign-in for agents. Test refusal for unknown origins, missing authority, and requests outside an approved scope.
-- [ ] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls.
+- [ ] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls. See [D05 workload federation evidence](parity-checklist.md#workload-federation-and-time-limited-access-evidence) for the synthetic broker and standalone fixtures.
 
 ## 4. Integrate openWallet passkeys
 
