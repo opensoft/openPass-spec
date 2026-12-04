@@ -48,7 +48,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Configured SSO][configured-sso], [OAuth security BCP][oauth-bcp] | Partial. The standalone web vault supports explicitly bound OIDC providers and per-account primary fallback. |
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed. |
-| A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Plans][business] | Open |
+| A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Preconfigured work and personal accounts can link and unlink sponsorship in the standalone web vault. |
 | A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Plans][personal], [Plans][business] | Open |
 
 ## Developer and agent workflows
@@ -248,7 +248,7 @@ This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. S
 
 On December 3, 2026, the standalone Chromium development profile exercised in-app invitations, acceptance, delegation, and removal through the Family page. The separate browser profiles communicated only with openPass and the configured disposable identity provider. The HTTPS acceptance suite also checked cross-family and cross-tenant denials, invitation expiry, cancellation, stale invitation refusal, scoped audit, and continued personal-vault access after household removal. The backup drill verified that restore retires memberships and pending invitations while retaining audit events. [Implementation](https://github.com/opensoft/openPass-code/pull/33).
 
-The slice requires preconfigured identities and a bootstrap organizer. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
+The slice requires preconfigured identities and a bootstrap organizer. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
 
 ## Standalone organization access evidence
 
@@ -282,6 +282,12 @@ Chromium exercised the Reports page through Organization, confirmed aggregate co
 
 A05 remains partial for organization-wide credential-health reporting, scheduled exports, and qualification with live SIEM providers.
 
+## Standalone family sponsorship evidence
+
+On December 4, 2026, scoped HTTPS tests use independent issuers and tenant namespaces. They exercise directory activation, a work offer, required personal acceptance, wrong-role and CSRF denial, cancellation, expired and stale offers, and replay-safe directory suspension. The personal organizer keeps the same session, encrypted record, and household roster after work admission ends. An encrypted snapshot restore clears sponsorship links and keeps the protected audit. Chromium verified offer and acceptance in separate profiles with keyboard operation and narrow reflow. The organizer unlocked the same vault after work offboarding. Signing out in a second tab then cleared the benefit page. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/40)
+
+A06 remains partial for self-service account registration and pairing, family-plan billing and conversion, and qualification with live providers. openPass works standalone, and openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -303,6 +309,8 @@ A05 remains partial for organization-wide credential-health reporting, scheduled
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
+[family-entitlement]: https://support.1password.com/link-family/
+[family-offboarding]: https://support.1password.com/unlink-family/
 [features]: https://1password.com/features
 [archive-delete]: https://support.1password.com/archive-delete-items/
 [files]: https://support.1password.com/files/

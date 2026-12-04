@@ -51,6 +51,22 @@ openPass SHALL provide organization administrators with usage and access-health 
 - **AND** a retry from the same cursor SHALL retain previously available events for replay
 - **AND** openPass SHALL refuse a cursor outside the scope or unavailable in the current database
 
+### Requirement: Standalone organization-linked family benefit
+
+openPass SHALL allow an active, directory-bound organization member to offer sponsorship to an explicitly paired personal bootstrap organizer. The work account SHALL require its bound work provider. The organizer SHALL sign in separately using the independent primary provider and a different tenant. Sponsorship SHALL require personal acceptance of the current offer within 48 hours and SHALL confer no household, vault, key, or recovery authority. openPass SHALL scope benefit status to the two participants, expose only lifecycle metadata in their views, and record committed changes in a protected audit.
+
+#### Scenario: Activate an offered benefit
+
+- **WHEN** an active worker offers sponsorship and the paired personal organizer accepts the pending offer while the work admission is current
+- **THEN** openPass SHALL mark the benefit active and SHALL retain each participant's original account and vault permissions
+- **AND** it SHALL reject expired or stale offers and mutations by accounts outside the pair
+
+#### Scenario: End sponsorship and preserve personal access
+
+- **WHEN** either participant unlinks the benefit or the directory suspends the work account
+- **THEN** openPass SHALL end that sponsorship without changing the personal sign-in, household membership, encrypted vault, or key ownership
+- **AND** reactivation of the work account SHALL require a new offer and new personal acceptance before sponsorship resumes
+
 ### Requirement: Standalone directory lifecycle
 
 openPass SHALL allow a configured directory connector to activate or suspend explicitly bound non-admin accounts and reconcile their membership in allowed organization groups. Each connector SHALL be scoped to its own credential, issuer, tenant, organization, and external identities. The lifecycle SHALL keep account bindings and administrator roles under protected configuration.

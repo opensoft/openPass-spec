@@ -108,7 +108,7 @@ The protected identity mapping can make one family per account eligible and desi
 
 The service checks the current actor and target scope for each operation and commits changes and their audit records together. Removal denies later family-management requests, including from a still-signed-in former organizer. Restore retires dynamic family roles and invitations, leaving past audit events intact. Family membership is separate from personal-vault ownership, shared-vault grants and managed recovery approval. The browser uses the existing standalone OIDC session. Passkey storage remains with openWallet.
 
-This slice covers the development web client with in-app invitations. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open.
+This slice covers the development web client with in-app invitations. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open.
 
 ### Standalone organization access controls
 
@@ -142,6 +142,14 @@ Administrators see current managed-vault counts and seven days of recorded item-
 
 The development slice covers web reporting and a pull subscriber. Production SIEM qualification, scheduled exports, and organization-wide credential-health reporting remain open. The standalone profile uses no openWallet connection and openWallet retains passkey custody.
 
+### Standalone organization-linked family benefit
+
+A protected account binding pairs one directory-managed, SSO-required work member with one personal bootstrap organizer. The organizer uses the independent primary provider in a separate account tenant. The work member offers the benefit while directory admission is current. An authenticated personal organizer accepts it within 48 hours. Either side can cancel or unlink. Participant responses carry the state and only the metadata needed to accept or unlink. The scoped state and protected lifecycle audit commit together.
+
+Directory suspension ends any pending or active sponsorship in the work lifecycle transaction. Reprovisioning starts a new admission generation; old offers cannot be used. Restore discards the current sponsorship state and preserves its protected audit. Work enrollment, household roles, offline enrollment, recovery permissions, and vault ownership continue through their existing independent paths. No openWallet connection is required. openWallet retains passkey custody.
+
+This slice covers configured identities, web onboarding, and sponsorship state. Self-service registration and pairing, billing and paid-plan conversion, and live provider qualification remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
@@ -150,7 +158,7 @@ The development slice covers web reporting and a pull subscriber. Production SIE
 | Clients and devices | Browser extensions, desktop and mobile clients, accessible UI, offline unlock and sync, web and app autofill, device addition and removal, account sign-in and lock, supported OS and browser differences |
 | Safety and recovery | Client-side encryption, guided household and business recovery, emergency access material, travel controls, security alerts for breached sites and weak or reused credentials, key lifecycle, backup and restore |
 | Sharing and migration | Shared vault roles and guest access, scoped expiring item links and history, revocation, portable import and export, recovery and migration reports |
-| Organization administration | Teams and family roles, SSO, directory provisioning and deprovisioning, policy controls, reports, security integrations and SIEM event delivery |
+| Organization administration | Teams and family roles, SSO, directory provisioning and deprovisioning, family sponsorship, policy controls, reports, security integrations and SIEM event delivery |
 | Developer and agent use | CLI and SDKs, IDE, shell and CI/CD integrations, secret references and environments, service accounts, workload federation, SSH and Git signing, policy-controlled browser sign-in for agents, and audit |
 | Passkeys | Registration, assertion, selection, account linkage, device binding and eligible sync, sharing and transfer, recovery, and relying-party deregistration guidance through openWallet |
 
