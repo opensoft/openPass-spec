@@ -156,6 +156,12 @@ The standalone vault serves a local help guide before sign-in and while locked. 
 
 The release assurance runbook binds results to the assembly and leg commits, artifacts, profile, exact checks, evidence digest, and reviewer. It distinguishes local and hosted engineering evidence, a staffed support drill, and the eventual independent signed review. Until the latter steps have evidence for the released candidate, A07 remains partial.
 
+### Standalone developer environments
+
+The attended CLI seals an operator-selected environment and its aliases using AES-256-GCM with a fresh salt and nonce and a scrypt-derived key. Secret values and the environment name are authenticated ciphertext. The CLI takes input from a hidden terminal prompt or standard input. It resolves exact `openpass://environment/alias` references in one environment, verifies all references before launch, and starts an absolute executable without a shell. The child receives only explicitly selected variables. The CLI discards child output and reports exit status without printing secret values or arguments.
+
+The local environment passphrase and file access are the authority for that environment. This is separate from browser vault enrollment and workload authorization. The CLI has no broker or human-vault API credential, network resolver, or wallet dependency. Hosted developer environments, live CI authentication and centralized audit, and IDE integration remain open. Passkey storage remains in openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
