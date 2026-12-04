@@ -168,6 +168,12 @@ The application service listens on its own HTTPS IPv4 loopback origin and unlock
 
 The operator can add a new digest to the same application entry, move the caller to the new token, and remove the old digest. The service reads the current protected policy for each request so rotation can use atomic file replacement without a server restart. Missing, invalid, or conflicting policies fail closed. The API authorizes scoped access to the separate developer environment. Human vault credentials and delegated workload authority remain on their respective routes. This profile has no openWallet dependency, and openWallet continues to store passkeys.
 
+### Attended standalone developer task integration
+
+An operator-owned profile selects one encrypted developer environment, a set of prefixed variables, and a reviewed script identified by SHA-256. A shell, IDE process task, or coding-agent sandbox can inspect its metadata-only plan. The executed entry point reads and verifies the script before displaying the scope and asking the operator to unlock the selected environment in an attended terminal. The child receives the verified script bytes through standard input and the selected secrets through its dedicated environment. A protected log records the task scope, decision, digest, and exit outcome. Child output is suppressed.
+
+This workflow relies on a trusted operator terminal and protected runner, script dependencies, environment and configuration. The coding-agent path shares a plan and receives no credentials through that interface. Hosted or autonomous agent integrations and IDE UI qualification remain open. Existing broker authorization applies to delegated workloads. The attended workflow works independently of openWallet, which retains passkey custody.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
