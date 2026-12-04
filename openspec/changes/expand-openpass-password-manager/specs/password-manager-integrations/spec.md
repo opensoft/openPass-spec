@@ -34,6 +34,29 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Standalone configured-provider sign-in
+
+The standalone vault SHALL allow an account to use approved external identity providers through explicit issuer and subject bindings in protected configuration. Each bound identity SHALL map to a single existing openPass account. openPass SHALL keep the existing account namespace, vault encryption, and owner privileges when a configured provider verifies that identity.
+
+#### Scenario: Sign in through an approved provider
+
+- **GIVEN** an account has an explicit binding for the selected issuer and subject
+- **WHEN** the provider returns a current signed assertion for the configured client and sign-in transaction
+- **THEN** openPass SHALL open a session for the existing account and require the existing vault-unlock credentials for decryption
+- **AND** the sign-in flow SHALL use the provider's dedicated callback and enforce its approved authentication context where configured
+
+#### Scenario: Use approved fallback or deny an ineligible identity
+
+- **WHEN** a provider is unavailable or returns an assertion outside the approved account binding
+- **THEN** openPass SHALL refuse that attempt and SHALL allow a fresh attempt only through a provider that the account policy permits
+- **AND** an SSO-required account SHALL be denied on the primary sign-in route if its policy excludes that route
+
+#### Scenario: Remove a provider binding
+
+- **WHEN** an operator removes a binding or account from protected configuration and restarts the service
+- **THEN** openPass SHALL end existing online sessions and deny future sign-in for the removed identity
+- **AND** previously enrolled disconnected clients SHALL remain subject to their current offline access limits
+
 ### Requirement: Standalone organization access policy
 
 openPass SHALL use explicitly configured organization administrator and member roles scoped by issuer, tenant, and organization. Administrators SHALL be able to create groups and update membership for eligible identities. An administrator who owns a shared vault SHALL be able to bind it to a required group and set an operations limit of viewer or editor. Current administrators in that organization SHALL be able to update the policy.
