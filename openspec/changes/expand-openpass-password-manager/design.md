@@ -215,3 +215,20 @@ Baseline references [Personal plans](https://1password.com/pricing/personal), [B
 ## Migration Plan
 
 Introduce the standalone human vault alongside existing broker storage. Test with disposable credentials and preserve existing broker bindings and audit meaning through migration. Qualify wallet linking after the standalone path works. Deploy the linked passkey action for the supported contract version and qualify each platform before enabling it. An operator can disable the wallet handoff while retaining ordinary vault workflows.
+
+## Attended standalone browser handoff
+
+The protected standalone vault configuration binds a dedicated loopback agent
+credential to one regular vault account, one canonical HTTPS sign-in page and a
+grant deadline. The machine endpoint creates a short-lived request for the exact
+page and returns only its identifier, expiry and status. The owner's signed-in
+browser shows the requester and address before review. A current owner session
+and CSRF proof are required to decide the request. An explicit approval navigates
+the owner's tab to the verified URL for manual sign-in. The agent polls only the
+decision status, which carries no site authentication result.
+
+The vault enforces a single decision, retires pending requests on restart, and
+retains request and decision metadata in the protected audit. Use a browser
+profile beyond the agent's control. Agent-owned browser sessions, automatic
+sign-in and live relying-party testing remain open. Passkey storage stays in
+openWallet.

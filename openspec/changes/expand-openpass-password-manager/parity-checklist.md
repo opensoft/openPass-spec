@@ -61,7 +61,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Service accounts][developer-service-accounts], [CI integrations][developer-ci] | Partial. A synthetic CI process uses expiring application credentials with exact alias scope, revocation and redacted audit. |
 | D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer], [Private QA baseline][d05-qa-baseline] | Partial. Hosted synthetic broker checks qualify exact enrollment, expiry, replay, and denial alongside standalone vault access. |
 | D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [SSH agent][developer-ssh-agent], [Git signing][developer-git-signing] | Partial. An attended Linux workflow signs a reviewed Git commit through an operator-controlled OpenSSH agent. |
-| D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Open |
+| D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Partial. An enrolled local agent requests an exact sign-in page for the owner to open after approval. |
 | D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Developer][developer] | Open |
 
 ## Passkeys and wallet handoff
@@ -379,3 +379,18 @@ D06 remains partial for remote SSH authentication through openPass, per-applicat
 [passkeys]: https://support.1password.com/save-use-passkeys/
 [webauthn]: https://www.w3.org/TR/webauthn-3/
 [fido]: https://fidoalliance.org/specifications-credential-exchange-specifications/
+
+## Attended standalone browser handoff evidence
+
+The disposable HTTPS and Chromium fixtures enroll a local agent for one exact
+site and action. They verify that the signed-in owner can review and approve
+the request through the browser, and that approval is required before any
+navigation. The API refuses absent or foreign credentials, origin and path
+mismatches, foreign owners, missing CSRF proof, repeated decisions and expired
+requests or grants. The agent sees only a decision status. The protected audit
+records the request and decision without bearer credentials.
+[Implementation and checks](https://github.com/opensoft/openPass-code/pull/48)
+
+D07 remains partial for agent-owned browser integration, isolated session
+handling and live relying-party qualification. The attended flow requires no
+openWallet connection. Passkey storage remains in openWallet.
