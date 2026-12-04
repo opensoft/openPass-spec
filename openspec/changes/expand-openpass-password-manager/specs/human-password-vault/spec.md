@@ -196,6 +196,22 @@ openPass SHALL support scoped shared vaults, household and team membership, gues
 - **WHEN** an eligible recovery actor completes the configured recovery procedure from a replacement device
 - **THEN** openPass SHALL restore eligible vault access using its standalone recovery policy
 
+### Requirement: Standalone encrypted backup and controlled recovery
+
+openPass SHALL provide operators a consistent standalone vault snapshot encrypted to a separately held recovery key. The archive SHALL preserve client ciphertext and wrapped vault keys. A public-key holder SHALL be able to create a backup without the private recovery key or user unlock credentials. Restore SHALL require the private key and expected digest from the protected backup receipt and SHALL publish only to a fresh path.
+
+#### Scenario: Stage a consistent standalone restore
+
+- **WHEN** the recovery operator stages an authenticated backup for the approved source
+- **THEN** openPass SHALL verify SQLite integrity and hold the restored database until the operator releases it using its receipt
+- **AND** it SHALL retire restored offline enrollments, memberships, item links, emergency kits, and recovery requests and invalidate pre-restore signed key updates before access can resume
+
+#### Scenario: An eligible owner unlocks after recovery
+
+- **WHEN** the restore is released, current access policy is reconciled, and an eligible owner authenticates
+- **THEN** the owner SHALL be able to open the restored vault using unlock credentials valid for that snapshot
+- **AND** server and backup operator access alone SHALL leave protected item contents encrypted
+
 ### Requirement: Portable migration
 
 openPass SHALL provide authorization and format checks for importing and exporting supported non-passkey vault records, with outcomes reported per item. It SHALL handle retries without duplicating successful imports and coordinate eligible passkey migration through openWallet's provider-to-provider exchange.

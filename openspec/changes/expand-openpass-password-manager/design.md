@@ -94,6 +94,14 @@ The service returns encrypted items and import receipts with a marker covering t
 
 The owner re-enters the vault passphrase to export and the browser verifies it against the current key wrap. The browser produces a local plaintext JSON download of supported current items and reports omitted records. The flow excludes passkeys, documents, attachments, archived and trashed items, older revisions, and shared vaults. There is no openWallet dependency for ordinary migration. Provider-specific archives, passkey handoff and broader client qualification remain open.
 
+### Standalone encrypted backup and recovery
+
+The backup operator runs the SQLite online backup API against the standalone database. The tool validates the snapshot and streams an authenticated AES-256-GCM archive whose key is wrapped using the recovery public key. It records the archive SHA-256. The recovery operator verifies the protected inventory receipt and opens the archive with the separate RSA private key. The receipt also binds the restore to the selected artifact since another public-key holder can create a valid encrypted archive. Protected vault fields and wrapped data keys remain encrypted within the recovered database.
+
+Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
+
+The development procedure covers a single standalone database and a loopback recovery drill. Scheduled backup storage, managed key-service integration, retention automation and operational recovery qualification remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
