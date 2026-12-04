@@ -186,6 +186,12 @@ The broker keeps the existing workload identity, authoritative grant, and exact-
 
 The human vault continues to use its own session and client-held key. It has no broker admission route for a workload credential or human session. The hosted fixtures verify those boundaries without requiring an openWallet passkey provider. Live pilot and released integrated profile qualification remain separate.
 
+### Standalone Git signing
+
+The attended Linux CLI uses Git SSH signing with an explicit public key and a private operator-owned OpenSSH agent socket. A profile selects the repository and author identity. A request selects the exact tree, optional parent and message. The CLI verifies the Git objects, displays the scope for explicit approval, and returns the resulting signed commit ID without updating references. The audit records the selected key fingerprint, scope and redacted result. OpenSSH controls private key custody, and openWallet retains passkey custody.
+
+This slice covers Git signatures with a dedicated native agent and operator-controlled files. Remote SSH authentication, application identity at the SSH agent socket, and additional OS and desktop clients remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
