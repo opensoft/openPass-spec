@@ -243,6 +243,21 @@ openPass SHALL allow an operator to configure a standalone service account with 
 - **THEN** the API SHALL refuse a new request before reading a value
 - **AND** the API SHALL preserve other applications' authorized access
 
+### Requirement: Attended Git signing through a local SSH agent
+
+The standalone Git signer SHALL require an attended terminal and explicit approval of the repository, tree, optional parent, author identity, commit message, and selected Ed25519 public key. It SHALL use a private operator-owned OpenSSH agent socket and SHALL request a signature only for the approved commit object. The signer SHALL record approval and outcome without private key material or the full message.
+
+#### Scenario: Sign one reviewed commit
+
+- **WHEN** the operator approves the displayed commit scope and the configured key is available to the agent
+- **THEN** Git SHALL create a signed commit object with the reviewed tree, parent, author, and message and return its ID
+- **AND** the signing command SHALL leave Git references untouched and function without openWallet
+
+#### Scenario: Refuse an unauthorized signing request
+
+- **WHEN** the run is unattended, the operator declines, or the configured agent no longer holds the approved key
+- **THEN** the signer SHALL refuse to produce a signed commit
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.

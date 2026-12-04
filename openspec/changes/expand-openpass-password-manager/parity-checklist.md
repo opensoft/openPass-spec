@@ -60,7 +60,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer], [VS Code tasks][vs-code-tasks] | Partial. The standalone CLI offers a metadata plan and attended execution of a reviewed Node task with scoped secrets. |
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Service accounts][developer-service-accounts], [CI integrations][developer-ci] | Partial. A synthetic CI process uses expiring application credentials with exact alias scope, revocation and redacted audit. |
 | D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer], [Private QA baseline][d05-qa-baseline] | Partial. Hosted synthetic broker checks qualify exact enrollment, expiry, replay, and denial alongside standalone vault access. |
-| D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [Developer][developer] | Open |
+| D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [SSH agent][developer-ssh-agent], [Git signing][developer-git-signing] | Partial. An attended Linux workflow signs a reviewed Git commit through an operator-controlled OpenSSH agent. |
 | D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Open |
 | D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Developer][developer] | Open |
 
@@ -324,6 +324,12 @@ The synthetic GitHub Actions profile verifies the exact enrollment, signed grant
 
 D05 remains partial until the intended Phase 5 profiles and live CI targets are qualified. Phase 2 private QA remains separate evidence, and the Phase 3 single-account live pilot remains separate work. openWallet retains passkey custody.
 
+## Standalone SSH agent-backed Git signing evidence
+
+The fixture starts a disposable Linux OpenSSH agent with two synthetic keys. It checks unattended refusal and declined approval, verifies the exact commit tree, parent, message and signature, and confirms the selected key is required even when another key is still loaded. It checks that no ref moves and that the audit retains the scope and decision without private key material or commit message contents. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/47)
+
+D06 remains partial for remote SSH authentication through openPass, per-application agent authorization, and Windows, macOS, and desktop integrations. The Git workflow works standalone and openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -350,6 +356,8 @@ D05 remains partial until the intended Phase 5 profiles and live CI targets are 
 [developer-connect]: https://www.1password.dev/connect/api-reference
 [developer-service-accounts]: https://www.1password.dev/service-accounts
 [developer-ci]: https://www.1password.dev/ci-cd
+[developer-ssh-agent]: https://www.1password.dev/ssh/agent
+[developer-git-signing]: https://www.1password.dev/ssh/git-commit-signing
 [d05-qa-baseline]: https://github.com/opensoft/openPass-spec/pull/3#issuecomment-7265164361
 [secret-references]: https://www.1password.dev/cli/secret-references
 [run-command]: https://www.1password.dev/cli/reference/commands/run
