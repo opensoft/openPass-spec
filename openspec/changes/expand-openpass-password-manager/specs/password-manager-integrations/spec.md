@@ -34,6 +34,23 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Standalone family membership
+
+The standalone service SHALL allow explicitly configured organizers to invite accounts eligible for a family in the same issuer and tenant. Invitations SHALL expire and require acceptance by the assigned account using its configured sign-in. Current organizers SHALL be able to cancel invitations, grant or withdraw a delegated organizer role, and remove family members. Family roles SHALL grant family administration only and SHALL confer no access to another person's vault, shared vault or recovery authority.
+
+#### Scenario: Invite a member and delegate organizer authority
+
+- **GIVEN** an organizer and an eligible signed-in recipient belong to the configured family scope
+- **WHEN** the organizer invites the recipient and the recipient accepts before expiry
+- **THEN** openPass SHALL activate membership and permit a current organizer to delegate or withdraw organizer authority
+- **AND** openPass SHALL record the actor, target, operation, family and entry identifier for each successful change
+
+#### Scenario: Refuse unauthorized or stale family access
+
+- **WHEN** another account presents an invitation, a member attempts organizer actions, or a removed organizer tries to administer the family using an existing session
+- **THEN** openPass SHALL refuse the operation and preserve personal-vault access for its authorized owner
+- **AND** expired, cancelled and replaced invitations SHALL be ineligible for acceptance
+
 ### Requirement: Managed travel authority
 
 A standalone deployment SHALL permit an explicitly configured business administrator to set managed travel for a selected member of the same issuer, tenant, and organization. It SHALL deny a regular member or an administrator from another scope. Effective restriction SHALL apply while either personal or managed travel is enabled. Management authority SHALL confer no access to the target's vault.

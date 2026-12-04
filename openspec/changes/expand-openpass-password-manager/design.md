@@ -98,9 +98,17 @@ The owner re-enters the vault passphrase to export and the browser verifies it a
 
 The backup operator runs the SQLite online backup API against the standalone database. The tool validates the snapshot and streams an authenticated AES-256-GCM archive whose key is wrapped using the recovery public key. It records the archive SHA-256. The recovery operator verifies the protected inventory receipt and opens the archive with the separate RSA private key. The receipt also binds the restore to the selected artifact since another public-key holder can create a valid encrypted archive. Protected vault fields and wrapped data keys remain encrypted within the recovered database.
 
-Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
+Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, family memberships and invitations, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
 
 The development procedure covers a single standalone database and a loopback recovery drill. Scheduled backup storage, managed key-service integration, retention automation and operational recovery qualification remain open.
+
+### Standalone family membership
+
+The protected identity mapping can make one family per account eligible and designate a bootstrap organizer. A family is scoped by issuer, tenant, and family ID. A current organizer invites an eligible account by its immutable provider subject. The account must sign in and accept the in-app invitation within 48 hours. Active members see their own membership. Organizers see their family's managed roster and can cancel pending invitations, remove members, and promote or demote delegated organizers. The bootstrap role is managed in protected configuration.
+
+The service checks the current actor and target scope for each operation and commits changes and their audit records together. Removal denies later family-management requests, including from a still-signed-in former organizer. Restore retires dynamic family roles and invitations, leaving past audit events intact. Family membership is separate from personal-vault ownership, shared-vault grants and managed recovery approval. The browser uses the existing standalone OIDC session. Passkey storage remains with openWallet.
+
+This slice covers the development web client with in-app invitations. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open.
 
 ### Parity coverage
 
