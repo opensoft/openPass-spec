@@ -258,6 +258,23 @@ The standalone Git signer SHALL require an attended terminal and explicit approv
 - **WHEN** the run is unattended, the operator declines, or the configured agent no longer holds the approved key
 - **THEN** the signer SHALL refuse to produce a signed commit
 
+### Requirement: Attended standalone agent browser sign-in requests
+
+The standalone vault SHALL accept browser handoff requests only from explicitly enrolled local agents with a dedicated credential, one configured owner, a canonical exact HTTPS destination, and a current grant. The only action SHALL be opening that sign-in page in the owner's browser after the owner explicitly approves. A request SHALL allow one decision within two minutes or before grant expiry, whichever comes first. The browser SHALL show the agent and exact destination before approval.
+
+#### Scenario: Review and open the approved sign-in page
+
+- **WHEN** the signed-in owner reviews the current request and explicitly approves it
+- **THEN** openPass SHALL open the exact page in the owner's browser for attended sign-in and record the decision in the protected audit
+- **AND** the agent SHALL receive only the decision status, without any vault contents, site session, or authentication result
+- **AND** the flow SHALL work without openWallet and SHALL leave passkey custody in openWallet
+
+#### Scenario: Refuse an unauthorized or stale request
+
+- **WHEN** the agent credential, exact site, owner, or action does not match, or the grant or request has expired
+- **THEN** openPass SHALL deny the operation without opening any page or reading a vault credential
+- **AND** a missing approval, decline, or repeated decision SHALL never open a page for that request
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.
