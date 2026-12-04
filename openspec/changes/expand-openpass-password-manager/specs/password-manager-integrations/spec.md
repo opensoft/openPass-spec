@@ -168,6 +168,26 @@ openPass SHALL support reviewed CLI, SDK, and developer integration workflows wi
 - **WHEN** a workload asks to use a credential stored for human use without explicit agent enrollment and valid delegated scope
 - **THEN** openPass SHALL refuse access and retain the scoped denial evidence
 
+### Requirement: Standalone onboarding and support
+
+openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.
+
+#### Scenario: Recover from a blocked first-use flow
+
+- **WHEN** a user needs help before sign-in, after a supported provider failure, or while the vault is locked
+- **THEN** openPass SHALL provide standalone guidance and the corresponding private or public escalation route
+- **AND** the guide SHALL leave existing provider sign-in, recovery authorization, and vault key custody in force
+
+### Requirement: Candidate-specific independent assurance
+
+openPass maintainers SHALL retain independently verified evidence before claiming assurance for released controls. The assessment SHALL identify the exact candidate, artifact digests where applicable, tested profile, controls, expected and observed outcomes, reviewer and independence, findings, and disposition. Evidence SHALL exclude vault secrets from public summaries and retain approved restricted material in a protected location.
+
+#### Scenario: Qualify a released control
+
+- **WHEN** a release owner requests an assurance claim for an identified control
+- **THEN** a reviewer independent of delivery and release approval SHALL reproduce or verify the evidence on the candidate and record the signed result
+- **AND** maintainers SHALL record a pending or limited scope when only engineering tests, automated review, or unverified operational descriptions are available
+
 ### Requirement: Evidence for 1Password parity
 
 The integrated openPass and openWallet release SHALL maintain a parity register against the published 1Password Personal, Families, Teams, Business, and Developer workflows. Each row SHALL identify its baseline source, applicable platforms and plans, owner, measurable acceptance criteria, and evidence or gap.

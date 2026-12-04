@@ -49,7 +49,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed. |
 | A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Preconfigured work and personal accounts can link and unlink sponsorship in the standalone web vault. |
-| A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Plans][personal], [Plans][business] | Open |
+| A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Get started][get-started], [Contact support][contact-support], [Independent audits][independent-audits] | Partial. Standalone web guidance and escalation routing verified. Private intake, staffed-channel, and independent release evidence pending. |
 
 ## Developer and agent workflows
 
@@ -288,6 +288,12 @@ On December 4, 2026, scoped HTTPS tests use independent issuers and tenant names
 
 A06 remains partial for self-service account registration and pairing, family-plan billing and conversion, and qualification with live providers. openPass works standalone, and openWallet retains passkey custody.
 
+## Standalone support and assurance evidence
+
+On December 4, 2026, the Chromium fixture checked the same-origin help page before sign-in, during provider failure, and when the vault is locked. It verifies keyboard operation, accessibility and 320-pixel reflow, standalone creation and unlock, private escalation guidance, and an explicit public issue navigation without a referrer or payload. The guide loads no vault data and has no support submission form. The release assurance runbook records the exact candidate, artifact identity, profile, control results, protected evidence references, and reviewer signoff. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/41)
+
+A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -309,6 +315,9 @@ A06 remains partial for self-service account registration and pairing, family-pl
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
+[get-started]: https://support.1password.com/explore/get-started/
+[contact-support]: https://1password.com/contact-support
+[independent-audits]: https://support.1password.com/security-assessments/
 [family-entitlement]: https://support.1password.com/link-family/
 [family-offboarding]: https://support.1password.com/unlink-family/
 [features]: https://1password.com/features
