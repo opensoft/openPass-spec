@@ -34,6 +34,24 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Standalone organization access policy
+
+openPass SHALL use explicitly configured organization administrator and member roles scoped by issuer, tenant, and organization. Administrators SHALL be able to create groups and update membership for eligible identities. An administrator who owns a shared vault SHALL be able to bind it to a required group and set an operations limit of viewer or editor. Current administrators in that organization SHALL be able to update the policy.
+
+#### Scenario: Apply group restrictions to direct grants
+
+- **GIVEN** an owner of a managed shared vault granted a member a direct role
+- **WHEN** the member requests the vault through an authenticated session
+- **THEN** openPass SHALL require current membership in the required group and enforce the more restrictive of the direct role and policy limit
+- **AND** removing membership or lowering the limit SHALL apply to later online requests from existing sessions
+- **AND** the web client SHALL update its controls or lock the vault when it observes the change
+
+#### Scenario: Deny cross-scope administration and unauthorized vault access
+
+- **WHEN** a regular member, an administrator in another organization or tenant, or an administrator without a direct vault grant requests access beyond their role
+- **THEN** openPass SHALL deny the request and SHALL preserve the existing vault key custody and owner-scoped personal vault
+- **AND** successful group, membership, and policy changes SHALL commit with scoped audit records
+
 ### Requirement: Standalone family membership
 
 The standalone service SHALL allow explicitly configured organizers to invite accounts eligible for a family in the same issuer and tenant. Invitations SHALL expire and require acceptance by the assigned account using its configured sign-in. Current organizers SHALL be able to cancel invitations, grant or withdraw a delegated organizer role, and remove family members. Family roles SHALL grant family administration only and SHALL confer no access to another person's vault, shared vault or recovery authority.
