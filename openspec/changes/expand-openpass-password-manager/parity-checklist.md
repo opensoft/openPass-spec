@@ -127,7 +127,7 @@ On December 2, 2026, the disposable Chromium profile ran the standalone vault wi
 
 The browser tests rejected a different HTTPS origin, prior document after same-origin navigation, changed cross-origin form action, ambiguous forms, occupied password fields, and a mismatched username. Existing address and card fill passed in the same build. Automated tests covered exact HTTPS origin matching, generator bounds, and capture request scope, expiration, and replay. The disposable browser profile used a fixture-only loopback host permission to invoke the extension toolbar handler. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/17)
 
-This qualifies one development Chromium flow using a single top-level HTML form with explicitly labeled fields. Automatic capture prompts, inline password suggestions, multi-step and other unsupported form layouts, production extension qualification, and desktop and mobile support remain open. Passkey storage belongs to openWallet.
+This qualifies one development Chromium flow using a single top-level HTML form with explicitly labeled fields. Broader prompt coverage, inline password suggestions, multi-step and other unsupported form layouts, production extension qualification, and desktop and mobile support remain open. Passkey storage belongs to openWallet.
 
 The V09 Chromium follow-up verified the toolbar popup, exact-origin prompt approval and withdrawal, save and versioned update, form replacement rejection, manual fill, and lock feedback with synthetic accounts. Coverage is limited to supported top-level forms in the Chromium development profile. Passkey custody remains in openWallet.
 
