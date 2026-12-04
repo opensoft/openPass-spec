@@ -291,6 +291,7 @@ openPass SHALL allow a deployment operator to configure a distinct partner crede
 
 - **WHEN** an administrator revokes the approval, a different credential or operation set is installed, or a database is restored
 - **THEN** openPass SHALL refuse subsequent reads without fresh approval for the current configuration
+- **AND** it SHALL retire superseded approvals so rolling back a configuration cannot reinstate access
 - **AND** it SHALL retain prior audit evidence and preserve standalone vault access without openWallet
 
 ### Requirement: Standalone onboarding and support

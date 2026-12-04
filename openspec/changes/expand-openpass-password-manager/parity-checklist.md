@@ -406,7 +406,7 @@ reviews the scope, approves access, and revokes it by keyboard. The API
 fixture verifies that an unapproved partner, an administrator outside the
 organization, and an operation outside the enrolled scope are denied. It
 checks directory activation and suspension, event pagination and redaction,
-revocation across restart, and a fresh approval after credential rotation.
+revocation across restart, no inherited approval after a policy rollback, and fresh approval after credential rotation.
 The backup drill confirms that restore retires the approval and preserves the
 audit record. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/49)
 

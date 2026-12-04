@@ -155,7 +155,7 @@ another integration or on the directory connector.
 The event interface reuses the scoped redacted feed and cursor semantics. The
 user interface exposes only directory admission status and an opaque identifier
 specific to the current approval. Revocation blocks subsequent reads. Changing
-the credential or operation set requires a new approval. Restore retires active
+the credential or operation set requires a new approval. Restart retires approvals for replaced or removed configurations and rolling back never reinstates them. Restore retires active
 approvals and retains previous audit records. This standalone slice covers
 approved read-only access. Live partner, OAuth, account mutation, and billing
 workflows remain open. Passkey storage remains in openWallet.
