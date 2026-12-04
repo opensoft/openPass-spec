@@ -1,11 +1,12 @@
 ## Why
 
-The current Chromium extension opens a vault tab and relies on a short-lived manual capture request. After sign-in, a user can reach the vault without a clear save action. V09 needs a toolbar workflow that shows lock state and offers to save or update a login on sites the user approves.
+The current Chromium extension opens a vault tab and relies on a short-lived manual capture request. After sign-in, a user can reach the vault without a clear save action. V09 needs a toolbar workflow that shows lock state and offers to save or update a login on sites the user approves. It also needs a dedicated way to choose an existing login beside a supported password field.
 
 ## What Changes
 
 - Add a Chrome toolbar popup with sign-in, unlock, lock, and open-vault actions. Show whether openPass is signed out, locked, or unlocked using an accessible label and icon alongside color.
 - Allow a user to enable save prompts for a specific HTTPS site. While the vault is unlocked, offer **Save login** or **Update login** for supported forms after user input.
+- Place a small fill control to the right of a supported password field, outside its text area. Open the extension's list of saved logins for that site when the vault is unlocked.
 - Require confirmation in the extension before reading credential values for a save. Keep the existing manual save and origin-bound fill actions available.
 - Explain when the original form or session is no longer available and give the user a way to restart from the current page.
 - Keep standalone sign-in, unlock, save, update, and fill usable without openWallet. Passkey storage stays in openWallet.
