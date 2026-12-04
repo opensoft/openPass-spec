@@ -275,6 +275,24 @@ The standalone vault SHALL accept browser handoff requests only from explicitly 
 - **THEN** openPass SHALL deny the operation without opening any page or reading a vault credential
 - **AND** a missing approval, decline, or repeated decision SHALL never open a page for that request
 
+### Requirement: Standalone approval for read-only partner integrations
+
+openPass SHALL allow a deployment operator to configure a distinct partner credential for one issuer, tenant, and organization with explicit permission to read managed directory status, redacted events, or both. The organization administrator SHALL review that exact scope and approve it before any partner read. Approval SHALL bind to the credential and operation set. The partner credential SHALL confer no vault, account mutation, or broker authority.
+
+#### Scenario: Approve a partner and read scoped metadata
+
+- **WHEN** an eligible organization administrator approves the current configuration and the enrolled partner requests a permitted read
+- **THEN** openPass SHALL return only the permitted projection from that organization
+- **AND** directory responses SHALL use opaque approval-specific identifiers with current directory admission status
+- **AND** event responses SHALL reuse the redacted organization feed and its bounded cursor semantics
+- **AND** openPass SHALL retain the approval and successful access in a protected audit without credential material
+
+#### Scenario: Revoke or restore without reinstating partner access
+
+- **WHEN** an administrator revokes the approval, a different credential or operation set is installed, or a database is restored
+- **THEN** openPass SHALL refuse subsequent reads without fresh approval for the current configuration
+- **AND** it SHALL retain prior audit evidence and preserve standalone vault access without openWallet
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.

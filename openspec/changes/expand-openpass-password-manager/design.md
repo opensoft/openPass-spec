@@ -142,6 +142,24 @@ Administrators see current managed-vault counts and seven days of recorded item-
 
 The development slice covers web reporting and a pull subscriber. Production SIEM qualification, scheduled exports, and organization-wide credential-health reporting remain open. The standalone profile uses no openWallet connection and openWallet retains passkey custody.
 
+### Standalone partner integration approval
+
+Protected configuration enrolls one partner credential for one issuer, tenant,
+and organization with an explicit set of read operations. A current administrator
+reviews the scope in the organization settings and commits an approval with a
+comparison against the current configuration and approval revision. Approval,
+revocation, and successful reads are serialized in the vault database with
+protected audit records. Granting access to one partner gives no authority on
+another integration or on the directory connector.
+
+The event interface reuses the scoped redacted feed and cursor semantics. The
+user interface exposes only directory admission status and an opaque identifier
+specific to the current approval. Revocation blocks subsequent reads. Changing
+the credential or operation set requires a new approval. Restore retires active
+approvals and retains previous audit records. This standalone slice covers
+approved read-only access. Live partner, OAuth, account mutation, and billing
+workflows remain open. Passkey storage remains in openWallet.
+
 ### Standalone organization-linked family benefit
 
 A protected account binding pairs one directory-managed, SSO-required work member with one personal bootstrap organizer. The organizer uses the independent primary provider in a separate account tenant. The work member offers the benefit while directory admission is current. An authenticated personal organizer accepts it within 48 hours. Either side can cancel or unlink. Participant responses carry the state and only the metadata needed to accept or unlink. The scoped state and protected lifecycle audit commit together.

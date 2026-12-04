@@ -62,7 +62,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer], [Private QA baseline][d05-qa-baseline] | Partial. Hosted synthetic broker checks qualify exact enrollment, expiry, replay, and denial alongside standalone vault access. |
 | D06 | SSH agent and Git signing | D | Desktop terminal, Git, SSH client | openPass | Sign a commit and complete SSH authentication with approval and scoped custody, then refuse an unauthorized caller. | [SSH agent][developer-ssh-agent], [Git signing][developer-git-signing] | Partial. An attended Linux workflow signs a reviewed Git commit through an operator-controlled OpenSSH agent. |
 | D07 | Agent browser sign-in | D | Approved browser and agent client | openPass | Authorize one exact site and action, then refuse a mismatched origin, expired grant or missing approval. | [Developer][developer] | Partial. An enrolled local agent requests an exact sign-in page for the owner to open after approval. |
-| D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Developer][developer] | Open |
+| D08 | Developers' operations and partner integrations | D, B where entitled | API, CI, service | openPass | Exercise scoped user, event and integration interfaces, approve partner access and verify audit and revocation. | [Users API][developer-users], [Events API][developer-events], [Partnership API][developer-partners] | Partial. Organization administrators can approve and revoke enrolled partners for scoped read-only access. |
 
 ## Passkeys and wallet handoff
 
@@ -372,6 +372,9 @@ D06 remains partial for remote SSH authentication through openPass, per-applicat
 [files]: https://support.1password.com/files/
 [item-categories]: https://support.1password.com/item-categories/
 [developer]: https://www.1password.dev/
+[developer-users]: https://www.1password.dev/users-api
+[developer-events]: https://www.1password.dev/events-api/v3
+[developer-partners]: https://www.1password.dev/partnership-api/reference
 [security]: https://support.1password.com/account-security/
 [watchtower]: https://support.1password.com/watchtower/
 [travel]: https://support.1password.com/travel-mode/
@@ -394,3 +397,19 @@ records the request and decision without bearer credentials.
 D07 remains partial for agent-owned browser integration, isolated session
 handling and live relying-party qualification. The attended flow requires no
 openWallet connection. Passkey storage remains in openWallet.
+
+## Standalone partner integration evidence
+
+The development fixture configures a local partner for directory status and
+redacted organization events with a distinct credential. The Chromium test
+reviews the scope, approves access, and revokes it by keyboard. The API
+fixture verifies that an unapproved partner, an administrator outside the
+organization, and an operation outside the enrolled scope are denied. It
+checks directory activation and suspension, event pagination and redaction,
+revocation across restart, and a fresh approval after credential rotation.
+The backup drill confirms that restore retires the approval and preserves the
+audit record. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/49)
+
+D08 remains partial. The evidence covers the standalone read-only profile.
+Live partner onboarding, OAuth interoperability, user mutations, and the
+partner billing lifecycle remain open. Passkey storage stays in openWallet.
