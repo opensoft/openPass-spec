@@ -76,7 +76,7 @@ The service maintains shared vaults separately from personal vaults. Only the ow
 
 The browser generates a 256-bit unlock code when creating a vault. It uses the code to wrap a distinct AES-GCM data key and sends the wrapped key to the service. The owner exchanges the code with members through a separate trusted channel. Item ciphertext is bound to the vault, item, revision and field group. Signed-in access and the code are both required for normal use. The development UI displays vault references without storing user-facing names. Shared views run only online and clear working keys, editors and revealed values when they observe loss of access. The service denies without waiting for a browser to refresh. Successful membership changes and their audit records commit together. The protected audit retains scoped access denials without passwords or unlock codes.
 
-Membership removal revokes online access. A former member may retain a copy of the code or data obtained before removal. Key rotation with member-specific key delivery, recovery and ownership transfer, roles from organizational groups, item-links, shared offline use and client qualification remain open. Passkey storage stays in openWallet.
+Membership removal revokes online access. A former member may retain a copy of the code or data obtained before removal. Key rotation with member-specific key delivery, recovery and ownership transfer, group-only grants, item-links, shared offline use and client qualification remain open. Passkey storage stays in openWallet.
 
 ### Standalone personal login links
 
@@ -98,7 +98,7 @@ The owner re-enters the vault passphrase to export and the browser verifies it a
 
 The backup operator runs the SQLite online backup API against the standalone database. The tool validates the snapshot and streams an authenticated AES-256-GCM archive whose key is wrapped using the recovery public key. It records the archive SHA-256. The recovery operator verifies the protected inventory receipt and opens the archive with the separate RSA private key. The receipt also binds the restore to the selected artifact since another public-key holder can create a valid encrypted archive. Protected vault fields and wrapped data keys remain encrypted within the recovered database.
 
-Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, family memberships and invitations, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
+Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, family memberships and invitations, organization group memberships, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It preserves organization groups and their vault policies. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
 
 The development procedure covers a single standalone database and a loopback recovery drill. Scheduled backup storage, managed key-service integration, retention automation and operational recovery qualification remain open.
 
@@ -109,6 +109,14 @@ The protected identity mapping can make one family per account eligible and desi
 The service checks the current actor and target scope for each operation and commits changes and their audit records together. Removal denies later family-management requests, including from a still-signed-in former organizer. Restore retires dynamic family roles and invitations, leaving past audit events intact. Family membership is separate from personal-vault ownership, shared-vault grants and managed recovery approval. The browser uses the existing standalone OIDC session. Passkey storage remains with openWallet.
 
 This slice covers the development web client with in-app invitations. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open.
+
+### Standalone organization access controls
+
+Protected account mappings assign an organization administrator or member role within a single issuer, tenant, and organization. Administrators create groups and add or remove configured organization accounts. The first policy on a shared vault requires its owner to be an organization administrator. That organization's administrators can then update the required group and cap access at viewer or editor. Policy changes and group membership changes carry a scoped audit entry in the same transaction.
+
+The service intersects a non-owner's direct vault role with current group membership and applies the stricter role. The owner provides the direct grant and exchanges the unlock code separately. Administrator status alone confers no vault access. Managed shared vaults exclude guests and foreign organization accounts. Authorization is checked when listing vaults, retrieving wrapped keys and ciphertext, and committing writes. The open web client refreshes roles and locks when it observes removal. Offline copies, cached unlock codes and data copied before revocation remain subject to the existing shared-vault limits. Restore preserves policies while retiring group memberships.
+
+This development slice covers one configured organization per account and one required group per managed vault. Directory provisioning, multi-group grants, finer business policy controls, and additional clients remain open. Passkey storage stays with openWallet.
 
 ### Parity coverage
 

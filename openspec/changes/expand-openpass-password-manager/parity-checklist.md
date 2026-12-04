@@ -44,7 +44,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
-| A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Plans][business] | Open |
+| A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
 | A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Plans][business] | Open |
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Plans][business] | Open |
 | A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Plans][business], [Developer][developer] | Open |
@@ -250,6 +250,16 @@ On December 3, 2026, the standalone Chromium development profile exercised in-ap
 
 The slice requires preconfigured identities and a bootstrap organizer. Family-vault entitlement and offboarding, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
 
+## Standalone organization access evidence
+
+On December 3, 2026, the standalone Chromium development profile created an organization group, enrolled a member, and applied a policy to a shared vault. A signed-in editor's controls changed to viewer after the policy update. Removing group membership locked the open vault and cleared its displayed password. The disposable browser profiles contacted only openPass and the configured identity provider.
+
+The HTTPS acceptance suite verified same-tenant cross-organization denials, cross-tenant denials, restricted administrator authority, preservation of direct vault grants, and scoped audit. The backup drill verified retirement of group membership with retention of the policy. Personal vaults continue to use regular standalone access and openWallet retains passkey storage. [Implementation](https://github.com/opensoft/openPass-code/pull/34).
+
+A02 remains partial for group-only grants, multi-group and granular business policy, directory integration, and additional client platforms.
+
+[organization-vault-permissions]: https://support.1password.com/create-share-vaults-teams/
+[organization-groups]: https://support.1password.com/custom-groups/
 [family-organizers]: https://support.1password.com/family-organizer/
 [family-membership]: https://support.1password.com/add-remove-family-members/
 [personal]: https://1password.com/pricing/personal
