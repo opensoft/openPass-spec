@@ -45,7 +45,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
 | A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
-| A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Plans][business] | Open |
+| A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Configured SSO][configured-sso], [OAuth security BCP][oauth-bcp] | Partial. The standalone web vault supports explicitly bound OIDC providers and per-account primary fallback. |
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Plans][business] | Open |
 | A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Plans][business], [Developer][developer] | Open |
 | A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Plans][business] | Open |
@@ -258,6 +258,16 @@ The HTTPS acceptance suite verified same-tenant cross-organization denials, cros
 
 A02 remains partial for group-only grants, multi-group and granular business policy, directory integration, and additional client platforms.
 
+## Standalone configured-provider sign-in evidence
+
+On December 4, 2026, a Chromium user signed in through a disposable work provider and saved an encrypted personal login. After that provider stopped issuing tokens, a second browser used its approved primary fallback and unlocked the same login with the original vault passphrase. The browser contacted only the standalone vault and the two disposable providers.
+
+HTTPS acceptance exercised a pinned RS256 confidential client alongside the ES256 primary provider, and rejected cross-provider callbacks, replay, unknown subjects, mismatched assertions, and forbidden fallback. Removing the account and restarting ended its prior online session and refused fresh sign-in through either provider. openWallet remains the passkey store. [Implementation](https://github.com/opensoft/openPass-code/pull/35).
+
+A03 remains partial for live enterprise and social providers, additional clients, and directory-driven lifecycle. Directory provisioning stays under A04.
+
+[configured-sso]: https://support.1password.com/sso-configure-generic/
+[oauth-bcp]: https://www.rfc-editor.org/rfc/rfc9700.html
 [organization-vault-permissions]: https://support.1password.com/create-share-vaults-teams/
 [organization-groups]: https://support.1password.com/custom-groups/
 [family-organizers]: https://support.1password.com/family-organizer/

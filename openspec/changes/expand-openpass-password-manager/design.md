@@ -118,6 +118,14 @@ The service intersects a non-owner's direct vault role with current group member
 
 This development slice covers one configured organization per account and one required group per managed vault. Directory provisioning, multi-group grants, finer business policy controls, and additional clients remain open. Passkey storage stays with openWallet.
 
+### Standalone configured-provider sign-in
+
+The protected launcher accepts a primary OIDC provider and optional additional providers. Each additional provider has its own authorization and token endpoints, exact callback route, pinned signing algorithm and public keys, and optional authentication context. Its callback uses authorization code with PKCE S256 and the selected issuer's browser-correlated state and nonce. The token endpoint supports public clients and can receive a secret from a protected file when the issuer requires client secret POST.
+
+A protected account binding uses the exact issuer and immutable subject. A matching token opens the existing internal account in its original issuer, tenant, and subject namespace. The client still requires the existing vault passphrase. Account policy can permit primary sign-in as a fallback or require a bound provider. The browser offers a fresh provider choice after an unsuccessful callback. Changing an issuer requires explicit updates to its identity bindings.
+
+This development profile uses static provider settings and protected configuration for deprovisioning. Restart closes online sessions and applies deletions to subsequent sign-ins. Disconnected clients retain the existing offline enrollment limit. Live enterprise and social providers, directory-driven deprovisioning, automatic key refresh, and additional clients remain open. Standalone sign-in runs without openWallet and first-party passkey storage stays in openWallet.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
