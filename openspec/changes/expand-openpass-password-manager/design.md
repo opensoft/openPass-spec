@@ -174,6 +174,12 @@ An operator-owned profile selects one encrypted developer environment, a set of 
 
 This workflow relies on a trusted operator terminal and protected runner, script dependencies, environment and configuration. The coding-agent path shares a plan and receives no credentials through that interface. Hosted or autonomous agent integrations and IDE UI qualification remain open. Existing broker authorization applies to delegated workloads. The attended workflow works independently of openWallet, which retains passkey custody.
 
+### Standalone service accounts for CI
+
+An operator can give the D02 loopback HTTPS application API a dedicated application ID, approved aliases, and up to two expiring token digests during rotation. A credential admits new requests at or after issuance and before expiry. The operator atomically replaces the policy to revoke it. The service reads current policy for each request and emits timestamped decisions. An unknown or removed digest produces an unattributed denial. A recognized digest outside its validity window produces a denial with the application ID. The earlier static token policy remains supported.
+
+The hosted fixture uses only synthetic credentials and keeps the service and job process on the same runner. A deployment must separately qualify real CI, Kubernetes and IaC credential delivery and audit retention. Agent workloads keep their broker grant and proof requirements, and openWallet retains passkey custody.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

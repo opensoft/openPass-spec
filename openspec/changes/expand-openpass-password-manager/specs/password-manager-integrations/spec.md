@@ -216,6 +216,22 @@ openPass SHALL let a developer preview a protected task profile containing the e
 - **THEN** openPass SHALL return the scoped metadata without opening the script or encrypted environment
 - **AND** an unattended run, altered script, or canceled approval SHALL leave the task unstarted
 
+### Requirement: Expiring standalone service credentials
+
+openPass SHALL allow an operator to configure a standalone service account with exact read-only application aliases and a credential digest. Each expiring credential SHALL be bound to a canonical UTC issuance and expiration interval of at most 24 hours. Each request SHALL use the current policy and SHALL require a current credential before reading a secret. The service SHALL emit a timestamped access decision without secret values or credentials.
+
+#### Scenario: Run an approved CI step
+
+- **WHEN** an approved CI process uses its dedicated credential within its configured interval
+- **THEN** the standalone API SHALL return an authorized alias and SHALL refuse other aliases
+- **AND** this application access SHALL require no openWallet connection
+
+#### Scenario: Deny access after expiry or revocation
+
+- **WHEN** the credential has not started, has expired, or has been removed from policy
+- **THEN** the API SHALL refuse a new request before reading a value
+- **AND** the API SHALL preserve other applications' authorized access
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.
