@@ -134,6 +134,14 @@ Directory-managed accounts start suspended. Current activation permits the accou
 
 This slice covers a standalone desired-state connector for prebound accounts. Standard SCIM client interoperability, automated discovery and live directory integration remain open.
 
+### Standalone reports and SIEM feed
+
+The standalone service records approved organization changes, directory reconciliation and suspension, and selected audit activity on policy-managed shared vaults. A separate projection commits with the existing audit record and captures the current policy scope. It stores an opaque event ID, time, action, category, and outcome and keeps raw actor and resource metadata in the protected audit. Personal-vault operations and local credential-health scans do not contribute to the projection.
+
+Administrators see current managed-vault counts and seven days of recorded item-list reads, item writes, access denials, and directory suspensions. Configured SIEM consumers use dedicated read-only bearer credentials and a pull feed bounded by issuer, tenant, and organization. The collector persists the cursor after durable ingestion and deduplicates replay by event ID. Restore retains event IDs for its snapshot and refuses a cursor missing from that restored history.
+
+The development slice covers web reporting and a pull subscriber. Production SIEM qualification, scheduled exports, and organization-wide credential-health reporting remain open. The standalone profile uses no openWallet connection and openWallet retains passkey custody.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

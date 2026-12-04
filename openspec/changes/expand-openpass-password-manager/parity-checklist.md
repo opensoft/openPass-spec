@@ -47,7 +47,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
 | A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Configured SSO][configured-sso], [OAuth security BCP][oauth-bcp] | Partial. The standalone web vault supports explicitly bound OIDC providers and per-account primary fallback. |
 | A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
-| A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Plans][business], [Developer][developer] | Open |
+| A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed. |
 | A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Plans][business] | Open |
 | A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Plans][personal], [Plans][business] | Open |
 
@@ -274,6 +274,16 @@ Chromium verified the previously issued disconnected window, refusal at its 24-h
 
 A04 remains partial for standard SCIM clients, directory discovery and live identity-provider integration.
 
+## Standalone organization reporting evidence
+
+On December 4, 2026, HTTPS acceptance read organization usage and access-health counts and refused member, cross-organization, and cross-tenant access. The subscriber retried from the same checkpoint and received the same event IDs. The feed included selected directory and organization actions and current managed-vault activity. The tests excluded private item activity, pre-policy shared-vault activity, credential payloads, and actor and resource identifiers. Backup acceptance preserved available event IDs and refused a cursor beyond the restored snapshot. [Implementation](https://github.com/opensoft/openPass-code/pull/38).
+
+Chromium exercised the Reports page through Organization, confirmed aggregate counts and refusal for a regular member, and verified that sign-out cleared the report. The standalone workflow preserved browser-only credential health and openWallet passkey custody.
+
+A05 remains partial for organization-wide credential-health reporting, scheduled exports, and qualification with live SIEM providers.
+
+[business-reports]: https://support.1password.com/reports/
+[events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
 [scim-protocol]: https://www.rfc-editor.org/info/rfc7644/
 [configured-sso]: https://support.1password.com/sso-configure-generic/

@@ -34,6 +34,23 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Standalone organization reports and event access
+
+openPass SHALL provide organization administrators with usage and access-health metrics scoped to their current issuer, tenant, and organization. openPass SHALL provide an authenticated read-only event feed to each explicitly configured organization subscriber. Each emitted event SHALL contain only an opaque ID, timestamp, approved action and category, and outcome. Credential-health scans that need decrypted vault items SHALL remain in the unlocked client.
+
+#### Scenario: View scoped usage and access health
+
+- **WHEN** an authorized organization administrator opens the report
+- **THEN** openPass SHALL show activity from that organization and SHALL refuse access to an ineligible account
+- **AND** the report SHALL exclude activity from personal vaults and shared vaults without a policy at the time of the event
+
+#### Scenario: Resume event ingestion after failure
+
+- **WHEN** an authenticated subscriber polls after its last saved cursor
+- **THEN** openPass SHALL return a bounded page of scoped events in capture order with stable identifiers
+- **AND** a retry from the same cursor SHALL retain previously available events for replay
+- **AND** openPass SHALL refuse a cursor outside the scope or unavailable in the current database
+
 ### Requirement: Standalone directory lifecycle
 
 openPass SHALL allow a configured directory connector to activate or suspend explicitly bound non-admin accounts and reconcile their membership in allowed organization groups. Each connector SHALL be scoped to its own credential, issuer, tenant, organization, and external identities. The lifecycle SHALL keep account bindings and administrator roles under protected configuration.
