@@ -34,6 +34,24 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Standalone directory lifecycle
+
+openPass SHALL allow a configured directory connector to activate or suspend explicitly bound non-admin accounts and reconcile their membership in allowed organization groups. Each connector SHALL be scoped to its own credential, issuer, tenant, organization, and external identities. The lifecycle SHALL keep account bindings and administrator roles under protected configuration.
+
+#### Scenario: Provision a scoped identity and reconcile a retry
+
+- **WHEN** a permitted connector submits a new revision for a bound account with an allowed group set
+- **THEN** openPass SHALL apply the account state and group membership in one transaction and record one scoped audit event
+- **AND** an identical retry SHALL return the recorded state while stale or conflicting revisions SHALL be refused
+- **AND** current direct vault grants and group policy SHALL govern shared-vault access
+
+#### Scenario: Suspend an account and reauthorize later
+
+- **WHEN** a permitted connector suspends the bound account at a newer revision
+- **THEN** openPass SHALL deny sign-in and online requests from prior sessions and retire existing delegated access and offline enrollments
+- **AND** the client SHALL retain only its previously approved disconnected window and suspend local unlock upon observing an online authentication denial
+- **AND** reactivation SHALL require a newer revision and fresh sign-in while retaining the owner's encrypted vault
+
 ### Requirement: Standalone configured-provider sign-in
 
 The standalone vault SHALL allow an account to use approved external identity providers through explicit issuer and subject bindings in protected configuration. Each bound identity SHALL map to a single existing openPass account. openPass SHALL keep the existing account namespace, vault encryption, and owner privileges when a configured provider verifies that identity.

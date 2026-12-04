@@ -46,7 +46,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | A01 | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
 | A02 | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
 | A03 | Sign in with SSO and configured providers | B for enterprise SSO; All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Qualify policy-controlled sign-in, fallback and account binding across supported providers and enforce user deprovisioning. | [Configured SSO][configured-sso], [OAuth security BCP][oauth-bcp] | Partial. The standalone web vault supports explicitly bound OIDC providers and per-account primary fallback. |
-| A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Plans][business] | Open |
+| A04 | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | A05 | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Plans][business], [Developer][developer] | Open |
 | A06 | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Plans][business] | Open |
 | A07 | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Plans][personal], [Plans][business] | Open |
@@ -266,6 +266,16 @@ HTTPS acceptance exercised a pinned RS256 confidential client alongside the ES25
 
 A03 remains partial for live enterprise and social providers, additional clients, and directory-driven lifecycle. Directory provisioning stays under A04.
 
+## Standalone directory lifecycle evidence
+
+On December 4, 2026, local HTTPS acceptance provisioned a prebound identity, reconciled concurrent equivalent retries, rejected cross-scope and stale changes, and reduced shared-vault access after group removal. Suspension invalidated the existing session and trusted-browser proof. Reprovisioning required fresh sign-in and preserved the owner's vault. The backup drill retained the directory revision and retired active admission. [Implementation](https://github.com/opensoft/openPass-code/pull/37).
+
+Chromium verified the previously issued disconnected window, refusal at its 24-hour deadline, and local lock when a suspended browser reconnected and observed the authentication denial. The standalone flow ran without openWallet. Passkey storage remains in openWallet.
+
+A04 remains partial for standard SCIM clients, directory discovery and live identity-provider integration.
+
+[automated-provisioning]: https://support.1password.com/provisioning/
+[scim-protocol]: https://www.rfc-editor.org/info/rfc7644/
 [configured-sso]: https://support.1password.com/sso-configure-generic/
 [oauth-bcp]: https://www.rfc-editor.org/rfc/rfc9700.html
 [organization-vault-permissions]: https://support.1password.com/create-share-vaults-teams/

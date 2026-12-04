@@ -126,6 +126,14 @@ A protected account binding uses the exact issuer and immutable subject. A match
 
 This development profile uses static provider settings and protected configuration for deprovisioning. Restart closes online sessions and applies deletions to subsequent sign-ins. Disconnected clients retain the existing offline enrollment limit. Live enterprise and social providers, directory-driven deprovisioning, automatic key refresh, and additional clients remain open. Standalone sign-in runs without openWallet and first-party passkey storage stays in openWallet.
 
+### Standalone directory lifecycle
+
+Protected configuration binds an external directory identity to an existing organization member and scopes a unique connector credential to an issuer, tenant, organization, and group allowlist. The connector submits desired activation and group membership with a monotonic revision. The service scopes each update, commits its membership and state with audit, accepts equivalent retries, and refuses stale or conflicting revisions.
+
+Directory-managed accounts start suspended. Current activation permits the account's already configured OIDC sign-in. Suspension invalidates prior sessions, retires offline device proofs and delegated grants, and preserves encrypted personal-vault ownership. A higher revision can resume sign-in and restore approved directory groups. Shared-vault owners regrant direct access separately. The Chromium offline profile retains its latest successful 24-hour window until it observes denial or reaches expiry. Snapshot restore preserves the revision watermark and retires active directory admission. Passkeys remain in openWallet.
+
+This slice covers a standalone desired-state connector for prebound accounts. Standard SCIM client interoperability, automated discovery and live directory integration remain open.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
