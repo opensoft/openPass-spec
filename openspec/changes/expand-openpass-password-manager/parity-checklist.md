@@ -55,7 +55,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D01 | CLI, secret references and environments | D | Desktop terminals, CI | openPass | Resolve a scoped reference and inject a process secret without writing plaintext files or logs. | [Developer][developer] | Open |
+| D01 | CLI, secret references and environments | D | Desktop terminals, CI | openPass | Resolve a scoped reference and inject a process secret without writing plaintext files or logs. | [Secret references][secret-references], [Run command][run-command], [Environments][developer-environments] | Partial. The attended standalone CLI resolves exact references from an encrypted local environment into one subprocess. |
 | D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [Developer][developer] | Open |
 | D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer] | Open |
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Developer][developer] | Open |
@@ -294,6 +294,12 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+## Standalone developer environment evidence
+
+On December 4, 2026, a synthetic subprocess exercise sealed an environment, resolved an exact reference, and verified the selected bytes inside the child without exposing them in the parent environment, terminal output, or plaintext files. It checks literal argument handling and propagates the child exit status. The CLI refuses cross-environment or missing references, duplicate assignments, incorrect passphrases, altered ciphertext, and replacement of an existing encrypted file. A mixed valid and invalid request started no child. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/42)
+
+D01 remains partial for shared environments, live CI credentials, centralized audit, output redaction that preserves ordinary child output, and IDE integration. The attended local profile uses no openWallet connection. openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -315,6 +321,9 @@ A07 remains partial until project-wide private intake is established, a deployme
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
+[secret-references]: https://www.1password.dev/cli/secret-references
+[run-command]: https://www.1password.dev/cli/reference/commands/run
+[developer-environments]: https://www.1password.dev/environments
 [get-started]: https://support.1password.com/explore/get-started/
 [contact-support]: https://1password.com/contact-support
 [independent-audits]: https://support.1password.com/security-assessments/

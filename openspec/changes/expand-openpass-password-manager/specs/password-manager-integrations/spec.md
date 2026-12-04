@@ -168,6 +168,21 @@ openPass SHALL support reviewed CLI, SDK, and developer integration workflows wi
 - **WHEN** a workload asks to use a credential stored for human use without explicit agent enrollment and valid delegated scope
 - **THEN** openPass SHALL refuse access and retain the scoped denial evidence
 
+### Requirement: Standalone developer environment CLI
+
+openPass SHALL support attended local developer environments independent of the human vault session and workload broker. Each named environment SHALL store its values in an authenticated encrypted file protected by an environment passphrase. The CLI SHALL resolve only explicit references to fields in the selected environment. It SHALL deliver the resolved values through the dedicated child environment and keep them out of arguments, plaintext files, and parent output.
+
+#### Scenario: Run a local process with scoped environment values
+
+- **WHEN** the operator unlocks the selected environment and supplies valid references and an absolute executable
+- **THEN** openPass SHALL launch the executable directly with only the explicitly selected bindings and SHALL propagate its exit status
+- **AND** it SHALL keep child output private from the parent terminal and SHALL require no openWallet service or passkey material
+
+#### Scenario: Refuse an unresolved or foreign reference
+
+- **WHEN** a reference is invalid, duplicated, missing, or outside the authenticated environment, or the file cannot be unlocked or authenticated
+- **THEN** openPass SHALL refuse the full run before starting the child and SHALL report only non-secret failure information
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.
