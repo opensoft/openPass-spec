@@ -150,6 +150,12 @@ Directory suspension ends any pending or active sponsorship in the work lifecycl
 
 This slice covers configured identities, web onboarding, and sponsorship state. Self-service registration and pairing, billing and paid-plan conversion, and live provider qualification remain open.
 
+### Standalone support and independent assurance
+
+The standalone vault serves a local help guide before sign-in and while locked. The guide needs only the existing static HTTPS asset path and common styles. Opening it reads no session or vault data. It explains how to sign in, create a vault, lock and unlock, and use the existing emergency-kit and approval flow. Deployments provide their private operator contact at enrollment. Users can follow an explicit link to public project issues for bugs described with synthetic data. Support receives no vault authority. openWallet remains responsible for passkey storage.
+
+The release assurance runbook binds results to the assembly and leg commits, artifacts, profile, exact checks, evidence digest, and reviewer. It distinguishes local and hosted engineering evidence, a staffed support drill, and the eventual independent signed review. Until the latter steps have evidence for the released candidate, A07 remains partial.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

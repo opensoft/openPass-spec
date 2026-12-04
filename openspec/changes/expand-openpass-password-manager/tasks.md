@@ -34,4 +34,4 @@
 ## 5. Qualify parity
 
 - [ ] 5.1 Link each claimed baseline workflow to platform-specific acceptance evidence and publish outstanding gaps in the parity register.
-- [ ] 5.2 Verify standalone and integrated release candidates with existing broker acceptance and security regressions. See [S12 backup and recovery evidence](parity-checklist.md#standalone-encrypted-backup-and-recovery-evidence) for the standalone database drill.
+- [ ] 5.2 Verify standalone and integrated release candidates with existing broker acceptance and security regressions. See [S12 backup and recovery evidence](parity-checklist.md#standalone-encrypted-backup-and-recovery-evidence) for the standalone database drill and [A07 support and assurance evidence](parity-checklist.md#standalone-support-and-assurance-evidence) for candidate and escalation evidence.
