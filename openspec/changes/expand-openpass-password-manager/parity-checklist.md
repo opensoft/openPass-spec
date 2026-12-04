@@ -56,7 +56,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | D01 | CLI, secret references and environments | D | Desktop terminals, CI | openPass | Resolve a scoped reference and inject a process secret without writing plaintext files or logs. | [Secret references][secret-references], [Run command][run-command], [Environments][developer-environments] | Partial. The attended standalone CLI resolves exact references from an encrypted local environment into one subprocess. |
-| D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [Developer][developer] | Open |
+| D02 | SDKs and application APIs | D | Applications, CI, service | openPass | Use supported SDKs and APIs to read a scoped secret, refuse out-of-scope access and safely rotate service credentials. | [SDKs][developer-sdks], [Connect API][developer-connect], [Service accounts][developer-service-accounts] | Partial. The standalone loopback HTTPS API and Node client support scoped reads and application token rotation. |
 | D03 | IDE, shell and developer agent integrations | D | IDE, terminal, coding agent sandbox | openPass | Use an approved secret in representative IDE, shell and coding-agent flows, with auditable scope and no plaintext spill. | [Developer][developer] | Open |
 | D04 | Scoped service accounts, CI/CD and infrastructure | D | GitHub Actions, Kubernetes, IaC, service | openPass | Run a scoped service credential through representative CI and infrastructure workflows, including revocation and audit. | [Developer][developer] | Open |
 | D05 | Workload federation and time-limited access | D | CI and brokered workload runtime | openPass | Verify exact workload identity, current grant, request-bound proof, one upstream use, and zero reads on invalid authorization. | [Developer][developer] | Open for Phase 5 qualification. Existing broker baseline applies. |
@@ -300,6 +300,12 @@ On December 4, 2026, a synthetic subprocess exercise sealed an environment, reso
 
 D01 remains partial for shared environments, live CI credentials, centralized audit, output redaction that preserves ordinary child output, and IDE integration. The attended local profile uses no openWallet connection. openWallet retains passkey custody.
 
+## Standalone application API evidence
+
+On December 4, 2026, a synthetic HTTPS server and Node client verified one scoped read with the exact credential and refused unauthenticated, cross-application and cross-environment reads. During rotation both digests admitted the same scope. Removing the old digest denied its next request while the replacement and the unrelated application's credential kept working. Invalid policy denied reads and the audit omitted raw tokens and secret values. SDK tests covered reference validation, trusted-origin policy, redirect refusal, and response bounds. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/43)
+
+D02 remains partial for remote application and CI qualification, workload identity, persistent external audit delivery, additional language SDKs and distributable SDK packaging. openPass works standalone, and openWallet retains passkey custody.
+
 [business-reports]: https://support.1password.com/reports/
 [events-reporting]: https://support.1password.com/events-reporting/
 [automated-provisioning]: https://support.1password.com/provisioning/
@@ -321,6 +327,9 @@ D01 remains partial for shared environments, live CI credentials, centralized au
 [sync]: https://support.1password.com/sync/
 [save-fill]: https://support.1password.com/save-fill-passwords/
 [business]: https://1password.com/pricing/business
+[developer-sdks]: https://www.1password.dev/sdks
+[developer-connect]: https://www.1password.dev/connect/api-reference
+[developer-service-accounts]: https://www.1password.dev/service-accounts
 [secret-references]: https://www.1password.dev/cli/secret-references
 [run-command]: https://www.1password.dev/cli/reference/commands/run
 [developer-environments]: https://www.1password.dev/environments
