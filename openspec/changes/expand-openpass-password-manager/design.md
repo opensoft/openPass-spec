@@ -162,6 +162,12 @@ The attended CLI seals an operator-selected environment and its aliases using AE
 
 The local environment passphrase and file access are the authority for that environment. This is separate from browser vault enrollment and workload authorization. The CLI has no broker or human-vault API credential, network resolver, or wallet dependency. Hosted developer environments, live CI authentication and centralized audit, and IDE integration remain open. Passkey storage remains in openWallet.
 
+### Standalone scoped application API and SDK
+
+The application service listens on its own HTTPS IPv4 loopback origin and unlocks one D01 application environment into memory at startup. Its policy stores only digests of explicitly generated application tokens and exact scoped aliases. A valid request can read one selected value over TLS. The Node client checks references, restricts the destination, rejects redirects and bounds the response. The service emits redacted access decisions and omits cacheable responses.
+
+The operator can add a new digest to the same application entry, move the caller to the new token, and remove the old digest. The service reads the current protected policy for each request so rotation can use atomic file replacement without a server restart. Missing, invalid, or conflicting policies fail closed. The API authorizes scoped access to the separate developer environment. Human vault credentials and delegated workload authority remain on their respective routes. This profile has no openWallet dependency, and openWallet continues to store passkeys.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |

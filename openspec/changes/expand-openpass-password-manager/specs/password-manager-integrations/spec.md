@@ -183,6 +183,23 @@ openPass SHALL support attended local developer environments independent of the 
 - **WHEN** a reference is invalid, duplicated, missing, or outside the authenticated environment, or the file cannot be unlocked or authenticated
 - **THEN** openPass SHALL refuse the full run before starting the child and SHALL report only non-secret failure information
 
+### Requirement: Standalone scoped application API
+
+openPass SHALL provide a versioned loopback HTTPS API and Node application client for exact aliases in one encrypted developer environment. A protected policy SHALL bind each approved application to distinct hashed credentials and a read-only alias set. The API SHALL enforce application scope before reading the requested value, reject absent or invalid policy, and emit redacted access decisions. The SDK SHALL enforce the selected trusted origin, reject redirects, and limit response size and time.
+
+#### Scenario: Read only an assigned secret
+
+- **WHEN** an application authenticates and supplies an exact reference in its current scope
+- **THEN** openPass SHALL return only that secret through HTTPS without a cacheable response
+- **AND** it SHALL refuse other applications' aliases, other environments, and unauthenticated reads without giving access to human vault data or brokered credentials
+- **AND** the standalone service SHALL require no openWallet connection
+
+#### Scenario: Rotate an application credential
+
+- **WHEN** an operator stages a second credential digest within the same application's alias scope and replaces the active policy
+- **THEN** both credentials SHALL permit the same reads during the overlap
+- **AND** new requests with the retired credential SHALL be denied after its removal while the new credential retains its authorized access
+
 ### Requirement: Standalone onboarding and support
 
 openPass SHALL provide a help path available without an authenticated session or openWallet. The guide SHALL describe provider sign-in, vault setup and lock, and the configured recovery path. It SHALL direct account, recovery, and security matters to private deployment support and sanitized reproducible bugs to the public project channel. Opening help SHALL neither load account or vault data nor initiate contact with a support service.
