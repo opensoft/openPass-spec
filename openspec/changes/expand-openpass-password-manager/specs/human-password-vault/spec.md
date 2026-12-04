@@ -204,7 +204,7 @@ openPass SHALL provide operators a consistent standalone vault snapshot encrypte
 
 - **WHEN** the recovery operator stages an authenticated backup for the approved source
 - **THEN** openPass SHALL verify SQLite integrity and hold the restored database until the operator releases it using its receipt
-- **AND** it SHALL retire restored offline enrollments, memberships, item links, emergency kits, and recovery requests and invalidate pre-restore signed key updates before access can resume
+- **AND** it SHALL retire restored offline enrollments, shared and family memberships, family invitations, item links, emergency kits, and recovery requests and invalidate pre-restore signed key updates before access can resume
 
 #### Scenario: An eligible owner unlocks after recovery
 
