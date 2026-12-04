@@ -37,7 +37,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | S09 | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
 | S10 | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium shares an encrypted personal login copy with one configured recipient and supports expiry, revocation, and owner-visible history. |
 | S11 | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium imports password CSV and openPass mixed JSON, reports each row, and exports eligible personal items after verifying the vault passphrase. |
-| S12 | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security] | Open |
+| S12 | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
 
 ## Organization administration and operations
 
@@ -233,6 +233,12 @@ This slice covers one standalone personal login and one configured recipient in 
 Chromium imported mixed typed records and a password CSV. It reported invalid, unsupported, archived and passkey rows, skipped an exact duplicate, and recognized a previously committed import after a lost response and a later item edit. A stale batch and another account's read were refused. The export required the current vault passphrase, omitted archived records, and round-tripped the supported records into a second standalone vault. The fixture checked migration requests and database records for credential and passkey material. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/30)
 
 This slice covers the supported current non-passkey personal records in Chromium. Native clients, 1PUX and other provider archives, attachments, shared vaults, record history and passkey exchange remain open. Passkey custody stays with openWallet.
+
+## Standalone encrypted backup and recovery evidence
+
+The operator fixture backed up a database with committed data in its write-ahead log. It verified the archive digest, refused the wrong key, tampered data, mismatched receipt, and existing targets, and restored to a fresh database. The service refused startup before release. The restore retired offline enrollment, shared membership, an item link, and managed recovery material. An eligible owner signed in over HTTPS and recovered the original item, attachment, and saved collection using the snapshot-era passphrase. The owner also reopened the restored shared login using its separate unlock code. A former member was denied, and the previous offline proof remained invalid. Backup and restored storage checks found no plaintext vault fields or unlock secrets. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/31)
+
+This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. Scheduling, off-site copies, retention, managed recovery key storage and production cutover remain open. Passkey storage remains in openWallet.
 
 [item-sharing]: https://support.1password.com/share-items/
 [shared-vaults]: https://support.1password.com/create-share-vaults-teams/
