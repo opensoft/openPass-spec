@@ -225,6 +225,22 @@ The attended Linux CLI uses Git SSH signing with an explicit public key and a pr
 
 This slice covers Git signatures with a dedicated native agent and operator-controlled files. Remote SSH authentication, application identity at the SSH agent socket, and additional OS and desktop clients remain open.
 
+### OpenWallet passkey handoff preview
+
+An active standalone personal login can carry one optional openWallet reference
+in an encrypted item record. The browser uses the origin of the saved HTTPS
+website and refuses to use a link for another origin. The vault binds the
+approved reference to the owned item and requires the current item version and
+link revision on every explicit action. A trusted preview adapter receives the
+authenticated actor and exact reference. It independently verifies the wallet
+account and relying-party context and returns a bounded decision.
+
+Unlinking, moving an item to trash, and restoring the database retire references
+without changing wallet custody. The login remains available if the provider is
+disconnected or a reference is unreadable. The standalone launcher has no
+preview adapter. The native provider and a published assembly contract are
+required for release qualification.
+
 ### Parity coverage
 
 | Group | Workflows to inventory and qualify |
