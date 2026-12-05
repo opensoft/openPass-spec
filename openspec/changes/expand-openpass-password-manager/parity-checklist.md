@@ -20,7 +20,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode and a simulated mobile Chromium profile cover standalone save, lock, unlock and recovery. |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. Android 16 emulator checks passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. Physical Android acceptance remains open. |
 
 ## Security, device continuity, sharing and migration
 
@@ -485,9 +485,25 @@ background event, unlock, and emergency-kit recovery in a fresh profile. It also
 verifies that the mobile entry point registers no root service worker. [Implementation and hosted checks](https://github.com/opensoft/openPass-code/pull/52) The app
 uses the existing standalone vault with no openWallet connection.
 
-Task 2.5 remains open for physical-device installation and sign-in, Android
-and iOS platform autofill, accessibility qualification, and mobile rollout.
-Passkey storage remains in openWallet.
+### Android emulator acceptance
+
+On December 5, 2026, Android Chrome on a Pixel 8 emulator running Android 16
+passed these checks with a disposable standalone HTTPS vault and synthetic
+OpenID Connect sign-in. [Tested source](https://github.com/opensoft/openPass-code/commit/b81712c7c7f9c48b07d1adf7b47df8cc4d2df5c9)
+
+- **Add to Home Screen.** Android displayed the openPass icon on its launcher.
+  Tapping it opened the vault in standalone display mode.
+- **Sign-in.** The disposable operator signed in and unlocked the vault.
+- **Background lock.** Pressing Android Home with the debugger disconnected
+  locked the vault. Relaunching the vault showed the unlock screen.
+- **Emergency-kit recovery.** The operator downloaded and activated a kit,
+  cleared the vault's browser data, and recovered after signing in again.
+  Unlocking with the new passphrase decrypted the original saved item, and
+  its password matched.
+
+Task 2.5 remains open for running these four checks on a physical Android
+phone, physical iOS qualification, platform autofill, accessibility
+qualification, and mobile rollout. Passkey storage remains in openWallet.
 
 ## OpenWallet approved passkey exchange evidence
 
