@@ -38,3 +38,4 @@ openPass SHALL allow human sign-in through the configured identity provider and 
 
 - **WHEN** the user removes a wallet link from a vault item
 - **THEN** openPass SHALL remove its reference and leave credential lifecycle actions to the openWallet provider and relying party
+- **AND** unlinking SHALL succeed while the provider is unavailable and leave the credential lifecycle unchanged
