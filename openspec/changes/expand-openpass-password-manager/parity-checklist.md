@@ -72,7 +72,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The wallet reference synchronizes an eligible passkey to an enrolled second device and refuses device-bound export. |
 | W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. A local preview links an encrypted reference and exercises account and origin checks and wallet outage. |
 | W04 | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Partial. The wallet reference covers approved encrypted sharing, transfer between reference providers, and preauthorized recovery. |
-| W05 | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W05 | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The reference retires the old credential after verified replacement, and the standalone fixture verifies local unlink. |
 
 ## First standalone slice evidence
 
@@ -505,3 +505,25 @@ W04 remains partial for native local verification and key enrollment,
 third-party Credential Exchange interoperability, and production recovery
 and removal workflows. The reference keeps custody in openWallet and
 requires no change to standalone openPass.
+
+## OpenWallet passkey retirement and replacement evidence
+
+The wallet reference requires an exact holder-approved removal. The fixture
+confirms that a retired passkey cannot sign or issue fresh sync and exchange
+packets, including after restarting the wallet. Previously issued packets
+cannot recreate a retired copy in the same wallet. The replacement fixture
+verifies a WebAuthn signature using the new registration's public key before
+approving retirement of the old one. The wallet supplies the exact site and
+old credential ID so the holder can remove the corresponding registration
+in the site's security settings.
+[Wallet implementation and checks](https://github.com/opensoft/openWallet-code/pull/13)
+
+On standalone openPass, the Chromium fixture unlinks a vault reference while
+the wallet provider is unavailable. It confirms that unlinking makes no provider
+request and ordinary vault access continues. Passkey storage stays in
+openWallet. [Consumer implementation and checks](https://github.com/opensoft/openPass-code/pull/51)
+
+W05 remains partial for native wallet selection and removal controls, live
+relying-party deregistration, and coordinated removal of separate wallet
+copies. The two development fixtures qualify the wallet and openPass behaviors
+independently.
