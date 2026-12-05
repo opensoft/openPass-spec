@@ -21,6 +21,27 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **THEN** openPass SHALL refuse item metadata and secret access and record the denial under the authorized audit policy
 
 
+### Requirement: Windows desktop standalone vault entry point
+
+openPass SHALL provide a Windows desktop entry point for a configured standalone
+vault on the same computer. It SHALL launch the system-installed Edge browser
+in an app window with a dedicated profile for each configured vault origin.
+The launcher SHALL accept only a canonical HTTPS IPv4 loopback origin and
+preserve browser certificate validation and the existing provider sign-in,
+vault unlock, and recovery controls.
+
+#### Scenario: Open the vault from Windows without openWallet
+
+- **WHEN** the user opens the desktop app with the running vault's HTTPS loopback origin
+- **THEN** the app SHALL open the existing standalone vault in its Windows app window
+- **AND** it SHALL use the same browser vault controls for authorized save, unlock, and recovery flows
+- **AND** passkey storage SHALL remain in openWallet
+
+#### Scenario: Refuse an unsafe launch address
+
+- **WHEN** the supplied launch address is noncanonical, remote, uses HTTP, or includes a path, query, fragment, or credentials
+- **THEN** the app SHALL refuse launch without opening the supplied address
+
 ### Requirement: Provider assurance and vault lock
 
 A configured provider assurance policy SHALL require a signed ID token that reports an approved authentication context class and a recent authentication time. Supported clients SHALL enforce the configured idle lock and session expiry and clear decrypted material from the active view on lock or sign-out.
