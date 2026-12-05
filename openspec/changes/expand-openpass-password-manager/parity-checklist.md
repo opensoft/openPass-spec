@@ -68,7 +68,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. A wallet-local reference registers and asserts a passkey against a synthetic relying party. |
 | W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
 | W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
 | W04 | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Open |
@@ -413,3 +413,19 @@ audit record. [Implementation and checks](https://github.com/opensoft/openPass-c
 D08 remains partial. The evidence covers the standalone read-only profile.
 Live partner onboarding, OAuth interoperability, user mutations, and the
 partner billing lifecycle remain open. Passkey storage stays in openWallet.
+
+## OpenWallet passkey ceremony reference evidence
+
+The wallet development fixture registers an ES256 credential and verifies a
+WebAuthn assertion against the registered public key after reopening the
+wallet. It exercises exact origin, relying-party, challenge, account, tenant,
+and user-handle bindings. It rejects a denied holder-verification decision and
+a copied database opened under a different local storage key. The fixture
+simulates the trusted adapter's user-verification decision. The wallet owns
+the encrypted key and the relying party receives only public ceremony data.
+[Reference implementation and checks](https://github.com/opensoft/openWallet-code/pull/10)
+
+W01 remains partial for native browser and OS provider integration, local user
+verification on a supported device, and live relying-party qualification.
+Standalone openPass runs its own vault workflows without the wallet.
+W03 still requires the released handoff contract and consumer acceptance.
