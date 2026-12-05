@@ -69,7 +69,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. A wallet-local reference registers and asserts a passkey against a synthetic relying party. |
-| W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
+| W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The wallet reference synchronizes an eligible passkey to an enrolled second device and refuses device-bound export. |
 | W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
 | W04 | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Open |
 | W05 | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Open |
@@ -429,3 +429,17 @@ W01 remains partial for native browser and OS provider integration, local user
 verification on a supported device, and live relying-party qualification.
 Standalone openPass runs its own vault workflows without the wallet.
 W03 still requires the released handoff contract and consumer acceptance.
+
+## OpenWallet eligible passkey sync evidence
+
+The fixture enrolls two wallet devices for one tenant and account and gives
+each device its own storage key. With holder approval simulated at both ends,
+the receiving wallet imports an encrypted eligible credential and produces an
+assertion accepted against the original relying-party public key. The fixture
+checks backup flags, refuses device-bound sync even after metadata tampering,
+and rejects wrong scope, missing approval, ciphertext modification, and
+replayed imports. [Implementation and checks](https://github.com/opensoft/openWallet-code/pull/11)
+
+W02 remains partial for native device enrollment, live transport and
+acknowledgment, key recovery, and platform qualification. Standalone openPass
+runs its vault without wallet sync. Passkey storage remains in openWallet.
