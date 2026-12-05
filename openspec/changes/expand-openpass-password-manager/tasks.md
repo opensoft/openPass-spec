@@ -28,7 +28,7 @@
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields.
-- [ ] 4.2 Add passkey linking and provider handoff to a login item. Test mismatched accounts and origins, unlinking, and provider outage.
+- [ ] 4.2 Add passkey linking and provider handoff to a login item. Test mismatched accounts and origins, unlinking, and provider outage. See [W03 preview evidence](parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence) for the local consumer profile.
 - [ ] 4.3 Run integrated acceptance for creation, use, eligible sync and sharing, migration, and recovery on each claimed platform.
 
 ## 5. Qualify parity

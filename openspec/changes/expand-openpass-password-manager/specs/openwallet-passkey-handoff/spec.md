@@ -29,6 +29,11 @@ openPass SHALL allow human sign-in through the configured identity provider and 
 - **WHEN** a user opens a login item while its openWallet provider is unavailable
 - **THEN** openPass SHALL accurately show the linked action's availability and continue authorized access to the vault item's ordinary fields and actions
 
+#### Scenario: Change a linked login's website
+
+- **WHEN** the current saved HTTPS origin differs from the encrypted wallet reference's authorized origin
+- **THEN** openPass SHALL disable handoff for that link and continue to offer ordinary vault actions and local unlink
+
 #### Scenario: User unlinks a passkey reference
 
 - **WHEN** the user removes a wallet link from a vault item
