@@ -20,7 +20,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app-mode evidence covers standalone save, lock, unlock and recovery. |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode and a simulated mobile Chromium profile cover standalone save, lock, unlock and recovery. |
 
 ## Security, device continuity, sharing and migration
 
@@ -459,3 +459,17 @@ window. Native autofill, OS-backed unlock, signed distribution, production
 identity provider and accessibility qualification, and additional operating
 systems remain open. Task 2.5 stays open for those platform slices, including
 mobile. Passkey storage remains in openWallet.
+
+## Mobile Home Screen development evidence
+
+The standalone development fixture uses a Chromium Pixel 7 touch profile with
+a disposable HTTPS vault and configured identity provider. Chromium accepts
+the manifest, same-origin install assets, and standalone launch metadata. The
+fixture checks touch sign-in, item save, the lock on a simulated installed-app
+background event, unlock, and emergency-kit recovery in a fresh profile. It also
+verifies that the mobile entry point registers no root service worker. [Implementation and hosted checks](https://github.com/opensoft/openPass-code/pull/52) The app
+uses the existing standalone vault with no openWallet connection.
+
+Task 2.5 remains open for physical-device installation and sign-in, Android
+and iOS platform autofill, accessibility qualification, and mobile rollout.
+Passkey storage remains in openWallet.

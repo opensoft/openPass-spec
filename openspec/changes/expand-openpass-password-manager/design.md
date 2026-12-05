@@ -41,6 +41,21 @@ The app uses the existing vault UI for save, unlock, and recovery. Native
 autofill, OS-backed unlock, signed distribution, and platform accessibility
 qualification remain open. Mobile has its own platform slice.
 
+### Mobile development slice
+
+The standalone vault serves a same-origin web app manifest and install icons
+for mobile Home Screen use. The entry point opens the existing vault service
+at its configured HTTPS origin and preserves browser TLS validation and
+provider sign-in. A paired Android development device can reach the existing
+loopback listener using explicit USB forwarding. A separate reachable
+deployment and device qualification are required for normal mobile rollout.
+
+Installed touch profiles lock and clear their protected views when they
+observe backgrounding. The entry point adds no root service worker and leaves
+encrypted offline storage opt-in. Native platform autofill, app-store
+packaging, and qualification on physical Android and iOS devices remain open.
+OpenWallet retains passkey storage.
+
 ### Standalone offline development profile
 
 Offline access is opt-in and tied to one personal vault in the browser profile. The service worker serves a versioned static page within its offline scope. It leaves sign-in and API requests on the network. The local database retains the wrapped vault key, encrypted active login envelopes without attachments, encrypted pending revisions, and sync metadata. Unlock requires the vault passphrase. The 24-hour offline window starts at the last successful online snapshot refresh.

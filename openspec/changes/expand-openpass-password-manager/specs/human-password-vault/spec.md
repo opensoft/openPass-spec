@@ -42,6 +42,26 @@ vault unlock, and recovery controls.
 - **WHEN** the supplied launch address is noncanonical, remote, uses HTTP, or includes a path, query, fragment, or credentials
 - **THEN** the app SHALL refuse launch without opening the supplied address
 
+### Requirement: Standalone mobile vault entry point
+
+openPass SHALL supply same-origin install assets for a mobile Home Screen web
+app that opens the existing standalone vault. It SHALL preserve the current
+provider sign-in, vault passphrase, and emergency recovery boundaries. The
+normal mobile entry point SHALL add no service worker with root scope or cache
+of authenticated vault responses.
+
+#### Scenario: Open and use the standalone vault from a mobile web app
+
+- **WHEN** a user opens the vault as a mobile web app from a trusted HTTPS origin
+- **THEN** the existing controls SHALL support authorized sign-in, save, unlock, and recovery
+- **AND** ordinary vault use SHALL work without openWallet and passkey storage SHALL remain in openWallet
+
+#### Scenario: Background the installed mobile vault
+
+- **WHEN** the installed mobile app reports that its vault page is hidden
+- **THEN** the client SHALL lock and clear decrypted data from the active view
+- **AND** the user SHALL unlock again before viewing protected data
+
 ### Requirement: Provider assurance and vault lock
 
 A configured provider assurance policy SHALL require a signed ID token that reports an approved authentication context class and a recent authentication time. Supported clients SHALL enforce the configured idle lock and session expiry and clear decrypted material from the active view on lock or sign-out.
