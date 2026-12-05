@@ -26,6 +26,21 @@ Enrollment creates a P-256 signing key for a new personal vault. The trusted bro
 
 A passphrase change rewraps the original data key with a fresh salt and nonce. It preserves item ciphertext, encrypted drafts, and the rotation signer. A browser that sees a changed wrap must unlock with the current passphrase before resuming offline use or sync. Its offline cache need only retain the current wrapped data key. Earlier backups and disconnected copies can still contain the old wrap. Data-key replacement, a reviewed device-bound factor, and recovery require separate lifecycle decisions.
 
+### Windows desktop development slice
+
+A Windows executable launches the system-installed Microsoft Edge browser in
+app mode. It selects a dedicated local browser profile for the exact canonical
+HTTPS IPv4 loopback origin configured by the owner. It passes the destination
+and profile to Edge as separate process arguments. Browser certificate
+validation and the current OIDC redirect and vault session flows apply.
+The standalone server stays independently managed. The launcher neither
+receives identity tokens nor handles decrypted vault contents. openWallet
+retains passkey storage.
+
+The app uses the existing vault UI for save, unlock, and recovery. Native
+autofill, OS-backed unlock, signed distribution, and platform accessibility
+qualification remain open. Mobile has its own platform slice.
+
 ### Standalone offline development profile
 
 Offline access is opt-in and tied to one personal vault in the browser profile. The service worker serves a versioned static page within its offline scope. It leaves sign-in and API requests on the network. The local database retains the wrapped vault key, encrypted active login envelopes without attachments, encrypted pending revisions, and sync metadata. Unlock requires the vault passphrase. The 24-hour offline window starts at the last successful online snapshot refresh.
