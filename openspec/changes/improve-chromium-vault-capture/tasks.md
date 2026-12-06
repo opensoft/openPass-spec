@@ -24,6 +24,18 @@
 - [x] 4.2 Verify that opening the picker presents only same-origin logins, fills the selected login, and leaves save or update review closed after an extension-initiated fill.
 - [ ] 4.3 Exercise the native browser popup invocation and toolbar fallback across supported Chrome versions. Extend the fixture coverage for invalidation during fill after navigation, a form change, permission withdrawal, or a stale item revision.
 
+## 5. Redesigned toolbar popup acceptance
+
+- [x] 5.1 Open and reopen the actual Chrome toolbar popup at default zoom with sufficient window space. Measure the content viewport at 480 CSS pixels in the signed-out, locked, and unlocked states. Verify the two panes and actions fit without horizontal scrolling. A popup rendered as a normal tab does not satisfy the width check.
+- [x] 5.2 Seed multiple active logins on an approved test site and a similarly named login on a different origin or port. Search separately by title and username, select a result with keyboard and pointer, and verify the details, no-match state, and exact-origin scope. Verify that explicit **Autofill** fills the selected login's expected fields without submitting the form or triggering a save offer.
+- [x] 5.3 In the hosted QA vault with the unpacked draft extension, enter a disposable login on an approved test site and open the toolbar popup. Verify the site and account appear without an extra review click and the vault stays unchanged until confirmation. Verify that one **Save login** creates exactly one item and one **Update login** creates exactly one revision of the selected item. Verify that dismissal, form replacement, and a lock before confirmation leave vault records unchanged.
+
+## Redesigned popup evidence
+
+- **5.1 passed in Chrome for Testing 159.0.8154.6.** The native toolbar popup opened and reopened at a measured 480 CSS pixels in signed-out, locked, and unlocked states. The unlocked picker rendered both panes. The document scroll width matched the viewport for all six measurements.
+- **5.2 passed against the QA candidate in a disposable Chromium fixture.** The exact QA popup assets and vault bridge were exercised with synthetic records and loopback origins. Search matched titles and usernames, excluded the sibling port's similarly named login, and hid Autofill with no matches. Keyboard and pointer selection showed the corresponding details. Explicit Autofill populated the expected fields without submitting the form or opening save review.
+- **5.3 passed in the disposable fixture and in hosted standalone QA with unpacked Chromium extension 0.1.2.** The native toolbar popup showed the approved site and account before confirmation with no vault write. One Save created one login, and one Update advanced the same login to revision 2. Cancel, form replacement, and Lock left the hosted item list and revision history unchanged with zero attempted writes. Autofill matched the revision 2 username and password in both blank fields without submitting the form. [Hosted QA results](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759).
+
 ## Local implementation evidence
 
 - The Chromium accessibility run exercised keyboard access, the unlocked toolbar badge, exact-port site approval and withdrawal, new login save, same-origin versioned update, form replacement rejection, manual fill, and locking from the popup. The fixture used a standalone account and verified that test credentials stayed out of extension storage.
