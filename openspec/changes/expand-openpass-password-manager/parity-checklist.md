@@ -543,3 +543,16 @@ W05 remains partial for native wallet selection and removal controls, live
 relying-party deregistration, and coordinated removal of separate wallet
 copies. The two development fixtures qualify the wallet and openPass behaviors
 independently.
+
+## OpenWallet passkey availability development evidence
+
+The Chromium fixture opens a standalone login, confirms the site account with
+the disposable wallet, and shows the match before linking. The holder approves
+linking in a separate step. Retirement makes the old link unavailable. The
+fixture also rejects unexpected wallet response fields and discards a lookup
+reply received after vault lock. The user can unlink during provider outage
+and still reveal the saved password.
+[OpenPass implementation](https://github.com/opensoft/openPass-code/pull/53) · [openWallet reference](https://github.com/opensoft/openWallet-code/pull/14)
+
+W03 and W05 remain partial. The reference integration needs a released
+contract and acceptance against the supported provider and clients.
