@@ -68,9 +68,9 @@ Each test is an acceptance target. **Partial** means the first implementation co
 
 | ID | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. A wallet-local reference registers and asserts a passkey against a synthetic relying party. |
+| W01 | Passkey creation, storage and assertion | All where clients support passkeys | Extension, desktop, mobile, supported relying sites | openWallet | Create and use a passkey, verify origin and user presence and confirm the private key stays with the wallet. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The wallet reference and physical Android QA provider both registered a passkey and completed a verified assertion at a disposable relying party. |
 | W02 | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The wallet reference synchronizes an eligible passkey to an enrolled second device and refuses device-bound export. |
-| W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. A local preview links an encrypted reference and exercises account and origin checks and wallet outage. |
+| W03 | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The preview covers account and origin checks and wallet outage. Physical Android displayed and linked the wallet match through the local QA bridge and the test site accepted the passkey sign-in. |
 | W04 | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Partial. The wallet reference covers approved encrypted sharing, transfer between reference providers, and preauthorized recovery. |
 | W05 | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The reference retires the old credential after verified replacement, and the standalone fixture verifies local unlink. |
 
@@ -556,3 +556,29 @@ and still reveal the saved password.
 
 W03 and W05 remain partial. The reference integration needs a released
 contract and acceptance against the supported provider and clients.
+
+## Physical Android passkey acceptance
+
+On December 6, 2026, Chrome on a physical Samsung running Android 17 used the
+openWallet QA credential provider and a disposable HTTPS relying party.
+
+- **Registration.** Android Credential Manager sent the request to openWallet
+  QA. After on-device verification, openWallet created an ES256 passkey in
+  Android Keystore. The relying party verified the WebAuthn registration.
+- **Discovery and linking.** The matching openPass login displayed
+  **Passkey in openWallet** before linking. The QA bridge checked that the
+  registered credential matched public metadata on the phone. The signing key
+  stayed in Android Keystore. The clock-skew fix let the handset accept the
+  normal 60-second lookup result when its clock lagged the host.
+- **Sign-in.** The relying party issued a fresh WebAuthn challenge and
+  accepted the assertion from the same registered key after on-device
+  verification. It displayed the signed-in state for the test account.
+
+The previous Android and Chrome provider settings were restored and verified.
+The disposable credential, registration, vault, and USB forwarding were
+removed. This qualifies the disposable Android provider and localhost site.
+W01 and W03 remain partial for production provider enrollment, lookup and
+handoff transport, and supported-site acceptance. The four physical Android
+standalone vault checks in Task 2.5 still need their own run.
+
+[openPass clock-skew fix](https://github.com/opensoft/openPass-code/pull/54) · [openWallet Android QA provider](https://github.com/opensoft/openWallet-code/pull/15)
