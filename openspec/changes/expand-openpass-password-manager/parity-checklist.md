@@ -20,7 +20,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. Android 16 emulator checks passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. Physical Android acceptance remains open. |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator and physical Samsung Android 17 each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. |
 
 ## Security, device continuity, sharing and migration
 
@@ -501,9 +501,24 @@ OpenID Connect sign-in. [Tested source](https://github.com/opensoft/openPass-cod
   Unlocking with the new passphrase decrypted the original saved item, and
   its password matched.
 
-Task 2.5 remains open for running these four checks on a physical Android
-phone, physical iOS qualification, platform autofill, accessibility
-qualification, and mobile rollout. Passkey storage remains in openWallet.
+### Physical Android standalone vault acceptance
+
+On December 6, 2026, a physical Samsung SM-F956U1 running Android 17 and
+Chrome 151 passed all four standalone vault checks with a disposable HTTPS
+vault and synthetic OpenID Connect account.
+[Tested development build](https://github.com/opensoft/openPass-code/commit/2a7a4ad69ec1382f08819c3f83a1b46fdca685e2)
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| Add to Home Screen | Pass | Installed the openPass web app, pinned the launcher icon, and opened it in standalone WebAPK mode from the Home Screen. |
+| Sign-in | Pass | The synthetic operator signed in, opened the disposable vault, and saved a test login. |
+| Background lock | Pass on retest | With DevTools disconnected, Android Home switched to the Samsung launcher. Returning through Recents showed the locked vault and the background-lock notice. The protected fields had cleared. |
+| Emergency-kit recovery | Pass | Downloaded and activated the kit, cleared site data for the disposable origin, signed in again, and recovered with a new vault passphrase. The original saved login decrypted and its password matched. |
+
+The run used standalone openPass with no openWallet connection. The test app
+and handset trust certificate were removed after the run, along with the
+temporary USB forwarding. Task 2.5 remains open for physical iOS,
+platform autofill, further accessibility qualification, and mobile rollout.
 
 ## OpenWallet approved passkey exchange evidence
 
@@ -578,7 +593,8 @@ The previous Android and Chrome provider settings were restored and verified.
 The disposable credential, registration, vault, and USB forwarding were
 removed. This qualifies the disposable Android provider and localhost site.
 W01 and W03 remain partial for production provider enrollment, lookup and
-handoff transport, and supported-site acceptance. The four physical Android
-standalone vault checks in Task 2.5 still need their own run.
+handoff transport, and supported-site acceptance. See
+[physical Android standalone vault acceptance](#physical-android-standalone-vault-acceptance)
+for the four standalone vault checks in Task 2.5.
 
 [openPass clock-skew fix](https://github.com/opensoft/openPass-code/pull/54) · [openWallet Android QA provider](https://github.com/opensoft/openWallet-code/pull/15)
