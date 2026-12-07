@@ -20,7 +20,7 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator and physical Samsung Android 17 each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. |
 
 ## Security, device continuity, sharing and migration
 
@@ -517,8 +517,26 @@ vault and synthetic OpenID Connect account.
 
 The run used standalone openPass with no openWallet connection. The test app
 and handset trust certificate were removed after the run, along with the
-temporary USB forwarding. Task 2.5 remains open for physical iOS,
-platform autofill, further accessibility qualification, and mobile rollout.
+temporary USB forwarding.
+
+### Physical iPhone standalone vault acceptance
+
+On December 7, 2026, a physical iPhone passed the four standalone vault
+checks using a disposable HTTPS vault and synthetic OpenID Connect sign-in.
+The phone opened the vault from its Home Screen icon with no openWallet
+connection. [Tested source](https://github.com/opensoft/openPass-code/commit/e7eee9c03c21d6090e8c4e7fe5db54774b50e13f)
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| Add to Home Screen | Pass | The test server recorded standalone display mode when the vault opened from the iPhone Home Screen icon. |
+| Sign-in | Pass | The Home Screen app completed synthetic operator sign-in and opened the disposable vault. |
+| Background lock | Pass | A run recorded a revealed test password, then background lock and cleared protected fields when the operator went Home. A separate run confirmed that returning from Home showed the locked vault and the background-lock notice. |
+| Emergency-kit recovery | Pass | The operator saved and activated a fresh kit in the Home Screen wizard. Recovery succeeded, the vault unlocked with the replacement passphrase, and the saved login revealed the original test password. The kit was inactive after recovery. |
+
+A short app switch left an unsaved New item form open. The full one-minute
+boundary for item and recovery forms was checked in the mobile browser
+regression. Task 2.5 remains open for platform autofill, further accessibility
+qualification, and mobile rollout.
 
 ## OpenWallet approved passkey exchange evidence
 
