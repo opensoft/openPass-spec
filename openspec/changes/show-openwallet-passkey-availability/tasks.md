@@ -1,7 +1,7 @@
 ## 1. Connect the optional lookup
 
 - [ ] 1.1 Consume the released openWallet lookup contract and its conformance fixtures. Verify unsupported versions preserve the standalone vault and existing handoff behavior.
-- [ ] 1.2 Scope lookup to the selected unlocked login and enabled holder connection. Test that an ordinary vault session without openWallet makes no lookup calls and that personal bindings are excluded from sharing, export, and agent projections.
+- [x] 1.2 Scope lookup to the selected unlocked login and enabled holder connection. Test that an ordinary vault session without openWallet makes no lookup calls and that personal bindings are excluded from sharing, export, and agent projections.
 
 ## 2. Present and manage availability
 
@@ -17,3 +17,9 @@
 
 [Connected and standalone client tests](https://github.com/opensoft/openPass-code/pull/53)
 Client evidence is provisional until the wallet contract is released and the supported clients are qualified.
+
+### Task 1.2 lookup and projection isolation
+
+The Chromium fixture signed in, created two synthetic logins, and revealed a password without wallet enrollment. The browser sent zero lookup requests and the wallet provider received zero calls. Enabling the holder connection caused lookup only for the selected item. The provider received its exact HTTPS origin.
+
+After the wallet issued a binding and reference, portable export included the ordinary login and omitted both wallet values. A recipient item link delivered only title, username, website, and password. The browser-handoff agent received the request identifier, expiry, and status on creation, and only status on polling. [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/59).
