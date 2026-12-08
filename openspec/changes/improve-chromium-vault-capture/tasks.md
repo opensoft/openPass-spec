@@ -3,7 +3,7 @@
 - [x] 1.1 Add the Chromium popup and its accessible signed-out, locked, and unlocked states. Verify that keyboard users can reach each available action and identify lock state without relying on color.
 - [x] 1.2 Connect **Sign in**, **Unlock**, **Lock**, and **Open vault** to the standalone service. Verify provider sign-in returns to a clear next action and that a confirmed unlock persists after closing and reopening the popup until a normal vault lock condition.
 - [x] 1.3 Verify visible state on manual lock, inactivity, sign-out, session expiry, extension restart, browser sleep, and lost communication. Confirm no stale unlocked indicator or pending confirmation survives those transitions.
-- [ ] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
+- [x] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
 
 ## 2. Site approval and login review
 
@@ -52,9 +52,9 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 
 ## Hosted manual form expiry evidence
 
-- **Task 1.4 partially passed.** Chrome for Testing 159.0.8154.6 with the unpacked draft extension 0.1.2 opened the hosted vault from **Open form tools in vault**. The runner delayed that browser handoff until after the extension's real two-minute deadline. The hosted vault cleared the expired request and showed its normal unlock screen. It did not explain that the request had expired or tell the tester how to restart.
-- **Same-page restart passed.** The runner returned to the original populated login page and chose **Open form tools in vault** again. The hosted vault accepted a fresh request bound to the same tab, document, and origin. The test form was never submitted and the runner observed zero attempted vault writes.
-- Leave task 1.4 open until hosted QA serves a build with the expired-request notice and restart instructions. The [pinned vault code](https://github.com/opensoft/openPass-code/blob/e3fe6be1eed43e87511a96099a3821c9f35a9e63/src/human-vault/web/vault.mjs#L1693) contains both. The hosted vault JavaScript tested here did not.
+- **Task 1.4 passed on the deployed expiry-notice build.** Hosted QA ran image digest `sha256:1f14cd742d53b6c66b73547c218f3201c0bf406d67ef99265d12fa6b57bf0460` from ACR run `cf5y`. Readiness passed and both served web assets matched the build.
+- **Expiry notice passed.** Chrome for Testing used the unpacked draft extension 0.1.2 and the standalone QA vault. The runner delayed the vault page until the manual form request crossed its real two-minute deadline. The vault cleared the expired request and explained that the user could return to the login page, open the popup, and choose **Open form tools in vault**.
+- **Same-page restart passed.** The runner returned to the original populated login page and chose **Open form tools in vault** again. The hosted vault accepted a new request for the same tab, document, and origin. The test recorded zero form submissions and zero attempted vault writes.
 
 ## Local implementation evidence
 
