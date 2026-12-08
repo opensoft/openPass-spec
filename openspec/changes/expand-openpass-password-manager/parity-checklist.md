@@ -332,6 +332,8 @@ A06 remains partial for self-service account registration and pairing, family-pl
 
 ## Standalone support and assurance evidence
 
+On December 8, 2026, the standalone engineering candidate used assembly `3d9d81a043b36f3600187e7f6c346c99b172f04a`, code `e862aa840d97e10da3a4e493136ea03aa99923b2`, and spec `a183fa1079c6044d252b1a62a7b653ed49f640bb`. Windows build 26300 used Node 24.21.0, npm 11.19.0, and Playwright Chromium 159. The lockstep pin and strict OpenSpec validators passed. After installing the locked dependencies, typecheck passed, the code suite passed 125 tests with two SSH and Git signing cases skipped, and all 14 Chromium tests passed. The assessment still needs an independent reviewer and the remaining device and integrated release checks. [Pinned assembly](https://github.com/opensoft/openPass/tree/3d9d81a043b36f3600187e7f6c346c99b172f04a)
+
 On December 4, 2026, the Chromium fixture checked the same-origin help page before sign-in, during provider failure, and when the vault is locked. It verifies keyboard operation, accessibility and 320-pixel reflow, standalone creation and unlock, private escalation guidance, and an explicit public issue navigation without a referrer or payload. The guide loads no vault data and has no support submission form. The release assurance runbook records the exact candidate, artifact identity, profile, control results, protected evidence references, and reviewer signoff. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/41)
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
@@ -558,6 +560,8 @@ fixture checks touch sign-in, item save, the lock on a simulated installed-app
 background event, unlock, and emergency-kit recovery in a fresh profile. It also
 verifies that the mobile entry point registers no root service worker. [Implementation and hosted checks](https://github.com/opensoft/openPass-code/pull/52) The app
 uses the existing standalone vault with no openWallet connection.
+
+A hosted installed-mode Chromium fixture simulated an Android device with touch input and a fine primary pointer. Backgrounding cleared the unlocked view, and the standalone vault unlocked and recovered using the emergency kit. The same-commit retry passed after the first run stopped at the Chrome 120 toolbar fixture. [Installed-mode lock fix](https://github.com/opensoft/openPass-code/pull/79) · [Hosted retry](https://github.com/opensoft/openPass-code/actions/runs/48172347726/attempts/2)
 
 ### Android emulator acceptance
 
