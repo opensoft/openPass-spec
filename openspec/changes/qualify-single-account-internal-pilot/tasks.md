@@ -17,3 +17,9 @@
 
 - [ ] 3.1 During the approved window, admit the single Metadata-read operation and reconcile its exact version and terminal outcome.
 - [ ] 3.2 Stop admissions, reconcile in-flight work, retire the token and grant, verify access removal, and record the durable pilot receipt and rollout decision.
+
+## Dispatch qualification evidence
+
+- The synthetic Phase 2 QA and Phase 3 pilot trust-isolation test passed on December 8, 2026. It verified workload and snapshot audience separation, rejection of mismatched environment and workflow claims, and signer audience enforcement. [Qualification test](https://github.com/opensoft/openPass-code/blob/b94b983eaa6ca6525bf0bc390976cb776cb5795b/tests/qualification/phase2.test.ts).
+- The active workflow permits only its pinned repository, the main branch, the configured dispatcher, and a first-attempt dispatch. The pilot runner group restricts access to that workflow on main and excludes public repositories. The current workflow repository is public, so the runner group is unavailable to it. [Pilot workflow](https://github.com/opensoft/openPass-code/blob/b94b983eaa6ca6525bf0bc390976cb776cb5795b/.github/workflows/phase3-pilot.yml) · [GitHub runner-group policy](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access).
+- The pilot environment permits main and requires approval from the same account that the workflow allows to dispatch. Prevent self-review is enabled. A qualified private dispatch and approval path remains open before any live pilot run. [GitHub environment review rules](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#required-reviewers).
