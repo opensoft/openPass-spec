@@ -1,7 +1,7 @@
 ## 1. Toolbar and vault state
 
 - [x] 1.1 Add the Chromium popup and its accessible signed-out, locked, and unlocked states. Verify that keyboard users can reach each available action and identify lock state without relying on color.
-- [ ] 1.2 Connect **Sign in**, **Unlock**, **Lock**, and **Open vault** to the standalone service. Verify provider sign-in returns to a clear next action and that a confirmed unlock persists after closing and reopening the popup until a normal vault lock condition.
+- [x] 1.2 Connect **Sign in**, **Unlock**, **Lock**, and **Open vault** to the standalone service. Verify provider sign-in returns to a clear next action and that a confirmed unlock persists after closing and reopening the popup until a normal vault lock condition.
 - [ ] 1.3 Verify visible state on manual lock, inactivity, sign-out, session expiry, extension restart, browser sleep, and lost communication. Confirm no stale unlocked indicator or pending confirmation survives those transitions.
 - [ ] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
 
@@ -35,6 +35,15 @@
 - **5.1 passed in Chrome for Testing 159.0.8154.6.** The native toolbar popup opened and reopened at a measured 480 CSS pixels in signed-out, locked, and unlocked states. The unlocked picker rendered both panes. The document scroll width matched the viewport for all six measurements.
 - **5.2 passed against the QA candidate in a disposable Chromium fixture.** The exact QA popup assets and vault bridge were exercised with synthetic records and loopback origins. Search matched titles and usernames, excluded the sibling port's similarly named login, and hid Autofill with no matches. Keyboard and pointer selection showed the corresponding details. Explicit Autofill populated the expected fields without submitting the form or opening save review.
 - **5.3 passed in the disposable fixture and in hosted standalone QA with unpacked Chromium extension 0.1.2.** The native toolbar popup showed the approved site and account before confirmation with no vault write. One Save created one login, and one Update advanced the same login to revision 2. Cancel, form replacement, and Lock left the hosted item list and revision history unchanged with zero attempted writes. Autofill matched the revision 2 username and password in both blank fields without submitting the form. [Hosted QA results](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759).
+
+## Hosted toolbar session evidence
+
+Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 0.1.2 and the standalone vault.
+
+- **Task 1.2 passed.** The native popup showed Signed out and opened the hosted Opensoft provider with **Sign in**. Provider sign-in returned to **Unlock your vault**. The popup showed Vault locked, and **Unlock** activated the existing vault tab. After the tester unlocked, the native popup and toolbar badge showed the unlocked state on close and reopen. **Open vault** activated the same hosted tab.
+- **Manual lock passed.** In the hosted task 5.3 run, **Lock** removed the pending login review and left the vault item list and history unchanged. [Hosted task 5.3 evidence](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759).
+- **Natural inactivity lock observed.** The hosted vault showed its inactivity lock message. The popup's DevTools session had closed by the time the runner checked its post-lock label and badge. That assertion still needs a retest.
+- **Session-loss checks pending.** The worker restart interrupted the runner's worker handle. The following browser suspension case could not arm a review. Sign-out, expiry, and disconnection results are pending.
 
 ## Local implementation evidence
 
