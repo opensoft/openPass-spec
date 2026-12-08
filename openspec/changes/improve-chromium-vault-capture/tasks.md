@@ -9,7 +9,7 @@
 
 - [x] 2.1 Add approval and withdrawal for individual HTTPS origins. Verify the user must opt in and that a different host, scheme, or port and embedded frames cannot use that approval.
 - [x] 2.2 Offer a non-blocking review action for supported top-level login forms after user input while the vault is unlocked. Verify the offer carries no credential values and that unsupported forms, locked sessions, and unapproved sites produce no capture.
-- [ ] 2.3 Revalidate the form and vault state at review and confirmation. Verify cancellation, navigation, form replacement, permission withdrawal, and revoked or expired sessions end the pending action without a write.
+- [x] 2.3 Revalidate the form and vault state at review and confirmation. Verify cancellation, navigation, form replacement, permission withdrawal, and revoked or expired sessions end the pending action without a write.
 
 ## 3. Save, update, and qualification
 
@@ -55,6 +55,13 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Task 1.4 passed on the deployed expiry-notice build.** Hosted QA ran image digest `sha256:1f14cd742d53b6c66b73547c218f3201c0bf406d67ef99265d12fa6b57bf0460` from ACR run `cf5y`. Readiness passed and both served web assets matched the build.
 - **Expiry notice passed.** Chrome for Testing used the unpacked draft extension 0.1.2 and the standalone QA vault. The runner delayed the vault page until the manual form request crossed its real two-minute deadline. The vault cleared the expired request and explained that the user could return to the login page, open the popup, and choose **Open form tools in vault**.
 - **Same-page restart passed.** The runner returned to the original populated login page and chose **Open form tools in vault** again. The hosted vault accepted a new request for the same tab, document, and origin. The test recorded zero form submissions and zero attempted vault writes.
+
+## Hosted confirmation invalidation evidence
+
+- **Same-origin navigation passed.** With an update confirmation open, the runner navigated to a different login document on the approved synthetic origin. Reopening the native popup showed no pending confirmation. The hosted item list and revision history matched the baseline.
+- **Site approval withdrawal passed.** The runner turned off **Save prompts** with another update confirmation open. OpenPass removed the exact-origin approval, Chrome removed access to the disposable host, and the confirmation disappeared and stayed absent when the popup reopened.
+- Both cases used the unpacked Chromium extension 0.1.2 and the hosted standalone QA vault. The existing test login stayed at revision 2. The runner compared the hosted item list and item history after each case and recorded zero attempted vault item writes and zero form submissions.
+- Earlier hosted runs verified Cancel and form replacement, plus real sign-out and client session expiry using a simulated deadline. Each cleared the pending confirmation with zero attempted vault item writes. [Hosted cancellation and form replacement](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759) · [Hosted session-loss evidence](https://github.com/opensoft/openPass-spec/pull/61).
 
 ## Local implementation evidence
 
