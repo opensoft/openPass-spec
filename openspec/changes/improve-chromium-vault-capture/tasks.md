@@ -50,6 +50,12 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Simulated browser sleep and resume passed in hosted QA.** With an update review pending, the runner paused the hosted vault page timers, verified the heartbeat stopped, and advanced the page wall clock by 305 seconds. When timers resumed, the native popup showed Vault locked with neither the unlocked badge nor the pending review. The runner recorded zero attempted vault item writes. The simulation used the isolated browser page clock.
 - The sign-out, worker-restart, and bridge-loss runs observed zero attempted vault item writes.
 
+## Hosted manual form expiry evidence
+
+- **Task 1.4 partially passed.** Chrome for Testing 159.0.8154.6 with the unpacked draft extension 0.1.2 opened the hosted vault from **Open form tools in vault**. The runner delayed that browser handoff until after the extension's real two-minute deadline. The hosted vault cleared the expired request and showed its normal unlock screen. It did not explain that the request had expired or tell the tester how to restart.
+- **Same-page restart passed.** The runner returned to the original populated login page and chose **Open form tools in vault** again. The hosted vault accepted a fresh request bound to the same tab, document, and origin. The test form was never submitted and the runner observed zero attempted vault writes.
+- Leave task 1.4 open until hosted QA serves a build with the expired-request notice and restart instructions. The [pinned vault code](https://github.com/opensoft/openPass-code/blob/e3fe6be1eed43e87511a96099a3821c9f35a9e63/src/human-vault/web/vault.mjs#L1693) contains both. The hosted vault JavaScript tested here did not.
+
 ## Local implementation evidence
 
 - The Chromium accessibility run exercised keyboard access, the unlocked toolbar badge, exact-port site approval and withdrawal, new login save, same-origin versioned update, form replacement rejection, manual fill, and locking from the popup. The fixture used a standalone account and verified that test credentials stayed out of extension storage.
