@@ -579,6 +579,8 @@ OpenID Connect sign-in. [Tested source](https://github.com/opensoft/openPass-cod
   Unlocking with the new passphrase decrypted the original saved item, and
   its password matched.
 
+On December 8, 2026, an isolated Android 14 emulator running Chrome 113 opened the existing Home Screen shortcut against pinned openPass assembly `0317befb5632089f2b1eb1827ba7d716373bdaf0`. It signed in through a disposable identity provider, created the standalone vault, saved a synthetic login, locked on Android Home, and recovered that login with an emergency kit after a fresh sign-in. The previous passphrase was refused, the replacement passphrase decrypted the original password, and the vault contacted only the disposable vault and identity origins. The passing run followed a repair to the fixture loopback route and a cold boot of the emulator. [Pinned assembly](https://github.com/opensoft/openPass/tree/0317befb5632089f2b1eb1827ba7d716373bdaf0)
+
 ### Physical Android standalone vault acceptance
 
 On December 6, 2026, a physical Samsung SM-F956U1 running Android 17 and
@@ -630,6 +632,8 @@ Hosted macOS built the unsigned simulator app with its embedded extension.
 The Swift test imported a Web Crypto export and refused the wrong passphrase,
 tampered ciphertext, and an expired copy. It also checked exact host and port
 matching and rejected an HTTP URL. [Hosted build and transfer tests](https://github.com/opensoft/openPass-code/actions/runs/47953581457).
+
+The hosted Xcode 16.4 job built the unsigned arm64 Release app and verified the architecture of both the app and its embedded Password AutoFill provider. The simulator build and browser-export-to-Swift-import checks also passed on code `fe4f750ad3fe32ab0b434e1edd9ae9da07b2029f`. [Hosted iPhone build](https://github.com/opensoft/openPass-code/actions/runs/48179134255/job/147877053789)
 
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
