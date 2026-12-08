@@ -13,7 +13,7 @@
 
 ## 3. Save, update, and qualification
 
-- [ ] 3.1 Connect explicit **Save login** and **Update login** to the existing encrypted vault writes. Verify one new record on save, a single versioned update on the selected same-origin item, and safe refusal of stale revisions, mismatches, and repeated confirmations.
+- [x] 3.1 Connect explicit **Save login** and **Update login** to the existing encrypted vault writes. Verify one new record on save, a single versioned update on the selected same-origin item, and safe refusal of stale revisions, mismatches, and repeated confirmations.
 - [x] 3.2 Run Chromium acceptance with disposable credentials on approved and unapproved sites. Verify save, update, subsequent origin-bound fill, no plaintext in extension storage or logs, and a complete password workflow with openWallet absent.
 - [ ] 3.3 Retain browser fixture and hosted check evidence. Update the V09 checklist with the supported scope and remaining platform gaps after acceptance passes. Verify the update makes no new passkey-custody claim.
 
@@ -62,6 +62,14 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Site approval withdrawal passed.** The runner turned off **Save prompts** with another update confirmation open. OpenPass removed the exact-origin approval, Chrome removed access to the disposable host, and the confirmation disappeared and stayed absent when the popup reopened.
 - Both cases used the unpacked Chromium extension 0.1.2 and the hosted standalone QA vault. The existing test login stayed at revision 2. The runner compared the hosted item list and item history after each case and recorded zero attempted vault item writes and zero form submissions.
 - Earlier hosted runs verified Cancel and form replacement, plus real sign-out and client session expiry using a simulated deadline. Each cleared the pending confirmation with zero attempted vault item writes. [Hosted cancellation and form replacement](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759) · [Hosted session-loss evidence](https://github.com/opensoft/openPass-spec/pull/61).
+
+## Hosted versioned confirmation evidence
+
+- **Task 3.1 passed in the hosted standalone QA vault with unpacked Chromium extension 0.1.2.** The previous hosted run verified that one **Save login** created one item and one **Update login** advanced the selected same-origin item to revision 2. [Hosted task 5.3 evidence](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759).
+- **Stale revision passed.** The runner substituted the fixture’s genuine encrypted revision 1 in one browser response when the popup opened its update review. At confirmation, the vault client read the current hosted revision 2, refused the update, and sent zero item write requests.
+- **Account mismatch passed.** With a review open for the original synthetic username, the runner changed only the username on the login form. The popup refused the confirmation and sent zero item write requests.
+- **Repeated confirmation passed.** The runner activated **Update login** twice in quick succession. It intercepted the first valid request in the browser, delayed the response, and returned a simulated success. The repeat generated zero additional item write requests. The initial request was never forwarded to the hosted vault.
+- After each case, the hosted encrypted item list and fixture history matched the baseline. The fixture remained at revision 2 with revisions 1 and 2, the form submitted zero times, and the runner removed the exact-site QA approval after the checks.
 
 ## Local implementation evidence
 
