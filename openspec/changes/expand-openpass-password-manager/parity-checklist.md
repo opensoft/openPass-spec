@@ -162,7 +162,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | --- | --- | --- |
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
-| Windows | [Edge app mode](#windows-desktop-development-evidence) passed standalone sign-in, save, manual lock and unlock, and emergency-kit recovery. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
+| Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
@@ -500,14 +500,21 @@ checks cover the default and alternate HTTPS loopback origins, refusal of
 unsafe or noncanonical addresses, preserving argument boundaries, and choosing
 a separate profile for each vault origin. [Implementation and hosted checks](https://github.com/opensoft/openPass-code/pull/50)
 
-The disposable Windows Edge app-mode fixture verifies provider sign-in, saving
-a login, manual lock and unlock, and emergency kit recovery from a fresh
-profile. It pins only its fixture TLS certificate and runs without openWallet.
-This evidence covers the development build and a browser-hosted Windows
-window. Native autofill, OS-backed unlock, signed distribution, production
-identity provider and accessibility qualification, and additional operating
-systems remain open. Task 2.5 stays open for those platform slices, including
-mobile. Passkey storage remains in openWallet.
+On hosted Windows, the published launcher started Edge and the browser
+initiated TLS at the configured loopback origin. The probe stopped before
+certificate validation and left the runner trust settings alone.
+
+The separate Edge app-mode fixture verified provider sign-in, saving a login,
+manual lock and unlock, and emergency kit recovery from a fresh profile.
+After recovery, the old passphrase failed and the replacement passphrase
+unlocked the original saved password. The fixture pinned its disposable TLS
+certificate and allowed vault requests only to the standalone service and its
+identity provider. [Windows test fixture](https://github.com/opensoft/openPass-code/pull/75) · [Hosted Windows run](https://github.com/opensoft/openPass-code/actions/runs/48115543335/job/147651833863)
+
+Native autofill, OS-backed unlock, signed distribution, production identity
+provider and accessibility qualification, and additional operating systems
+remain open. Task 2.5 stays open for those platform slices, including mobile.
+Passkey storage remains in openWallet.
 
 ## OpenWallet passkey reference and handoff preview evidence
 
