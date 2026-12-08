@@ -15,14 +15,14 @@
 
 - [x] 3.1 Connect explicit **Save login** and **Update login** to the existing encrypted vault writes. Verify one new record on save, a single versioned update on the selected same-origin item, and safe refusal of stale revisions, mismatches, and repeated confirmations.
 - [x] 3.2 Run Chromium acceptance with disposable credentials on approved and unapproved sites. Verify save, update, subsequent origin-bound fill, no plaintext in extension storage or logs, and a complete password workflow with openWallet absent.
-- [ ] 3.3 Retain browser fixture and hosted check evidence. Update the V09 checklist with the supported scope and remaining platform gaps after acceptance passes. Verify the update makes no new passkey-custody claim.
+- [x] 3.3 Retain browser fixture and hosted check evidence. Update the V09 checklist with the supported scope and remaining platform gaps after acceptance passes. Verify the update makes no new passkey-custody claim.
 
 
 ## 4. Field-side saved login picker
 
 - [x] 4.1 Show an accessible key control outside the password field. Verify that it appears on the approved fixture while unlocked and disappears after lock.
 - [x] 4.2 Verify that opening the picker presents only same-origin logins, fills the selected login, and leaves save or update review closed after an extension-initiated fill.
-- [ ] 4.3 Exercise the native browser popup invocation and toolbar fallback across supported Chrome versions. Extend the fixture coverage for invalidation during fill after navigation, a form change, permission withdrawal, or a stale item revision.
+- [x] 4.3 Exercise the native browser popup invocation and toolbar fallback across supported Chrome versions. Extend the fixture coverage for invalidation during fill after navigation, a form change, permission withdrawal, or a stale item revision.
 
 ## 5. Redesigned toolbar popup acceptance
 
@@ -78,11 +78,10 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Permission withdrawal and stale revision blocked autofill.** Turning off the disposable exact-origin approval cleared the open picker and kept **Autofill** unavailable after reopening the popup. The fixture used a loopback-only Chrome host grant and verified withdrawal of the app's exact-origin approval. A separate case supplied the genuine encrypted revision 1 only to the picker, then verified that confirmation read live revision 2 and left both fields blank.
 - The failure cases produced zero input events, form submissions, and vault write attempts. The fixture uses a disposable local vault with no openWallet dependency. [Browser regression fixture](https://github.com/opensoft/openPass-code/pull/58).
 - **Hosted Linux native-popup qualification passed with vault bridge recovery.** The initial Xvfb run lost the extension vault connection while the page remained unlocked. The worker had cleared its cached vault state after a timeout and then skipped the still-connected port on later checks. The regression fixture suppresses state replies from a disposable vault and checks that the popup clears its unlocked indicator. After replies resume, it requires a fresh response before the popup displays unlocked again. The full native popup, fallback, and autofill invalidation fixture passed on hosted Linux Chromium 159 and on Windows Chrome for Testing 158 and Chromium 159. [Bridge recovery PR](https://github.com/opensoft/openPass-code/pull/60) · [Hosted Linux run](https://github.com/opensoft/openPass-code/actions/runs/48074202840/job/147504724883).
-- The manual native fallback on Chrome 120 remains unverified. The local toolbar automation could not reliably open the popup and read its unlocked state. [Chrome action API availability](https://developer.chrome.com/docs/extensions/reference/api/action#method-openPopup).
+- **Chrome 120 passed on hosted Linux.** Chrome for Testing 120.0.6099.109 opened the genuine native picker from the field-side control and filled revision 2 after explicit Autofill. The fixture then forced the programmatic popup call to reject, observed the toolbar fallback message with the popup closed, and invoked the native toolbar action with a fixture-only keyboard shortcut. The fallback filled the same revision. Vault bridge recovery and the navigation, form replacement, approval withdrawal, and stale-revision refusal cases passed on the same build. [Chrome 120 fixture](https://github.com/opensoft/openPass-code/pull/61) · [Hosted Linux check](https://github.com/opensoft/openPass-code/actions/runs/48076991599/job/147514499379).
 
 ## Local implementation evidence
 
 - The Chromium accessibility run exercised keyboard access, the unlocked toolbar badge, exact-port site approval and withdrawal, new login save, same-origin versioned update, form replacement rejection, manual fill, and locking from the popup. The fixture used a standalone account and verified that test credentials stayed out of extension storage.
 - The headed loopback demo loaded the unpacked extension with the toolbar popup and confirmed the unlocked badge after the disposable vault was unlocked.
 - The inline picker browser fixture verified the control sits outside the password field, selects from matching logins, fills the selected account, does not start a save offer, and hides on lock. The fixture simulates the Chrome popup opening call and tests the extension UI that renders inside it.
-- The unchecked items retain broader verification cases for release qualification, including the remaining session-loss and retry cases and hosted evidence.
