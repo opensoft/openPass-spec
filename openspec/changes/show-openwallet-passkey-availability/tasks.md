@@ -7,7 +7,7 @@
 
 - [x] 2.1 Render accessible text for current match, confirmed absence, account selection, locked wallet, unavailable wallet, and locally linked but unconfirmed states. Verify keyboard navigation and screen-reader announcements avoid exposing account metadata.
 - [x] 2.2 Add check-only account confirmation and separate explicit linking. Verify an unlinked login can show a match after confirmation and that only link approval creates an encrypted opaque reference.
-- [ ] 2.3 Invalidate stale responses on item or account changes, expiry, wallet events, and vault lock. Test a late response, origin edit, retired reference, and local unlink while the wallet is offline.
+- [x] 2.3 Invalidate stale responses on item or account changes, expiry, wallet events, and vault lock. Test a late response, origin edit, retired reference, and local unlink while the wallet is offline.
 
 ## 3. Verify both profiles
 
@@ -27,3 +27,32 @@ After the wallet issued a binding and reference, portable export included the or
 ### Task 2.1 keyboard and accessibility status
 
 The Chromium browser fixture used keyboard navigation to exercise account selection, a confirmed match, confirmed absence, a locked wallet, wallet unavailability, and the unconfirmed state of a linked login. Each message appeared in a polite, atomic status region in Chromium's accessibility tree. The labels omitted issued bindings and references and an injected private account value. Continue and Link remained unavailable when the fixture reported absence, lock, or unavailability. This evidence covers the Chromium accessibility interface. Platform screen-reader qualification remains under V11. [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/62).
+
+### Task 2.3 stale and expired responses
+
+The hosted Chromium regression discarded a delayed match after locking the vault,
+selecting another login, or going offline. It also cleared an expired match
+without requerying and refreshed after reconnect. Editing the saved account or
+origin invalidated the old link. A retired reference could no longer continue to
+openWallet. During a wallet outage the user unlinked locally and revealed the
+saved password without contacting the provider.
+[Acceptance fixture](https://github.com/opensoft/openPass-code/pull/63) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48078722166/job/147520621196)
+
+### Task 1.1 lookup contract and version compatibility
+
+A local Windows Chromium run against openPass code `91aa75c` used the disposable
+Python provider at `dc08004` from the pinned openWallet development assembly.
+It confirmed the exact account before linking, retained stale-result and
+retirement checks, and omitted the wallet binding and reference from export.
+The wallet provider's own lookup and reference tests passed 26 cases.
+[openPass revision](https://github.com/opensoft/openPass-code/commit/91aa75c592b0f001cdfbfeae656f73604f718df3) · [openWallet development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211) · [Provider fixture](https://github.com/opensoft/openWallet-code/blob/dc080049e2e87ec02704b7eb97403987ad049ffa/tests/passkeys/lookup_fixture.py)
+
+Hosted Chromium verified that a future lookup version kept the lookup disabled
+and never contacted that provider. The existing preview handoff still succeeded.
+When the preview provider went offline, the user could reveal the saved password.
+[Compatibility fixture](https://github.com/opensoft/openPass-code/pull/74) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48113590725/job/147644899490)
+
+Task 1.1 still requires a released lookup contract and its conformance fixtures.
+The tagged `wallet-v1.6` assembly inventory covers workload and grant artifacts
+and contains no passkey lookup contract.
+[Tagged contract inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
