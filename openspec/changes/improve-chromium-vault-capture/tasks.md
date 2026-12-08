@@ -71,6 +71,14 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Repeated confirmation passed.** The runner activated **Update login** twice in quick succession. It intercepted the first valid request in the browser, delayed the response, and returned a simulated success. The repeat generated zero additional item write requests. The initial request was never forwarded to the hosted vault.
 - After each case, the hosted encrypted item list and fixture history matched the baseline. The fixture remained at revision 2 with revisions 1 and 2, the form submitted zero times, and the runner removed the exact-site QA approval after the checks.
 
+## Native Chromium autofill evidence
+
+- **Native popup and toolbar fallback passed on Windows.** The standalone loopback fixture ran unpacked openPass extension 0.1.1 on headed Chrome for Testing 158.0.8127.107 and Chromium 159.0.8154.6. Clicking the field-side key opened a real Chrome toolbar popup and autofill used the revision 2 login. With programmatic opening made to reject, the popup stayed closed until invoked through the Chrome action. **Choose a saved login** then filled the same revision.
+- **Navigation and form replacement blocked autofill.** Same-origin navigation invalidated the old selection. A new document required a new picker. Replacing the eligible form after opening the picker caused confirmation to fail and left the replacement fields blank.
+- **Permission withdrawal and stale revision blocked autofill.** Turning off the disposable exact-origin approval cleared the open picker and kept **Autofill** unavailable after reopening the popup. The fixture used a loopback-only Chrome host grant and verified withdrawal of the app's exact-origin approval. A separate case supplied the genuine encrypted revision 1 only to the picker, then verified that confirmation read live revision 2 and left both fields blank.
+- The failure cases produced zero input events, form submissions, and vault write attempts. The fixture uses a disposable local vault with no openWallet dependency. [Browser regression fixture](https://github.com/opensoft/openPass-code/pull/58).
+- The manual native fallback on Chrome 120 remains unverified. The local toolbar automation could not reliably open the popup and read its unlocked state. [Chrome action API availability](https://developer.chrome.com/docs/extensions/reference/api/action#method-openPopup).
+
 ## Local implementation evidence
 
 - The Chromium accessibility run exercised keyboard access, the unlocked toolbar badge, exact-port site approval and withdrawal, new login save, same-origin versioned update, form replacement rejection, manual fill, and locking from the popup. The fixture used a standalone account and verified that test credentials stayed out of extension storage.
