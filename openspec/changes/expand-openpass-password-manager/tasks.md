@@ -2,7 +2,7 @@
 
 - [x] 1.1 Inventory published 1Password Personal, Families, Teams, Business, and Developer workflows. Verify every parity row names a source, plan, platform, owner, and test. See the [parity checklist](parity-checklist.md).
 - [ ] 1.2 Review human vault key ownership, sync, offline limits, device enrollment, and recovery. Record the agreed design and threat model. See [S02 passphrase rotation evidence](parity-checklist.md#standalone-vault-passphrase-rotation-evidence), [S04 trusted browser evidence](parity-checklist.md#standalone-trusted-browser-evidence), and [S05 emergency kit evidence](parity-checklist.md#standalone-emergency-kit-evidence) for the standalone development slices.
-- [ ] 1.3 Define standalone and integrated profiles. Document how each profile rolls back and which acceptance suite it runs.
+- [x] 1.3 Define standalone and integrated profiles. Document how each profile rolls back and which acceptance suite it runs. See [deployment profiles, rollback, and acceptance](design.md#deployment-profiles-rollback-and-acceptance).
 
 ## 2. Build the standalone human vault
 

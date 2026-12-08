@@ -20,6 +20,21 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 
 
 
+### Deployment profiles, rollback, and acceptance
+
+**Standalone.** Deploy the vault with the configured identity provider and no openWallet adapter or enrolled wallet connection. The human vault handles passwords, versioned items, offline access, sharing, migration, and recovery independently. A provider-held passkey used for sign-in follows that provider's policy. Keep workload credential admission closed when the broker lacks its configured grant or proof provider.
+
+If a standalone change must roll back, suspend affected writes and reconcile pending online writes and offline drafts. Restore the last validated compatible server and client revisions while preserving the current database and key-wrap generation. If a rollback needs a database restore, use the encrypted backup procedure to verify the receipt, stage the restored database under a startup hold, and retire and re-establish access as required before reopening. Requalify provider sign-in, vault unlock, revision readback, and recovery against the selected rollback revision. [Standalone vault and restore procedure](https://github.com/opensoft/openPass-code/blob/b94b983eaa6ca6525bf0bc390976cb776cb5795b/docs/standalone-vault.md).
+
+**Integrated.** Run the standalone vault with an explicitly enabled wallet adapter for enrolled holders. Pin the released openWallet contract and verify the provider, account, exact origin, and supported version. Vault items may hold encrypted opaque bindings or references. OpenWallet retains passkey private keys, lifecycle, sync, and recovery. If workloads use wallet-issued grants or proofs, qualify the broker and its independent custody and approval gates separately.
+
+If the integration must roll back, disable the adapter and holder connection, withdraw any affected workload route and revoke the affected assignment and grant before retiring its provider credential. Reconcile all admitted work and keep custody audit evidence. The standalone vault can then serve ordinary items using its existing data and key wraps. Preserve encrypted wallet references for explicit local unlinking or later re-enrollment. Re-enable a wallet integration only after the contract and denial cases pass again. [Pilot stop and reconciliation procedure](https://github.com/opensoft/openPass-code/blob/b94b983eaa6ca6525bf0bc390976cb776cb5795b/docs/phase3-pilot-operations.md).
+
+| Profile | Acceptance suite |
+| --- | --- |
+| Standalone | Run `npm run typecheck`, `npm test`, and `npm run test:a11y` in the pinned code repo. Use the standalone browser, vault and backup tests for provider sign-in, unlock, reveal, encryption and version history, authorized sharing, offline sync, and recovery. Run `npm run test:chromium-native` in a headed supported Chromium build for the native extension popup. Qualify Windows desktop and mobile clients independently before making platform claims. |
+| Integrated | Run the standalone suite and the wallet reference and wallet-confirmed availability browser cases. Repeat the lookup case with the released openWallet provider fixtures via `OPENWALLET_FIXTURE_PYTHON` and `OPENWALLET_FIXTURE_ROOT`. Exercise exact-account and origin checks, unsupported versions, wallet outage, local unlink, and the return to the standalone profile. For workload delegation, run `node tests/qualification/run-pilot.ts` and the exact-version, admission, revocation, and audit fixtures in `npm test`. Live provider, native handoff, and broker pilot qualification require their own acceptance evidence. |
+
 ### Standalone passphrase rotation
 
 Enrollment creates a P-256 signing key for a new personal vault. The trusted browser stores the private signer under the encrypted vault data key and the service stores its public coordinates with the wrapped key. The service requires a signed update for the exact vault, current generation, and new wrapping bytes, in addition to an owner session and same-origin request validation. One transaction advances the key generation and records the audit event. Without a registered verifier, older vaults keep their existing unlock and the rotation endpoint refuses them.
