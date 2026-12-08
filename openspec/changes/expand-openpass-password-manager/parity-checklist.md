@@ -523,6 +523,8 @@ unlocked the original saved password. The fixture pinned its disposable TLS
 certificate and allowed vault requests only to the standalone service and its
 identity provider. [Windows test fixture](https://github.com/opensoft/openPass-code/pull/75) · [Hosted Windows run](https://github.com/opensoft/openPass-code/actions/runs/48115543335/job/147651833863)
 
+The hosted Windows Edge app-mode test used the keyboard for sign-in, saving and searching, manual lock and unlock, and emergency-kit recovery in a fresh profile. It verified focus after save, lock, and recovery, and checked search, lock, and recovery status through the Edge accessibility tree. Browser requests stayed on the disposable standalone vault and identity provider. [Windows acceptance PR](https://github.com/opensoft/openPass-code/pull/82) · [Hosted Windows run](https://github.com/opensoft/openPass-code/actions/runs/48133150885/job/147714436296)
+
 Native autofill, OS-backed unlock, signed distribution, production identity
 provider and accessibility qualification, and additional operating systems
 remain open. Task 2.5 stays open for those platform slices, including mobile.
@@ -538,6 +540,8 @@ and the browser disables handoff when the saved website changes. During a
 wallet outage the owner can still reveal the password and unlink locally.
 The backup drill retires the link during restore.
 [Implementation and checks](https://github.com/opensoft/openPass-code/pull/51)
+
+The browser fixture also exercised the handoff against the pinned openWallet development provider. A disposable relying party verified the resulting WebAuthn signature. openPass received only a status, and the provider denied a retired reference before the browser refreshed its stale availability result. The hosted run uses the synthetic provider fixture. [Handoff acceptance PR](https://github.com/opensoft/openPass-code/pull/84) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48136602210/job/147726684555)
 
 W03 remains partial for the released openWallet contract, native handoff, and
 live relying-party qualification. Standalone openPass works without openWallet.
