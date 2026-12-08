@@ -297,6 +297,15 @@ On December 4, 2026, local HTTPS acceptance provisioned a prebound identity, rec
 
 Chromium verified the previously issued disconnected window, refusal at its 24-hour deadline, and local lock when a suspended browser reconnected and observed the authentication denial. The standalone flow ran without openWallet. Passkey storage remains in openWallet.
 
+On December 8, 2026, Chromium verified the configured 24-hour limit on an already unlocked
+disconnected vault. At expiry the browser cleared the revealed field, kept the
+renewal notice visible, and refused a second unlock. A different disconnected
+browser kept its encrypted edit after reconnecting and receiving an authentication
+denial. The HTTPS fixture verified that another tenant could keep its existing
+session and sign in again during the suspension without access to the suspended
+tenant's vault. The directory audit recorded the changes within their own connector
+scope. [Offline and tenant boundary implementation](https://github.com/opensoft/openPass-code/pull/72) · [Hosted directory and Chromium acceptance](https://github.com/opensoft/openPass-code/actions/runs/48100509180/job/147601622390)
+
 A04 remains partial for standard SCIM clients, directory discovery and live identity-provider integration.
 
 ## Standalone organization reporting evidence
