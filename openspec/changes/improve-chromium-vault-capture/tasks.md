@@ -46,7 +46,8 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Real hosted sign-out passed.** With an update review pending, sign-out returned HTTP 200 and the subsequent hosted session read returned HTTP 401. The native popup reopened signed out with neither the unlocked badge nor the pending review.
 - **Extension worker restart passed.** The original Manifest V3 worker exited while an update review was pending. The stale review disappeared. On reopening, the popup showed unlocked only after a fresh vault response, with no pending review.
 - **Lost vault communication passed.** Closing the live hosted vault tab disconnected the bridge while a review was pending. The popup reopened with neither the unlocked badge nor the pending review.
-- **Browser suspension and expiry are open.** A simulated Chromium vault-page freeze did not satisfy the combined assertion that the open popup withdraws unlocked state and clears its review. The client-expiry retest still needs a result.
+- **Client session expiry passed in hosted QA with a simulated deadline.** The runner substituted an earlier expiry in one live session response and advanced only the hosted vault page clock. The vault showed its session-ended message, and the native popup showed Signed out with neither the unlocked badge nor the pending review. There were zero attempted vault item writes. The live backend session still returned HTTP 200.
+- **Browser suspension remains open.** A simulated Chromium vault-page freeze did not satisfy the combined assertion that the open popup withdraws unlocked state and clears its review.
 - The sign-out, worker-restart, and bridge-loss runs observed zero attempted vault item writes.
 
 ## Local implementation evidence
