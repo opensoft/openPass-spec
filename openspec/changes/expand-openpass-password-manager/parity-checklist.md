@@ -337,6 +337,8 @@ D02 remains partial for remote application and CI qualification, workload identi
 
 On December 4, 2026, the standalone task fixture verified that a sandbox can obtain the plan without script or vault access and cannot run the task through non-interactive input. A denied digest and a canceled approval started no child. After approval, the child received only the named variable and executed the bytes already verified before the prompt. The audit recorded scope, task digest, and exit status without the secret values. A Windows terminal smoke run verified hidden approval and checked that child output and audit contained no secret value. The runbook includes a VS Code process task and a shell entry point. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/44)
 
+On December 8, 2026, the Windows PowerShell terminal ran the documented task through its hidden approval prompt. The child verified exactly the selected value, no unselected variable or reference argument, and exit status zero. The approval and completion audit entries shared a request ID, script digest, and alias scope. Hosted Node and service account tests verified exact alias reads, rotation, staged and expired credentials, and revoked access. [Hosted CLI and SDK checks](https://github.com/opensoft/openPass-code/actions/runs/48095971600/job/147582050529)
+
 D03 remains partial for IDE UI acceptance, hosted coding-agent integration, and broader shell and platform coverage. The attended flow keeps openPass standalone and passkey custody in openWallet.
 
 ## Standalone service account evidence
@@ -422,6 +424,13 @@ mismatches, foreign owners, missing CSRF proof, repeated decisions and expired
 requests or grants. The agent sees only a decision status. The protected audit
 records the request and decision without bearer credentials.
 [Implementation and checks](https://github.com/opensoft/openPass-code/pull/48)
+
+Chromium also verified that absent agent authority, an unknown origin, a different
+same-origin path, and a request to fill the password did not appear for owner review.
+Declining an eligible request and trying to approve one after its deadline both
+produced zero destination requests. A later current approval made one GET to the
+exact fixture page without a referrer or request body and left the password blank.
+[Browser denial acceptance](https://github.com/opensoft/openPass-code/pull/71) · [Hosted browser and HTTPS tests](https://github.com/opensoft/openPass-code/actions/runs/48098381512/job/147590652358)
 
 D07 remains partial for agent-owned browser integration, isolated session
 handling and live relying-party qualification. The attended flow requires no
