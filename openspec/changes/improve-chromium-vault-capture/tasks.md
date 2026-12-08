@@ -3,7 +3,7 @@
 - [x] 1.1 Add the Chromium popup and its accessible signed-out, locked, and unlocked states. Verify that keyboard users can reach each available action and identify lock state without relying on color.
 - [x] 1.2 Connect **Sign in**, **Unlock**, **Lock**, and **Open vault** to the standalone service. Verify provider sign-in returns to a clear next action and that a confirmed unlock persists after closing and reopening the popup until a normal vault lock condition.
 - [x] 1.3 Verify visible state on manual lock, inactivity, sign-out, session expiry, extension restart, browser sleep, and lost communication. Confirm no stale unlocked indicator or pending confirmation survives those transitions.
-- [ ] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
+- [x] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
 
 ## 2. Site approval and login review
 
@@ -49,6 +49,12 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Client session expiry passed in hosted QA with a simulated deadline.** The runner substituted an earlier expiry in one live session response and advanced only the hosted vault page clock. The vault showed its session-ended message, and the native popup showed Signed out with neither the unlocked badge nor the pending review. There were zero attempted vault item writes. The live backend session still returned HTTP 200.
 - **Simulated browser sleep and resume passed in hosted QA.** With an update review pending, the runner paused the hosted vault page timers, verified the heartbeat stopped, and advanced the page wall clock by 305 seconds. When timers resumed, the native popup showed Vault locked with neither the unlocked badge nor the pending review. The runner recorded zero attempted vault item writes. The simulation used the isolated browser page clock.
 - The sign-out, worker-restart, and bridge-loss runs observed zero attempted vault item writes.
+
+## Hosted manual form expiry evidence
+
+- **Task 1.4 passed on the deployed expiry-notice build.** Hosted QA ran image digest `sha256:1f14cd742d53b6c66b73547c218f3201c0bf406d67ef99265d12fa6b57bf0460` from ACR run `cf5y`. Readiness passed and both served web assets matched the build.
+- **Expiry notice passed.** Chrome for Testing used the unpacked draft extension 0.1.2 and the standalone QA vault. The runner delayed the vault page until the manual form request crossed its real two-minute deadline. The vault cleared the expired request and explained that the user could return to the login page, open the popup, and choose **Open form tools in vault**.
+- **Same-page restart passed.** The runner returned to the original populated login page and chose **Open form tools in vault** again. The hosted vault accepted a new request for the same tab, document, and origin. The test recorded zero form submissions and zero attempted vault writes.
 
 ## Local implementation evidence
 
