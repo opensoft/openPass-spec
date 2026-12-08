@@ -18,9 +18,9 @@ Each test is an acceptance target. **Partial** means the first implementation co
 | V06 | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | V07 | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
 | V08 | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
-| V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. |
+| V09 | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../improve-chromium-vault-capture/proposal.md) for approved HTTPS origins. [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
 | V10 | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. A standalone Chromium development profile supports opt-in offline login unlock, encrypted edits, explicit sync, and conflict recovery. |
-| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. |
+| V11 | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
 
 ## Security, device continuity, sharing and migration
 
@@ -535,8 +535,30 @@ connection. [Tested source](https://github.com/opensoft/openPass-code/commit/e7e
 
 A short app switch left an unsaved New item form open. The full one-minute
 boundary for item and recovery forms was checked in the mobile browser
-regression. Task 2.5 remains open for platform autofill, further accessibility
-qualification, and mobile rollout.
+regression. Task 2.5 remains open for native AutoFill acceptance, further
+accessibility qualification, and mobile rollout.
+
+### iPhone Password AutoFill development
+
+The development slice provides an iOS Password AutoFill extension for a
+single encrypted personal login. The user selects a current HTTPS login in an
+unlocked standalone vault, downloads an hour-limited encrypted copy and imports
+it into the native iPhone app. The system fill requires the transfer passphrase,
+an exact site match under the supplied identifier type, and an explicit
+confirmation. The import and fill use only password credentials. Passkey
+storage stays in openWallet.
+
+Hosted macOS built the unsigned simulator app with its embedded extension.
+The Swift test imported a Web Crypto export and refused the wrong passphrase,
+tampered ciphertext, and an expired copy. It also checked exact host and port
+matching and rejected an HTTP URL. [Hosted build and transfer tests](https://github.com/opensoft/openPass-code/actions/runs/47953581457).
+
+Signed physical acceptance remains open. Enable openPass in the system
+AutoFill settings, fill a disposable login in Safari and sign in, then verify
+that a different site, cancellation, wrong passphrase, removal, and expiration
+withhold the password. Check VoiceOver navigation through the native import
+and provider screens. This is part of V11 and task 2.5. The physical Home
+Screen results above cover the standalone web vault.
 
 ## OpenWallet approved passkey exchange evidence
 

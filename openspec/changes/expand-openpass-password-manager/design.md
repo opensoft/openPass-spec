@@ -52,9 +52,24 @@ deployment and device qualification are required for normal mobile rollout.
 
 Installed touch profiles lock and clear their protected views when they
 observe backgrounding. The entry point adds no root service worker and leaves
-encrypted offline storage opt-in. Native platform autofill, app-store
-packaging, and qualification on physical Android and iOS devices remain open.
-OpenWallet retains passkey storage.
+encrypted offline storage opt-in. App-store packaging and native platform
+acceptance stay open for the applicable devices. OpenWallet retains passkey
+storage.
+
+### iPhone password AutoFill
+
+The iPhone development client uses a native AutoFill extension for passwords.
+With the development export enabled, the standalone web vault checks the
+current session and item version before exporting one active personal login.
+Organization and managed travel accounts are excluded from this slice. The
+copy contains the approved HTTPS origin, username and password. The app
+accepts the copy for one hour, imports it with a separate transfer passphrase, and keeps only ciphertext in
+the data-protected app group. The user enters the passphrase and approves each
+fill through the iPhone system picker. The provider matches the most specific
+system identifier, using the HTTPS origin for URL requests or the exact host
+with the default HTTPS port for domain-only requests. There is no openWallet
+dependency. Already exported copies expire locally and can be removed by the
+user. Changes to a vault item do not remotely change a saved copy.
 
 ### Standalone offline development profile
 
