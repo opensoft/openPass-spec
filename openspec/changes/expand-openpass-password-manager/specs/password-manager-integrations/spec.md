@@ -258,6 +258,21 @@ The standalone Git signer SHALL require an attended terminal and explicit approv
 - **WHEN** the run is unattended, the operator declines, or the configured agent no longer holds the approved key
 - **THEN** the signer SHALL refuse to produce a signed commit
 
+### Requirement: Attended SSH through a local OpenSSH agent
+
+The standalone SSH client SHALL require an attended Linux terminal and explicit approval of the local caller, exact host, port, remote account, Ed25519 host key fingerprint, and Ed25519 identity fingerprint. It SHALL pin the configured host key and use only the selected key through a private operator-owned OpenSSH agent socket. The client SHALL disable agent, X11, and port forwarding. It SHALL record the reviewed scope, decision, and client outcome without key material or terminal contents.
+
+#### Scenario: Connect to the approved server and account
+
+- **WHEN** the operator approves the displayed connection, the server presents the pinned host key, and the agent holds the selected key
+- **THEN** the client SHALL use that key for the requested SSH account and open the session without openWallet
+
+#### Scenario: Refuse an unauthorized or changed connection
+
+- **WHEN** the run is unattended or the operator declines
+- **THEN** the client SHALL refuse to start a connection
+- **AND** a mismatched host key SHALL prevent authentication and a missing selected key SHALL prevent fallback to any other identity
+
 ### Requirement: Attended standalone agent browser sign-in requests
 
 The standalone vault SHALL accept browser handoff requests only from explicitly enrolled local agents with a dedicated credential, one configured owner, a canonical exact HTTPS destination, and a current grant. The only action SHALL be opening that sign-in page in the owner's browser after the owner explicitly approves. A request SHALL allow one decision within two minutes or before grant expiry, whichever comes first. The browser SHALL show the agent and exact destination before approval.
