@@ -2,7 +2,7 @@
 
 - [x] 1.1 Add the Chromium popup and its accessible signed-out, locked, and unlocked states. Verify that keyboard users can reach each available action and identify lock state without relying on color.
 - [x] 1.2 Connect **Sign in**, **Unlock**, **Lock**, and **Open vault** to the standalone service. Verify provider sign-in returns to a clear next action and that a confirmed unlock persists after closing and reopening the popup until a normal vault lock condition.
-- [ ] 1.3 Verify visible state on manual lock, inactivity, sign-out, session expiry, extension restart, browser sleep, and lost communication. Confirm no stale unlocked indicator or pending confirmation survives those transitions.
+- [x] 1.3 Verify visible state on manual lock, inactivity, sign-out, session expiry, extension restart, browser sleep, and lost communication. Confirm no stale unlocked indicator or pending confirmation survives those transitions.
 - [ ] 1.4 Keep the manual form action reachable from the popup. Reproduce a login that outlasts the original request and verify the extension explains expiry and lets the user restart from the current eligible page.
 
 ## 2. Site approval and login review
@@ -47,7 +47,7 @@ Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 
 - **Extension worker restart passed.** The original Manifest V3 worker exited while an update review was pending. The stale review disappeared. On reopening, the popup showed unlocked only after a fresh vault response, with no pending review.
 - **Lost vault communication passed.** Closing the live hosted vault tab disconnected the bridge while a review was pending. The popup reopened with neither the unlocked badge nor the pending review.
 - **Client session expiry passed in hosted QA with a simulated deadline.** The runner substituted an earlier expiry in one live session response and advanced only the hosted vault page clock. The vault showed its session-ended message, and the native popup showed Signed out with neither the unlocked badge nor the pending review. There were zero attempted vault item writes. The live backend session still returned HTTP 200.
-- **Browser suspension remains open.** A simulated Chromium vault-page freeze did not satisfy the combined assertion that the open popup withdraws unlocked state and clears its review.
+- **Simulated browser sleep and resume passed in hosted QA.** With an update review pending, the runner paused the hosted vault page timers, verified the heartbeat stopped, and advanced the page wall clock by 305 seconds. When timers resumed, the native popup showed Vault locked with neither the unlocked badge nor the pending review. The runner recorded zero attempted vault item writes. The simulation used the isolated browser page clock.
 - The sign-out, worker-restart, and bridge-loss runs observed zero attempted vault item writes.
 
 ## Local implementation evidence
