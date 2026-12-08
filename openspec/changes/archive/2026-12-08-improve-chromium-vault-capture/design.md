@@ -1,6 +1,6 @@
 ## Context
 
-[V09](../expand-openpass-password-manager/parity-checklist.md#standalone-password-workflow-evidence) qualifies explicit Chromium capture and origin-bound fill for supported forms. The current toolbar opens the vault with a short-lived request tied to the source document. An authentication or navigation delay can leave the user on the ordinary vault screen with no explanation. The vault already owns account sessions, client-side encryption, and versioned login writes.
+[V09](../../expand-openpass-password-manager/parity-checklist.md#standalone-password-workflow-evidence) qualifies explicit Chromium capture and origin-bound fill for supported forms. The current toolbar opens the vault with a short-lived request tied to the source document. An authentication or navigation delay can leave the user on the ordinary vault screen with no explanation. The vault already owns account sessions, client-side encryption, and versioned login writes.
 
 ## Goals / Non-Goals
 
