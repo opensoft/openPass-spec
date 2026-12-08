@@ -115,6 +115,14 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** the openPass client SHALL fill only approved fields in that site or app
 - **AND** it SHALL withhold the same credential on a mismatched origin or app
 
+#### Scenario: Fill an imported openPass password on iPhone
+
+- **GIVEN** the user exported one current, active personal login from an unlocked standalone vault and imported its encrypted copy in the iPhone app
+- **WHEN** the iPhone Password AutoFill picker requests the matching site, and the user enters the transfer passphrase and confirms the fill
+- **THEN** the native provider SHALL return only the selected username and password to the system picker
+- **AND** the provider SHALL withhold the login for a missing or unsupported identifier, a different site, a failed unlock, an expired or removed copy, or a canceled request
+- **AND** the standalone vault and password provider SHALL operate without openWallet and SHALL leave all passkey storage in openWallet
+
 #### Scenario: Offline edits reconnect
 
 - **WHEN** an authorized device edits an item offline and reconnects after another device changed it
