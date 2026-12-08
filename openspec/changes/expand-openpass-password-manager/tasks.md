@@ -1,12 +1,12 @@
 ## 1. Verify the baseline and approve the foundation design
 
 - [x] 1.1 Inventory published 1Password Personal, Families, Teams, Business, and Developer workflows. Verify every parity row names a source, plan, platform, owner, and test. See the [parity checklist](parity-checklist.md).
-- [ ] 1.2 Review human vault key ownership, sync, offline limits, device enrollment, and recovery. Record the agreed design and threat model. See [S02 passphrase rotation evidence](parity-checklist.md#standalone-vault-passphrase-rotation-evidence), [S04 trusted browser evidence](parity-checklist.md#standalone-trusted-browser-evidence), and [S05 emergency kit evidence](parity-checklist.md#standalone-emergency-kit-evidence) for the standalone development slices.
+- [ ] 1.2 Review human vault key ownership, sync, offline limits, device enrollment, and recovery. Record the agreed design and threat model. The [standalone vault threat model](design.md#standalone-vault-threat-model) records the current development controls, acceptance evidence, and open owner decisions for foundation signoff.
 - [x] 1.3 Define standalone and integrated profiles. Document how each profile rolls back and which acceptance suite it runs. See [deployment profiles, rollback, and acceptance](design.md#deployment-profiles-rollback-and-acceptance).
 
 ## 2. Build the standalone human vault
 
-- [ ] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data. See [S01 storage evidence](parity-checklist.md#standalone-storage-isolation-evidence) for the personal vault. Shared vaults and multi-role qualification remain open.
+- [x] 2.1 Implement encrypted vault and versioned item APIs. Test independent tenant roles and storage-only access to encrypted data. See [S01 storage isolation](parity-checklist.md#standalone-storage-isolation-evidence) and [S09 shared vault roles](parity-checklist.md#standalone-shared-vault-evidence) for personal vaults and current shared login revisions.
 - [x] 2.2 Implement credential types, authorized reveal, search, and item history. Verify a representative create, edit, reveal, delete, and restore sequence. See [standalone credential lifecycle evidence](parity-checklist.md#standalone-credential-lifecycle-evidence).
 - [ ] 2.3 Implement human sign-in and standalone recovery. Test provider-held passkey sign-in, lost-device recovery, and denial of an unauthorized recovery actor. See [S03 provider assurance and lock evidence](parity-checklist.md#standalone-provider-assurance-and-lock-evidence) and [S05 emergency kit evidence](parity-checklist.md#standalone-emergency-kit-evidence) for the standalone browser slices.
 - [x] 2.4 Implement password generation, save, and autofill in the first supported browser client. Test origin binding and field selection. See the [V09 browser evidence](parity-checklist.md#standalone-password-workflow-evidence).
