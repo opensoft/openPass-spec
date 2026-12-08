@@ -349,7 +349,9 @@ D04 remains partial for deployed CI runners, Kubernetes and IaC delivery, and ex
 
 The synthetic GitHub Actions profile verifies the exact enrollment, signed grant snapshot and request-bound wallet proof. Concurrent retries of one request produce one successful result and one 409 with one exact-version custody read and one fixed upstream call total. A controlled clock checks workload assertion and wallet proof expiry with zero reads or calls on denial. The existing signed grant expiry, stale feed, and revocation cases remain in the suite. Admission and terminal audit entries correlate the same request, assignment and credential version without raw credentials. The HTTPS human vault continues to decrypt the owner's item through its standalone session and refuses workload credentials and agent use on that listener. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/46)
 
-D05 remains partial until the intended Phase 5 profiles and live CI targets are qualified. Phase 2 private QA remains separate evidence, and the Phase 3 single-account live pilot remains separate work. openWallet retains passkey custody.
+The configured HTTPS broker acceptance verifies that authorized use reads the exact version returned by the custody backend and makes one fixed upstream call. Replay, a proof for another request, missing proof, grant source loss, and issuer withdrawal add zero custody reads and zero upstream calls. The admission and terminal entries carry the same request, holder, item, grant, and version. Denials remain auditable. The audit omits the credential, proof, grant assertion, and workload token. The same code revision passed the standalone HTTPS vault test, which refused workload authority and let the owner unlock and decrypt the versioned item without openWallet. [Authority acceptance](https://github.com/opensoft/openPass-code/pull/70) · [Hosted standalone and broker tests](https://github.com/opensoft/openPass-code/actions/runs/48095971600/job/147582050529)
+
+D05 remains partial for live Phase 5 CI targets. The configured broker acceptance uses synthetic identities, signed grants, disposable TLS, and fixture Key Vault clients. Phase 2 private QA and the Phase 3 single-account pilot have their own acceptance. openWallet retains passkey custody.
 
 ## Standalone SSH agent-backed Git signing evidence
 
@@ -640,8 +642,12 @@ reply received after vault lock. The user can unlink during provider outage
 and still reveal the saved password.
 [OpenPass implementation](https://github.com/opensoft/openPass-code/pull/53) · [openWallet reference](https://github.com/opensoft/openWallet-code/pull/14)
 
-W03 and W05 remain partial. The reference integration needs a released
-contract and acceptance against the supported provider and clients.
+W03 and W05 remain partial. The current tagged openWallet assembly release,
+`wallet-v1.6`, lists workload and grant artifacts. Its digest inventory and pinned
+code and spec trees contain no passkey handoff contract or provider. The current
+development assembly pins the reference lookup and provider and carries the
+handoff specification as an active change. Task 4.1 still requires a release
+that publishes the passkey handoff contract. [Tagged contract inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml) · [Development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
 
 ## Physical Android passkey acceptance
 
