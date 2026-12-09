@@ -35,3 +35,9 @@ The integrated candidate passed hosted code tests after the Chrome 120 runner fi
 A read-only GitHub check after the code merge confirmed that the pilot runner group still lists the former public workflow on main and excludes public repositories. Its current environment has one required reviewer and blocks self-review. The private dispatch workflow and its actual reviewer and runner policy still require qualification.
 
 Task 1.1 remains open until the reviewed workflow is installed in the approved private repository and verified against the actual Actions identity and runner configuration. The private repository, reviewer policy and runner-group access still need qualification. The live pilot still requires its own approval and admission window.
+
+### Interrupted admission recovery
+
+Three focused Phase 3 qualification tests and TypeScript validation passed on Windows. The new test simulated an interruption by closing the temporary SQLite store after an exact-version synthetic custody read and before writing a broker terminal result. The reconciliation command reported the missing terminal outcome. On reopening the store, the broker recorded the result as unknown once, retained the admitted credential version, and rejected replay of the same request ID. Even with the matching custody record, reconciliation reported a conflict for the interrupted request and still reconciled the separate completed request. [Code PR #92](https://github.com/opensoft/openPass-code/pull/92) · [Pinned qualification test](https://github.com/opensoft/openPass-code/blob/d63627097a7699b2db8465291f4422d88c38a3d2/tests/qualification/phase3-audit-reconciliation.test.ts)
+
+The fixture covers the SQLite recovery and reconciliation behavior with synthetic custody data. Tasks 2.3 and 2.4 still require audit delivery and recovery on the approved private target.
