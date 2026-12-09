@@ -36,6 +36,12 @@ A read-only GitHub check after the code merge confirmed that the pilot runner gr
 
 Task 1.1 remains open until the reviewed workflow is installed in the approved private repository and verified against the actual Actions identity and runner configuration. The private repository, reviewer policy and runner-group access still need qualification. The live pilot still requires its own approval and admission window.
 
+### Private dispatch readback
+
+[Code PR #106](https://github.com/opensoft/openPass-code/pull/106) checks the private repository, approved commit on protected `main`, exact rendered workflow, permitted reviewer, environment branch policy and required variable names, and the runner group's scope using GitHub GET requests. It refused the former public workflow repository through the live GitHub API. The dedicated group still selects only that former repository and has no registered runners. The former environment selects Brett as its only reviewer and prevents self-review, while the template permits only Brett to dispatch.
+
+Six synthetic scenarios passed locally and in the [hosted readback test step](https://github.com/opensoft/openPass-code/actions/runs/48337799020/job/148423545910). They covered same-account and independent approval, public visibility, mismatched pins, approval denial, wider branch and runner policies, and missing configuration. Task 1.1 still requires a readback of the approved private dispatch configuration and an actual Actions identity and runner qualification.
+
 ### Interrupted admission recovery
 
 Three focused Phase 3 qualification tests and TypeScript validation passed on Windows. The new test simulated an interruption by closing the temporary SQLite store after an exact-version synthetic custody read and before writing a broker terminal result. The reconciliation command reported the missing terminal outcome. On reopening the store, the broker recorded the result as unknown once, retained the admitted credential version, and rejected replay of the same request ID. Even with the matching custody record, reconciliation reported a conflict for the interrupted request and still reconciled the separate completed request. [Code PR #92](https://github.com/opensoft/openPass-code/pull/92) · [Pinned qualification test](https://github.com/opensoft/openPass-code/blob/d63627097a7699b2db8465291f4422d88c38a3d2/tests/qualification/phase3-audit-reconciliation.test.ts)
