@@ -46,6 +46,14 @@ The Phase 3 Python runner also passed four synthetic transport tests on Windows 
 
 A current GitHub readback confirmed that the runner group is restricted to the former workflow on the public code repository, that this is its only selected repository, and that the group has no registered runners. Private workflow enrollment and an approved dispatch and review path remain open.
 
+### Keycloak operator authorization rehearsal
+
+The hosted Chromium rehearsal used Keycloak 26.8.2 with a disposable ES256 realm on a separate loopback origin and the broker from assembly-pinned code `97eccd68fc7bf282ec02c35db8afe734e3bef6db`. Through the normal browser PKCE flow, signed identities with a mismatched subject or role received no broker session and made zero custody or upstream calls. The configured operator enrolled one synthetic Metadata credential. The broker wrote it through the mocked Key Vault writer, read back the exact version through the separate mocked reader, and made one GET to the fixed Metadata connector fixture.
+
+Reopening the broker on the same SQLite store rejected the old session. A new sign-in saw the same opaque item and active version without another custody or upstream call. The same job also passed standalone vault recovery using the real Keycloak reset flow. [Hosted rehearsal](https://github.com/opensoft/openPass-code/actions/runs/48265086752/job/148168335638) · [Pinned fixture](https://github.com/opensoft/openPass-code/blob/081d9f6520aad405df76e841f67c41f5285a0aa8/tests/fixtures/keycloak-pilot-operator.mjs)
+
+Task 2.2 still needs evidence from the deployed private target for the named operator, workload and signer trust, separate Azure custody identities, private egress, and durable restart.
+
 ### Audit delivery gap rehearsal
 
 The read-only audit watch rehearsal used a consistent SQLite snapshot with a successful admission and terminal record. The custody projection initially withheld the exact-version read. The command reported the missing receipt at the delivery deadline, then reconciled the same request after the file received the matching record. The regression delivered the record with less than one polling interval left and verified reconciliation on the final poll. It rejected a changed reader scope and stayed incomplete when delivery never recovered. The broker snapshot stayed byte-identical. The focused Windows tests and the hosted Linux TypeScript and unit-test steps passed. [Code PR #96](https://github.com/opensoft/openPass-code/pull/96) · [Pinned rehearsal](https://github.com/opensoft/openPass-code/blob/5550aabea87d72ea0532f7e60d1366471c2c2a47/tests/qualification/phase3-audit-delivery-watch.test.ts) · [Hosted test job](https://github.com/opensoft/openPass-code/actions/runs/48263065848/job/148161531967)
