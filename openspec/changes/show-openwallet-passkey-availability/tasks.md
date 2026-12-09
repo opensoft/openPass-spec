@@ -40,6 +40,13 @@ openWallet. During a wallet outage the user unlinked locally and revealed the
 saved password without contacting the provider.
 [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/63) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48078722166/job/147520621196)
 
+### Task 3.1 passkey replacement and local unlink
+
+The connected Chromium rehearsal verified refusal of the replaced reference
+and explicit approval of the replacement link after account confirmation.
+Local unlink kept the wallet credential usable until wallet-side retirement.
+[Phase 5 W05 evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-retirement-and-replacement-evidence)
+
 ### Task 1.1 lookup contract and version compatibility
 
 A local Windows Chromium run against openPass code `91aa75c` used the disposable

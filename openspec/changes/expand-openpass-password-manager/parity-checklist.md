@@ -72,7 +72,7 @@ Select a workflow ID to see the verified platform and profile and the remaining 
 | [W02](#openwallet-eligible-passkey-sync-evidence) | Device-bound passkeys and eligible sync | All where clients support passkeys | Desktop, mobile, extension | openWallet | Use an eligible synchronized credential on a second device and ensure device-bound material stays on its enrolled device. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The wallet reference synchronizes an eligible passkey to an enrolled second device and refuses device-bound export. |
 | [W03](#openwallet-passkey-reference-and-handoff-preview-evidence) | Passkey reference and provider handoff | All, integrated profile | Extension, desktop, mobile, web where supported | openPass | Link an opaque wallet reference, reject account and origin mismatches, and preserve ordinary vault use while the wallet is disconnected. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The preview covers account and origin checks and wallet outage. Physical Android displayed and linked the wallet match through the local QA bridge and the test site accepted the passkey sign-in. |
 | [W04](#openwallet-approved-passkey-exchange-evidence) | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Partial. The wallet reference covers approved encrypted sharing, transfer between reference providers, and preauthorized recovery. |
-| [W05](#openwallet-passkey-retirement-and-replacement-evidence) | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The reference retires the old credential after verified replacement, and the standalone fixture verifies local unlink. |
+| [W05](#openwallet-passkey-retirement-and-replacement-evidence) | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. Chromium verified separate replacement approval, refusal of the old link, and local unlink while the wallet credential remained usable. |
 
 ## First standalone slice evidence
 
@@ -791,10 +791,21 @@ the wallet provider is unavailable. It confirms that unlinking makes no provider
 request and ordinary vault access continues. Passkey storage stays in
 openWallet. [Consumer implementation and checks](https://github.com/opensoft/openPass-code/pull/51)
 
+Chromium on Windows and hosted Linux tested the pinned openPass code with the
+openWallet development provider. The disposable relying party verified an
+assertion from the replacement before openWallet retired the old credential.
+The old openPass reference was denied even while its earlier lookup was still
+fresh. After a fresh sign-in, openPass still showed it as unavailable. The
+holder unlinked it, confirmed the account, and saw the replacement match.
+openPass offered the replacement handoff after explicit linking, using a
+distinct opaque reference. Later, unlinking it with the provider disconnected left the
+ordinary password usable and the wallet credential able to complete an
+assertion. Separate wallet retirement stopped that assertion.
+[Hosted Chromium rehearsal](https://github.com/opensoft/openPass-code/actions/runs/48268244821/job/148179064487) · [Pinned consumer test](https://github.com/opensoft/openPass-code/blob/f23238b23d663c7e2eb5234890cd9a0c2538a56b/tests/browser/standalone-accessibility.mjs) · [Pinned development provider](https://github.com/opensoft/openWallet-code/tree/dc080049e2e87ec02704b7eb97403987ad049ffa)
+
 W05 remains partial for native wallet selection and removal controls, live
 relying-party deregistration, and coordinated removal of separate wallet
-copies. The two development fixtures qualify the wallet and openPass behaviors
-independently.
+copies.
 
 ## OpenWallet passkey availability development evidence
 
