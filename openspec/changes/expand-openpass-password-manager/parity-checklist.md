@@ -164,7 +164,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | --- | --- | --- |
 | Chromium web vault | Keyboard sign-in, unlock, search, item actions, trash restoration, offline unlock and editing. [Hosted Chromium web vault with NVDA](#chromium-web-vault-nvda-development-evidence) verified the main standalone workflow and spoken feedback. [Hosted Keycloak account recovery](#keycloak-sign-in-account-recovery) restored sign-in while preserving the vault passphrase requirement. | Other configured identity providers. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. [Hosted Chromium with NVDA](#chromium-native-popup-nvda-development-evidence) verified keyboard confirmation and spoken feedback in the native popup. | Broader browser and form layouts. |
-| Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) passed standalone sign-in, save, lock, unlock, and recovery. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
+| Windows | [The published executable](#windows-desktop-development-evidence) passed hosted standalone sign-in, save and search, lock, unlock, recovery, and sign-out in its Edge app windows. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. | Native autofill, rollout, and landing the verified TalkBack feedback fix. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Firefox standalone web vault | [Firefox evidence](#firefox-standalone-development-evidence) covers sign-in, save and search, lock, recovery, sign-out, offline behavior, and keyboard navigation. Hosted Firefox with NVDA verified announcements for the main standalone vault workflow. | Firefox extension qualification and additional screen-reader combinations. |
@@ -604,6 +604,16 @@ restored the provider session with the vault locked and the item hidden
 until unlock. The vault and identity provider ran on loopback. App requests
 stayed within those two origins with openWallet absent. The test removed
 its disposable browser profiles.
+
+A hosted Windows runner built the assembly-pinned
+executable and drove the two Edge app windows it opened. The first session
+passed keyboard sign-in, vault creation, save and search, lock and unlock,
+and emergency-kit activation. The second launch established a fresh sign-in
+in the disposable profile, rejected the original passphrase after recovery,
+and revealed the exact saved password after unlock with the new passphrase.
+Sign-out persisted after reload. The fixture kept its TLS pin and allowed
+only the standalone vault and identity origins.
+[Hosted executable test](https://github.com/opensoft/openPass-code/actions/runs/48270206895/job/148185822918) · [Pinned fixture](https://github.com/opensoft/openPass-code/blob/245fd786796e66fe3af132c78a6b88a236075408/tests/windows/desktop/vault.test.mjs)
 
 Native autofill, OS-backed unlock, signed distribution, production identity
 provider and accessibility qualification, and additional operating systems
