@@ -46,4 +46,8 @@ The Phase 3 Python runner also passed four synthetic transport tests on Windows 
 
 A current GitHub readback confirmed that the runner group is restricted to the former workflow on the public code repository, that this is its only selected repository, and that the group has no registered runners. Private workflow enrollment and an approved dispatch and review path remain open.
 
-The fixture covers the SQLite recovery and reconciliation behavior with synthetic custody data. Tasks 2.3 and 2.4 still require audit delivery and recovery on the approved private target.
+### Audit delivery gap rehearsal
+
+The read-only audit watch rehearsal used a consistent SQLite snapshot with a successful admission and terminal record. The custody projection initially withheld the exact-version read. The command reported the missing receipt at the delivery deadline, then reconciled the same request after the file received the matching record. It rejected a changed reader scope and stayed incomplete when delivery never recovered. The broker snapshot stayed byte-identical. The focused Windows tests and the hosted Linux TypeScript and unit-test steps passed. [Code PR #96](https://github.com/opensoft/openPass-code/pull/96) · [Pinned rehearsal](https://github.com/opensoft/openPass-code/blob/de6f4566099a902a33b50d9704a31cd26341973a/tests/qualification/phase3-audit-delivery-watch.test.ts) · [Hosted test job](https://github.com/opensoft/openPass-code/actions/runs/48262357798/job/148159139143)
+
+Tasks 2.3 and 2.4 still require evidence from the approved private target, including the independent custody query and its source-to-sink checkpoint.
