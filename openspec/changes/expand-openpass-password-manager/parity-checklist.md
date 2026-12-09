@@ -167,6 +167,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
+| Linux desktop | [The Chromium app launcher](#linux-desktop-development-evidence) passed hosted standalone sign-in, save and search, lock and unlock, emergency-kit recovery, and sign-out. | Linux system-wide autofill, OS-backed unlock, signed distribution, and desktop accessibility qualification. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
@@ -531,6 +532,12 @@ Native autofill, OS-backed unlock, signed distribution, production identity
 provider and accessibility qualification, and additional operating systems
 remain open. Task 2.5 stays open for those platform slices, including mobile.
 Passkey storage remains in openWallet.
+
+## Linux desktop development evidence
+
+The hosted Ubuntu 24.04 fixture directly executed the Linux desktop launcher from code `33b7541cdedfb895193f8a3f6c5744faaea41527`. It verified that Chromium opened the exact HTTPS loopback vault in app mode with a private profile for its origin. The launcher refused remote and malformed addresses, a profile accessible to other local users, and a symlinked profile before starting the browser. Its browser arguments kept standard certificate validation. The disposable test browser received a pin for the fixture certificate.
+
+With no openWallet provider configured, the app completed identity-provider sign-in, vault creation, save and search, lock and unlock, and emergency-kit recovery from another fresh app profile. The old passphrase failed after recovery. The new passphrase unlocked the exact saved synthetic password, and sign-out persisted after reload. Linux system-wide autofill, OS-backed unlock, and signed distribution remain open. [Implementation PR](https://github.com/opensoft/openPass-code/pull/98) · [Hosted Linux result](https://github.com/opensoft/openPass-code/actions/runs/48278591807/job/148214806497)
 
 ## OpenWallet passkey reference and handoff preview evidence
 
