@@ -80,3 +80,5 @@ and fixture digests against the pinned blobs, and run the provider conformance,
 connected browser, unsupported-version, and standalone checks against those same
 pins. Record the released assembly in tasks 1.1 and
 [Phase 5 task 4.1](../expand-openpass-password-manager/tasks.md).
+
+The unpublished [lookup fixture candidate](https://github.com/opensoft/openWallet-spec/pull/24) and [handoff schema and fixture candidate](https://github.com/opensoft/openWallet-spec/pull/25) combine cleanly in the spec leg. OpenPass validated 18 handoff references and 10 bounded outcomes on code `d553f0a5f9bae8731e294193f8d417d39a3ec796`. The development provider at `dc080049e2e87ec02704b7eb97403987ad049ffa` passed 10 handoff authorization cases. The disposable relying party verified the allowed assertion, and substituted account, tenant, holder, client, enrollment, and origin refused use. The handoff schema and both fixture files were verified against their exact Git blobs. The upstream handoff and lookup candidates still need review and an approved assembly release.
