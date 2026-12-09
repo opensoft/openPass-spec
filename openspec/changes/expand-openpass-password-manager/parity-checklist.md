@@ -535,6 +535,24 @@ identity provider. [Windows test fixture](https://github.com/opensoft/openPass-c
 
 The hosted Windows Edge app-mode test used the keyboard for sign-in, saving and searching, manual lock and unlock, and emergency-kit recovery in a fresh profile. It verified focus after save, lock, and recovery, and checked search, lock, and recovery status through the Edge accessibility tree. Browser requests stayed on the disposable standalone vault and identity provider. [Windows acceptance PR](https://github.com/opensoft/openPass-code/pull/82) · [Hosted Windows run](https://github.com/opensoft/openPass-code/actions/runs/48133150885/job/147714436296)
 
+The unpublished source candidate at assembly
+`d17469544c9609ff1aebc7d01fd26c1c13f3d1c5` also passed end-to-end through
+the published `openPass.Desktop.exe`. The launcher opened the actual Edge
+app window in the configured per-origin profile. The test prepared a
+disposable Edge session with fixture certificate pinning and observed the
+new app window after invoking the published executable. The executable
+SHA-256 was
+`247cd4bed7cbb6d664eadf94c36354bcc8fe60c519fdedc1b1c4f46920133c41`.
+
+Keyboard sign-in, vault creation, save, search, lock and unlock, and
+emergency-kit recovery in a fresh profile passed. The original passphrase
+failed after recovery, and the replacement unlocked the exact saved
+password. Closing the app window and relaunching through the executable
+restored the provider session with the vault locked and the item hidden
+until unlock. The vault and identity provider ran on loopback. App requests
+stayed within those two origins with openWallet absent. The test removed
+its disposable browser profiles.
+
 Native autofill, OS-backed unlock, signed distribution, production identity
 provider and accessibility qualification, and additional operating systems
 remain open. Task 2.5 stays open for those platform slices, including mobile.
