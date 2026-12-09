@@ -661,6 +661,18 @@ matching and rejected an HTTP URL. [Hosted build and transfer tests](https://git
 
 The hosted Xcode 16.4 job built the unsigned arm64 Release app and verified the architecture of both the app and its embedded Password AutoFill provider. The simulator build and browser-export-to-Swift-import checks also passed on code `fe4f750ad3fe32ab0b434e1edd9ae9da07b2029f`. [Hosted iPhone build](https://github.com/opensoft/openPass-code/actions/runs/48179134255/job/147877053789)
 
+The hosted simulator built and installed openPass AutoFill with its
+embedded password provider, launched the native import screen, and
+confirmed the same app process was still running after a second launch
+request. The simulator resolved the app's shared AutoFill container.
+The screenshot shows the encrypted-login chooser and remove control.
+The build used an ad-hoc simulator signature and the iPhone runtime
+matching the selected Xcode SDK. No distribution credentials were used.
+The [simulator verification revision](https://github.com/opensoft/openPass-code/commit/68b0f73096c8bca93d582b4cf335677d1b421d4d)
+uses the same application, provider, transfer logic, and entitlements as
+the pinned source candidate. [Hosted simulator run](https://github.com/opensoft/openPass-code/actions/runs/48202346337/job/147957585702)
+· [Screenshot artifact](https://github.com/opensoft/openPass-code/actions/runs/48202346337/artifacts/16235203826).
+
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
 that a different site, cancellation, wrong passphrase, removal, and expiration
