@@ -667,8 +667,20 @@ It reimported the copy and filled both expected fields. The APK manifest
 disabled backup and referenced packaged rules excluding all app storage domains
 from both Android cloud backup and device-to-device transfer. Android Lint and
 the debug build passed. Lint reported 11 warnings for localization, the
-launcher icon, and the Gradle plugin version. Android 13 runtime behavior
-and handset-vendor transfer behavior remain unverified.
+launcher icon, and the Gradle plugin version.
+
+Android 13 (API 33, Google APIs x86_64 revision 17) exercised the same
+backup-policy APK, covering the declared minimum OS version. The system
+Settings consent selected openPass as the Autofill service. The standalone
+vault export imported successfully, and explicit approval filled the exact
+synthetic username and password. A second request required fresh approval.
+The wrong transfer passphrase and cancellation left both fields blank. The
+provider refused an expired export and retained the previous copy. Removing
+the copy withheld the next suggestion and left both fields empty.
+
+With a valid copy installed and Backup Manager enabled, Android's emulator
+local backup transport returned `Backup is not allowed` for the provider
+package. Handset-vendor device-to-device transfer remains unverified.
 
 Signed physical Android acceptance, broader platform accessibility,
 browser or WebView fill, and rollout remain open. The existing physical Home Screen
