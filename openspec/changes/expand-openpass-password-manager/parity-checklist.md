@@ -164,6 +164,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | --- | --- | --- |
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
+| Brave development extension and web vault | [Hosted Brave](#brave-development-extension-and-web-vault) passed standalone sign-in, lock, recovery, native autofill, and save and update through the popup document. | Native save and update, browser permission prompts, screen-reader speech, and store distribution. |
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
@@ -171,6 +172,13 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
+### Brave development extension and web vault
+
+Hosted Ubuntu 24.04 ran Brave `1.100.62` with unpacked openPass `0.1.1` from code `e07161d2a7693de4c423e3f24cdb194a2c5eeefe`. The runner verified the official package digest and used disposable profiles with a loopback vault, synthetic identity provider, and no openWallet provider. [Brave release](https://github.com/brave/brave-browser/releases/tag/v1.100.62) · [Hosted Brave job](https://github.com/opensoft/openPass-code/actions/runs/48295504124/job/148273709346)
+
+The native field popup and toolbar fallback both filled the exact revision 2 login after confirmation, with zero submissions or vault writes. The fixture rejected a fresh document after navigation, a route change during the final vault read, a replaced form, a stale revision, and withdrawn exact-origin approval. Its browser host permission was pre-granted for loopback, and openPass still required approval for the specific origin.
+
+The standalone keyboard and accessibility suite covered sign-in, search, item editing, lock and unlock, and emergency-kit recovery in a fresh Brave profile. The same suite exercised explicit save and update through the extension popup document and verified a single item with two revisions. Native save and update, the browser-owned permission prompt, screen-reader speech, and store distribution remain open. Passkey storage stays in openWallet. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/101)
 
 ## Standalone storage isolation evidence
 
