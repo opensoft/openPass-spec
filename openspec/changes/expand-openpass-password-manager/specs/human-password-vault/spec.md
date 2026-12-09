@@ -35,7 +35,7 @@ openPass SHALL provide a macOS application bundle that opens the configured stan
 #### Scenario: Refuse an unsafe macOS launch
 
 - **WHEN** the supplied address is remote, uses HTTP, is noncanonical, or includes a path, query, fragment, or credentials
-- **THEN** the launcher SHALL refuse to open the browser
+- **THEN** the launcher SHALL refuse to open the browser and report the failure in a visible alert for graphical launches
 - **AND** if the targeted profile is a symlink or is accessible to other users, the launcher SHALL also refuse to open the browser
 
 ### Requirement: Windows desktop standalone vault entry point
