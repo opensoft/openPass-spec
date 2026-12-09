@@ -718,14 +718,7 @@ the file. File sharing was enabled only in the disposable simulator
 build used to seed the fixture. [Hosted native import and removal](https://github.com/opensoft/openPass-code/actions/runs/48204297581/job/147964157701)
 · [Code revision](https://github.com/opensoft/openPass-code/commit/a2238572a287d0164f061a6f05043f4594da4429).
 
-A separate Safari fixture imported a synthetic login scoped to a loopback
-HTTPS origin on the iPhone 16 Pro simulator. Settings listed openPass
-AutoFill as a password provider. The test observed that the global
-AutoFill switch was on. The provider switch stayed off after the Settings
-interaction, including a rerun that targeted the trailing switch control.
-The runner did not reach Safari system-picker fill.
-[Hosted Settings readback](https://github.com/opensoft/openPass-code/actions/runs/48210221289/job/147984225078)
-· [Provider activation retry](https://github.com/opensoft/openPass-code/actions/runs/48211752527/job/147989457343).
+A hosted iPhone 16 Pro simulator on iOS 18.5 imported a separate synthetic login scoped to a loopback HTTPS origin. The test checked the AutoFill capability and shared app group in both simulator executables, then enabled openPass using the nested system switch in Settings. Safari opened the system picker and the openPass extension. After the test entered the transfer passphrase and selected **Fill password**, the loopback page verified both exact synthetic fields. The Safari XCTest passed. The overall job failed later in the separate Files chooser test when XCTest could not determine a hit point for the file. Signed physical fill and VoiceOver acceptance remain open. [Hosted Safari XCTest and job log](https://github.com/opensoft/openPass-code/actions/runs/48230648592/job/148053311331) · [Simulator verification revision](https://github.com/opensoft/openPass-code/commit/c78c9236e0788450c5fd7046fa1db109a6d3de52)
 
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
