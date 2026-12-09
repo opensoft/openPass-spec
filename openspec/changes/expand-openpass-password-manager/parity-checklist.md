@@ -165,7 +165,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
-| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. The [native provider](#android-password-autofill-development) filled an approved Android app on the emulator. | Signed native device acceptance, rollout, and platform accessibility. |
+| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. The [native provider](#android-password-autofill-development) filled an approved Android app on the emulator. | Signed native device acceptance, broader accessibility qualification, and rollout. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
@@ -642,8 +642,19 @@ blocked an export. The Android 16 transfer verifier refused a wrong target
 or passphrase, tampering, a different transfer format, an oversized copy,
 and invalid issue time or expiry.
 
-Signed physical Android acceptance, platform accessibility, browser or
-WebView fill, and rollout remain open. The existing physical Home Screen
+Android 16 with TalkBack 16.0.0.738667889 exercised debug APK
+`5e5e66d601941a52965c4a60eb6f1000a5b9f9e29e11ab99ba672512f2d44ff3`
+from code `f64e0da1b1dd4f733bc74230447bf6afe7abc6bc`. TalkBack announced
+the import controls, import outcomes, system Autofill suggestion, approved
+app, passphrase label, Fill and Cancel controls, and wrong-passphrase
+feedback. Accessible confirmation filled the exact synthetic login. The
+protected input exposed a password role, and the speech probe captured no
+complete synthetic credential or transfer passphrase. At 200% font scale,
+keyboard Tab navigation reached the enabled import and fill controls.
+Keyboard cancellation left the target empty.
+
+Signed physical Android acceptance, broader platform accessibility,
+browser or WebView fill, and rollout remain open. The existing physical Home Screen
 results cover the standalone web vault. Android password fill works with
 openWallet absent, and passkey storage stays in openWallet.
 
