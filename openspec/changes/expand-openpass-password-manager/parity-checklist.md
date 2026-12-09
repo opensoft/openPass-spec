@@ -18,9 +18,9 @@ Select a workflow ID to see the verified platform and profile and the remaining 
 | [V06](#standalone-document-and-attachment-evidence) | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | [V07](#standalone-vault-organization-evidence) | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
 | [V08](#standalone-archive-and-retention-evidence) | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
-| [V09](#standalone-password-workflow-evidence) | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../../specs/chromium-vault-interaction/spec.md#requirement-approved-site-save-and-update-offers) for approved HTTPS origins. [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
+| [V09](#standalone-password-workflow-evidence) | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../../specs/chromium-vault-interaction/spec.md#requirement-approved-site-save-and-update-offers) for approved HTTPS origins. [Android Password Autofill](#android-password-autofill-development) passed native system-picker fill on the Android 16 emulator. [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
 | [V10](#standalone-offline-item-evidence) | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. Standalone Chromium supports opt-in offline editing, explicit sync, and conflict recovery for personal items, including documents and attachments. |
-| [V11](#standalone-accessible-client-evidence) | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
+| [V11](#standalone-accessible-client-evidence) | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Native Android development](#android-password-autofill-development) passed system-picker fill on the emulator. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
 
 ## Security, device continuity, sharing and migration
 
@@ -165,7 +165,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
-| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
+| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. The [native provider](#android-password-autofill-development) filled an approved Android app on the emulator. | Signed native device acceptance, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
@@ -617,6 +617,35 @@ A short app switch left an unsaved New item form open. The full one-minute
 boundary for item and recovery forms was checked in the mobile browser
 regression. Task 2.5 remains open for native AutoFill acceptance, further
 accessibility qualification, and mobile rollout.
+
+### Android Password Autofill development
+
+A development run on Android 16 used the debug provider APK from code
+`5857bfbd418881b1e54b53d3b7e834dfad8d0681`. The APK SHA-256 was
+`75607a3ee507adf08a41483ae933c136fa26a37e416c37311375c268c26cc720`.
+The standalone Chromium vault signed in with a disposable identity, saved a
+synthetic login, and downloaded the encrypted transfer for the test app's
+package and signing fingerprint. The native app imported the copy, and the
+system picker filled the exact username and password after the user entered
+the transfer passphrase and confirmed. A separate framework probe refused
+the wrong package, changed signing certificate, ambiguous fields, and a
+WebView. [Android implementation](https://github.com/opensoft/openPass-code/pull/89)
+
+A repeated fill required a fresh confirmation. A wrong transfer passphrase
+followed by cancellation left both fields empty. The provider offered no
+credentials for an ambiguous native form or a mixed WebView form. An expired
+copy could not replace the installed login, and removing the imported copy
+withheld the suggestion and values on the next request.
+
+The browser fixture also verified that a concurrent item revision change
+blocked an export. The Android 16 transfer verifier refused a wrong target
+or passphrase, tampering, a different transfer format, an oversized copy,
+and invalid issue time or expiry.
+
+Signed physical Android acceptance, platform accessibility, browser or
+WebView fill, and rollout remain open. The existing physical Home Screen
+results cover the standalone web vault. Android password fill works with
+openWallet absent, and passkey storage stays in openWallet.
 
 ### iPhone Password AutoFill development
 

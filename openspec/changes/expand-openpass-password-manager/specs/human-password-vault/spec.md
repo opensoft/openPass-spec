@@ -123,6 +123,14 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **AND** the provider SHALL withhold the login for a missing or unsupported identifier, a different site, a failed unlock, an expired or removed copy, or a canceled request
 - **AND** the standalone vault and password provider SHALL operate without openWallet and SHALL leave all passkey storage in openWallet
 
+#### Scenario: Fill an imported openPass password in an Android app
+
+- **GIVEN** the user imported a current personal login's encrypted transfer bound to an approved Android package and its current signing certificate
+- **WHEN** the Android system picker requests an unambiguous native login form for that app and the user enters the transfer passphrase and confirms
+- **THEN** the Android provider SHALL fill only the requested username and password fields through a one-time system dataset
+- **AND** the provider SHALL withhold the login for a different package or signer, unsupported form, failed unlock, expired or removed copy, or canceled request
+- **AND** the standalone vault and provider SHALL operate without openWallet and SHALL leave passkey storage in openWallet
+
 #### Scenario: Offline edits reconnect
 
 - **WHEN** an authorized device edits an item offline and reconnects after another device changed it
