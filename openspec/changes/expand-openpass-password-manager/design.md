@@ -54,6 +54,12 @@ Enrollment creates a P-256 signing key for a new personal vault. The trusted bro
 
 A passphrase change rewraps the original data key with a fresh salt and nonce. It preserves item ciphertext, encrypted drafts, and the rotation signer. A browser that sees a changed wrap must unlock with the current passphrase before resuming offline use or sync. Its offline cache need only retain the current wrapped data key. Earlier backups and disconnected copies can still contain the old wrap. Data-key replacement, a reviewed device-bound factor, and recovery require separate lifecycle decisions.
 
+### macOS desktop development slice
+
+The macOS development build produces a local `.app` bundle. Its launcher passes the canonical HTTPS loopback address and a private origin-specific profile to the installed browser as separate process arguments. Browser certificate validation and the vault's existing sign-in, idle lock, and emergency-kit recovery apply. The launcher handles only navigation and profile selection. openWallet retains passkey storage.
+
+The hosted test runs the executable inside the bundle and verifies the standalone vault in the browser app window it opened. It uses synthetic data, a disposable identity provider, and a separate profile for the recovery check. Developer ID distribution, native autofill, and OS-backed unlock have separate acceptance requirements.
+
 ### Windows desktop development slice
 
 A Windows executable launches the system-installed Microsoft Edge browser in

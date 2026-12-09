@@ -21,6 +21,23 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **THEN** openPass SHALL refuse item metadata and secret access and record the denial under the authorized audit policy
 
 
+### Requirement: macOS desktop standalone vault entry point
+
+openPass SHALL provide a macOS application bundle that opens the configured standalone vault on the same computer. The launcher SHALL open the system-installed Chromium or Google Chrome browser in app mode with a private user-owned profile dedicated to the exact canonical HTTPS IPv4 loopback origin. It SHALL preserve standard browser certificate verification and the vault's identity-provider sign-in, passphrase lock, and recovery controls.
+
+#### Scenario: Open and use the vault on macOS without openWallet
+
+- **WHEN** a user launches the macOS app with the running standalone vault's canonical HTTPS loopback origin
+- **THEN** the launcher SHALL open that origin in a browser app window with its dedicated profile
+- **AND** the existing controls SHALL support authorized sign-in, save, search, unlock, and emergency-kit recovery
+- **AND** ordinary vault use SHALL work without openWallet and passkey storage SHALL remain in openWallet
+
+#### Scenario: Refuse an unsafe macOS launch
+
+- **WHEN** the supplied address is remote, uses HTTP, is noncanonical, or includes a path, query, fragment, or credentials
+- **THEN** the launcher SHALL refuse to open the browser
+- **AND** if the targeted profile is a symlink or is accessible to other users, the launcher SHALL also refuse to open the browser
+
 ### Requirement: Windows desktop standalone vault entry point
 
 openPass SHALL provide a Windows desktop entry point for a configured standalone
