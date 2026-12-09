@@ -52,6 +52,8 @@ and never contacted that provider. The existing preview handoff still succeeded.
 When the preview provider went offline, the user could reveal the saved password.
 [Compatibility fixture](https://github.com/opensoft/openPass-code/pull/74) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48113590725/job/147644899490)
 
+Installed Edge on Windows also passed the Phase 5 W03 connected-preview and unsupported-version checks. The exact development provider and results are recorded in the [Phase 5 evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence). The upstream change still lists publication of the provider fixtures as open. [Pinned upstream release task](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-openwallet-passkey-lookup/tasks.md)
+
 Task 1.1 still requires a released lookup contract and its conformance fixtures.
 The tagged `wallet-v1.6` assembly inventory covers workload and grant artifacts
 and contains no passkey lookup contract.
