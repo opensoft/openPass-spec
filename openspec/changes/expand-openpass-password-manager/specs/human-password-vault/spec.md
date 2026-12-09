@@ -42,6 +42,23 @@ vault unlock, and recovery controls.
 - **WHEN** the supplied launch address is noncanonical, remote, uses HTTP, or includes a path, query, fragment, or credentials
 - **THEN** the app SHALL refuse launch without opening the supplied address
 
+### Requirement: Linux desktop standalone vault entry point
+
+openPass SHALL provide a Linux desktop entry point for a configured standalone vault on the same computer. It SHALL launch Chromium in an app window with a private user-owned browser profile dedicated to the exact canonical HTTPS IPv4 loopback origin. It SHALL preserve the browser’s TLS validation and the vault’s provider sign-in, lock, and recovery controls.
+
+#### Scenario: Open the vault on Linux without openWallet
+
+- **WHEN** a user launches the desktop app with the running vault’s canonical HTTPS loopback origin
+- **THEN** Chromium SHALL open that origin in an app window with its dedicated profile
+- **AND** the existing controls SHALL support authorized save, search, unlock, and recovery
+- **AND** openWallet SHALL remain optional for these workflows and retain passkey storage
+
+#### Scenario: Refuse an unsafe launch address or profile
+
+- **WHEN** the address is remote, uses HTTP, is noncanonical, or includes a path, query, fragment, or credentials
+- **THEN** the launcher SHALL refuse to open Chromium
+- **AND** the launcher SHALL also refuse to open Chromium if the selected profile is a symlink or lacks private user ownership and permissions
+
 ### Requirement: Standalone mobile vault entry point
 
 openPass SHALL supply same-origin install assets for a mobile Home Screen web

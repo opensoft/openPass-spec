@@ -69,6 +69,12 @@ The app uses the existing vault UI for save, unlock, and recovery. Native
 autofill, OS-backed unlock, signed distribution, and platform accessibility
 qualification remain open. Mobile has its own platform slice.
 
+### Linux desktop development slice
+
+The Linux launcher starts Chromium in app mode for the configured HTTPS vault on `127.0.0.1`. It uses a private profile under the user's XDG state directory, keyed by the exact origin so that different vault ports do not share browser state. It calls Chromium with an argument list and preserves the installed browser's certificate validation. The browser runs the same standalone vault UI and identity-provider flow. openWallet retains passkey storage.
+
+The Linux desktop test invokes the executable launcher under a hosted Linux display. It checks that unsafe inputs stop before browser launch and that the normal entry point supports save, search, lock, unlock, emergency-kit recovery in a fresh profile, and sign-out. Linux system-wide autofill, OS-backed unlock, and signed distribution have separate acceptance requirements.
+
 ### Mobile development slice
 
 The standalone vault serves a same-origin web app manifest and install icons
