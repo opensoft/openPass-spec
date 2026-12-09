@@ -56,7 +56,20 @@ When the preview provider went offline, the user could reveal the saved password
 
 Installed Edge on Windows also passed the Phase 5 W03 connected-preview and unsupported-version checks. The exact development provider and results are recorded in the [Phase 5 evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence). The upstream change still lists publication of the provider fixtures as open. [Pinned upstream release task](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-openwallet-passkey-lookup/tasks.md)
 
-Task 1.1 still requires a released lookup contract and its conformance fixtures.
-The tagged `wallet-v1.6` assembly inventory covers workload and grant artifacts
-and contains no passkey lookup contract.
+The `wallet-v1.6` tag resolves to assembly commit
+`b0af7c2ce53d63786a08a20aa3602a6f90345606`. The code and spec gitlinks resolve to
+`72313daab1f229c049cb90998931564c1904dbbc` and
+`1924500354f472a6298c02db44a3ae2b21b8908e`. All eight tagged inventory entries
+matched their Git file modes and SHA-256 digests when checked against the raw
+blobs. The pinned trees have no lookup or handoff spec, lookup or reference
+conformance fixtures, or passkey runtime from the development profile.
 [Tagged contract inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+
+The [development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
+does pin both contract specs and the provider and fixture files used for
+the browser acceptance. The [upstream publication task](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-openwallet-passkey-lookup/tasks.md)
+remains open. After publication, resolve the release tag, verify its contract
+and fixture digests against the pinned blobs, and run the provider conformance,
+connected browser, unsupported-version, and standalone checks against those same
+pins. Record the released assembly in tasks 1.1 and
+[Phase 5 task 4.1](../expand-openpass-password-manager/tasks.md).
