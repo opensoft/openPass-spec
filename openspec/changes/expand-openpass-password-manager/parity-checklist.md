@@ -164,6 +164,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | --- | --- | --- |
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
+| macOS desktop | [The built app bundle](#macos-desktop-development-evidence) passed hosted sign-in, save and search, lock and unlock, emergency-kit recovery, and sign-out. | System-wide autofill, OS-backed unlock, Developer ID distribution, and desktop accessibility qualification. |
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
@@ -506,6 +507,12 @@ replayed imports. [Implementation and checks](https://github.com/opensoft/openWa
 W02 remains partial for native device enrollment, live transport and
 acknowledgment, key recovery, and platform qualification. Standalone openPass
 runs its vault without wallet sync. Passkey storage remains in openWallet.
+
+## macOS desktop development evidence
+
+Hosted arm64 macOS 15.8.2 built the app bundle from code `14866cc5ef52084d6891f14dcdace9d8ce8bcadd` and directly exercised its executable. The launcher opened Chromium on the selected HTTPS loopback origin, used a private origin-specific profile, and refused unsafe URLs and insecure profiles before starting the browser. The graphical path displayed a visible error window without launching Chromium for the rejected address. The app passed the browser's normal launch arguments without overriding certificate verification. The disposable test browser trusted the fixture certificate through a separate SPKI pin.
+
+With openWallet absent, the app completed provider sign-in, vault creation, save and search, lock and unlock, and emergency-kit recovery from a fresh profile. The old passphrase was refused, the new passphrase unlocked the exact saved synthetic password, and sign-out persisted through reload. This contributes to tasks 2.5 and 2.9. Developer ID distribution, native autofill, OS-backed unlock, and broader macOS accessibility qualification remain open. [Implementation PR](https://github.com/opensoft/openPass-code/pull/99) · [Hosted macOS result](https://github.com/opensoft/openPass-code/actions/runs/48282104125/job/148227093806)
 
 ## Windows desktop development evidence
 
