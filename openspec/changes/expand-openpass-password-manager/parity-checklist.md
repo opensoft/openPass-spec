@@ -164,7 +164,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | --- | --- | --- |
 | Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. | Real screen-reader operation and broader browser and form layouts. |
-| Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
+| Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) passed standalone sign-in, save, lock, unlock, and recovery. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. | Native autofill, rollout, and landing the verified TalkBack feedback fix. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Firefox standalone web vault | [Firefox evidence](#firefox-standalone-development-evidence) covers the installed browser for sign-in, save and search, lock, recovery, and sign-out, plus keyboard and offline checks in Playwright Firefox. | Browser extension, screen-reader operation, and automatic reconnect behavior. |
@@ -173,6 +173,10 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
+
+### Windows NVDA development evidence
+
+A disposable Windows Server 2025 runner built and launched the desktop client from the reviewed openPass code candidate `1bd8dd549fea9db7af2fe8837be65627d5412f97`. The published launcher reached its selected TLS loopback endpoint. In a separate headed Edge app-mode check, a verified portable copy of NVDA 2026.3.2 queued the sign-in and new-item controls, the saved login, matching search results, the lock status, the incorrect-passphrase error, and the recovery-complete status. The fixture used synthetic data, a temporary browser profile, and no openWallet provider. The marker-only probe observed no full synthetic password or passphrase in queued speech. The recovered vault opened the exact saved password. [Hosted Windows NVDA job](https://github.com/opensoft/openPass-code/actions/runs/48223099508/job/148027972144) · [Accessibility fix candidate](https://github.com/opensoft/openPass-code/pull/91)
 
 ### Firefox standalone development evidence
 
