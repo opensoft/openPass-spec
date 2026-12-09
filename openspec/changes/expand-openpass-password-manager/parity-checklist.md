@@ -167,13 +167,15 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
-| Firefox standalone web vault | [Firefox development evidence](#firefox-standalone-development-evidence) covers keyboard operation, account recovery, and offline editing and reconciliation. | Browser extension, screen-reader operation, and automatic reconnect behavior. |
+| Firefox standalone web vault | [Firefox evidence](#firefox-standalone-development-evidence) covers the installed browser for sign-in, save and search, lock, recovery, and sign-out, plus keyboard and offline checks in Playwright Firefox. | Browser extension, screen-reader operation, and automatic reconnect behavior. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
 
 ### Firefox standalone development evidence
+
+The installed Mozilla Firefox 162.0 ran the same pinned candidate on Windows through GeckoDriver 0.37.1. A headless WebDriver session used a disposable profile, an HTTPS loopback vault, and a synthetic identity provider. The browser passed sign-in, vault creation, save and search, focus restoration, and lock and unlock. An emergency kit downloaded through the browser recovered the exact saved password in a fresh profile. The previous passphrase was refused, and sign-out persisted after reload. [GeckoDriver release](https://github.com/mozilla/geckodriver/releases/tag/v0.37.1)
 
 The source candidate pinned by assembly `d17469544c9609ff1aebc7d01fd26c1c13f3d1c5` passed two development tests in Playwright Firefox 159.0 (revision 1572) on Windows. The HTTPS loopback fixture used a disposable vault and synthetic identity provider, with no openWallet provider configured. Sign-in, saving and searching a login, manual lock and unlock, emergency-kit recovery in a fresh browser context, and sign-out passed. The check exercised Tab and Shift+Tab and recovered the original saved password with the new passphrase. The old passphrase was refused. [Pinned assembly](https://github.com/opensoft/openPass/tree/d17469544c9609ff1aebc7d01fd26c1c13f3d1c5)
 
