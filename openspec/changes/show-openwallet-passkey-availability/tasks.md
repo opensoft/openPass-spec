@@ -28,6 +28,8 @@ After the wallet issued a binding and reference, portable export included the or
 
 The Chromium browser fixture used keyboard navigation to exercise account selection, a confirmed match, confirmed absence, a locked wallet, wallet unavailability, and the unconfirmed state of a linked login. Each message appeared in a polite, atomic status region in Chromium's accessibility tree. The labels omitted issued bindings and references and an injected private account value. Continue and Link remained unavailable when the fixture reported absence, lock, or unavailability. This evidence covers the Chromium accessibility interface. Platform screen-reader qualification remains under V11. [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/62).
 
+Hosted Edge and NVDA also verified spoken availability, confirmed absence, wallet lock, linked-but-unavailable, and retired-reference messages in the [Phase 5 Windows evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence). The candidate kept the announcement region mounted and cleared it on vault lock. Other screen-reader and live wallet configurations remain in platform qualification.
+
 ### Task 2.3 stale and expired responses
 
 The hosted Chromium regression discarded a delayed match after locking the vault,
