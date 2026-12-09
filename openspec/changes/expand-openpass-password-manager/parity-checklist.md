@@ -653,6 +653,23 @@ complete synthetic credential or transfer passphrase. At 200% font scale,
 keyboard Tab navigation reached the enabled import and fill controls.
 Keyboard cancellation left the target empty.
 
+Android 14 exercised the same debug APK. The native provider imported a
+standalone vault export, filled both exact synthetic fields after confirmation,
+required fresh approval for another fill, and left the fields empty after
+cancellation. Removing the imported copy withheld the next suggestion and left
+the target empty.
+
+A second Android 14 run exercised code
+[`ff5c35686162f22db543e40adb59e4a47db1bfaa`](https://github.com/opensoft/openPass-code/commit/ff5c35686162f22db543e40adb59e4a47db1bfaa).
+APK SHA-256
+`bd3c91fb7b7df0aac15792e27e8326b63c777c687e02fd59b43dcc7d24ca4f65`.
+It reimported the copy and filled both expected fields. The APK manifest
+disabled backup and referenced packaged rules excluding all app storage domains
+from both Android cloud backup and device-to-device transfer. Android Lint and
+the debug build passed. Lint reported 11 warnings for localization, the
+launcher icon, and the Gradle plugin version. Android 13 runtime behavior
+and handset-vendor transfer behavior remain unverified.
+
 Signed physical Android acceptance, broader platform accessibility,
 browser or WebView fill, and rollout remain open. The existing physical Home Screen
 results cover the standalone web vault. Android password fill works with
