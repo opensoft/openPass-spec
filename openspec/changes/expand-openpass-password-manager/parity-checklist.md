@@ -162,7 +162,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 | Client | Verified in this slice | Open qualification |
 | --- | --- | --- |
-| Chromium web vault | Keyboard sign-in with a disposable provider, unlock, search, item actions, trash restoration, offline unlock and editing. | Real screen-reader operation and provider account recovery. See S05 for browser vault recovery. |
+| Chromium web vault | Keyboard sign-in, unlock, search, item actions, trash restoration, offline unlock and editing. [Hosted Chromium web vault with NVDA](#chromium-web-vault-nvda-development-evidence) verified the main standalone workflow and spoken feedback. | Provider account recovery. See S05 for browser vault recovery. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. [Hosted Chromium with NVDA](#chromium-native-popup-nvda-development-evidence) verified keyboard confirmation and spoken feedback in the native popup. | Broader browser and form layouts. |
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) passed standalone sign-in, save, lock, unlock, and recovery. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. | Native autofill, rollout, and landing the verified TalkBack feedback fix. |
@@ -173,6 +173,10 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
+
+### Chromium web vault NVDA development evidence
+
+Hosted Windows Server 2025 ran a regular Chrome 159.0.8154.6 tab with signed portable NVDA 2026.3.2. The source archive came from code revision 97eccd68fc7bf282ec02c35db8afe734e3bef6db. The test used an HTTPS loopback vault, disposable browser profiles, and a synthetic identity provider with no openWallet adapter. With the tab focused, NVDA queued the expected sign-in and New item controls, saved login title, both search states, lock status, recovery completion, and incorrect-passphrase feedback. No complete synthetic password or passphrase appeared in the observed queued speech. Emergency-kit recovery in a fresh profile reopened the exact saved password, and the old passphrase was refused. Sign-out persisted after reload. [Hosted Chromium web vault and NVDA job](https://github.com/opensoft/openPass-code/actions/runs/48255617107/job/148136474609) · [Pinned test revision](https://github.com/opensoft/openPass-code/commit/1f90b49aab35913e4130061610df66c12cd6a020)
 
 ### Chromium native popup NVDA development evidence
 
