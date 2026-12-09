@@ -42,6 +42,12 @@ The repository candidate at `14e8846a15ce7eee1cbc54a3e59ecc13461f7ccb` integrate
 
 The standalone vault and popup document fixture searched separately by title and account, selected results by keyboard and pointer, and checked the selected details and no-match state. It counted zero writes when displaying or closing a save confirmation, one write for Save, and one additional write for Update of the same item. Lock and form replacement added zero writes. The original attended QA evidence above covers the separate unpacked QA build. [Code PR](https://github.com/opensoft/openPass-code/pull/102) · [Hosted repository checks](https://github.com/opensoft/openPass-code/actions/runs/48299753835/job/148288582469)
 
+### Cross-browser source qualification
+
+The isolated combined candidate `e354fa074da5f0e2c786e845647ce10903ef5479` joined the recovered popup source with the Edge and Brave test fixtures. The hosted Brave 1.100.62 job verified the 480 CSS pixel native popup, direct save and update confirmations with both pointer and keyboard input, zero writes on dismissal and cancellation, and revision 2 autofill without form submission. Its standalone vault suite also passed. The fixture pre-granted loopback browser access and required exact-origin approval in openPass. [Hosted Brave job](https://github.com/opensoft/openPass-code/actions/runs/48302630360/job/148298671721)
+
+The Edge run on `e99653671557ddc20e77b732ce9688862c55b79b` passed native width, capture, autofill, and permission checks. NVDA announced the search field, Autofill, Save and Update confirmations and results, and Edge's Allow and Deny choices. The screen-reader permission scenario stopped when Edge closed the popup before withdrawal could be verified. The repeated combined runs exposed intermittent popup timing during capture and autofill, with the same extension source tree. Repeatable combined Edge and Brave qualification remains open. [Edge functional and announcement evidence](https://github.com/opensoft/openPass-code/actions/runs/48302090828/job/148296801157) · [Combined repeat](https://github.com/opensoft/openPass-code/actions/runs/48303928697)
+
 ## Hosted toolbar session evidence
 
 Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 0.1.2 and the standalone vault.
