@@ -673,6 +673,17 @@ uses the same application, provider, transfer logic, and entitlements as
 the pinned source candidate. [Hosted simulator run](https://github.com/opensoft/openPass-code/actions/runs/48202346337/job/147957585702)
 · [Screenshot artifact](https://github.com/opensoft/openPass-code/actions/runs/48202346337/artifacts/16235203826).
 
+The iPhone 16 Pro simulator on iOS 18.5 also exercised the native Files
+chooser, wrong-passphrase refusal, encrypted import, and removal. The
+test exposed one synthetic export through the simulator's Files folder
+and used the app's secure passphrase field. A failed unlock produced
+the import error, and the correct passphrase produced the success
+status. The test compared the stored app-group file byte for byte with
+the original encrypted Web Crypto export. The remove action cleared
+the file. File sharing was enabled only in the disposable simulator
+build used to seed the fixture. [Hosted native import and removal](https://github.com/opensoft/openPass-code/actions/runs/48204297581/job/147964157701)
+· [Code revision](https://github.com/opensoft/openPass-code/commit/a2238572a287d0164f061a6f05043f4594da4429).
+
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
 that a different site, cancellation, wrong passphrase, removal, and expiration
