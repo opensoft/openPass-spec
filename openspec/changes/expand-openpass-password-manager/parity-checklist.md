@@ -682,6 +682,19 @@ With a valid copy installed and Backup Manager enabled, Android's emulator
 local backup transport returned `Backup is not allowed` for the provider
 package. Handset-vendor device-to-device transfer remains unverified.
 
+Android 16 exercised the same APK digest from current code PR head
+[`8b7df0b9f7a2b190fca26ab73a7d604a49c322b0`](https://github.com/opensoft/openPass-code/commit/8b7df0b9f7a2b190fca26ab73a7d604a49c322b0).
+It imported a new synthetic standalone vault export, stored the encrypted
+envelope in the app's `no_backup` directory, and filled the exact synthetic
+username and password after explicit confirmation. The local Android backup
+transport refused ordinary backup for openPass. With the device-transfer flag
+enabled, the control app's backup agent received that flag and the control file
+restored byte for byte. The same transport rejected the openPass package.
+After uninstalling and reinstalling the exact APK and explicitly restoring
+from the local set, the app showed no active import and the transfer file was
+absent. This exercised Android's local transport simulation. Phone-vendor
+migration and cloud transport execution remain open. [Android backup and transfer testing](https://developer.android.com/identity/data/testingbackup)
+
 Signed physical Android acceptance, broader platform accessibility,
 browser or WebView fill, and rollout remain open. The existing physical Home Screen
 results cover the standalone web vault. Android password fill works with
