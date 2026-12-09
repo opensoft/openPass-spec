@@ -36,6 +36,12 @@
 - **5.2 passed against the QA candidate in a disposable Chromium fixture.** The exact QA popup assets and vault bridge were exercised with synthetic records and loopback origins. Search matched titles and usernames, excluded the sibling port's similarly named login, and hid Autofill with no matches. Keyboard and pointer selection showed the corresponding details. Explicit Autofill populated the expected fields without submitting the form or opening save review.
 - **5.3 passed in the disposable fixture and in hosted standalone QA with unpacked Chromium extension 0.1.2.** The native toolbar popup showed the approved site and account before confirmation with no vault write. One Save created one login, and one Update advanced the same login to revision 2. Cancel, form replacement, and Lock left the hosted item list and revision history unchanged with zero attempted writes. Autofill matched the revision 2 username and password in both blank fields without submitting the form. [Hosted QA results](https://github.com/opensoft/openPass-spec/pull/54#issuecomment-7457310759).
 
+### Repository source qualification
+
+The repository candidate at `14e8846a15ce7eee1cbc54a3e59ecc13461f7ccb` integrates the QA popup assets in `extensions/chromium`. Hosted Ubuntu measured the real native popup at 480 CSS pixels with no horizontal overflow in current Chromium and in the Chrome 120 fallback fixture. The native field control and toolbar fallback filled the current revision after confirmation. Navigation, form replacement, a stale revision, and withdrawal of approval prevented fill.
+
+The standalone vault and popup document fixture searched separately by title and account, selected results by keyboard and pointer, and checked the selected details and no-match state. It counted zero writes when displaying or closing a save confirmation, one write for Save, and one additional write for Update of the same item. Lock and form replacement added zero writes. The original attended QA evidence above covers the separate unpacked QA build. [Code PR](https://github.com/opensoft/openPass-code/pull/102) · [Hosted repository checks](https://github.com/opensoft/openPass-code/actions/runs/48299753835/job/148288582469)
+
 ## Hosted toolbar session evidence
 
 Hosted QA used Chrome for Testing 159.0.8154.6 with unpacked Chromium extension 0.1.2 and the standalone vault.
