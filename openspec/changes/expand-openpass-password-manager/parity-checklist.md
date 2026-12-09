@@ -167,10 +167,17 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Windows | The published launcher reached its selected HTTPS loopback port. [Edge app mode](#windows-desktop-development-evidence) separately passed standalone sign-in, save, lock, unlock, and recovery of the original password. | Native autofill, OS-backed unlock, signed distribution, and accessibility qualification. |
 | Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | Native autofill, rollout, and platform accessibility. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
+| Firefox standalone web vault | [Firefox development evidence](#firefox-standalone-development-evidence) covers keyboard operation, account recovery, and offline editing and reconciliation. | Browser extension, screen-reader operation, and automatic reconnect behavior. |
 | Other browsers, desktop platforms, and watchOS where applicable | Qualification open. | Applicable sign-in, unlock, search, fill, recovery, and platform-specific accessibility checks. |
 
 Account recovery remains separate from trash restoration. Passkey storage belongs to openWallet.
 
+
+### Firefox standalone development evidence
+
+The source candidate pinned by assembly `d17469544c9609ff1aebc7d01fd26c1c13f3d1c5` passed two development tests in Playwright Firefox 159.0 (revision 1572) on Windows. The HTTPS loopback fixture used a disposable vault and synthetic identity provider, with no openWallet provider configured. Sign-in, saving and searching a login, manual lock and unlock, emergency-kit recovery in a fresh browser context, and sign-out passed. The check exercised Tab and Shift+Tab and recovered the original saved password with the new passphrase. The old passphrase was refused. [Pinned assembly](https://github.com/opensoft/openPass/tree/d17469544c9609ff1aebc7d01fd26c1c13f3d1c5)
+
+The offline check verified that session requests failed while the browser was offline and that the vault reopened from its service worker cache. It queued edits to a document, an identity, a one-time code, and a secure note. The encrypted browser cache contained none of the fixture's plaintext markers. After reconnecting and reopening the offline page, the vault synced the queued edits and recovered a conflicting document as a separate item. Both document versions and their attachments were verified. The browser's network emulation did not deliver an online event, so the test reopened the page before unlocking.
 
 ## Standalone storage isolation evidence
 
