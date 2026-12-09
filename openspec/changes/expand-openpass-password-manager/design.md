@@ -99,6 +99,26 @@ with the default HTTPS port for domain-only requests. There is no openWallet
 dependency. Already exported copies expire locally and can be removed by the
 user. Changes to a vault item do not remotely change a saved copy.
 
+### Android password Autofill
+
+The Android development client imports an encrypted copy of one active
+personal login revision from the standalone vault. The opt-in web export
+checks account policy and the selected revision before and after encrypting.
+The copy binds the Android package and current signing certificate to the
+authenticated ciphertext and expires after one hour. The app validates the
+target and passphrase at import, then keeps the encrypted copy and its target
+in app-private storage excluded from backup. The user can remove the local
+copy. A vault edit does not recall an already exported copy.
+
+The Android Autofill service uses the system's requesting activity and
+Package Manager signing identity. The development client accepts an approved
+launchable app with one current signing certificate and an unambiguous native
+username and password form. Browser and WebView forms are separate platform
+slices. The user enters the transfer passphrase and confirms the specific
+request before the service releases a one-time dataset for those fields.
+Password transfers work without openWallet. Passkey storage stays in
+openWallet.
+
 ### Standalone offline development profile
 
 Offline access is opt-in and tied to one personal vault in the browser profile. The service worker serves a versioned static page within its offline scope. It leaves sign-in and API requests on the network. The local database retains the wrapped vault key, encrypted active personal item envelopes and their current attachments, encrypted pending revisions, and sync metadata. Shared vaults stay online. Unlock requires the vault passphrase. The 24-hour offline window starts at the last successful online snapshot refresh.
