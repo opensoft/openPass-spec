@@ -74,6 +74,14 @@ Select a workflow ID to see the verified platform and profile and the remaining 
 | [W04](#openwallet-approved-passkey-exchange-evidence) | Passkey sharing, transfer and recovery | All where provider and platform support them | Eligible desktop and mobile providers | openWallet | Share, transfer and recover supported credentials through the wallet, reporting ineligible credentials without exporting raw keys. | [Passkeys][passkeys], [Export][export], [FIDO exchange][fido] | Partial. The wallet reference covers approved encrypted sharing, transfer between reference providers, and preauthorized recovery. |
 | [W05](#openwallet-passkey-retirement-and-replacement-evidence) | Remove or replace a passkey | All where clients support passkeys | Wallet client, relying site | openWallet | Revoke or replace the wallet credential, guide relying-party deregistration, and verify unlinking the openPass reference alone leaves the wallet lifecycle unchanged. | [Passkeys][passkeys], [WebAuthn][webauthn] | Partial. The reference retires the old credential after verified replacement, and the standalone fixture verifies local unlink. |
 
+## Planned openPass features
+
+These features are tracked alongside the parity checklist.
+
+| Feature | Acceptance test | Status |
+| --- | --- | --- |
+| [Automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades) | Review all active saved logins, approve a bulk upgrade, and verify each supported site accepts its unique, randomly generated password at the maximum known compatible length. Guide the user through accounts that need a manual step. | Planned. |
+
 ## First standalone slice evidence
 
 On November 30, 2026, the local implementation passed the following checks with a disposable provider and database. This evidence qualifies the specific browser subset of V01, V02, V07, V08, S01, S02, and S03.

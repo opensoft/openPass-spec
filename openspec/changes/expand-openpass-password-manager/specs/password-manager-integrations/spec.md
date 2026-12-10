@@ -57,6 +57,31 @@ openPass SHALL match saved sites on an authorized device without sending saved h
 - **WHEN** the catalog is stale or unavailable, or the device cannot perform authorized checks while locked, offline, or suspended
 - **THEN** openPass SHALL show the pending or incomplete status, retain the timestamp of the last successful check, and catch up when an authorized client can resume with a current catalog
 
+### Requirement: Automatic password upgrades
+
+openPass SHALL let an authorized user review all active saved logins in the selected vault scope and approve a bulk password upgrade for selected accounts. It SHALL prioritize credentials with evidence of exposure, then weak or reused passwords. A reported site breach and a scheduled audit MAY suggest upgrades for review. Each batch SHALL require user approval to change passwords.
+
+For each selected account on a supported site, openPass SHALL generate a unique password locally with cryptographically secure randomness. It SHALL use the longest length reliably known to be supported by the site, using the allowed characters and required composition. If the maximum is unknown, it SHALL use a strong configurable default, such as 32 characters, within known site rules.
+
+#### Scenario: Review and approve a batch
+
+- **WHEN** a user opens the upgrade workflow from the vault or a credential health finding
+- **THEN** openPass SHALL identify eligible accounts and accounts that need guided changes, show which accounts would be changed, and wait for approval
+- **AND** openPass SHALL revalidate the selected account, current vault item revision, and approved HTTPS origin before submitting a change
+
+#### Scenario: Verify a supported password change
+
+- **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
+- **THEN** openPass SHALL promote the newly generated password to the active vault item and show the account as updated
+- **AND** openPass SHALL keep the current and candidate passwords encrypted during the pending change and prevent overlapping attempts for the same account
+- **AND** openPass SHALL keep password values out of reports, logs, and any service other than the approved site's password change and sign-in flows
+
+#### Scenario: Hand off or recover an incomplete change
+
+- **WHEN** the site needs MFA, CAPTCHA, or a manual step, or openPass cannot verify the result of a submission
+- **THEN** openPass SHALL show the account as needing attention or pending verification and guide the user through completion
+- **AND** after an uncertain submission or interruption, openPass SHALL preserve the encrypted recovery state and require verification before retrying the change or replacing the active vault password
+
 ### Requirement: Standalone organization reports and event access
 
 openPass SHALL provide organization administrators with usage and access-health metrics scoped to their current issuer, tenant, and organization. openPass SHALL provide an authenticated read-only event feed to each explicitly configured organization subscriber. Each emitted event SHALL contain only an opaque ID, timestamp, approved action and category, and outcome. Credential-health scans that need decrypted vault items SHALL remain in the unlocked client.

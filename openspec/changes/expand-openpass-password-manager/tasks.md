@@ -26,6 +26,7 @@
 - [x] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls. See [D05 workload federation evidence](parity-checklist.md#workload-federation-and-time-limited-access-evidence) for the synthetic broker and standalone fixtures.
 
 - [ ] 3.7 Implement [saved login breach monitoring and audits](specs/password-manager-integrations/spec.md#requirement-saved-login-breach-monitoring-and-audits). Verify automatic catalog updates, private domain matching, deduplicated alerts, on-demand and daily or weekly full audits, and catch-up after an interruption.
+- [ ] 3.8 Implement [automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades). Verify batch approval, site-specific password limits, same-account and origin checks, guided handoff, and interrupted-change recovery.
 
 ## 4. Integrate openWallet passkeys
 
