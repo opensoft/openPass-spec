@@ -76,10 +76,17 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **AND** openPass SHALL keep the current and candidate passwords encrypted during the pending change and prevent overlapping attempts for the same account
 - **AND** openPass SHALL keep password values out of reports, logs, and any service other than the approved site's password change and sign-in flows
 
+#### Scenario: Continue after completing MFA
+
+- **WHEN** the approved site requests MFA during the password change or verification and openPass has an authorized TOTP setup key linked to that exact account, or the user supplies a current code for the challenge
+- **THEN** openPass SHALL submit the fresh code only to the active challenge on the approved HTTPS origin and continue the same upgrade once the site accepts it
+- **AND** openPass SHALL keep codes and setup keys out of reports and logs
+
 #### Scenario: Hand off or recover an incomplete change
 
-- **WHEN** the site needs MFA, CAPTCHA, or a manual step, or openPass cannot verify the result of a submission
+- **WHEN** a supported MFA response is unavailable or rejected, the site needs user interaction for an authenticator prompt, CAPTCHA, or another manual step, or openPass cannot verify the result of a submission
 - **THEN** openPass SHALL show the account as needing attention or pending verification and guide the user through completion
+- **AND** openPass SHALL resume a paused MFA step once the approved site confirms the user completed the challenge
 - **AND** after an uncertain submission or interruption, openPass SHALL preserve the encrypted recovery state and require verification before retrying the change or replacing the active vault password
 
 ### Requirement: Standalone organization reports and event access
