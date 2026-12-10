@@ -25,6 +25,8 @@
 - [x] 3.5 Implement policy-controlled browser sign-in for agents. Test refusal for unknown origins, missing authority, and requests outside an approved scope. See [D07 attended browser handoff evidence](parity-checklist.md#attended-standalone-browser-handoff-evidence) for the owner-reviewed slice.
 - [x] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls. See [D05 workload federation evidence](parity-checklist.md#workload-federation-and-time-limited-access-evidence) for the synthetic broker and standalone fixtures.
 
+- [ ] 3.7 Implement [saved login breach monitoring and audits](specs/password-manager-integrations/spec.md#requirement-saved-login-breach-monitoring-and-audits). Verify automatic catalog updates, private domain matching, deduplicated alerts, on-demand and daily or weekly full audits, and catch-up after an interruption.
+
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields.
