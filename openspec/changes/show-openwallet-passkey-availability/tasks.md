@@ -28,6 +28,8 @@ After the wallet issued a binding and reference, portable export included the or
 
 The Chromium browser fixture used keyboard navigation to exercise account selection, a confirmed match, confirmed absence, a locked wallet, wallet unavailability, and the unconfirmed state of a linked login. Each message appeared in a polite, atomic status region in Chromium's accessibility tree. The labels omitted issued bindings and references and an injected private account value. Continue and Link remained unavailable when the fixture reported absence, lock, or unavailability. This evidence covers the Chromium accessibility interface. Platform screen-reader qualification remains under V11. [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/62).
 
+Hosted Edge and NVDA also verified spoken availability, confirmed absence, wallet lock, linked-but-unavailable, and retired-reference messages in the [Phase 5 Windows evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence). The candidate kept the announcement region mounted and cleared it on vault lock. Other screen-reader and live wallet configurations remain in platform qualification.
+
 ### Task 2.3 stale and expired responses
 
 The hosted Chromium regression discarded a delayed match after locking the vault,
@@ -37,6 +39,13 @@ origin invalidated the old link. A retired reference could no longer continue to
 openWallet. During a wallet outage the user unlinked locally and revealed the
 saved password without contacting the provider.
 [Acceptance fixture](https://github.com/opensoft/openPass-code/pull/63) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48078722166/job/147520621196)
+
+### Task 3.1 passkey replacement and local unlink
+
+The connected Chromium rehearsal verified refusal of the replaced reference
+and explicit approval of the replacement link after account confirmation.
+Local unlink kept the wallet credential usable until wallet-side retirement.
+[Phase 5 W05 evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-retirement-and-replacement-evidence)
 
 ### Task 1.1 lookup contract and version compatibility
 
@@ -52,7 +61,30 @@ and never contacted that provider. The existing preview handoff still succeeded.
 When the preview provider went offline, the user could reveal the saved password.
 [Compatibility fixture](https://github.com/opensoft/openPass-code/pull/74) · [Hosted Chromium run](https://github.com/opensoft/openPass-code/actions/runs/48113590725/job/147644899490)
 
-Task 1.1 still requires a released lookup contract and its conformance fixtures.
-The tagged `wallet-v1.6` assembly inventory covers workload and grant artifacts
-and contains no passkey lookup contract.
+Installed Edge on Windows also passed the Phase 5 W03 connected-preview and unsupported-version checks. The exact development provider and results are recorded in the [Phase 5 evidence](../expand-openpass-password-manager/parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence). The upstream change still lists publication of the provider fixtures as open. [Pinned upstream release task](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-openwallet-passkey-lookup/tasks.md)
+
+The `wallet-v1.6` tag resolves to assembly commit
+`b0af7c2ce53d63786a08a20aa3602a6f90345606`. The code and spec gitlinks resolve to
+`72313daab1f229c049cb90998931564c1904dbbc` and
+`1924500354f472a6298c02db44a3ae2b21b8908e`. All eight tagged inventory entries
+matched their Git file modes and SHA-256 digests when checked against the raw
+blobs. The pinned trees have no lookup or handoff spec, lookup or reference
+conformance fixtures, or passkey runtime from the development profile.
 [Tagged contract inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+
+The [development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
+does pin both contract specs and the provider and fixture files used for
+the browser acceptance. The [upstream publication task](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-openwallet-passkey-lookup/tasks.md)
+remains open. After publication, resolve the release tag, verify its contract
+and fixture digests against the pinned blobs, and run the provider conformance,
+connected browser, unsupported-version, and standalone checks against those same
+pins. Record the released assembly in tasks 1.1 and
+[Phase 5 task 4.1](../expand-openpass-password-manager/tasks.md).
+
+The unpublished [lookup fixture candidate](https://github.com/opensoft/openWallet-spec/pull/24) and [handoff schema and fixture candidate](https://github.com/opensoft/openWallet-spec/pull/25) combine cleanly in the spec leg. OpenPass validated 18 handoff references and 10 bounded outcomes on code `d553f0a5f9bae8731e294193f8d417d39a3ec796`. The development provider at `dc080049e2e87ec02704b7eb97403987ad049ffa` passed 10 handoff authorization cases. The disposable relying party verified the allowed assertion, and substituted account, tenant, holder, client, enrollment, and origin refused use. The handoff schema and both fixture files were verified against their exact Git blobs. The upstream handoff and lookup candidates still need review and an approved assembly release.
+
+### Integrated development provider checks
+
+The [openPass candidate](https://github.com/opensoft/openPass-code/tree/f5d2563f9fb51387d8345d038220c058b360aaf1/tests/qualification) verified the three development artifact digests and passed 27 lookup vectors, the no-provider case, 18 reference vectors and 10 handoff outcomes. Two local Chromium checks passed with the [55-second provider patch](https://github.com/opensoft/openWallet-code/pull/16) at `6543c62ab0`. The connected path consumed the provider expiry unchanged. An unsupported lookup version preserved legacy handoff and independent password access.
+
+Passkeys remain in openWallet. Task 1.1 stays open until a released assembly supplies both contracts and the matching fixture digests, and the same checks pass against those pins.
