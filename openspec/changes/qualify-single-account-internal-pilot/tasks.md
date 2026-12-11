@@ -42,6 +42,19 @@ Task 1.1 remains open until the reviewed workflow is installed in the approved p
 
 Task 1.1 remains open until the private workflow, runner restrictions and real Actions identity are verified together. The Metadata-only installation still needs direct verification of its selected repository. No live request was authorized by this rehearsal.
 
+### December 11 dispatch preflight
+
+A read-only GitHub check confirmed that the selected workflow path is absent
+from the public code repository's default branch. The repository contains the
+[installation template](https://github.com/opensoft/openPass-code/blob/46abe3c63088fa7d429b4d0c352603f2f4b21643/infra/phase3-pilot-workflow.yml).
+The dedicated private dispatcher and its approval policy are still unqualified.
+The pilot App reported only Metadata read and selected-repository access.
+The exact repository selection remains unverified.
+
+Nine private dispatch checks and four workflow checks passed locally using
+synthetic inputs. The profile isolation, stop, replay and audit recovery
+tests also passed. Tasks 1.1 and 2.1 remain open. No live dispatch occurred.
+
 ### Interrupted admission recovery
 
 Three focused Phase 3 qualification tests and TypeScript validation passed on Windows. The new test simulated an interruption by closing the temporary SQLite store after an exact-version synthetic custody read and before writing a broker terminal result. The reconciliation command reported the missing terminal outcome. On reopening the store, the broker recorded the result as unknown once, retained the admitted credential version, and rejected replay of the same request ID. Even with the matching custody record, reconciliation reported a conflict for the interrupted request and still reconciled the separate completed request. [Code PR #92](https://github.com/opensoft/openPass-code/pull/92) · [Pinned qualification test](https://github.com/opensoft/openPass-code/blob/d63627097a7699b2db8465291f4422d88c38a3d2/tests/qualification/phase3-audit-reconciliation.test.ts)

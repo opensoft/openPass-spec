@@ -219,7 +219,35 @@ Revision [f5d2563](https://github.com/opensoft/openPass-code/commit/f5d2563f9fb5
 - [macOS](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806675) rejected invalid launch settings and displayed the graphical error without opening Chromium. The shared flow preserved the exact saved login across fresh-profile recovery and kept the client signed out after reload.
 - [Windows and Firefox](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806566) passed the desktop and native toolbar checks. Firefox filled revision 2 without submitting. [Brave](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806148) passed keyboard and pointer confirmation, autofill invalidation and the standalone vault workflow.
 - [Android](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806797) passed the password-provider build. [iPhone](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806532) passed Web Crypto export and Swift import, simulator launch, encrypted import and removal, and the unsigned arm64 app and provider build. Physical native acceptance remains open.
-- [Edge on the PR](https://github.com/opensoft/openPass-code/actions/runs/48880317759/job/150319828772) passed. The [first dispatched Edge job](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806793) verified both permission choices with NVDA. The search announcement was missing and the popup closed during the Save test before a confirmed write was observed. The [Edge retry](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150324017244) passed functional save, update, fill, origin scoping and permission withdrawal. NVDA announced search and autofill but missed Save confirmation and a later site approval. The [third attempt](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150325978724) passed speech checks for search, autofill, Save, Update and Deny. NVDA missed the second site-approval announcement before the Allow choice. The [manual run](https://github.com/opensoft/openPass-code/actions/runs/48880307896/attempts/3) finished with six of seven jobs passing. Keep Edge speech qualification open until all three scenarios pass together.
+- [Edge on the PR](https://github.com/opensoft/openPass-code/actions/runs/48880317759/job/150319828772) passed. The [first dispatched Edge job](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150319806793) verified both permission choices with NVDA. The search announcement was missing and the popup closed during the Save test before a confirmed write was observed. The [Edge retry](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150324017244) passed functional save, update, fill, origin scoping and permission withdrawal. NVDA announced search and autofill but missed Save confirmation and a later site approval. The [third attempt](https://github.com/opensoft/openPass-code/actions/runs/48880307896/job/150325978724) passed speech checks for search, autofill, Save, Update and Deny. NVDA missed the second site-approval announcement before the Allow choice. The [manual run](https://github.com/opensoft/openPass-code/actions/runs/48880307896/attempts/3) finished with six of seven jobs passing. This revision did not pass all three speech scenarios together.
+
+#### Local Edge speech isolation
+
+On December 11, 2026, a local test-only patch based on `f5d2563` ran each speech scenario on a separate Windows Sandbox desktop. The fixtures used Edge 158.0.4370.61, signed portable NVDA 2026.3.2, unpacked openPass 0.1.1 and a standalone loopback vault without openWallet. The three cases used the same test code and the same scenario selector. This local run used a development build.
+
+- NVDA announced approval, search, both autofill confirmations and both results. The native field popup and the toolbar filled revision 2 without submitting.
+- NVDA announced Save and Update and their results. Dismissing or cancelling attempted zero writes. Save created revision 1 and Update advanced the same item to revision 2. Autofill matched the updated login.
+- The permission scenario failed before Deny. The local helper could not verify the browser-owned dialog, so it made no permission decision. A separate local diagnostic found that Windows UI Automation reported process ID zero for the dialog controls. The hosted failure above occurred later, after Deny. The hosted comparison follows below.
+
+With the same patch, Chrome for Testing 159.0.8154.6 passed the native field popup and toolbar fallback. Navigation, a route change during the final read, form replacement, a stale item revision and approval withdrawal all prevented autofill.
+
+#### Hosted Edge speech isolation
+
+On December 11, 2026, [5758d93](https://github.com/opensoft/openPass-code/commit/5758d9300009d2f1c444b7267407eb2e08d03f96) passed all three isolated speech jobs on the [first dispatch attempt](https://github.com/opensoft/openPass-code/actions/runs/48893110899/attempts/1). Each Windows runner used Edge 158.0.4370.61, signed NVDA 2026.3.2 and the unpacked openPass 0.1.1 extension. Each job ran exactly its assigned test, with one pass and no skips. The speech checks detected no complete synthetic password or vault passphrase.
+
+- [Autofill](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364559847) announced approval, search, both fill controls and their results. The field popup and toolbar fallback filled revision 2 without submitting.
+- [Capture](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364560032) announced Save, Update and both results. Dismissal and cancellation attempted no writes. Save created revision 1, Update advanced the same item to revision 2 and autofill used the updated password without submitting.
+- [Permissions](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364560200) announced the first approval request, browser-owned Deny, the second request and browser-owned Allow. The test verified exact-origin access and withdrawal.
+
+All six applicable [PR jobs](https://github.com/opensoft/openPass-code/actions/runs/48893116798) passed. The [Linux job](https://github.com/opensoft/openPass-code/actions/runs/48893116798/job/150364570405) passed 133 Node tests and all 15 Chromium vault tests. The skipped SSH case passed in its own loopback step.
+
+The dispatch passed [Brave](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364559103), [Windows and Firefox](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364559997), [macOS](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364559938), [Android build and lint](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364560087) and [iPhone transfer, simulator and unsigned device build](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364560166).
+
+The first manual attempt had two failures outside NVDA. [Pointer-driven Edge](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364559802) lost the popup during Update before the fixture observed a confirmed write. [Chromium](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150364560086) timed out waiting for the offline-copy removal notice during the travel check. The corresponding [Edge PR job](https://github.com/opensoft/openPass-code/actions/runs/48893116798/job/150364570311) and Linux PR job both passed on the same commit. Only the two failed jobs were rerun. [Edge](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150369221247) and [Linux](https://github.com/opensoft/openPass-code/actions/runs/48893110899/job/150369220860) passed without a code change, bringing the [dispatch](https://github.com/opensoft/openPass-code/actions/runs/48893110899/attempts/2) to ten passing jobs. The original failures remain relevant to test stability.
+
+The [SonarCloud gate](https://github.com/opensoft/openPass-code/runs/150365339973) for this revision failed on new-code reliability (D, required A). Two S2871 findings concern default sorting in the [wallet schema test helper](https://github.com/opensoft/openPass-code/blob/5758d9300009d2f1c444b7267407eb2e08d03f96/tests/qualification/wallet-conformance-artifact.ts#L25-L28). Duplication passed at 1.2% against a 3% limit.
+
+This verifies speech on the unpacked development extension. Store distribution and physical device qualification remain separate. The Chrome Web Store listing stays in draft.
 
 ### Standalone vault policy checks
 
@@ -1027,6 +1055,28 @@ code and spec trees contain no passkey handoff contract or provider. The current
 development assembly pins the reference lookup and provider and carries the
 handoff specification as an active change. Task 4.1 still requires a release
 that publishes the passkey handoff contract. [Tagged contract inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml) · [Development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
+
+### Wallet handoff qualification checks
+
+On December 11, 2026, local checks using the test patch published in [5758d93](https://github.com/opensoft/openPass-code/commit/5758d9300009d2f1c444b7267407eb2e08d03f96) verified
+the development inputs from [openWallet-spec #24](https://github.com/opensoft/openWallet-spec/pull/24)
+and [openWallet-spec #25](https://github.com/opensoft/openWallet-spec/pull/25).
+The lookup, handoff reference and handoff outcome suites passed 27, 18 and
+10 vectors respectively. Without a wallet, lookup returned unavailable.
+
+The original release check accepted a schema that declared an optional
+account name despite rejecting extra fields at runtime. The revised check
+requires exactly `provider`, `version`, `credentialRef` and `origin` as both
+declared and required fields. It rejected an optional identity field, a
+pattern-defined field, a repeated requirement, a missing origin definition
+and a non-object schema. Each test used a digest matching its altered input.
+A title-only change passed. A digest mismatch failed separately.
+The [hosted Node suite](https://github.com/opensoft/openPass-code/actions/runs/48893116798/job/150364570405)
+also passed the four schema regression tests. The vector replay used local development inputs.
+
+These are development results. The `wallet-v1.6` inventory omits all three
+artifacts. Task 4.1 still requires a released openWallet assembly and
+qualification of its pinned provider, schema and fixtures.
 
 ## Physical Android passkey acceptance
 
