@@ -249,6 +249,28 @@ The [SonarCloud gate](https://github.com/opensoft/openPass-code/runs/15036533997
 
 This verifies speech on the unpacked development extension. Store distribution and physical device qualification remain separate. The Chrome Web Store listing stays in draft.
 
+#### Local Windows follow-up after the hosted dispatch
+
+A local candidate based on [5758d93](https://github.com/opensoft/openPass-code/commit/5758d9300009d2f1c444b7267407eb2e08d03f96) reproduced the missed travel notice. Two unlocked tabs shared an offline copy. After the managed travel policy changed, only the tab that removed the copy reliably displayed the notice. Holding the initiating tab until its peer finished removal reproduced the initiating tab's timeout. The revised client checks whether an excluded copy is already gone. Both tabs displayed the notice in either order, cleared the protected view and required fresh enrollment. When the peer enrolled a fresh copy before the other tab checked storage, the new copy remained usable and the delayed tab showed no stale removal prompt.
+
+The wallet contract helper checked the exact four names without sorting. It accepted all 576 pairs of field orders, rejected 601 invalid four-name lists and passed the 27 lookup, 18 reference and 10 outcome development vectors. TypeScript and 132 Windows tests passed. Git signing and SSH loopback were skipped on Windows. The first Chromium run timed out during offline enrollment. All 15 browser tests and the mobile Home Screen check passed with the default Windows temporary folder.
+
+Five isolated Chromium scenarios on Windows exercised creation and use, eligible sync, sharing, encrypted transfer and recovery against [openWallet-code #16](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac). Each used a disposable provider with simulated holder confirmation and the original provider expiry. The relying party verified the assertion against the original public key. Passkey storage stayed in openWallet. The hosted results below cover the same code tree. Released provider and signed device acceptance remain open.
+
+Two local builds of the same code tree with an unpublished evidence snapshot produced a byte-identical source archive. The rehearsal verified all 442 files and modes, then ran from the extracted source. Strict OpenSpec validation, TypeScript, 132 Windows Node tests, 19 workflow tests, the loopback broker, 15 Chromium tests, the emulated Home Screen check and five development-provider scenarios passed. Windows skipped Linux Git signing and attended SSH. These disposable assembly commits were used only for the rehearsal.
+
+#### Hosted follow-up for travel, wallet validation and Windows
+
+[Commit c7a5e66](https://github.com/opensoft/openPass-code/commit/c7a5e66df03e902413d855456e8c2868de280153) adds the cross-tab travel notice fix, checks the exact wallet reference fields without sorting and restores the Windows executable test. All ten jobs in the [full dispatch](https://github.com/opensoft/openPass-code/actions/runs/48906065936) and all six applicable jobs in the [pull request workflow](https://github.com/opensoft/openPass-code/actions/runs/48906072620) passed on the first attempt. Both the [pointer-driven Edge check](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197717) and the two-tab Chromium check passed without a retry.
+
+- [SonarCloud](https://github.com/opensoft/openPass-code/runs/150409650867) passed. New-code reliability improved from D to A. Security and maintainability also rated A, duplication was 1.2% against the 3% limit, and all new security hotspots were reviewed. The analysis reported zero bugs and vulnerabilities and 55 code smells.
+- The [Windows desktop job](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197866) passed all three tests with no skips. The compiled launcher opened two separate Edge app windows. Both vault workflows verified recovery, removal of protected content at sign-out and signed-out state after reload.
+- Each isolated NVDA job passed its one assigned test on the first attempt without skips. [Capture](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197824) announced Save and Update, verified zero writes on cancellation and filled the updated revision 2 login. [Autofill](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197828) verified the field and toolbar popups filled revision 2 without submitting. [Permissions](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197899) announced Deny and Allow, verified the exact site grant and confirmed withdrawal.
+- The [Linux job](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197790) passed 133 Node tests including Git signing and wallet schema checks. Attended SSH passed in its dedicated loopback step. Current Chromium and Chrome 120 passed native popup and toolbar checks. All 15 browser tests passed, including the assertion that both tabs show the removal notice. The mobile Home Screen fixture and synthetic broker exercise also passed.
+- The [iPhone job](https://github.com/opensoft/openPass-code/actions/runs/48906065936/job/150409197955) launched in the iOS 18.5 simulator, verified the imported encrypted envelope byte for byte and removed it from the shared app group. The unsigned device build also passed.
+
+The extension was unpacked. The store listing stays in draft. The development provider, Windows fixture and mobile build checks leave released wallet contracts, signed device acceptance and independent assurance open.
+
 ### Standalone vault policy checks
 
 - Personal offline access requires explicit enrollment and expires after at most 24 hours. The online-only configuration rejected enrollment, renewal and offline sync. A previously enrolled browser locked on reconnect, and online access remained available. Shared vaults require an online connection.
@@ -753,6 +775,16 @@ Native autofill, OS-backed unlock, signed distribution, production identity
 provider and accessibility qualification, and additional operating systems
 remain open. Task 2.5 stays open for those platform slices, including mobile.
 Passkey storage remains in openWallet.
+
+### Windows executable replay on the combined candidate
+
+On December 11, 2026, the local follow-up to [5758d93](https://github.com/opensoft/openPass-code/commit/5758d9300009d2f1c444b7267407eb2e08d03f96) restored the executable path from the [earlier Windows qualification](https://github.com/opensoft/openPass-code/actions/runs/48270206895/job/148185822918) alongside the fresh-profile test. The launcher argument and per-origin profile checks passed. A clean Windows Sandbox guest with networking and clipboard sharing disabled ran three tests on Edge 158.0.4370.61 with no skips. The vault and synthetic identity provider used loopback. No openWallet provider was configured.
+
+- The published Windows launcher initiated TLS at the selected loopback origin.
+- An Edge app using separate temporary profiles passed keyboard sign-in, vault creation, save, search, manual lock, unlock and emergency-kit recovery.
+- The .NET executable opened two separate Edge app windows in a disposable per-origin profile. The test cleared cookies between launches for a fresh sign-in and exercised the same workflow through those windows.
+
+Both recovery tests rejected the old passphrase and recovered the exact saved password with the replacement passphrase. Keyboard sign-out returned focus to Sign in, removed the password and item list from the page and persisted through reload. The local launcher EXE SHA-256 was `247cd4bed7cbb6d664eadf94c36354bcc8fe60c519fdedc1b1c4f46920133c41` and the application DLL SHA-256 was `0053043dca646e10f39068ba0443accb1c83e67ee8a895e9088e1cfe9e4763e7`. These are local development results. The [hosted follow-up](#hosted-follow-up-for-travel-wallet-validation-and-windows) exercised the launcher again. Signed distribution, Windows Hello and native autofill remain open.
 
 ## Linux desktop development evidence
 
