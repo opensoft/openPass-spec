@@ -40,7 +40,7 @@ Task 1.1 remains open until the reviewed workflow is installed in the approved p
 
 [Code PR #106](https://github.com/opensoft/openPass-code/pull/106) checks the protected workflow revision, reviewer policy, selected runner group and required configuration names through read-only queries. The [first hosted fixtures](https://github.com/opensoft/openPass-code/actions/runs/48337799020/job/148423545910) covered both approval models and rejected a public repository, mismatched pins, wider scope and missing configuration. The integrated tests also reject administrator bypass and a workflow that is inactive or outside the approved protected default branch.
 
-Task 1.1 remains open until the private workflow, runner restrictions and real Actions identity are verified together. The Metadata-only installation still needs direct verification of its selected repository. No live request was authorized by this rehearsal.
+Task 1.1 remains open until the private workflow, runner restrictions and real Actions identity are verified together. The selected repository was verified in the [December 12 scope check](#december-12-app-scope-and-dispatch-check). No live request was authorized by this rehearsal.
 
 ### December 11 dispatch preflight
 
@@ -49,11 +49,19 @@ from the public code repository's default branch. The repository contains the
 [installation template](https://github.com/opensoft/openPass-code/blob/46abe3c63088fa7d429b4d0c352603f2f4b21643/infra/phase3-pilot-workflow.yml).
 The dedicated private dispatcher and its approval policy are still unqualified.
 The pilot App reported only Metadata read and selected-repository access.
-The exact repository selection remains unverified.
+That API read did not identify the selected repository.
 
 Nine private dispatch checks and four workflow checks passed locally using
 synthetic inputs. The profile isolation, stop, replay and audit recovery
 tests also passed. Tasks 1.1 and 2.1 remain open. No live dispatch occurred.
+
+### December 12 App scope and dispatch check
+
+On December 12, 2026, the GitHub installation page showed the Phase 3 App as installed with only Metadata read and one selected repository, **opensoft/openPass-spec**. The repository ID matched GitHub's repository record. The organization installation record confirmed selected access, the sole permission and an active installation. This verifies the upstream scope for task 2.1. No token was issued and no workflow ran during this check.
+
+The [assembly](https://github.com/opensoft/openPass/commit/d17469544c9609ff1aebc7d01fd26c1c13f3d1c5) matched both pinned leg revisions and tree digests. Its [private dispatch template](https://github.com/opensoft/openPass-code/blob/97eccd68fc7bf282ec02c35db8afe734e3bef6db/infra/phase3-pilot-workflow.yml) matched the template in [the code candidate](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8). The candidate checker accepted a synthetic private dispatch with that assembly's code pin. It rejected public dispatch, a different workflow or code revision, administrator bypass and a sole reviewer barred from approving the run.
+
+The existing runner group still selected the former workflow on the public code repository. That workflow is absent on main and the group excludes public repositories. Tasks 1.1 and 2.1 remain open pending a protected private workflow, compatible approval rules, verified runner access, actual workload identity and target qualification.
 
 ### Interrupted admission recovery
 
@@ -88,5 +96,7 @@ Task 2.4 still needs the deployed private target's backup and restore, revocatio
 ### Integrated pilot fixtures
 
 [Candidate f5d2563](https://github.com/opensoft/openPass-code/tree/f5d2563f9fb51387d8345d038220c058b360aaf1/tests/qualification) passed nine private-dispatch readback fixtures, four runner fixtures and both audit tests locally. The audit watch held the approved window and request scope fixed across delayed delivery. A scope change failed verification. A second admission within the window prevented closeout. Restart preserved the interrupted admission as unknown and refused replay even when custody evidence arrived.
+
+On December 12, the local candidate based on [25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8) passed the nine dispatch and four runner fixtures, QA and pilot audience isolation, and both audit checks. The loopback pilot verified version-specific custody and request binding, denied uses after grant loss and revocation without contacting the upstream, and correlated admission and completion in the redacted audit. No private runner was enrolled or dispatched.
 
 These results cover simulated inputs only. Private enrollment, operator and signer trust, independent audit delivery, stop and restore, security signoff, the live window and actual retirement evidence remain open.

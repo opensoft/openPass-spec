@@ -170,6 +170,14 @@ The hosted Chromium regression advanced the browser past its 24-hour offline acc
 
 The original [login fixture](#standalone-offline-login-evidence) covers interrupted replies and browser revocation limits. Shared vaults stay online. Additional browser and native client qualification and production rollout remain open. Passkey custody stays in openWallet.
 
+### Offline reconnect across browsers
+
+On December 12, 2026, the local task 2.9 test used disposable Windows profiles and a loopback personal vault with openWallet unavailable. It withheld the browser's online notification while restoring network access. On [the original code](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8), Chromium, Edge and Firefox did not return to the unlock prompt after the next simulated 30-second device check.
+
+With the local fix, each browser detected the transition after observing the offline state. The next device check locked the view and removed the password field. Selecting **Sync with online vault** before the next check also locked the view and sent no update request. Both paths preserved the encrypted drafts. The device check left the offline deadline unchanged. The user could unlock again and see the pending edit.
+
+Chromium 159.0.8154.6, Edge 159.0.4402.55 and Playwright Firefox 159.0 each passed three scenarios covering reenrollment under an online-only policy, offline edits and attachment conflicts, and offline expiry and directory suspension. These runs used browser clocks for the deadlines. Hosted checks for this fix and acceptance on signed native clients remain open.
+
 ## Standalone accessible client evidence
 
 The Chromium development profile used a disposable identity provider, HTTPS vault, and login page with openWallet absent. The browser test used keyboard navigation to enter the vault, set a passphrase, search, edit and cancel, restore an item from trash, lock, and detect an incorrect passphrase. It verified result counts and keyboard focus, and checked the status and error state in Chromium's accessibility tree. axe reported zero violations for the selected WCAG A and AA rules on the exercised views. The test verified reflow at 320 CSS pixels and a 44 CSS pixel lock target. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/19) · [WCAG 2.2][wcag22]
@@ -286,6 +294,10 @@ The [combined development candidate](https://github.com/opensoft/openPass-code/a
 An Android 14 emulator passed the five cases on retest. On Android 16, the consumer refused lookups that arrived with 60,001 ms left against a 60,000 ms maximum. A separate sync attempt stopped at vault creation. With a 55-second provider lifetime and keyboard submission, the Android 16 emulator passed all five cases, rejected another handoff after retirement and preserved the standalone password during offline unlink. The consumer limit stayed unchanged.
 
 These are development results. The released provider, physical native clients, holder verification and external provider interoperability still require acceptance.
+
+#### December 12 connected browser checks
+
+On the local candidate based on [openPass 25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8), Chromium, Edge and Playwright Firefox on Windows each passed registration and use, eligible sync, sharing, encrypted transfer and recovery with [openWallet 6543c62](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac). Each of the 15 runs used a fresh provider fixture with its original expiry. The disposable relying party verified the assertion against the original registration. Retirement denied the next use. Local unlink with the provider unavailable preserved the standalone password. Holder approval was simulated and passkey storage stayed in openWallet. The [contract checks](../show-openwallet-passkey-availability/tasks.md#integrated-development-provider-checks) use development artifacts pending an approved assembly release.
 
 #### Windows wallet browser checks
 
@@ -473,7 +485,20 @@ The development slice covers active Chromium personal logins and a caller-provid
 
 The Chromium and HTTPS fixture created two shared vaults, assigned editor, viewer and guest roles, and verified an editor could change a login. The service denied writes by the viewer and guest, management by an editor, cross-tenant access, private-vault access by a guest, and a second active guest membership. Removing the guest blocked subsequent requests and a live browser recheck cleared the revealed password. The protected audit recorded the role, actor, target, vault and outcome. A storage check confirmed that the unlock codes and login values stayed outside server plaintext. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/28)
 
-This slice covers current shared login revisions in standalone Chromium. Key rotation after membership changes, recipient-specific key delivery, shared recovery and ownership transfer, organization group policies, scoped item links, additional item types, offline use and other clients remain open. Passkey storage remains in openWallet.
+The initial Chromium test covered current shared login revisions. Later checks cover [key rotation after removal](#standalone-vault-policy-checks) and [organization access](#standalone-organization-access-evidence). Recipient-specific key delivery, shared recovery, ownership transfer and broader shared item support remain open. Shared vaults require an online connection. Passkeys stay in openWallet.
+
+### Shared vault disconnect and session checks
+
+On December 12, 2026, local Windows tests opened the standalone personal and shared vaults through disposable sign-in with openWallet unavailable. Chromium 159.0.8154.6, Edge 159.0.4402.55 and Playwright Firefox 159.0 reproduced two failures on [the original code](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8). Without the disconnect notification, selecting **Edit shared login** left the vault unlocked while the network was offline. In a separate test, an unlock that received a disconnect signal could still open the workspace when the last successful server reply arrived.
+
+The local fix passed the following checks in all three browsers.
+
+- With the disconnect notification withheld, clicking **Edit shared login** or pressing Tab during an edit locked the workspace before the next access poll. The view cleared the revealed password, pending replacement and item list. Offline unlock failed and cleared the code. A fresh online unlock returned the original password.
+- When the test delivered a disconnect signal during the pending unlock, the late response left the view locked. A fresh unlock succeeded.
+- Loss of the shared access endpoint locked the view even while the session endpoint remained reachable. Simulated session expiry cleared both the personal and shared views.
+- Changing the group policy from editor to viewer removed the edit action. Removing the member locked the shared vault and cleared its revealed password. The administrator could read the organization report and the member could not.
+
+The tests used loopback services, browser network controls and simulated clocks. Hosted qualification of this fix remains open.
 
 ## Standalone item link evidence
 
