@@ -83,6 +83,48 @@ pins. Record the released assembly in tasks 1.1 and
 
 The unpublished [lookup fixture candidate](https://github.com/opensoft/openWallet-spec/pull/24) and [handoff schema and fixture candidate](https://github.com/opensoft/openWallet-spec/pull/25) combine cleanly in the spec leg. OpenPass validated 18 handoff references and 10 bounded outcomes on code `d553f0a5f9bae8731e294193f8d417d39a3ec796`. The development provider at `dc080049e2e87ec02704b7eb97403987ad049ffa` passed 10 handoff authorization cases. The disposable relying party verified the allowed assertion, and substituted account, tenant, holder, client, enrollment, and origin refused use. The handoff schema and both fixture files were verified against their exact Git blobs. The upstream handoff and lookup candidates still need review and an approved assembly release.
 
+#### Checking the capability list before discovery
+
+On December 12, 2026, a local follow-up to [openPass cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2)
+reproduced an incompatible adapter advertising the scalar string
+`passkey-lookup.v10`. A substring check treated it as v1 and hid the
+existing handoff input in Chromium. The corrected check requires a list of
+strings containing the exact `passkey-lookup.v1` capability. An unsupported
+list, a scalar, a null value or a list with a non-string entry leaves
+lookup disabled. A list containing both an unrelated feature and the
+supported capability still works.
+
+Chromium 159.0.8154.6, Edge 159.0.4402.55 and Firefox 159.0 each passed
+five local tests. The unsupported version and malformed scalar both kept
+the original handoff available and made zero enrollment, lookup or use
+calls to the incompatible adapter. The owner could reveal the password and
+unlink locally while the preview provider was unavailable. The three other
+cases in each browser covered normal lookup and emergency-kit recovery
+with no adapter or with an enrolled adapter offline.
+
+The local conformance runners checked the original Git blob bytes from
+[lookup #24](https://github.com/opensoft/openWallet-spec/pull/24) and
+[handoff #25](https://github.com/opensoft/openWallet-spec/pull/25) at the
+revisions recorded below. All 27 lookup, 18 reference and 10 outcome cases
+passed, as did a separate no-provider check. An incorrect SHA-256 digest
+on each artifact stopped the corresponding runner.
+
+The same three browsers each passed five connected rehearsals using
+[development provider 6543c62](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac)
+with its original expiry. These covered local registration and use, eligible
+sync, sharing, provider transfer and recovery. In each case a disposable
+relying party verified the assertion, retirement blocked the next handoff
+and the user could still unlink locally. All 26 upstream passkey tests passed
+against that source. Holder approval was simulated. These Windows runs do
+not establish native device support or a release of the contract.
+
+The local candidate also ran both [offline enrollment cases](../expand-openpass-password-manager/parity-checklist.md#offline-reconnect-across-browsers)
+alongside the five browser cases above. All 21 checks passed. TypeScript
+passed and the Node suite passed 134 tests with Git signing and loopback SSH
+skipped on Windows. Task 1.1 still requires the approved release inventory.
+
+The [Brave web tests](../expand-openpass-password-manager/parity-checklist.md#brave-on-windows) also passed both compatibility cases. The [five connected Brave checks](../expand-openpass-password-manager/parity-checklist.md#brave-wallet-lifecycle-on-windows) used the development provider with simulated holder approval. The released assembly requirement remains open.
+
 ### Integrated development provider checks
 
 The [openPass candidate](https://github.com/opensoft/openPass-code/tree/f5d2563f9fb51387d8345d038220c058b360aaf1/tests/qualification) verified the three development artifact digests and passed 27 lookup vectors, the no-provider case, 18 reference vectors and 10 handoff outcomes. Two local Chromium checks passed with the [55-second provider patch](https://github.com/opensoft/openWallet-code/pull/16) at `6543c62ab0`. The connected path consumed the provider expiry unchanged. An unsupported lookup version preserved legacy handoff and independent password access.

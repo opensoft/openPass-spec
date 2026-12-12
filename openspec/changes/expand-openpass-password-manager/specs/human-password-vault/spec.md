@@ -149,6 +149,14 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** the openPass client SHALL fill only approved fields in that site or app
 - **AND** it SHALL withhold the same credential on a mismatched origin or app
 
+#### Scenario: A mobile export loses authorization or becomes stale
+
+- **GIVEN** the owner starts an encrypted password export for iPhone or Android from the unlocked standalone vault
+- **WHEN** the vault prepares the copy
+- **THEN** it SHALL check the active session, the platform's export permission and the selected login's active revision before encryption and again before download
+- **AND** it SHALL withhold the file if either check fails, the vault locks, or the selected login changes
+- **AND** the owner SHALL be able to select the current authorized login and start a fresh export
+
 #### Scenario: Fill an imported openPass password on iPhone
 
 - **GIVEN** the user exported one current, active personal login from an unlocked standalone vault and imported its encrypted copy in the iPhone app

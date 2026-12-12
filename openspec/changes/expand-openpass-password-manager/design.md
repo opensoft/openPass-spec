@@ -111,8 +111,10 @@ storage.
 ### iPhone password AutoFill
 
 The iPhone development client uses a native AutoFill extension for passwords.
-With the development export enabled, the standalone web vault checks the
-current session and item version before exporting one active personal login.
+Both mobile export formats check the current session, platform permission and
+active item revision before encryption and again before download. If a second
+device saves a new password during export, the owner must refresh and select
+the current login. A session change clears the unlocked view and requires sign-in.
 Organization and managed travel accounts are excluded from this slice. The
 copy contains the approved HTTPS origin, username and password. The app
 accepts the copy for one hour, imports it with a separate transfer passphrase, and keeps only ciphertext in
