@@ -1124,21 +1124,50 @@ A separate iPhone simulator imported a synthetic encrypted copy before its authe
 
 #### Combined candidate coverage, December 12, 2026
 
-The [combined code draft at d5ee1b1](https://github.com/opensoft/openPass-code/blob/d5ee1b1e02251d9b8b8f58a577afbfc1b2fdd4ea/.github/workflows/ios-autofill.yml)
-runs the build and transfer job. The [earlier simulator run](https://github.com/opensoft/openPass-code/actions/runs/48238160506/attempts/2)
-passed import, Safari and expiry on a different revision. A local follow-up
-retains the combined draft's Files picker and adds the Safari and expiry
-scenarios to manual runs of the Test workflow. Routine runs keep import and
-removal, Swift interoperability and the unsigned arm64 build.
+[Code 506c983](https://github.com/opensoft/openPass-code/commit/506c983371fde0f386b35d8936414bdb319b17a9)
+passed [all 12 expanded jobs](https://github.com/opensoft/openPass-code/actions/runs/49011000966)
+on the first attempt and [all six applicable PR jobs](https://github.com/opensoft/openPass-code/actions/runs/49010999125/attempts/3)
+after two Edge retries. In the PR run, Edge first [lost its browser session](https://github.com/opensoft/openPass-code/actions/runs/49010999125/job/150749971122),
+then [timed out in the toolbar helper](https://github.com/opensoft/openPass-code/actions/runs/49010999125/job/150752745528).
+[Edge passed on the same commit](https://github.com/opensoft/openPass-code/actions/runs/49010999125/job/150753518278)
+without changes to the extension or the Windows helper.
 
-Local workflow lint and script syntax checks passed. The standalone export
-fixture preserved the authenticated one-hour lifetime and rejected a wrong
-transfer passphrase during decryption. The loopback HTTPS fixture accepted
-the expected synthetic login, rejected a wrong password and refused a POST
-on the other port. Chromium verified the empty-field indicators, synthetic
-submission and expiry notice. This exercised the fixture only. Run all three
-scenarios on macOS to verify the integrated Swift provider and Safari flow
-before attributing simulator acceptance to this revision.
+- [iPhone import and removal](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984299) compared the encrypted file in the shared app group with the original export, then confirmed removal. The unsigned arm64 device build also passed.
+- [Safari AutoFill](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984030) rejected the wrong transfer passphrase and a different port. The page checked that both fields stayed empty after each cancellation. The expected synthetic login then succeeded on the approved origin.
+- [Expired copy](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984348) imported a valid encrypted copy and waited for its authenticated expiry using the simulator clock. With the correct transfer passphrase the provider showed “This copy expired. Import a fresh login.” After cancellation the page verified both fields were empty.
+- The isolated Edge NVDA jobs passed [capture](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984073), [autofill](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984028) and [permission announcements](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749984297) with no skips.
+
+The offline openWallet fixture now checks the exact set of lookup fields
+regardless of order. Local checks passed for all 24 orders and rejected
+extra or missing fields, the wrong origin or operation, and a stale lookup.
+[Hosted Chromium recovery](https://github.com/opensoft/openPass-code/actions/runs/49011000966/job/150749983733)
+passed in the web and mobile web vaults with an unreachable wallet.
+[SonarCloud](https://github.com/opensoft/openPass-code/runs/150750408073)
+reported reliability A, zero bugs, zero vulnerabilities, 0.9% duplication
+on new code and 99 code smells across the draft.
+
+The local export check preserved the authenticated one-hour lifetime and
+rejected a wrong passphrase. The loopback HTTPS fixture accepted the
+expected synthetic login, rejected a wrong password and refused a POST
+on the other port. Chromium verified the expiry marker and that the next
+password focus clears the old empty-field result. The native tests above
+used disposable iPhone simulators.
+
+Earlier runs exposed three simulator setup failures. The [expiry test](https://github.com/opensoft/openPass-code/actions/runs/49002960378/job/150723815798)
+missed the provider prompt, its [retry](https://github.com/opensoft/openPass-code/actions/runs/49002960378/job/150727168273)
+missed the encrypted file, and [the next attempt](https://github.com/opensoft/openPass-code/actions/runs/49007713400/job/150739136083)
+left the provider switch off. Expiry then passed on
+[3261bd7](https://github.com/opensoft/openPass-code/actions/runs/49008640860/job/150742174594)
+and [28f890b](https://github.com/opensoft/openPass-code/actions/runs/49009846579/job/150746078167).
+On those revisions the separate Safari job missed the
+[Files screen](https://github.com/opensoft/openPass-code/actions/runs/49008640860/job/150742174573)
+and then the [provider prompt](https://github.com/opensoft/openPass-code/actions/runs/49009846579/job/150746078424).
+
+The tests check each Files transition and require the openPass switch to
+read back as enabled. If Safari returns to the form before the transfer
+prompt appears, the test verifies both fields are blank before one more
+request. Focusing the password field clears the earlier result so that
+cancellation requires a fresh blank check.
 
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
