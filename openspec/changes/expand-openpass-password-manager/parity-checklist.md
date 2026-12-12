@@ -893,6 +893,54 @@ uses the existing standalone vault with no openWallet connection.
 
 A hosted installed-mode Chromium fixture simulated an Android device with touch input and a fine primary pointer. Backgrounding cleared the unlocked view, and the standalone vault unlocked and recovered using the emergency kit. The same-commit retry passed after the first run stopped at the Chrome 120 toolbar fixture. [Installed-mode lock fix](https://github.com/opensoft/openPass-code/pull/79) · [Hosted retry](https://github.com/opensoft/openPass-code/actions/runs/48172347726/attempts/2)
 
+### Standalone recovery with an unavailable wallet
+
+On December 12, a local Windows candidate based on [code d5ee1b1](https://github.com/opensoft/openPass-code/commit/d5ee1b1e02251d9b8b8f58a577afbfc1b2fdd4ea) passed four Chromium cases. Each profile ran once without a wallet adapter and once with an enrolled adapter whose supported lookup failed throughout the test. In both outage runs, the selected login showed **OpenWallet unavailable** before and after recovery. For the unlinked login, the lookup query fields were limited to operation, version, correlation ID and website origin. The tests observed no handoff attempt.
+
+| Entry point | Checks in both cases |
+| --- | --- |
+| Chromium browser vault | A disposable sign-in provider verified the virtual authenticator. The owner saved a login, activated a kit, recovered in a fresh browser profile and revealed the original password. A different account could not use the kit. The old vault passphrase failed. |
+| Chromium Pixel 7 touch profile | The owner signed in, saved a login, exported encrypted Android and iPhone transfers, locked on a simulated installed-app background event and unlocked again. A replacement profile recovered with the emergency kit, searched for the login and revealed the original password. Backgrounding cleared the recovered data. |
+
+All 18 Chromium browser and simulated mobile cases passed together, including offline synchronization, expired personal and shared sessions, organization policy changes and provider fallback. These local tests cover browser workflows in tasks 2.5 and 2.9. They use disposable vaults and simulated provider failures. Signed native fill, physical devices, assistive technology and released openWallet contracts require separate evidence. Passkey storage remains in openWallet.
+
+#### Web and desktop recovery when the wallet cannot help
+
+The December 12 local Windows follow-up used the same synthetic HTTPS login
+in both cases. Without a configured provider, the passkey section explained
+that handoff was unavailable and the item displayed no match badge. With an
+enrolled provider offline, the item displayed **OpenWallet unavailable**.
+The tests checked both states after save and again after recovery. Neither
+offered passkey use, selection, linking or manual reference entry.
+
+| Entry point | No provider | Enrolled provider offline |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 web vault | Passed | Passed |
+| Firefox 159.0 web vault | Passed | Passed |
+| Edge 159.0.4402.55 web vault | Passed | Passed |
+| Windows Edge app mode, keyboard only | Passed | Passed |
+
+All eight checks used a disposable sign-in provider. The owner created a vault,
+saved and searched for a login, locked and unlocked, activated an emergency kit,
+and recovered from a separate browser context or profile. The old passphrase
+failed and the new one unlocked the exact saved password. Sign-out persisted
+after reload. The clients made no unexpected web requests beyond the fixture
+vault and identity provider. The simulated offline provider received only
+origin-scoped lookup queries, with no handoff.
+
+Each web browser also passed two development checks for unsupported lookup
+versions and wallet-confirmed availability. These six checks used fixtures.
+The local Edge app-mode run used headless Edge with temporary profiles. The
+published Windows launcher, Linux and macOS launchers and Brave need hosted
+runs of these new cases. The released wallet contract and signed native
+clients remain separate acceptance gates.
+
+The expanded Chromium and simulated mobile suite passed 20 of 20 in a fresh
+Windows run. Four Chromium web checks overlap the focused results above.
+The first sandboxed attempt passed 19 of 20 and timed out waiting for the
+offline vault to unlock during enrollment. The same assertions and timeout
+passed outside the sandbox. The initial failure's cause remains unconfirmed.
+
 ### Android emulator acceptance
 
 On December 5, 2026, Android Chrome on a Pixel 8 emulator running Android 16
@@ -1073,6 +1121,24 @@ build used to seed the fixture. [Hosted native import and removal](https://githu
 A hosted iPhone 16 Pro simulator on iOS 18.5 imported a separate synthetic login scoped to a loopback HTTPS origin. The test checked the AutoFill capability and shared app group in both simulator executables, then enabled openPass using the nested system switch in Settings. Safari opened the system picker and the openPass extension. The extension rejected a wrong transfer passphrase. After the test selected **Cancel**, the loopback page confirmed both Safari login fields were empty. Safari then opened the same loopback host on a different HTTPS port. The extension rejected the fill even with the correct passphrase, and both fields remained empty after cancellation. Returning to the approved port and selecting **Fill password** with the correct passphrase filled both exact synthetic fields. The Safari XCTest and the encrypted import and removal checks passed in separate disposable simulators, avoiding the Files picker state shared by earlier combined runs. The import job also passed the unsigned arm64 device build. Signed physical fill and VoiceOver acceptance remain open. [Hosted Safari refusal and fill](https://github.com/opensoft/openPass-code/actions/runs/48236406353/job/148072501485) · [Hosted encrypted import, removal, and device build](https://github.com/opensoft/openPass-code/actions/runs/48236406353/job/148072501217) · [Simulator verification revision](https://github.com/opensoft/openPass-code/commit/bb3f85d59db1c9500c108a19839bd1c3426bf988)
 
 A separate iPhone simulator imported a synthetic encrypted copy before its authenticated expiration time. The fixture retained the one-hour interval between issue and expiry and used the simulator's regular clock. After the deadline, Safari's openPass provider presented the expired-copy message when the correct transfer passphrase was entered. Following cancellation, the test page verified that both login fields were still empty. The same test revision also passed encrypted import, removal, and Safari fill. The unsigned arm64 device build passed on a same-commit retry after the first job timed out during that build. [Successful hosted run](https://github.com/opensoft/openPass-code/actions/runs/48238160506/attempts/2) · [Hosted expiry XCTest](https://github.com/opensoft/openPass-code/actions/runs/48238160506/job/148078310884) · [Simulator verification revision](https://github.com/opensoft/openPass-code/commit/0ee3ca4358e040730106a2a75bda5fed2949d86b)
+
+#### Combined candidate coverage, December 12, 2026
+
+The [combined code draft at d5ee1b1](https://github.com/opensoft/openPass-code/blob/d5ee1b1e02251d9b8b8f58a577afbfc1b2fdd4ea/.github/workflows/ios-autofill.yml)
+runs the build and transfer job. The [earlier simulator run](https://github.com/opensoft/openPass-code/actions/runs/48238160506/attempts/2)
+passed import, Safari and expiry on a different revision. A local follow-up
+retains the combined draft's Files picker and adds the Safari and expiry
+scenarios to manual runs of the Test workflow. Routine runs keep import and
+removal, Swift interoperability and the unsigned arm64 build.
+
+Local workflow lint and script syntax checks passed. The standalone export
+fixture preserved the authenticated one-hour lifetime and rejected a wrong
+transfer passphrase during decryption. The loopback HTTPS fixture accepted
+the expected synthetic login, rejected a wrong password and refused a POST
+on the other port. Chromium verified the empty-field indicators, synthetic
+submission and expiry notice. This exercised the fixture only. Run all three
+scenarios on macOS to verify the integrated Swift provider and Safari flow
+before attributing simulator acceptance to this revision.
 
 Signed physical acceptance remains open. Enable openPass in the system
 AutoFill settings, fill a disposable login in Safari and sign in, then verify
