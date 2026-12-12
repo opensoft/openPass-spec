@@ -287,6 +287,29 @@ An Android 14 emulator passed the five cases on retest. On Android 16, the consu
 
 These are development results. The released provider, physical native clients, holder verification and external provider interoperability still require acceptance.
 
+#### Windows wallet browser checks
+
+On December 11, 2026, a local Windows test harness exercised the product files from [openPass c7a5e66](https://github.com/opensoft/openPass-code/commit/c7a5e66df03e902413d855456e8c2868de280153) against [openWallet 6543c62](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac). Edge 158.0.4370.61 and Playwright Firefox 159.0 each passed all five isolated scenarios with the original provider expiry. The five scenarios covered registration and use, eligible sync, sharing, encrypted transfer and recovery. The test relying party verified the assertion against the original registration. The provider rejected use after retirement. The saved password remained accessible after local unlink with the provider unavailable. Holder confirmation was simulated. Passkey material stayed with openWallet.
+
+Chromium 159, Edge and Firefox passed the unsupported lookup and connected checks with synthetic fixtures. Each exercised the full configured axe rule set on the newly linked page at 320 CSS pixels before reload. Firefox also checked the live region, the ARIA snapshot and the reopened controls. Reload and unlock preserved the link without a new provider call or browser lookup.
+
+The original Playwright Firefox test crashed during the immediate scan after using `getByLabel` for the opaque reference. A one-line control reproduced the crash. Selecting the textbox by its exact accessible name with `getByRole` passed the immediate and reopened scans in three fresh profiles and in both headed and headless Windows Sandbox runs. The tests used the same keyboard flow and axe rules. This isolates the test trigger without establishing the underlying browser cause. Spoken feedback, physical device acceptance and compatibility with a released provider remain open.
+
+#### Hosted Firefox and Edge wallet checks
+
+[Code 25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8) ran both wallet cases in the existing Windows jobs. Each browser passed both cases with zero skips in both workflows.
+
+| Browser | Full dispatch | Pull request | Evidence |
+| --- | --- | --- | --- |
+| Playwright Firefox 159.0 | [2 passed](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450917842) | [2 passed](https://github.com/opensoft/openPass-code/actions/runs/48918288594/job/150450745070) | The linked controls passed the axe scan immediately and again after reload and unlock. The link persisted without another provider call or browser lookup. The live region and ARIA snapshot exposed the wallet status. |
+| Edge 158.0.4370.61 | [2 passed](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450917975) | [2 passed](https://github.com/opensoft/openPass-code/actions/runs/48918288594/job/150450745502) | The linked controls passed the immediate axe scan. The accessibility tree exposed the status in a polite, atomic live region. |
+
+With an unsupported lookup version, both browsers preserved the existing handoff and password access. With the synthetic provider, both checked availability before linking, rejected handoff after retirement and preserved standalone password access. These hosted checks used test data. The five development-provider scenarios above ran locally. Passkey custody stays in openWallet.
+
+The [Chromium job](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450917791) passed all 15 standalone browser tests, including both wallet cases. The [full dispatch](https://github.com/opensoft/openPass-code/actions/runs/48918337701) passed all ten jobs on the first attempt. Each isolated Edge NVDA job passed its assigned case with zero skips, covering [save and update](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450917595), [autofill](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450918060) and [browser permission choices](https://github.com/opensoft/openPass-code/actions/runs/48918337701/job/150450917944). The [pull request run](https://github.com/opensoft/openPass-code/actions/runs/48918288594) passed all six applicable jobs on the first attempt. Brave and the NVDA matrix run only on dispatch.
+
+[SonarCloud](https://github.com/opensoft/openPass-code/runs/150451113238) passed the code quality gate. It reported zero bugs, zero vulnerabilities, 1.2% duplication and 56 maintainability issues across the PR. The additional warning flags an await in the keyboard helper. Each keystroke changes the focus observed by the next iteration.
+
 ### Combined standalone client candidates
 
 The standalone client candidate at code `00e70ae40a76ebc915dc514145e34cfa25018a64` passed the Linux, macOS, and Windows launcher checks, the current and legacy Chromium native popup tests, the standalone browser and Home Screen suites, and the configured synthetic broker exercise. It also built the Android password provider and ran the iPhone Simulator launch, encrypted import, and removal check. The Android provider build and iPhone Simulator run qualify those specific steps. Device fill evidence is recorded in the mobile client sections. [Combined client run](https://github.com/opensoft/openPass-code/actions/runs/48317181578)
