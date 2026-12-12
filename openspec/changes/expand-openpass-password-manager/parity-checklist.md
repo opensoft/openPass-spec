@@ -176,7 +176,7 @@ On December 12, 2026, the local task 2.9 test used disposable Windows profiles a
 
 With the local fix, each browser detected the transition after observing the offline state. The next device check locked the view and removed the password field. Selecting **Sync with online vault** before the next check also locked the view and sent no update request. Both paths preserved the encrypted drafts. The device check left the offline deadline unchanged. The user could unlock again and see the pending edit.
 
-Chromium 159.0.8154.6, Edge 159.0.4402.55 and Playwright Firefox 159.0 each passed three scenarios covering reenrollment under an online-only policy, offline edits and attachment conflicts, and offline expiry and directory suspension. These runs used browser clocks for the deadlines. Hosted checks for this fix and acceptance on signed native clients remain open.
+Chromium 159.0.8154.6, Edge 159.0.4402.55 and Playwright Firefox 159.0 each passed three scenarios covering reenrollment under an online-only policy, offline edits and attachment conflicts, and offline expiry and directory suspension. These runs used browser clocks for the deadlines. The [hosted browser checks](#hosted-vault-network-and-session-checks) also passed. Signed native client acceptance remains open.
 
 ## Standalone accessible client evidence
 
@@ -498,7 +498,19 @@ The local fix passed the following checks in all three browsers.
 - Loss of the shared access endpoint locked the view even while the session endpoint remained reachable. Simulated session expiry cleared both the personal and shared views.
 - Changing the group policy from editor to viewer removed the edit action. Removing the member locked the shared vault and cleared its revealed password. The administrator could read the organization report and the member could not.
 
-The tests used loopback services, browser network controls and simulated clocks. Hosted qualification of this fix remains open.
+The tests used loopback services, browser network controls and simulated clocks. The hosted jobs below repeated the same scenarios.
+
+#### Hosted vault network and session checks
+
+On December 12, 2026, [code d5ee1b1](https://github.com/opensoft/openPass-code/commit/d5ee1b1e02251d9b8b8f58a577afbfc1b2fdd4ea) passed the five network, expiry and access scenarios in each browser in both runs. These tests used disposable standalone vaults without openWallet.
+
+| Browser | Pull request | Full workflow |
+| --- | --- | --- |
+| Chromium | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976564529/job/150639271070) | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976590474/job/150639358809) |
+| Edge | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976564529/job/150639271125) | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976590474/job/150639358758) |
+| Firefox | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976564529/job/150639271148) | [5 passed](https://github.com/opensoft/openPass-code/actions/runs/48976590474/job/150639358626) |
+
+The [pull request run](https://github.com/opensoft/openPass-code/actions/runs/48976564529) and [SonarCloud](https://github.com/opensoft/openPass-code/runs/150639597324) passed. In the [first Edge NVDA capture run](https://github.com/opensoft/openPass-code/actions/runs/48976590474/job/150639358747), the login update succeeded with no unexpected writes, but the speech check missed the confirmation. The [isolated retry](https://github.com/opensoft/openPass-code/actions/runs/48976590474/job/150641252606) heard the update announcement on the same commit. The [full workflow](https://github.com/opensoft/openPass-code/actions/runs/48976590474/attempts/2) finished successfully. The cause of the intermittent announcement remains unresolved.
 
 ## Standalone item link evidence
 

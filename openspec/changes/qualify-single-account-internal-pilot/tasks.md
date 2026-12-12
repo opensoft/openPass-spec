@@ -61,7 +61,9 @@ On December 12, 2026, the GitHub installation page showed the Phase 3 App as ins
 
 The [assembly](https://github.com/opensoft/openPass/commit/d17469544c9609ff1aebc7d01fd26c1c13f3d1c5) matched both pinned leg revisions and tree digests. Its [private dispatch template](https://github.com/opensoft/openPass-code/blob/97eccd68fc7bf282ec02c35db8afe734e3bef6db/infra/phase3-pilot-workflow.yml) matched the template in [the code candidate](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8). The candidate checker accepted a synthetic private dispatch with that assembly's code pin. It rejected public dispatch, a different workflow or code revision, administrator bypass and a sole reviewer barred from approving the run.
 
-The existing runner group still selected the former workflow on the public code repository. That workflow is absent on main and the group excludes public repositories. Tasks 1.1 and 2.1 remain open pending a protected private workflow, compatible approval rules, verified runner access, actual workload identity and target qualification.
+The initial check found the former public workflow still selected. A subsequent readback verified the manual workflow on protected main in a dedicated private repository. Its bytes matched the rendered assembly template. GitHub reported the expected immutable subject prefix, the approved dispatcher and required reviewer, a main-only deployment policy and disabled administrator bypass. The dedicated runner group selected only the private repository and its workflow on main.
+
+Tasks 1.1 and 2.1 remain open. No runner was registered. The private environment still needs its broker and signer origins and the approved item and assignment identifiers. Verify the actual workload identity and private target before requesting live approval. No pilot workflow was dispatched.
 
 ### Interrupted admission recovery
 
