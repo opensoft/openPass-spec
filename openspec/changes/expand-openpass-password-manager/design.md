@@ -46,13 +46,31 @@ The trusted client processes plaintext only after unlock. A configured identity 
 | Loss of a browser that has enrolled for offline access | An explicit enrollment scopes refresh and sync to the owner's vault. Local storage retains a wrapped key and encrypted data. A current session and enrollment proof authorize synchronization, and the expected revision protects concurrent writes. The browser clears usable state after it observes denial or removal. [Trusted browser evidence](parity-checklist.md#standalone-trusted-browser-evidence) · [Offline synchronization](parity-checklist.md#standalone-offline-login-evidence) | A disconnected Chromium profile can use its last successful snapshot within its 24-hour window. A person who controls the local profile or extracted ciphertext can circumvent the browser timer. Enrollment does not establish hardware-backed trust. |
 | Lost vault passphrase, or abuse of recovery by an approver | The owner signs in through the configured provider and supplies the active emergency kit to open the recovery capsule locally. Where managed recovery applies, a separate in-scope approver grants access to the recovery flow and receives no kit or key. Recovery replaces the wrap, consumes the kit, and retires prior openPass sessions and offline enrollments. [Emergency kit evidence](parity-checklist.md#standalone-emergency-kit-evidence) · [Managed recovery](parity-checklist.md#standalone-household-and-organization-recovery-evidence) | Recovery preserves the data key. Earlier copied wraps and ciphertext can outlive recovery. The identity provider owns recovery of the sign-in account. |
 
-These are the acceptance boundaries for the standalone development profile. Foundation signoff should record the owner decision on the offline window, shared-key rotation after removal, and recovery after suspected data-key exposure. Production client qualification and independent assurance stay in the parity register.
+These are the acceptance boundaries for the standalone development profile. Production client qualification and independent assurance stay in the parity register.
+
+#### Approved standalone release policies
+
+The project owner approved the three policies below on December 9, 2026 for the first standalone release. The development column describes the earlier assembly pin. The [integrated candidate](parity-checklist.md#phase-5-integration-checks) adds separate verification of the policy controls.
+
+| Decision | Verified development behavior | Approved release policy and acceptance |
+| --- | --- | --- |
+| Personal offline access | An owner explicitly enrolls a browser. The 24-hour window starts at the last successful authorized snapshot refresh. A disconnected browser can still use its encrypted copy until the deadline. The server refuses refresh and sync after it observes removal. The browser treats a backwards clock or observed revocation as unavailable for offline unlock. | Retain the opt-in 24-hour maximum for personal vaults. Keep shared vaults online. Where policy requires immediate revocation, use an online-only deployment until that policy can disable offline enrollment and use. Verify that denied enrollment cannot create a snapshot and that a removed browser cannot refresh or sync. |
+| Removal from a shared vault | Revocation takes effect on the next authorized request, including in an already signed-in session. The client locks the affected view when it next checks access. Removal leaves the existing shared data key and previously distributed copies in place. | Perform immediate online revocation. Require a fresh shared data key before resuming writes after a member with key access is removed. At rotation, distribute the new key only to currently authorized members and re-encrypt the retained current items. Require evidence that an old key cannot decrypt a post-rotation item. Account for retained history and backups under the old key, and treat copied plaintext or ciphertext as potentially exposed. |
+| Recovery after suspected data-key exposure | Emergency-kit recovery replaces the passphrase wrap for the existing data key. It consumes the kit and retires old openPass sessions and offline enrollments. The same data key still opens the retained encrypted items. | Use ordinary emergency-kit recovery for a lost passphrase. For suspected data-key exposure, qualify a separate incident procedure that retires access, transitions retained vault contents to a new data key, replaces the emergency kit, and rotates affected credentials at their relying services. Verify a new-key restore and denial with the retired key. Keep prior copies within the incident and retention scope. |
+
+The review used the code pinned by assembly `d17469544c9609ff1aebc7d01fd26c1c13f3d1c5`. Seventeen local acceptance tests passed for standalone storage, offline sync and expiry, organization policy, and recovery. Two Chromium tests passed for organization policy changes in an already-open shared vault and the offline deadline with directory suspension. These results support the development behavior column. Release acceptance still requires implementing and verifying the remaining controls in the approved policy column. [Pinned acceptance tests](https://github.com/opensoft/openPass-code/tree/97eccd68fc7bf282ec02c35db8afe734e3bef6db/tests/acceptance) · [Pinned Chromium fixtures](https://github.com/opensoft/openPass-code/blob/97eccd68fc7bf282ec02c35db8afe734e3bef6db/tests/browser/standalone-accessibility.mjs)
 
 ### Standalone passphrase rotation
 
 Enrollment creates a P-256 signing key for a new personal vault. The trusted browser stores the private signer under the encrypted vault data key and the service stores its public coordinates with the wrapped key. The service requires a signed update for the exact vault, current generation, and new wrapping bytes, in addition to an owner session and same-origin request validation. One transaction advances the key generation and records the audit event. Without a registered verifier, older vaults keep their existing unlock and the rotation endpoint refuses them.
 
 A passphrase change rewraps the original data key with a fresh salt and nonce. It preserves item ciphertext, encrypted drafts, and the rotation signer. A browser that sees a changed wrap must unlock with the current passphrase before resuming offline use or sync. Its offline cache need only retain the current wrapped data key. Earlier backups and disconnected copies can still contain the old wrap. Data-key replacement, a reviewed device-bound factor, and recovery require separate lifecycle decisions.
+
+### macOS desktop development slice
+
+The macOS development build produces a local `.app` bundle. Its launcher passes the canonical HTTPS loopback address and a private origin-specific profile to the installed browser as separate process arguments. Browser certificate validation and the vault's existing sign-in, idle lock, and emergency-kit recovery apply. The launcher handles only navigation and profile selection. openWallet retains passkey storage.
+
+The hosted test runs the executable inside the bundle and verifies the standalone vault in the browser app window it opened. It uses synthetic data, a disposable identity provider, and a separate profile for the recovery check. Developer ID distribution, native autofill, and OS-backed unlock have separate acceptance requirements.
 
 ### Windows desktop development slice
 
@@ -68,6 +86,12 @@ retains passkey storage.
 The app uses the existing vault UI for save, unlock, and recovery. Native
 autofill, OS-backed unlock, signed distribution, and platform accessibility
 qualification remain open. Mobile has its own platform slice.
+
+### Linux desktop development slice
+
+The Linux launcher starts Chromium in app mode for the configured HTTPS vault on `127.0.0.1`. It uses a private profile under the user's XDG state directory, keyed by the exact origin so that different vault ports do not share browser state. It calls Chromium with an argument list and preserves the installed browser's certificate validation. The browser runs the same standalone vault UI and identity-provider flow. openWallet retains passkey storage.
+
+The Linux desktop test invokes the executable launcher under a hosted Linux display. It checks that unsafe inputs stop before browser launch and that the normal entry point supports save, search, lock, unlock, emergency-kit recovery in a fresh profile, and sign-out. Linux system-wide autofill, OS-backed unlock, and signed distribution have separate acceptance requirements.
 
 ### Mobile development slice
 
@@ -98,6 +122,26 @@ system identifier, using the HTTPS origin for URL requests or the exact host
 with the default HTTPS port for domain-only requests. There is no openWallet
 dependency. Already exported copies expire locally and can be removed by the
 user. Changes to a vault item do not remotely change a saved copy.
+
+### Android password Autofill
+
+The Android development client imports an encrypted copy of one active
+personal login revision from the standalone vault. The opt-in web export
+checks account policy and the selected revision before and after encrypting.
+The copy binds the Android package and current signing certificate to the
+authenticated ciphertext and expires after one hour. The app validates the
+target and passphrase at import, then keeps the encrypted copy and its target
+in app-private storage excluded from backup. The user can remove the local
+copy. A vault edit does not recall an already exported copy.
+
+The Android Autofill service uses the system's requesting activity and
+Package Manager signing identity. The development client accepts an approved
+launchable app with one current signing certificate and an unambiguous native
+username and password form. Browser and WebView forms are separate platform
+slices. The user enters the transfer passphrase and confirms the specific
+request before the service releases a one-time dataset for those fields.
+Password transfers work without openWallet. Passkey storage stays in
+openWallet.
 
 ### Standalone offline development profile
 

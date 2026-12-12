@@ -21,6 +21,23 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **THEN** openPass SHALL refuse item metadata and secret access and record the denial under the authorized audit policy
 
 
+### Requirement: macOS desktop standalone vault entry point
+
+openPass SHALL provide a macOS application bundle that opens the configured standalone vault on the same computer. The launcher SHALL open the system-installed Chromium or Google Chrome browser in app mode with a private user-owned profile dedicated to the exact canonical HTTPS IPv4 loopback origin. It SHALL preserve standard browser certificate verification and the vault's identity-provider sign-in, passphrase lock, and recovery controls.
+
+#### Scenario: Open and use the vault on macOS without openWallet
+
+- **WHEN** a user launches the macOS app with the running standalone vault's canonical HTTPS loopback origin
+- **THEN** the launcher SHALL open that origin in a browser app window with its dedicated profile
+- **AND** the existing controls SHALL support authorized sign-in, save, search, unlock, and emergency-kit recovery
+- **AND** ordinary vault use SHALL work without openWallet and passkey storage SHALL remain in openWallet
+
+#### Scenario: Refuse an unsafe macOS launch
+
+- **WHEN** the supplied address is remote, uses HTTP, is noncanonical, or includes a path, query, fragment, or credentials
+- **THEN** the launcher SHALL refuse to open the browser and report the failure in a visible alert for graphical launches
+- **AND** if the targeted profile is a symlink or is accessible to other users, the launcher SHALL also refuse to open the browser
+
 ### Requirement: Windows desktop standalone vault entry point
 
 openPass SHALL provide a Windows desktop entry point for a configured standalone
@@ -41,6 +58,23 @@ vault unlock, and recovery controls.
 
 - **WHEN** the supplied launch address is noncanonical, remote, uses HTTP, or includes a path, query, fragment, or credentials
 - **THEN** the app SHALL refuse launch without opening the supplied address
+
+### Requirement: Linux desktop standalone vault entry point
+
+openPass SHALL provide a Linux desktop entry point for a configured standalone vault on the same computer. It SHALL launch Chromium in an app window with a private user-owned browser profile dedicated to the exact canonical HTTPS IPv4 loopback origin. It SHALL preserve the browser’s TLS validation and the vault’s provider sign-in, lock, and recovery controls.
+
+#### Scenario: Open the vault on Linux without openWallet
+
+- **WHEN** a user launches the desktop app with the running vault’s canonical HTTPS loopback origin
+- **THEN** Chromium SHALL open that origin in an app window with its dedicated profile
+- **AND** the existing controls SHALL support authorized save, search, unlock, and recovery
+- **AND** openWallet SHALL remain optional for these workflows and retain passkey storage
+
+#### Scenario: Refuse an unsafe launch address or profile
+
+- **WHEN** the address is remote, uses HTTP, is noncanonical, or includes a path, query, fragment, or credentials
+- **THEN** the launcher SHALL refuse to open Chromium
+- **AND** the launcher SHALL also refuse to open Chromium if the selected profile is a symlink or lacks private user ownership and permissions
 
 ### Requirement: Standalone mobile vault entry point
 
@@ -122,6 +156,14 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** the native provider SHALL return only the selected username and password to the system picker
 - **AND** the provider SHALL withhold the login for a missing or unsupported identifier, a different site, a failed unlock, an expired or removed copy, or a canceled request
 - **AND** the standalone vault and password provider SHALL operate without openWallet and SHALL leave all passkey storage in openWallet
+
+#### Scenario: Fill an imported openPass password in an Android app
+
+- **GIVEN** the user imported a current personal login's encrypted transfer bound to an approved Android package and its current signing certificate
+- **WHEN** the Android system picker requests an unambiguous native login form for that app and the user enters the transfer passphrase and confirms
+- **THEN** the Android provider SHALL fill only the requested username and password fields through a one-time system dataset
+- **AND** the provider SHALL withhold the login for a different package or signer, unsupported form, failed unlock, expired or removed copy, or canceled request
+- **AND** the standalone vault and provider SHALL operate without openWallet and SHALL leave passkey storage in openWallet
 
 #### Scenario: Offline edits reconnect
 
