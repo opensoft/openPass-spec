@@ -15,7 +15,7 @@ platform lists below describe the long-term parity target. Earlier Apple
 results and failures remain in the record. They do not qualify an Apple
 release or block the current non-Apple scope.
 
-For the standalone candidate, review [the hosted results](#non-apple-candidate-f8874e9)
+For the standalone candidate, review [the hosted results](#sign-out-and-password-rotation-at-1f34719)
 for Windows, Linux, Android and the supported non-Apple browsers. Keep these
 checks separate from the remaining release decisions.
 
@@ -314,6 +314,58 @@ current Chromium and Chrome 120 popup checks. The browser migration cases
 tested the supported non-passkey formats. Passkeys stayed in openWallet.
 Task 2.9 stays open for remaining platform checks. These runs did not
 exercise the standalone macOS Safari web vault or signed native phones.
+
+### Sign-out and password rotation at 1f34719
+
+On December 13, 2026, [code #111](https://github.com/opensoft/openPass-code/pull/111)
+at [1f34719](https://github.com/opensoft/openPass-code/commit/1f34719e37f142c37b7e21e23abfb37d22caadd9)
+passed all four [PR jobs](https://github.com/opensoft/openPass-code/actions/runs/49141978741)
+and all eight [manual jobs](https://github.com/opensoft/openPass-code/actions/runs/49141994424)
+on the first attempt. Both workflows skipped Apple jobs.
+[SonarCloud](https://github.com/opensoft/openPass-code/runs/151169068458)
+passed the quality gate. It reported 26 findings across the draft, up from
+[24](https://github.com/opensoft/openPass-code/runs/151149659455). The new
+findings concern complexity in the vault startup handler and a sequential
+test assertion. SonarCloud reported zero security hotspots, 0% duplication
+and 0% coverage on new code. The test counts below come from runner logs.
+
+- **Sign-out across tabs.** [Chromium](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837309),
+  [Edge](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837024)
+  and [Firefox](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837218)
+  each passed 24 recovery and sign-out tests. Each browser delayed four
+  personal vault responses (session, travel, vault, recovery requests) and
+  two shared vault responses (session and vault list). Each response arrived
+  in two tests, once during sign-out and once after it finished. Late replies
+  left the vault locked and kept sign-in hidden until sign-out finished.
+  The signed-out session returned HTTP 401 in every case.
+- **Incident recovery.** The [standalone backup test](https://github.com/opensoft/openPass-code/blob/1f34719e37f142c37b7e21e23abfb37d22caadd9/tests/acceptance/standalone-vault-backup.test.ts)
+  showed that changing the vault data key left an exposed password valid at
+  a synthetic HTTPS service. The service rejected an unauthorized rotation.
+  After authorized rotation, the restored archived login retained its
+  attachment. Recovery with the replacement kit preserved the revision 3
+  password. The service accepted it and rejected both older passwords.
+  The [Linux PR job](https://github.com/opensoft/openPass-code/actions/runs/49141978741/job/151168782892)
+  passed 135 of 136 Node tests and passed the skipped SSH case separately.
+  Local Windows checks passed 134 of 136, skipping SSH and Git signing.
+  Both environments passed the synthetic broker exercise.
+- **Other clients.** [Android](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837299)
+  passed debug lint and assembly. Isolated Edge NVDA jobs verified
+  [permission choices](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837275),
+  [capture](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837264) and
+  [autofill](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837158).
+  Save and Update wrote revisions 1 and 2 to one item. Both keyboard
+  entry points filled revision 2 without submitting.
+  [Brave](https://github.com/opensoft/openPass-code/actions/runs/49141994424/job/151168837241)
+  passed four extension cases and 23 vault checks. The
+  [mobile checks](https://github.com/opensoft/openPass-code/actions/runs/49141978741/job/151168782892)
+  passed two Pixel 7 emulation scenarios, two Android transfer round trips
+  and eight refusal tests with Apple exports disabled.
+
+This evidence advances tasks 2.9 and 5.2. Release acceptance still needs
+signed native Android Autofill on a physical phone, rotation at the affected
+services, a staffed support exercise and independent assessment. Integrated
+acceptance awaits released openWallet contracts. Standalone access remains
+independent and openWallet retains passkey custody.
 
 ### Non-Apple candidate f8874e9
 
