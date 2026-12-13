@@ -2,7 +2,7 @@
 5.2 on Windows, Linux, Android and non-Apple browsers. Defer all Apple
 testing to a future release. Keep the Apple requirements and prior results
 for that release. See the [remaining gates](parity-checklist.md#current-release-scope)
-and [hosted candidate results](parity-checklist.md#hosted-standalone-candidate-9eddb3f).
+and [hosted candidate results](parity-checklist.md#non-apple-candidate-f8874e9).
 
 ## 1. Verify the baseline and approve the foundation design
 

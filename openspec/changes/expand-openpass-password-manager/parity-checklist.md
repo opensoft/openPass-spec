@@ -15,7 +15,7 @@ platform lists below describe the long-term parity target. Earlier Apple
 results and failures remain in the record. They do not qualify an Apple
 release or block the current non-Apple scope.
 
-For the standalone candidate, review [the hosted results](#hosted-standalone-candidate-9eddb3f)
+For the standalone candidate, review [the hosted results](#non-apple-candidate-f8874e9)
 for Windows, Linux, Android and the supported non-Apple browsers. Keep these
 checks separate from the remaining release decisions.
 
@@ -314,6 +314,60 @@ current Chromium and Chrome 120 popup checks. The browser migration cases
 tested the supported non-passkey formats. Passkeys stayed in openWallet.
 Task 2.9 stays open for remaining platform checks. These runs did not
 exercise the standalone macOS Safari web vault or signed native phones.
+
+### Non-Apple candidate f8874e9
+
+[PR #111](https://github.com/opensoft/openPass-code/pull/111) at
+[f8874e9](https://github.com/opensoft/openPass-code/commit/f8874e9d857511e6eccf922fa0857f2652aadbf1)
+makes Apple checks opt-in for future releases. Both the
+[PR workflow](https://github.com/opensoft/openPass-code/actions/runs/49135876090)
+and the [manual workflow](https://github.com/opensoft/openPass-code/actions/runs/49135898613)
+skipped the Apple jobs on December 13, 2026. The Chromium mobile test also
+omitted Apple assets and iPhone exports. [SonarCloud](https://github.com/opensoft/openPass-code/runs/151149659455)
+passed.
+
+All eight manual jobs passed. [Windows and Firefox](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149471002)
+passed the desktop, sign-out, incident recovery and offline checks. The
+[first PR run on Edge](https://github.com/opensoft/openPass-code/actions/runs/49135876090/job/151149394380)
+closed the popup with both fields empty and no submission. The
+[manual Edge job](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149471012)
+and the [isolated rerun](https://github.com/opensoft/openPass-code/actions/runs/49135876090/job/151151586255)
+both filled the exact revision 2 login on unchanged code. The cause of the
+first failure remains undetermined.
+
+- The [Linux job](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149470970)
+  passed 135 of 136 Node cases in the main suite, then passed the skipped
+  SSH case separately. [Brave](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149470667)
+  passed all four extension cases and all 23 vault checks.
+- [Android](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149471215)
+  passed hosted debug lint and assembly. The isolated Windows release build
+  used the 24 Android files from this commit. Release lint went from ten
+  warnings to zero issues after adding adaptive and monochrome icons and
+  moving 25 strings into resources. The unsigned development APK passed
+  integrity and alignment checks. Its manifest requires the Autofill binding
+  permission, keeps the fill activity private and disables cleartext traffic.
+  Both cloud backup and device transfer exclude all nine storage domains.
+- [Chromium with Pixel 7 emulation](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149470970)
+  ran without openWallet and with an unreachable wallet. The Java importer
+  verified downloads at revisions 1 and 3. Two concurrent password edits,
+  locking, permission withdrawal and session replacement each prevented
+  an export. The reopened vault used the latest password.
+- Edge NVDA passed [permissions](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149471001),
+  [capture](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149470959)
+  and [autofill](https://github.com/opensoft/openPass-code/actions/runs/49135898613/job/151149470995).
+  Cancel and close performed zero writes. Save and Update produced revisions
+  1 and 2 on one item. Both keyboard entry points filled revision 2 without
+  submitting the form.
+
+On Windows, type checking passed and 134 Node tests passed. Windows skipped
+the Linux-only SSH and Git signing cases. All 26 workflow fixture tests and
+the synthetic broker exercise passed. The latter checked exact-version custody,
+request binding, grant loss, revocation and audit correlation without live
+access. Digest-verified openWallet development fixtures passed 27 lookup cases,
+the no-provider check, 18 reference cases and 10 outcome cases.
+
+These checks support tasks 2.5, 2.9 and 5.2. The [remaining release gates](#current-release-scope)
+still apply. Passkey custody stays in openWallet.
 
 ### Hosted standalone candidate 9eddb3f
 
