@@ -137,6 +137,21 @@ This qualifies one development Chromium flow using a single top-level HTML form 
 
 The V09 Chromium follow-up qualified the supported standalone extension flow for approved HTTPS top-level login forms. Hosted QA exercised exact-origin approval, a single explicit Save and Update, version and account checks, refusal after lock or approval withdrawal, and autofill of the current revision. The native picker and toolbar fallback passed in Chrome for Testing 120 on hosted Linux and current Chromium builds on Windows and hosted Linux. Navigation, including a same-document route change during the final vault read, form replacement, withdrawal, and stale revisions left the form blank and produced zero vault writes. These results support browser development qualification. Production extension distribution, unsupported form layouts, and native Windows and mobile AutoFill qualification remain open. Passkey custody remains in openWallet. [Chromium acceptance evidence](../archive/2026-12-08-improve-chromium-vault-capture/tasks.md#native-chromium-autofill-evidence) · [Chrome 120 and current Chromium checks](https://github.com/opensoft/openPass-code/actions/runs/48076991599/job/147514499379).
 
+### Native toolbar capture with openWallet unavailable
+
+On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) exercised temporary extensions on Windows with synthetic logins and a loopback vault. Each browser ran with openWallet absent and with an enrolled adapter that failed every provider request.
+
+| Browser | Observed native toolbar behavior |
+| --- | --- |
+| Chrome for Testing 158.0.8127.107 and Chromium 159.0.8154.6 | Save and update each required one confirmation. Cancelling or dismissing wrote nothing. Native invocation and the fallback after simulated popup rejection also passed. |
+| Microsoft Edge 159.0.4402.55 | Both capture runs confirmed one save and one update to the same item. This local run used a pre-granted loopback host permission and explicit site approval in the extension. |
+| Brave 1.100.62 | The native toolbar preserved the pending offer across a missing tab URL. Keyboard and pointer confirmation passed, as did recovery from a dropped edit signal. |
+| Firefox 162.0 | Keyboard confirmation saved and updated the login. A changed form and a neighboring origin were refused. Removing approval cleared the fill option. |
+
+With the enrolled adapter offline, opening the saved item showed “OpenWallet unavailable”. The provider received only the lookup operation, contract version, correlation ID and exact origin. Toolbar lock cleared the picker. Unlock left the form blank. Explicit autofill placed the exact revision 2 username and password into the approved form without submitting it. Unlock and fill made no further provider requests.
+
+The Chromium test distinguishes the read-only availability POST from a wallet save on the same route. It still rejects unexpected item writes. The separate Firefox run uses the native extension in headless Firefox. These local checks cover synthetic password logins. They leave signed distribution, physical device acceptance and released-provider qualification open.
+
 ### Microsoft Edge extension development evidence
 
 Hosted Windows Server 2025 ran installed Microsoft Edge `158.0.4370.45` with unpacked openPass extension `0.1.1` from code `769af4fa23190d6b363989dfd7e1f6067f3b9f1c`. A disposable browser profile used a standalone HTTPS loopback vault, a synthetic identity provider, and no openWallet provider. The fixture loaded the extension through the local DevTools pipe and scoped its browser host permission to the test site. The popup still required approval of the exact site before fill.
@@ -178,6 +193,37 @@ With the local fix, each browser detected the transition after observing the off
 
 Chromium 159.0.8154.6, Edge 159.0.4402.55 and Playwright Firefox 159.0 each passed three scenarios covering reenrollment under an online-only policy, offline edits and attachment conflicts, and offline expiry and directory suspension. These runs used browser clocks for the deadlines. The [hosted browser checks](#hosted-vault-network-and-session-checks) also passed. Signed native client acceptance remains open.
 
+#### Offline edits after enrollment suspension
+
+On December 12, 2026, a local test-only change against [code cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2)
+extended the online-only policy scenario in `tests/browser/standalone-accessibility.mjs`.
+The first three browsers used that test change. The [Brave follow-up](#brave-on-windows) also included the wallet compatibility fix. Each browser ran the scenario twice on
+Windows with a disposable HTTPS vault. The first run omitted openWallet. The
+second used an enrolled adapter that failed every lookup.
+
+| Browser | No adapter | Enrolled adapter offline | Broader offline and shared vault suite, including these two cases |
+| --- | --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed | 6 of 6 |
+| Edge 159.0.4402.55 | Passed | Passed | 6 of 6 |
+| Firefox 159.0 | Passed | Passed | 6 of 6 |
+| Brave 1.100.62 | Passed | Passed | 6 of 6 |
+
+The owner enabled offline access, disconnected, reloaded, unlocked and edited
+a login. A missed reconnect notification did not allow a write. Switching to
+online-only mode refused offline enrollment, device validation and sync while
+preserving the encrypted draft. The owner could still open the online vault.
+
+After the policy allowed offline access again, the owner explicitly enrolled
+the browser again. The server observed one update marked offline with the
+new device proof. The same item reached revision 2, the draft queue emptied
+and the online vault revealed the original password. In the outage case, the
+adapter observed fresh origin-only lookups before and after this workflow.
+No handoff was attempted.
+
+The other four cases per browser exercised attachment conflicts, expired
+sessions, shared vault policy changes and directory suspension. These local
+results cover the web vault. Signed native acceptance is tracked separately.
+
 ## Standalone accessible client evidence
 
 The Chromium development profile used a disposable identity provider, HTTPS vault, and login page with openWallet absent. The browser test used keyboard navigation to enter the vault, set a passphrase, search, edit and cancel, restore an item from trash, lock, and detect an incorrect passphrase. It verified result counts and keyboard focus, and checked the status and error state in Chromium's accessibility tree. axe reported zero violations for the selected WCAG A and AA rules on the exercised views. The test verified reflow at 320 CSS pixels and a 44 CSS pixel lock target. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/19) · [WCAG 2.2][wcag22]
@@ -209,6 +255,14 @@ The standalone keyboard and accessibility suite covered sign-in, search, item ed
 
 The follow-up on code `60acf2021c833305f54f50911916dcd5140314b0` opened Brave's native toolbar popup and used keyboard focus and **Enter** for review, save, and update. An unapproved site offered no review. The confirmation showed the exact origin and account and kept the password out of the visible text and input values. Closing and cancelling attempted zero vault writes. One **Save login** confirmation created revision 1. One **Update login** confirmation wrote revision 2 to the same item. The fresh form autofilled revision 2 without submitting. The earlier pointer attempt stopped before confirmation. The [combined popup run](https://github.com/opensoft/openPass-code/actions/runs/48327829504) subsequently verified both keyboard and pointer confirmation. Browser-owned permission prompts, screen-reader speech and distribution remain separate for Brave. [Keyboard capture job](https://github.com/opensoft/openPass-code/actions/runs/48297428618/job/148280447673)
 
+#### Brave on Windows
+
+On December 12, 2026, the local candidate based on [cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) ran `npm run test:a11y` in headless [Brave 1.100.62](https://github.com/brave/brave-browser/releases/tag/v1.100.62) on Windows. The x64 archive matched the published SHA-256. Windows validated the Brave Software signatures on the executable and browser library. The browser reported Chromium 158.0.8127.108 and the vault confirmed the Brave runtime.
+
+All 22 cases passed, matching the Chromium case list. They covered the web vault, keyboard navigation, the extension popup document, [migration](#migration-with-openwallet-unavailable), offline enrollment and sync, session expiry, sharing and recovery. Both missing and unreachable wallet configurations passed the migration, offline re-enrollment and emergency recovery cases. Incompatible lookup versions and the malformed scalar capability left password access and the original handoff available.
+
+The proposed Brave workflow runs the full web suite and retains the separate headed native popup step. This local run used temporary profiles and loopback fixtures. Hosted Ubuntu results for the revised workflow and native browser UI require separate evidence.
+
 ### Phase 5 integration checks
 
 [Code PR #108](https://github.com/opensoft/openPass-code/pull/108) combines the standalone clients, approved key policies and provider compatibility tests. The release gate in task 5.2 stays open. The runs below use disposable fixtures. They do not authorize deployment, store distribution or a pilot operation.
@@ -218,6 +272,28 @@ The follow-up on code `60acf2021c833305f54f50911916dcd5140314b0` opened Brave's 
 | [35de4b5](https://github.com/opensoft/openPass-code/actions/runs/48874134046/attempts/3) | All seven hosted jobs passed on attempt 3. | This was the baseline before integrating the three accessibility fixes. |
 | [dd87581](https://github.com/opensoft/openPass-code/actions/runs/48878307380) | TypeScript and all 15 local Chromium tests passed, including wrong-passphrase feedback, recovery focus, settled search counts and wallet status. | The hosted macOS test matched the search count twice. Edge missed a spoken save result and reported an ambiguous permission prompt. |
 | [30819b7](https://github.com/opensoft/openPass-code/actions/runs/48878951021) | The [Linux job](https://github.com/opensoft/openPass-code/actions/runs/48878951021/job/150315085957) passed the launcher, both Chromium popup checks and all 15 vault browser tests. A local negative control rejected a stale screen-reader announcement. The [macOS test](https://github.com/opensoft/openPass-code/actions/runs/48878959398/job/150315108416) passed. | The [PR Edge test](https://github.com/opensoft/openPass-code/actions/runs/48878959398/job/150315108014) passed. The separate [dispatch](https://github.com/opensoft/openPass-code/actions/runs/48878951021/job/150315085748) timed out on keyboard input after opening the field picker. The [iPhone simulator](https://github.com/opensoft/openPass-code/actions/runs/48878951021/job/150315086606) reported a busy device while launching its test runner. |
+
+#### Regression checks on the pinned assembly
+
+The [hosted Linux checks](https://github.com/opensoft/openPass-code/actions/runs/49030046300/job/150811624494)
+on [cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2)
+passed Git signing and the separate loopback SSH test. Current Chromium
+and Chrome 120 both ran the native popup and toolbar fallback fixture.
+Navigation, a route change during the final read, replacing the form,
+withdrawing site approval and selecting an outdated revision blocked fill.
+
+The December 12 local [offline test extension](#offline-edits-after-enrollment-suspension)
+ran against the same application source. TypeScript passed. Of 135 Node
+tests on Windows, 133 passed and the two platform-specific tests above
+skipped. All 26 Python workflow and dispatch checks passed. A disposable
+loopback broker verified exact-version access, proof binding, feed loss,
+revocation, denied requests without upstream contact and audit correlation.
+
+The full Chromium and simulated mobile run passed 21 of 21 cases. Six also
+ran in the offline suite. The Chromium workflows covered standalone sharing,
+migration, autofill, recovery and rejection of an unsupported lookup version.
+The wallet tests used development fixtures. The local checks did not dispatch
+a live workload or use a released openWallet contract.
 
 #### Consolidated desktop test run
 
@@ -281,6 +357,13 @@ The extension was unpacked. The store listing stays in draft. The development pr
 
 ### Standalone vault policy checks
 
+The [hosted incident restore test](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882130)
+for the [recovery limit](https://github.com/opensoft/openPass-code/commit/1993f4a127ecda9e3cb91d1f84738ce8ccb1824a)
+accepted a replacement passphrase of 256 UTF-16 code units through restore
+and unlock. It rejected 15 and 257 units and reuse of the original passphrase
+before publishing a restored database. The source archive digest stayed
+unchanged. This exercise used a disposable backup.
+
 - Personal offline access requires explicit enrollment and expires after at most 24 hours. The online-only configuration rejected enrollment, renewal and offline sync. A previously enrolled browser locked on reconnect, and online access remained available. Shared vaults require an online connection.
 - In the [shared-vault rotation fixture](https://github.com/opensoft/openPass-code/pull/103), removing a guest with key access denied that guest's next request. Writes remained blocked until the owner rotated the key. The editor's stale view locked and cleared its revealed password. After rejoining with the replacement code, the editor saved revision 3. Only the replacement key decrypted its summary and password. Prior copies remain in scope for incident handling.
 - The [incident restore tests](https://github.com/opensoft/openPass-code/blob/30819b7294f5f1fcf0d5895ce3f65e7374ab8884/tests/acceptance/standalone-vault-backup.test.ts) passed all four local cases. The restore replaced the data key, supported a subsequent backup and restore, and removed purged attachment ciphertext from the staged database. A separate loopback drill verified refusal of the retired password and emergency kit, acceptance of the rotated password and recovery with the replacement kit. The deployed cutover still requires rotation at the affected relying services. Emergency-kit recovery remains available for a lost passphrase.
@@ -298,6 +381,12 @@ These are development results. The released provider, physical native clients, h
 #### December 12 connected browser checks
 
 On the local candidate based on [openPass 25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8), Chromium, Edge and Playwright Firefox on Windows each passed registration and use, eligible sync, sharing, encrypted transfer and recovery with [openWallet 6543c62](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac). Each of the 15 runs used a fresh provider fixture with its original expiry. The disposable relying party verified the assertion against the original registration. Retirement denied the next use. Local unlink with the provider unavailable preserved the standalone password. Holder approval was simulated and passkey storage stayed in openWallet. The [contract checks](../show-openwallet-passkey-availability/tasks.md#integrated-development-provider-checks) use development artifacts pending an approved assembly release.
+
+#### Brave wallet lifecycle on Windows
+
+The [Brave candidate](#brave-on-windows) passed five additional runs with the [development provider](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac). The local fixture checked registration and use, eligible sync to a second wallet, sharing, encrypted transfer to a fixture provider and recovery after removing the source wallet. The provider supplied its original expiry in all five runs.
+
+The disposable relying party verified each assertion against the original registration. Retirement denied the next attempt. Local unlink and password reveal still worked without another provider request. Neither the exported password file nor the shared login contained the wallet binding or reference. Holder approval was simulated. These results cover the development integration only. Task 4.3 remains open for the released provider and applicable platform checks.
 
 #### Windows wallet browser checks
 
@@ -528,6 +617,24 @@ This slice covers the supported current non-passkey personal records in Chromium
 
 Phase 5 task 2.8 passed on the supported standalone Chromium paths. The fixture imported four of eight mixed JSON rows and one of four password CSV rows. It dropped the response to a committed import and observed zero duplicates on retry. Export produced five eligible rows from six stored records. Importing those rows into a separate standalone vault and exporting again preserved all five records exactly. The local retest and hosted browser suite passed. S11 remains partial for additional formats and clients. Eligible passkey transfers remain in the separate openWallet handoff scope. [Current fixture](https://github.com/opensoft/openPass-code/blob/33db172a82c7d9298ca01822c71546dbf0163b7f/tests/browser/standalone-accessibility.mjs#L1489) · [Hosted browser run](https://github.com/opensoft/openPass-code/actions/runs/48074202840/job/147504724883).
 
+### Migration with openWallet unavailable
+
+On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) exercised the web vault from sign-in through export into a second account on Windows. Each case used disposable profiles, a loopback identity provider and synthetic records.
+
+| Web vault | No wallet configured | Enrolled wallet offline |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed |
+| Edge 159.0.4402.55 | Passed | Passed |
+| Firefox 159.0 | Passed | Passed |
+| Brave 1.100.62 | Passed | Passed |
+
+- The owner imported four of eight JSON rows and one of four CSV rows. The browser reported both passkey rows separately and excluded them. When the response to a committed recovery-code import was lost, retrying the file created no duplicate. The service also refused a stale batch.
+- Both accounts could open the imported login. The owner could edit it. With the wallet offline, the test adapter saw fresh lookups scoped to the login origin and no handoff. The passkey actions stayed hidden in both modes.
+- A wrong passphrase produced no download. With the correct passphrase the browser exported five of six items, omitting the archived note. The other account could not read the source vault's migration records. It imported all five exported items into its own vault and exported the same five records with matching fields.
+- The test checked the six source and five destination receipts, encrypted revisions and migration requests for the fixture secrets and passkey markers. Both browser contexts stayed on the vault and sign-in origins. Lock cleared the report and verification field.
+
+Firefox initially crashed during the accessibility scan and later at the passphrase field when the test used label selectors. The passing test checks the two native label associations directly and runs the same axe rules. In Edge, the test initially read the wallet status before it settled. It now waits for the visible result. These are local browser results for task 2.9. The expanded migration checks still need hosted verification. Other client entry points require separate evidence.
+
 ## Standalone encrypted backup and recovery evidence
 
 The operator fixture backed up a database with committed data in its write-ahead log. It verified the archive digest, refused the wrong key, tampered data, mismatched receipt, and existing targets, and restored to a fresh database. The service refused startup before release. The restore retired offline enrollment, shared membership, an item link, and managed recovery material. A signed key change from the live history was refused after restore. An eligible owner signed in over HTTPS and recovered the original item, attachment, and saved collection using the snapshot-era passphrase. The owner also reopened the restored shared login using its separate unlock code. A former member was denied, and the previous offline proof remained invalid. Backup and restored storage checks found no plaintext vault fields or unlock secrets. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/31)
@@ -607,6 +714,16 @@ The December 8, 2026 local source bundle used assembly `d17469544c9609ff1aebc7d0
 From the extracted bundle on Windows build 26300, using Node 24.21.0 and npm 11.19.0, type checking, strict OpenSpec validation, 125 Node tests, all six Phase 2 workflow-client tests, and the configured synthetic broker exercise passed. The broker exercise checked exact-version custody and request binding, grant loss and revocation, zero upstream calls on denial, and redacted audit correlation. Playwright Chromium 159.0.8154.6 passed all 14 browser tests and the separate emulated Home Screen install, background lock, and recovery fixture. The Windows Node suite skipped two Linux-only cases. At the same code commit, the hosted Linux suite passed 126 tests including Git signing and ran the attended SSH fixture in a dedicated step. The hosted Windows job built and exercised the desktop launcher. [Hosted Linux tests](https://github.com/opensoft/openPass-code/actions/runs/48182834412/job/147890055864) · [Hosted Windows tests](https://github.com/opensoft/openPass-code/actions/runs/48182834412/job/147890056205)
 
 The extracted candidate also passed the Chromium lookup and handoff fixture using the disposable openWallet Python provider at `dc080049e2e87ec02704b7eb97403987ad049ffa`. The run covered exact-account linking, expired or retired wallet results, and continued password access. This is development-provider evidence. Task 5.2 remains open for the released integrated profile, remaining platform qualification, and independent assessment. [Pinned openWallet development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
+
+### December 12 packaged source verification
+
+Two local builds of the untagged [December 12 assembly](https://github.com/opensoft/openPass/tree/6619eeb282162eea731b1d5dc0ec025596c6ab50) produced identical source archives. The assembly pins [code](https://github.com/opensoft/openPass-code/tree/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) and [spec](https://github.com/opensoft/openPass-spec/tree/32da4d28e988b9ad3bf0ca3aa79155d2fc572cdd). The archive `openPass-review-6619eeb-source.tar.gz` had SHA-256 `e98ff9b4e19bd67927e53cd1a2011cda5eeb6c74545a2f72412799839284d74d`. All 445 tracked files matched Git by content and mode. The other two files were the source manifest and code license.
+
+From that archive on Windows, type checking, strict OpenSpec validation, 133 Node tests, 26 workflow and dispatch verification tests, and the synthetic broker exercise passed. Incident restore accepted a replacement passphrase of 256 UTF-16 code units and refused 257, 15, or the original passphrase before leaving a staged database. The two cases skipped on Windows passed in the [hosted Linux job](https://github.com/opensoft/openPass-code/actions/runs/49030046300/job/150811624494) at the pinned code revision. Git signing ran in the main suite and attended SSH used a separate loopback step. The job also passed native popup and Chrome 120 toolbar fallback checks.
+
+All 18 Chromium web checks, two mobile emulations, and operator checks in Chromium and Firefox passed from the archive. Standalone recovery preserved a saved login both without openWallet and with an enrolled provider unreachable. Five additional Chromium checks used the [development provider](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac) for local use, sync, sharing, transfer, and recovery with simulated holder approval. Passkey custody stays in openWallet.
+
+Task 5.2 remains open. This engineering run used synthetic data and an unpublished bundle. Released-provider integration, remaining platform and operational checks, a staffed support drill, and independent assessment still require their own evidence.
 
 ## Standalone developer environment evidence
 
@@ -930,10 +1047,36 @@ origin-scoped lookup queries, with no handoff.
 
 Each web browser also passed two development checks for unsupported lookup
 versions and wallet-confirmed availability. These six checks used fixtures.
-The local Edge app-mode run used headless Edge with temporary profiles. The
-published Windows launcher, Linux and macOS launchers and Brave need hosted
-runs of these new cases. The released wallet contract and signed native
-clients remain separate acceptance gates.
+The local Edge app-mode run used headless Edge with temporary profiles.
+
+#### Hosted recovery with openWallet unavailable
+
+On December 12, 2026, the [expanded workflow](https://github.com/opensoft/openPass-code/actions/runs/49015917221/attempts/1)
+ran recovery checks on [1993f4a](https://github.com/opensoft/openPass-code/commit/1993f4a127ecda9e3cb91d1f84738ce8ccb1824a).
+Its Git tree matches [cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2),
+pinned in [assembly 6619eeb](https://github.com/opensoft/openPass/commit/6619eeb282162eea731b1d5dc0ec025596c6ab50).
+All ten client scenarios passed twice. One run omitted the wallet adapter, and the
+other used an enrolled adapter whose lookup failed. Each row links to the
+original job that executed those tests.
+
+| Hosted job | Entry points | Passing cases |
+| --- | --- | ---: |
+| [Linux and Chromium](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882130) | Linux launcher, Chromium web vault, Chromium with a test identity provider and virtual authenticator, simulated mobile web vault | 8 |
+| [Windows and Firefox](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882161) | Published Windows executable, keyboard-driven Edge app mode, Firefox web vault | 6 |
+| [macOS](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882207) | macOS launcher | 2 |
+| [Edge](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765881890) | Edge web vault | 2 |
+| [Brave](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882083) | Brave web vault | 2 |
+
+The desktop and web vault recovery tests used an activated emergency kit in a
+fresh profile or context. They rejected the retired passphrase and verified
+the saved password after recovery. The simulated mobile case checked that
+backgrounding hid the recovered data. Passkey custody stayed in openWallet.
+
+The separate Safari simulator scenario [missed the picker](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150765882078)
+and then [timed out checking the empty form](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150805102173).
+The [second retry](https://github.com/opensoft/openPass-code/actions/runs/49015917221/job/150808536050)
+passed at the same revision. The released wallet contract and signed physical
+client acceptance remain open.
 
 The expanded Chromium and simulated mobile suite passed 20 of 20 in a fresh
 Windows run. Four Chromium web checks overlap the focused results above.
@@ -995,6 +1138,22 @@ A short app switch left an unsaved New item form open. The full one-minute
 boundary for item and recovery forms was checked in the mobile browser
 regression. Task 2.5 remains open for native AutoFill acceptance, further
 accessibility qualification, and mobile rollout.
+
+### Mobile AutoFill export revalidation
+
+On December 12, 2026, a local Windows test using two mobile Chromium profiles reproduced a stale iPhone export on the [pinned code](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2). The test held the original item list response while the other signed-in profile committed revision 2. Decrypting the downloaded copy showed that it still contained the revision 1 password.
+
+The local fix checks session continuity, platform permission and item revision before and after encryption. Both the absent-wallet and unreachable-wallet cases passed with a disposable vault and synthetic login.
+
+| Change during export | Observed result |
+| --- | --- |
+| Another profile saved a new password | The iPhone export saw revisions 1 and 2. The Android export saw 2 and 3. Each refused the stale copy and cleared the transfer passphrase. |
+| Owner unlocked again and reselected the active login | The new iPhone copy decrypted to the revision 3 password. |
+| The owner locked the vault during the last iPhone session check | The vault locked and the export produced no download. |
+| The server withdrew the selected platform's export permission | Both formats withheld the file and hid the affected control. The owner could still use the password in the vault. |
+| Another tab signed in again during the iPhone export | The original tab cleared its unlocked view, requested sign-in and produced no download. |
+
+These checks cover the web vault's encrypted exports. Signed native import and system picker qualification remain separate under task 2.5. The one-hour copy lifetime and openWallet passkey custody are unchanged.
 
 ### Android Password Autofill development
 
