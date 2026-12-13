@@ -4,7 +4,7 @@
 
 - [ ] 1.1 Add a distinct pilot trust profile and pinned private workflow for the fixed Metadata read. Show that QA and pilot identities cannot cross profiles.
 - [x] 1.2 Document protected startup, readiness, audit delivery and reconciliation, durable backup and restore, credential rotation, and stop procedures.
-- [ ] 1.3 Land the qualified code and specification and pin the tested assembly revision.
+- [x] 1.3 Land the qualified code and specification and pin the tested assembly revision.
 
 ## 2. Target qualification
 
@@ -17,6 +17,30 @@
 
 - [ ] 3.1 During the approved window, admit the single Metadata-read operation and reconcile its exact version and terminal outcome.
 - [ ] 3.2 Stop admissions, reconcile in-flight work, retire the token and grant, verify access removal, and record the durable pilot receipt and rollout decision.
+
+## Source qualification for task 1.3
+
+On December 12, 2026, [assembly #89](https://github.com/opensoft/openPass/pull/89)
+pinned [code 4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581)
+and [spec 30575fc](https://github.com/opensoft/openPass-spec/commit/30575fc7018566037222b6f297918ff1071545b0)
+together at [1123483](https://github.com/opensoft/openPass/commit/11234833d60a4b2afd22204ca7d66d6d97dd6dc8).
+The merged files in each repository matched the tested PR tree.
+[Hosted pin validation](https://github.com/opensoft/openPass/actions/runs/49052384841/job/150884247534)
+fetched both legs and checked both pins. A local check on the merged assembly
+recomputed the two SHA-256 digests and verified the manifest and gitlinks.
+
+The [code PR tests](https://github.com/opensoft/openPass-code/actions/runs/49041018681),
+[expanded suite](https://github.com/opensoft/openPass-code/actions/runs/49041017846)
+and [OpenSpec checks](https://github.com/opensoft/openPass-spec/actions/runs/49041025900)
+passed. The expanded suite required one retry of the Edge popup job on unchanged code.
+All three PR quality gates passed. A separate [assembly main analysis](https://github.com/opensoft/openPass/runs/150885232595)
+was cancelled after merge.
+
+The [merged code checks](https://github.com/opensoft/openPass-code/actions/runs/49052234703/job/150883773197)
+passed the workflow client, dispatch readback and synthetic pilot steps.
+The pinned source also passed four client and sixteen dispatch fixture tests locally.
+These results cover the source only. The private workflow, real workload identity,
+operational qualification and live approvals remain separate. No live pilot ran.
 
 ## Dispatch qualification evidence
 
