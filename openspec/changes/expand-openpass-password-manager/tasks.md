@@ -1,3 +1,9 @@
+**Current release scope (December 13, 2026).** Focus tasks 2.5, 2.9, 4.3 and
+5.2 on Windows, Linux, Android and non-Apple browsers. Defer all Apple
+testing to a future release. Keep the Apple requirements and prior results
+for that release. See the [remaining gates](parity-checklist.md#current-release-scope)
+and [hosted candidate results](parity-checklist.md#hosted-standalone-candidate-9eddb3f).
+
 ## 1. Verify the baseline and approve the foundation design
 
 - [x] 1.1 Inventory published 1Password Personal, Families, Teams, Business, and Developer workflows. Verify every parity row names a source, plan, platform, owner, and test. See the [parity checklist](parity-checklist.md).

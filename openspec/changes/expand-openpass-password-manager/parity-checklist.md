@@ -6,6 +6,31 @@ Baseline reviewed November 30, 2026. This register covers functional workflows a
 
 Select a workflow ID to see the verified platform and profile and the remaining gaps. Each test is an acceptance target. **Partial** means the first implementation covers a subset and requires more evidence. **Open** means no Phase 5 acceptance evidence is recorded.
 
+## Current release scope
+
+On December 13, 2026, the release owner deferred **all Apple testing** to a
+future release. This includes macOS, iOS, iPadOS, watchOS, Safari, WebKit,
+VoiceOver, Swift import, Apple AutoFill, Apple simulators and Apple devices. The
+platform lists below describe the long-term parity target. Earlier Apple
+results and failures remain in the record. They do not qualify an Apple
+release or block the current non-Apple scope.
+
+For the standalone candidate, review [the hosted results](#hosted-standalone-candidate-9eddb3f)
+for Windows, Linux, Android and the supported non-Apple browsers. Keep these
+checks separate from the remaining release decisions.
+
+- Verify [signed native Android Autofill](#android-password-autofill-development)
+  on a physical device. The Home Screen app, a debug build and an emulator
+  each cover a different part of that workflow.
+- Verify the [approved vault policies](design.md#approved-standalone-release-policies)
+  on the selected release candidate, including incident recovery and
+  credential rotation at the affected services.
+- Record a [staffed support drill and independent assessment](#standalone-support-and-assurance-evidence)
+  against the pinned candidate. Retain signed evidence privately.
+- Qualify the integrated profile separately against released openWallet
+  contracts. Standalone access remains independent of openWallet. Passkey
+  storage stays in openWallet.
+
 ## Vaults and everyday use
 
 | Evidence | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
@@ -290,6 +315,48 @@ tested the supported non-passkey formats. Passkeys stayed in openWallet.
 Task 2.9 stays open for remaining platform checks. These runs did not
 exercise the standalone macOS Safari web vault or signed native phones.
 
+### Hosted standalone candidate 9eddb3f
+
+[Code PR #111](https://github.com/opensoft/openPass-code/pull/111) tested
+[commit 9eddb3f](https://github.com/opensoft/openPass-code/commit/9eddb3faea2ab47ebcb9137caff83349fb4f0f42)
+on December 13, 2026. All six [regular CI jobs](https://github.com/opensoft/openPass-code/actions/runs/49130228441)
+and [SonarCloud](https://github.com/opensoft/openPass-code/runs/151131604326)
+passed. The [manual suite](https://github.com/opensoft/openPass-code/actions/runs/49130224378/attempts/1)
+passed **all eight non-Apple jobs** and 12 of 14 jobs overall. Its final
+status was failure because both Apple accessibility jobs failed on retry.
+
+| Non-Apple job | Verified result |
+| --- | --- |
+| [Linux and Chromium](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334458) | The Linux launcher, Chromium vault, current Chromium popup and Chrome 120 fallback passed. Navigation, form replacement, withdrawn site approval and stale revisions blocked fill. Synthetic broker and audit checks ran without a live pilot dispatch. |
+| [Windows and Firefox](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334240) | The Windows app built and opened the standalone vault. Firefox passed native toolbar capture, lock and fill with an enrolled wallet offline. |
+| [Microsoft Edge](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334490) | Cancel and close made no writes. Save created revision 1. Update changed the same login to revision 2. Autofill used the updated login without submitting. |
+| [Brave](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334468) | The native popup, toolbar fallback, fill invalidation and standalone vault checks passed. |
+| Edge with NVDA, three isolated jobs | [Permission prompts](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334492), [save and update](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334521) and [autofill](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334669) passed. Both keyboard entry points filled revision 2 without submitting. |
+| [Android provider](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334650) | Lint and the debug build passed. The Linux job also passed the Java importer against actual Chromium downloads at revisions 1 and 3, with openWallet absent and with an enrolled wallet offline. Stale revisions, lock, withdrawn permission and session changes blocked downloads. |
+
+Chromium, Edge and Firefox each passed ten personal and shared sign-out
+cases and two [incident restore cases](#owner-verification-after-incident-recovery).
+Each browser verified the recovered login in a fresh profile under both
+wallet conditions. These development checks leave tasks 2.5, 2.9 and 5.2
+open for [release qualification](#current-release-scope).
+
+#### Apple results before deferral
+
+The iOS 18.5 simulator passed [import and removal](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334603),
+[Safari AutoFill](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334742)
+and [expiry refusal](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151131334597).
+The unsigned device build passed. On the first manual attempt Safari
+timed out verifying a conflicting password on macOS 15. VoiceOver missed
+the no-results announcement on macOS 15 and lock on macOS 26.
+
+On the same-commit retry, [macOS 15](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151135626703)
+and [macOS 26](https://github.com/opensoft/openPass-code/actions/runs/49130224378/job/151135627005)
+passed WebKit sign-out, Swift import of the browser downloads and both
+installed Safari profiles, including conflict recovery. Both VoiceOver
+checks captured sign-in and missed “No matching items”. The checks stopped
+before lock. The cause is unresolved. Defer investigation and all further
+Apple qualification to a future release.
+
 ### Phase 5 integration checks
 
 [Code PR #108](https://github.com/opensoft/openPass-code/pull/108) combines the standalone clients, approved key policies and provider compatibility tests. The release gate in task 5.2 stays open. The runs below use disposable fixtures. They do not authorize deployment, store distribution or a pilot operation.
@@ -511,7 +578,7 @@ The standalone Safari step passed again on Safari 27.2 and macOS 15.8.2 at the s
 
 A foreground Safari 27.2 session with VoiceOver reproduced the search announcement gap at the current code pin on macOS 15.8.2 and macOS 26.7.2. A sampler started before each action and observed sign-in and lock on both images. The visible no-results message appeared on both and the sampler never captured it as speech. Standalone emergency-kit recovery and sign-out passed. [macOS 15 baseline](https://github.com/opensoft/openPass-code/actions/runs/48257525439/job/148142836561) · [macOS 26 baseline](https://github.com/opensoft/openPass-code/actions/runs/48257525439/job/148142836138)
 
-The fix keeps the visible result count immediate and announces the settled count from a persistent polite status region. Lock clears the announcement and cancels any pending update. The exact candidate product files passed sign-in, no-results, and lock announcements on both macOS versions using standalone Safari with no openWallet adapter. Recovery reopened the exact synthetic password and sign-out persisted after refresh. The separate offline and development provider step also passed on both images. The original PR remains open. [Assembly 3dd02f5](https://github.com/opensoft/openPass/commit/3dd02f5e2e7646f3fb3bf12e11c385feb234577a) already includes the change. A source comparison against [the PR head](https://github.com/opensoft/openPass-code/commit/eb4f676f4c68be3c6d73a06e5bf7f91218008426) found all ten nonempty added blocks in the four affected files and confirmed all three deleted lines were absent. The surrounding HTML and CSS have changed. Safari and VoiceOver still need a run on this pin. [Code fix](https://github.com/opensoft/openPass-code/pull/95) · [macOS 15 candidate](https://github.com/opensoft/openPass-code/actions/runs/48258515470/job/148146141975) · [macOS 26 candidate](https://github.com/opensoft/openPass-code/actions/runs/48258515470/job/148146141688)
+The fix keeps the visible result count immediate and announces the settled count from a persistent polite status region. Lock clears the announcement and cancels any pending update. The exact candidate product files passed sign-in, no-results, and lock announcements on both macOS versions using standalone Safari with no openWallet adapter. Recovery reopened the exact synthetic password and sign-out persisted after refresh. The separate offline and development provider step also passed on both images. The original PR remains open. [Assembly 3dd02f5](https://github.com/opensoft/openPass/commit/3dd02f5e2e7646f3fb3bf12e11c385feb234577a) already includes the change. A source comparison against [the PR head](https://github.com/opensoft/openPass-code/commit/eb4f676f4c68be3c6d73a06e5bf7f91218008426) found all ten nonempty added blocks in the four affected files and confirmed all three deleted lines were absent. The surrounding HTML and CSS have changed. See the [later hosted results](#hosted-standalone-candidate-9eddb3f) for the Apple checks completed before deferral. [Code fix](https://github.com/opensoft/openPass-code/pull/95) · [macOS 15 candidate](https://github.com/opensoft/openPass-code/actions/runs/48258515470/job/148146141975) · [macOS 26 candidate](https://github.com/opensoft/openPass-code/actions/runs/48258515470/job/148146141688)
 
 ### Android Chrome TalkBack development evidence
 
@@ -649,8 +716,8 @@ Six incident recovery runs passed in Chromium, Edge and Firefox. Both
 emulated mobile runs passed with the Android Java importer at revisions
 1 and 3. All 23 Chromium accessibility tests passed. The Node suite passed 134 tests.
 Windows skipped two Linux-only SSH and Git signing tests. Type checking
-passed. These results cover development builds. The proposed manual
-workflow still needs hosted execution on installed Safari and VoiceOver.
+passed. See the [hosted candidate](#hosted-standalone-candidate-9eddb3f)
+for the later installed Safari and VoiceOver checks.
 Signed native devices, independent assessment, the staffed support drill
 and release acceptance remain separate gates.
 
@@ -954,10 +1021,10 @@ and activated a fresh kit. After service restart, the third profile used
 the replacement kit and verified version 3 and the file bytes again.
 
 Twelve existing browser onboarding and recovery cases, four backup tests
-and two Edge app keyboard cases also passed locally. The workflow change
-adds the new cases to three existing jobs. Hosted execution of that change,
-the attended deployment procedure, rotation at affected relying services
-and independent assurance still need separate evidence. Task 5.2 remains open.
+and two Edge app keyboard cases also passed locally. The [hosted
+candidate](#hosted-standalone-candidate-9eddb3f) passed the three browser
+jobs. Task 5.2 still requires the attended deployment procedure, rotation
+at affected relying services and independent assurance.
 
 ## Standalone developer environment evidence
 
@@ -1420,9 +1487,9 @@ Both formats contained only their expected password transfer fields.
 Six incident recovery cases passed again on the combined patch in
 Chromium, Edge and Firefox. [The earlier recovery run](#owner-verification-after-incident-recovery)
 describes that procedure. These are local engineering checks for tasks
-2.5, 2.9 and 5.2. Hosted verification of this patch, signed device import
-and fill, and independent assessment remain open. The iPhone check here
-covers the web export. Passkey custody remains in openWallet.
+2.5, 2.9 and 5.2. The [hosted candidate](#hosted-standalone-candidate-9eddb3f)
+adds Java and Swift import results. Signed device import and fill and
+independent assessment remain open. Passkey custody remains in openWallet.
 
 #### iPhone and Pixel mobile browser checks
 
@@ -1457,12 +1524,11 @@ downloaded a disposable kit, restarted setup, activated its replacement
 after reload and verified the updated password after recovery in a fresh
 profile. Passkey custody stayed in openWallet.
 
-The proposed manual macOS workflow passes the unmodified iPhone files
-to the Swift transfer test. The Swift source parsed locally and its
-input fields matched the harness. Swift compilation and execution for
-these browser downloads remain pending. The checks simulated elapsed
-time and the Home Screen signal. They cannot establish physical
-installation, app group access, system AutoFill or VoiceOver acceptance.
+The [hosted macOS jobs](#hosted-standalone-candidate-9eddb3f) compiled the
+Swift transfer test and passed the unmodified WebKit downloads to it.
+The mobile browser checks simulated elapsed time and the Home Screen
+signal. Physical installation, app group access, system AutoFill and
+VoiceOver on a phone require separate evidence.
 
 ### Android Password Autofill development
 
