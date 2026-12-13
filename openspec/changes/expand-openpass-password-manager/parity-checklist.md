@@ -707,6 +707,53 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+### Sign-in help with a single provider
+
+The single-provider web vault at [4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581)
+returned JSON on a refused browser sign-in. A local fix based on that commit
+passed 13 checks on Windows with disposable accounts. The tested code patch
+had SHA-256 `83823435a40d3b400f90baaeb1f6d476b7a7ffd60b5af3de15b010552a005bc8`.
+
+| Browser | Sign-in help | Emergency-kit recovery | Additional check |
+| --- | --- | --- | --- |
+| Chromium 159.0.8154.6 | Both wallet states passed | Both passed | Configured provider and primary fallback passed |
+| Edge 159.0.4402.55 | Both wallet states passed | Both passed | No additional case |
+| Firefox 159.0 | Both wallet states passed | Both passed | No additional case |
+
+Each browser ran with openWallet absent and with an enrolled adapter offline.
+A refused sign-in (401) led to local help and private support guidance.
+A provider outage (503) offered a fresh sign-in. Neither failure opened
+the vault. The page omitted provider details, fit a 320-pixel viewport
+and kept the callback URL out of the help page's referrer. A direct API
+request still returned JSON. After retry, the user could create a vault,
+save a login, lock, read recovery help and unlock again.
+
+The Chromium fallback and Edge recovery cases each timed out once during
+overlapping runs. Both passed separately and in the full serial rerun with
+unchanged time limits. These are local engineering checks. The public issue
+link used an intercepted destination. No support request was sent.
+
+#### Recovery after a refused sign-in on two more clients
+
+Four additional local checks used the same sign-in patch. Windows Edge
+159.0.4402.55 ran headless in app mode with keyboard input. Chromium
+159.0.8154.6 emulated a Pixel 7 touch browser. Both passed with openWallet
+absent and with an enrolled adapter offline.
+
+Each owner saved a synthetic login, activated an emergency kit, locked the
+vault and closed the original profile. In a fresh profile, a refusal (401)
+and an outage (503) left vault access closed. A retry reached the unlock
+screen. The sign-in and recovery help pages requested only local static
+content. The owner recovered with the activated kit, verified that the old
+passphrase failed and reopened the exact login with the new passphrase.
+Sign-out persisted across reload. No external page requests were observed.
+
+The first probe stopped because its separate HTTP client did not trust the
+temporary test certificate. The rerun verified both access denials through
+the browser using the fixture's certificate pin. No product change was
+needed for the rerun. Physical phone, packaged desktop launcher and staffed
+escalation acceptance remain separate.
+
 ### Packaged source candidate
 
 The December 8, 2026 local source bundle used assembly `d17469544c9609ff1aebc7d01fd26c1c13f3d1c5`, code `97eccd68fc7bf282ec02c35db8afe734e3bef6db`, and spec `405acd87a8ba35ac2d6514cfdaa8fde8260a79ac`. The assembly pin validator passed. The archive contained 389 files and its SHA-256 was `344fe997c6f53de1506887a51b8fba71442855ab3c6e1c561852fc4094af66a4`. This is an unpublished candidate. [Exact assembly](https://github.com/opensoft/openPass/tree/d17469544c9609ff1aebc7d01fd26c1c13f3d1c5) · [Assembly pin validation](https://github.com/opensoft/openPass/actions/runs/48182948940)
@@ -724,6 +771,40 @@ From that archive on Windows, type checking, strict OpenSpec validation, 133 Nod
 All 18 Chromium web checks, two mobile emulations, and operator checks in Chromium and Firefox passed from the archive. Standalone recovery preserved a saved login both without openWallet and with an enrolled provider unreachable. Five additional Chromium checks used the [development provider](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac) for local use, sync, sharing, transfer, and recovery with simulated holder approval. Passkey custody stays in openWallet.
 
 Task 5.2 remains open. This engineering run used synthetic data and an unpublished bundle. Released-provider integration, remaining platform and operational checks, a staffed support drill, and independent assessment still require their own evidence.
+
+### Browser recovery from the December 12 assembly
+
+[Assembly 1123483](https://github.com/opensoft/openPass/commit/11234833d60a4b2afd22204ca7d66d6d97dd6dc8)
+pins [code 4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581)
+and [spec 30575fc](https://github.com/opensoft/openPass-spec/commit/30575fc7018566037222b6f297918ff1071545b0).
+Two untagged local source builds produced the same SHA-256,
+`5f919f4581a33bba141785fcff75d0e1534664e8a3f8a4c24924a659e5359413`.
+All 445 files matched Git bytes and modes. The source manifest and license
+accounted for the other two files.
+
+A separate browser fixture exercised the extracted code on Windows with
+Chromium 159.0.8154.6, Edge 159.0.4402.55 and Firefox 159.0. Each browser
+passed with openWallet absent and with the enrolled adapter offline.
+The owner saved a synthetic password, backed up the live vault and changed the
+password. The restore stayed on hold after a mismatched receipt. The correct
+digest released it. A fresh browser profile showed the separate personal
+travel hold. After the owner cleared it, an incorrect passphrase failed.
+The snapshot passphrase recovered the original login, excluding the later
+edit. Locking hid the login. All six cases used disposable loopback services.
+
+Type checking and strict OpenSpec validation passed. The Windows Node suite
+passed 134 tests. The [hosted Linux job](https://github.com/opensoft/openPass-code/actions/runs/49052234703/job/150883773197)
+covered both Windows skips, Git signing and attended SSH. The synthetic
+broker, 26 workflow tests, both operator browsers and both mobile emulations
+passed. The isolated Chromium rerun passed all 22 cases. One case reached
+the 120-second limit on the first run and passed unmodified in 105 seconds.
+
+Fifteen development-provider checks passed across the same three browsers
+with [openWallet-code 6543c62](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac).
+Each covered local use, eligible sync, sharing, transfer or recovery with
+simulated holder approval. Passkeys stayed in openWallet. The released
+contract, remaining device checks, support drill, operating procedures
+and independent assessment remain open for task 5.2.
 
 ## Standalone developer environment evidence
 
@@ -1157,6 +1238,12 @@ These checks cover the web vault's encrypted exports. Signed native import and s
 
 ### Android Password Autofill development
 
+The [Android provider job](https://github.com/opensoft/openPass-code/actions/runs/49052234703/job/150883773273)
+passed lint and built the debug APK at code
+`4605b339455ea1ea7ad230cea1208be9c4c5b581`, pinned by
+[assembly 1123483](https://github.com/opensoft/openPass/commit/11234833d60a4b2afd22204ca7d66d6d97dd6dc8).
+The job did not install or exercise the provider on a physical phone.
+
 A development run on Android 16 used the debug provider APK from code
 `5857bfbd418881b1e54b53d3b7e834dfad8d0681`. The APK SHA-256 was
 `75607a3ee507adf08a41483ae933c136fa26a37e416c37311375c268c26cc720`.
@@ -1238,6 +1325,16 @@ results cover the standalone web vault. Android password fill works with
 openWallet absent, and passkey storage stays in openWallet.
 
 ### iPhone Password AutoFill development
+
+The [iPhone provider job](https://github.com/opensoft/openPass-code/actions/runs/49052234703/job/150883773279)
+passed transfer and simulator import checks and built the unsigned arm64
+device app and extension on code `4605b339455ea1ea7ad230cea1208be9c4c5b581`.
+Separate [Safari](https://github.com/opensoft/openPass-code/actions/runs/49041017846/job/150850242025)
+and [expiry](https://github.com/opensoft/openPass-code/actions/runs/49041017846/job/150850242503)
+simulator checks passed before merge on `7643e39f65cf79b74a01422f0da18424901095ec`.
+Both commits have Git tree `7a20d53d09d88862d855608dfa1e96887f99b189`.
+Signed installation, shared app group access, Safari fill and refusal, and
+VoiceOver on a physical iPhone remain open.
 
 The development slice provides an iOS Password AutoFill extension for a
 single encrypted personal login. The user selects a current HTTPS login in an
