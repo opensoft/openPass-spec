@@ -132,3 +132,42 @@ The [openPass candidate](https://github.com/opensoft/openPass-code/tree/f5d2563f
 On December 12, the local candidate based on [25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8) replayed the raw Git blobs from [lookup 348f235](https://github.com/opensoft/openWallet-spec/commit/348f23509cc3864d20951ef9f11b42c7ffea4b4c) and [handoff 10954f0](https://github.com/opensoft/openWallet-spec/commit/10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90). All 27 lookup, 18 reference and 10 outcome vectors passed, as did the no-provider check. Substituting an incorrect digest for each of the three artifacts caused rejection. The [connected browser checks](../expand-openpass-password-manager/parity-checklist.md#december-12-connected-browser-checks) cover the development provider.
 
 Passkeys remain in openWallet. Task 1.1 stays open until a released assembly supplies both contracts and the matching fixture digests, and the same checks pass against those pins.
+
+### Lookup and handoff compatibility at 8174570
+
+On December 14, 2026, the [extracted openPass candidate](../expand-openpass-password-manager/parity-checklist.md#standalone-source-candidate-8174570)
+used [code 5f69f7a](https://github.com/opensoft/openPass-code/commit/5f69f7a92ad214128cf9840231eca9af8944918e).
+The release check recomputed both openWallet leg tree digests and verified
+all eight entries in the [wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml).
+That inventory lacks the lookup vectors, handoff schema and handoff vectors.
+The checks below used separate development inputs.
+
+The [lookup vectors](https://github.com/opensoft/openWallet-spec/blob/348f23509cc3864d20951ef9f11b42c7ffea4b4c/contracts/openwallet-passkey-lookup/passkey-lookup-v1.fixtures.json)
+require exact expiry for the fixed provider clock of 100,000 ms. The
+[provider on main](https://github.com/opensoft/openWallet-code/commit/dc080049e2e87ec02704b7eb97403987ad049ffa)
+returns a 60-second lifetime. The [provider candidate](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac)
+allows five seconds for clock differences. Seven responses expired at
+155,000 ms while the proposed fixture expected 160,000 ms. Status and
+response field checks passed. Opaque handles were checked by format.
+
+| Development inputs | Provider cases matching the fixture | openPass lookup vectors |
+| --- | --- | --- |
+| Main provider and original fixture | 16 of 16 | 27 of 27 |
+| Candidate provider and original fixture | 9 of 16 | 27 of 27 |
+| Candidate provider and locally adjusted fixture | 16 of 16 | 28 of 28 |
+
+The openPass column replays fixture responses independently of provider
+execution. Both fixture files passed the no-provider check. The unpublished
+adjustment changed seven provider expiries and added a consumer-only case
+for exactly 60 seconds. SHA-256 of its 15,138 bytes was
+`1a80a1fd6da162a0f1c882a1939ca0a574aac3f818095cf4fb50bd4ee18497e4`.
+The consumer accepted 60,000 ms and refused 60,001 ms. Its limit did not
+change.
+
+Both providers passed all ten authorization cases from the
+[handoff candidate](https://github.com/opensoft/openWallet-spec/commit/10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90).
+The pinned openPass consumer passed 18 reference and ten outcome cases.
+The [browser results](../expand-openpass-password-manager/parity-checklist.md#connected-browser-checks-at-8174570)
+cover the 55-second provider with synthetic approval. Before closing task
+1.1, align fixture expiry with the provider chosen for release, then rerun
+the checks against the approved inventory and assembly pins.

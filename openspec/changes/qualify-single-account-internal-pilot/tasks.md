@@ -44,6 +44,34 @@ operational qualification and live approvals remain separate. No live pilot ran.
 
 ## Dispatch qualification evidence
 
+### December 14 configuration and trust checks
+
+A read-only GitHub check from 16:48:35 to 16:48:45 UTC verified
+the private repository and protected main branch, the immutable subject
+configuration, the active workflow and its rendered bytes, the designated
+reviewer, disabled administrator bypass, the main-only deployment policy,
+the four configuration names and the dedicated runner group's repository
+and workflow restrictions. GitHub reported zero manual runs of this workflow.
+
+The workflow still selects [code 4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581)
+from [assembly 1123483](https://github.com/opensoft/openPass/commit/11234833d60a4b2afd22204ca7d66d6d97dd6dc8).
+The workflow template, dispatch checker, workflow client and trust tests
+are unchanged in [code 5f69f7a](https://github.com/opensoft/openPass-code/commit/5f69f7a92ad214128cf9840231eca9af8944918e).
+The private pin was left in place.
+
+A local copy of all 302 tracked files from the selected revision matched
+their Git blob IDs. The code tree digest matched the assembly contract.
+With locked dependencies, the 16 dispatch checks, four workflow-client
+tests and 14 broker, isolation, audit and recovery tests all passed. The
+separate synthetic broker exercise passed. The fixtures covered mutual
+rejection of QA and pilot workload tokens, signer audience enforcement,
+audit delivery gaps and replay after a stop.
+
+Task 1.1 remains open for a real Actions identity. This readback did not
+check live bindings, grant or token lifetime, runner availability, deployed
+custody or ingress. No pilot was dispatched. The live window and security
+signoff remain separate decisions.
+
 ### December 12 private target qualification
 
 The following checks supersede the earlier dispatch setup notes. Workload admissions stayed closed. No pilot workflow ran.
