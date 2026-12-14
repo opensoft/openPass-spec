@@ -24,7 +24,8 @@ checks separate from the remaining release decisions.
   the release artifact and repeat affected cases if the provider, signer or profile changes.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
   on the selected release candidate, including incident recovery and
-  credential rotation at the affected services.
+  credential rotation at the affected services. See the
+  [standalone rotation rehearsal](#standalone-credential-rotation-after-incident-recovery) for local coverage.
 - Record a [staffed support drill and independent assessment](#standalone-support-and-assurance-evidence)
   against the pinned candidate. Retain signed evidence privately.
 - Qualify the integrated profile separately against released openWallet
@@ -1131,6 +1132,58 @@ and two Edge app keyboard cases also passed locally. The [hosted
 candidate](#hosted-standalone-candidate-9eddb3f) passed the three browser
 jobs. Task 5.2 still requires the attended deployment procedure, rotation
 at affected relying services and independent assurance.
+
+### Standalone credential rotation after incident recovery
+
+On December 14, 2026, the Windows engineering run used a local test patch
+on [assembly 8096bfa](https://github.com/opensoft/openPass/tree/8096bfafec4dfa52a693e1d6c24d79b4442f1cb1)
+with [code fbdfb58](https://github.com/opensoft/openPass-code/tree/fbdfb58c521aab34ec006808f69cb0116e541854)
+and [spec b5b45aa](https://github.com/opensoft/openPass-spec/tree/b5b45aa21f10deafdab330cd2f5e94fb1f2e33b7).
+The production code was unchanged. Node 24.21.0 and npm 11.19.0 used the
+locked dependencies. The following SHA-256 values identify the tested
+UTF-8 files with LF line endings.
+
+| File | SHA-256 |
+| --- | --- |
+| `tests/browser/incident-restore.mjs` | `17a26e6cacb15332a64f253b890651bf4df61881f8213dcca6132e4d7a7911d1` |
+| `tests/fixtures/incident-service.mjs` | `64a6dbf0a6724596a483dd0cc050a3641fb5c7cd2795d41a929df46896a66567` |
+
+| Browser | Without openWallet | Enrolled adapter offline |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed |
+| Edge 159.0.4402.55 | Passed | Passed |
+| Firefox 159.0 | Passed | Passed |
+
+Four fresh owner profiles exercised creation, verification of a rekeyed
+backup, recovery with a replacement emergency kit and readback after
+another vault restart. A separate HTTPS service on loopback kept its
+own state through both restarts. The owner saved a synthetic login, an
+API credential in a secure note and two recovery codes before backup.
+
+The service accepted the restored credentials before rotation. One
+recovery code worked once. After replacement at the service, the old
+password, API credential and previously unused recovery code each
+returned HTTP 401. The owner updated all three items in the editor.
+After restart, the service accepted the replacements read from the vault
+and still rejected the old values. The first replacement code also
+worked only once.
+
+Six local negative controls confirmed that each stale value failed
+the current-credential check and each live value failed the retirement
+check. A fresh positive control passed. TypeScript passed. The Windows
+Node suite passed 134 tests and skipped the Linux Git signing and SSH tests.
+
+The local CI command ran `tests/browser/incident-restore.mjs` and
+`tests/browser/vault-sign-out.mjs` with test concurrency set to one.
+Chromium and Firefox each passed 24 of 24. Edge passed both rotation cases
+on the first attempt, but four sign-out cases failed in the PowerShell
+TLS fixture. The unchanged Edge rerun passed all 24. These counts include
+the six rotation cases above.
+
+This evidence covers the standalone engineering rehearsal. Task 5.2
+remains open for the attended deployment procedure, rotation at affected
+services, a staffed support exercise, independent assessment and separate
+integrated qualification against released openWallet contracts.
 
 ## Standalone developer environment evidence
 
