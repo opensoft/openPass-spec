@@ -19,9 +19,9 @@ For the standalone candidate, review [the hosted results](#sign-out-and-password
 for Windows, Linux, Android and the supported non-Apple browsers. Keep these
 checks separate from the remaining release decisions.
 
-- Verify [signed native Android Autofill](#android-password-autofill-development)
-  on a physical device. The Home Screen app, a debug build and an emulator
-  each cover a different part of that workflow.
+- The [physical Motorola check](#motorola-android-12-autofill) passed five
+  signed native Autofill cases on the Android 12 QA build. Verify the release
+  artifact and repeat affected cases if the provider, signer or profile changes.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
   on the selected release candidate, including incident recovery and
   credential rotation at the affected services.
@@ -43,7 +43,7 @@ checks separate from the remaining release decisions.
 | [V06](#standalone-document-and-attachment-evidence) | Documents and attachments | All | Web, desktop, mobile | openPass | Attach and download a test file with owner-only decryption, integrity verification, size limits and retention behavior. | [Files][files] | Partial. Web document and item attachment workflows qualified within development limits. |
 | [V07](#standalone-vault-organization-evidence) | Collections, tags, favorites and search | All | Desktop, mobile, extension, web where supported | openPass | Find representative entries via title, fields, collections, tags and favorites across eligible vaults. | [Features][features] | Partial. Web tags, favorites, local search, and saved views in one personal vault. |
 | [V08](#standalone-archive-and-retention-evidence) | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
-| [V09](#standalone-password-workflow-evidence) | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../../specs/chromium-vault-interaction/spec.md#requirement-approved-site-save-and-update-offers) for approved HTTPS origins. [Android Password Autofill](#android-password-autofill-development) passed native system-picker fill on the Android 16 emulator. [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
+| [V09](#standalone-password-workflow-evidence) | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../../specs/chromium-vault-interaction/spec.md#requirement-approved-site-save-and-update-offers) for approved HTTPS origins. [Android Password Autofill](#android-password-autofill-development) passed native system-picker fill on the Android 16 emulator and [five signed QA cases on a Motorola running Android 12](#motorola-android-12-autofill). [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
 | [V10](#standalone-offline-item-evidence) | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. Standalone Chromium supports opt-in offline editing, explicit sync, and conflict recovery for personal items, including documents and attachments. |
 | [V11](#standalone-accessible-client-evidence) | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Native Android development](#android-password-autofill-development) passed system-picker fill on the emulator. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
 
@@ -258,7 +258,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Chromium web vault | Keyboard sign-in, unlock, search, item actions, trash restoration, offline unlock and editing. [Hosted Chromium web vault with NVDA](#chromium-web-vault-nvda-development-evidence) verified the main standalone workflow and spoken feedback. [Hosted Keycloak account recovery](#keycloak-sign-in-account-recovery) restored sign-in while preserving the vault passphrase requirement. | Other configured identity providers. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. [Hosted Chromium with NVDA](#chromium-native-popup-nvda-development-evidence) verified keyboard confirmation and spoken feedback in the native popup. | Broader browser and form layouts. |
 | Windows | [The published executable](#windows-desktop-development-evidence) passed hosted standalone sign-in, save and search, lock, unlock, recovery, and sign-out in its Edge app windows. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
-| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. The [native provider](#android-password-autofill-development) filled an approved emulator app. | Signed native device acceptance, broader accessibility qualification and rollout. |
+| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. The [signed native provider on Motorola](#motorola-android-12-autofill) offered a readable suggestion and filled the approved test app. | Verify both themes and the accessibility label on hardware, then qualify distribution and rollout. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Firefox | [Firefox standalone web vault evidence](#firefox-standalone-development-evidence) covers sign-in, save and search, lock, recovery, sign-out, offline behavior, and keyboard navigation with NVDA. [The temporary Firefox extension](#firefox-toolbar-extension-development-evidence) passed hosted toolbar save, update, and autofill. | Signed Firefox Add-ons distribution, broader screen-reader coverage and additional browser and form layouts. |
 | macOS Safari standalone web vault | [Hosted Safari acceptance](#macos-safari-standalone-development-evidence) passed sign-in, save and search, lock and unlock, offline editing and sync, conflict recovery, emergency-kit recovery, and sign-out. VoiceOver verified sign-in, search and lock on the earlier fix candidate. The current pin contains the search change. | VoiceOver rerun on the current pin, Safari extension and OS-generated reconnect-event coverage. |
@@ -361,11 +361,11 @@ and 0% coverage on new code. The test counts below come from runner logs.
   passed two Pixel 7 emulation scenarios, two Android transfer round trips
   and eight refusal tests with Apple exports disabled.
 
-This evidence advances tasks 2.9 and 5.2. Release acceptance still needs
-signed native Android Autofill on a physical phone, rotation at the affected
-services, a staffed support exercise and independent assessment. Integrated
-acceptance awaits released openWallet contracts. Standalone access remains
-independent and openWallet retains passkey custody.
+This evidence advances tasks 2.9 and 5.2. The later [Motorola run](#motorola-android-12-autofill)
+covers the signed Android 12 QA build. Release acceptance still needs
+rotation at the affected services, a staffed support exercise and independent
+assessment. Integrated acceptance awaits released openWallet contracts.
+Standalone access remains independent and openWallet retains passkey custody.
 
 ### Non-Apple candidate f8874e9
 
@@ -1719,10 +1719,100 @@ from the local set, the app showed no active import and the transfer file was
 absent. This exercised Android's local transport simulation. Phone-vendor
 migration and cloud transport execution remain open. [Android backup and transfer testing](https://developer.android.com/identity/data/testingbackup)
 
-Signed physical Android acceptance, broader platform accessibility,
-browser or WebView fill, and rollout remain open. The existing physical Home Screen
-results cover the standalone web vault. Android password fill works with
-openWallet absent, and passkey storage stays in openWallet.
+On December 13, 2026, the local Android 12 QA candidate based on
+`20a119971722e04246cd55c62d00f8bbf7eb8f7b` passed the standalone web export
+and Java import tests. The synthetic login and revision survived the round
+trip. The importer rejected the wrong passphrase, package or signer, a
+future issue time, expiry, tampering, a different format and an oversized
+copy. The bounded reader passed three short-read cases up to 16 KiB and
+rejected missing, empty, oversized and stalled input.
+
+Both standalone mobile Chromium tests passed in Pixel 7 emulation, with
+openWallet absent and unreachable. The Java importer checked revisions 1
+and 3. A password change in a second profile blocked a stale export.
+Reselecting revision 3 exported the current password. Locking the vault,
+withdrawing permission or changing the session blocked the download.
+
+Both provider builds passed local Android Lint. The standard debug APK
+retained API 33 as its minimum. The unsigned QA release build used API 31.
+The new local CI checks verified each packaged minimum, target API 36,
+disabled backup and disabled cleartext traffic. Five negative controls
+rejected an incorrect expected value for each of the two minimums, target,
+backup and cleartext settings.
+
+A fresh Android 12 emulator (API 31, default x86_64 image revision 3)
+installed the two signed QA APKs below. The installed bytes matched the
+staged files, whose signatures verified for API 31 with distinct certificates.
+
+| QA package | SHA-256 |
+| --- | --- |
+| Autofill provider | `f3f1f7bbcd962615b29db789f704ce4ea6438301ba36bb9409c40cbcfa6f3aed` |
+| Synthetic login | `82de91cd8ad4fde4e69d9905cea0ae593a1998900066a0821c0f75581d0d98de` |
+
+- The system picker selected openPass. A standalone Chromium vault saved a
+  synthetic login and downloaded an encrypted transfer bound to the fixture
+  package and signer. The provider imported it through the file picker.
+- **Fill with openPass** appeared as white text on dark teal with Android
+  night mode both off and on. Confirmation filled both expected fields.
+  Cancellation left both fields empty. Clearing the fields within the
+  same session and trying the suggestion again did not replay the login.
+- A new request required fresh confirmation. The provider rejected a wrong
+  passphrase. After a 92-second hold, confirming with the correct passphrase
+  left both fields empty. The 90-second approval had expired.
+- Ambiguous and mixed WebView forms received no suggestion. An expired
+  import failed, and the original login still filled correctly. Removing
+  the copy withheld the next suggestion and left both fields empty.
+
+The local workflow also built an unsigned synthetic login APK from source.
+Its launch activity, API 31 minimum, API 36 target, disabled backup and
+disabled cleartext settings passed. Five separate test builds changed one
+of these properties each. The workflow rejected all five and accepted the
+unchanged control. These checks used the two existing local provider builds.
+
+Both staged QA packages passed API 31 signature and alignment checks.
+All 12 provider entries matched the unsigned release build. All three
+synthetic app entries (executable, resources and manifest) matched the
+new unsigned build byte for byte. Neither package contained native
+libraries. The [Motorola run](#motorola-android-12-autofill) also verified
+the installed copies against these same digests.
+
+#### Motorola Android 12 Autofill
+
+On December 14, 2026, a fully managed Motorola moto g pure (Android 12,
+API 31) passed five native Autofill checks for task 2.5. This run used the
+[Android 12 QA code](https://github.com/opensoft/openPass-code/commit/84660bd469cfb8051a70ef51092939a10ed7efa1) in [draft #112](https://github.com/opensoft/openPass-code/pull/112).
+The standard provider build still requires API 33 or later.
+
+Both required apps were initially missing after three scheduled policy
+cycles. After interactive Intune sign-in and a manual management policy
+sync on the current device, Android Device Policy installed both packages.
+The cause of the earlier delay was not established. Package verification
+and restrictions on unknown sources stayed enabled. The installed provider
+(`0.1.0-dev`) and synthetic login app (`0.1.0-qa`) matched the two APK
+SHA-256 digests above. Android reported openPass as the selected service.
+
+A disposable standalone Chromium vault saved a synthetic login and exported
+revision 1 for the installed target package and signing certificate. The Java
+importer verified the login and rejected a different package, a different
+signer and an expired copy. On the phone, the provider confirmed import of
+the fresh one-hour transfer. The following results combine the tester’s
+observations with the synthetic app’s field checks and Android activity events.
+
+| Physical check | Observed result |
+| --- | --- |
+| Approved fill | The tester could read **Fill with openPass**. After confirmation, **Check fields** reported `exact login` for the synthetic username and password. |
+| Cancel after clearing | The tester cleared both fields without ending the session and cancelled the next prompt. The app reported `empty login`. |
+| Incorrect passphrase | The tester saw the error and cancelled. The next check reported `empty login`. |
+| Approval expiry | The approval activity stayed in front for 216.5 seconds, beyond the 90-second limit. The tester tapped **Fill password** and the app reported `empty login`. |
+| Remove imported login | The provider showed **Imported login removed** and **No active imported login**. With openPass still selected, the tester saw no suggestion and two checks reported `empty login` before the transfer expired. |
+
+Removal cleared the provider’s copy. The encrypted download remained a
+separate file. The approval timeout and the transfer’s one-hour expiry are
+separate checks. The latter was tested by the importer. Hardware coverage
+of both themes, accessibility announcements, ambiguous forms and mixed
+WebView refusal remains separate from the five results above. The Home
+Screen and emulator checks retain their own scope. This run used no
+openWallet service. Passkey storage stays in openWallet.
 
 ### iPhone Password AutoFill development
 
