@@ -1867,8 +1867,11 @@ vault and test provider. A separate check found no running fixture or USB
 bridge process, no test listeners and no test USB routes. Explicit sign-out
 before shutdown was not observed. The operator matched all three public
 certificate downloads to the test runs by SHA-256, removed the files and
-verified that no matching downloads remained. Removal of the temporary
-certificates from Android’s user trust store is still pending.
+verified that no matching downloads remained. The operator also checked
+the subject, issuer and SHA-256 fingerprint of each installed certificate
+against the three test certificates and removed each one individually.
+Reopening Android’s **Trusted credentials → User** list confirmed all three
+were absent. A final check found no matching downloads or test USB routes.
 
 ### Physical iPhone standalone vault acceptance
 
