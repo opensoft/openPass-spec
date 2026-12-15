@@ -959,6 +959,31 @@ The operator fixture backed up a database with committed data in its write-ahead
 
 This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. Scheduling, off-site copies, retention, managed recovery key storage and production cutover remain open. Passkey storage remains in openWallet.
 
+### Shared writes after backup restoration
+
+On December 15, 2026, a local extension of the backup acceptance test ran
+against [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+using disposable HTTPS services and a synthetic shared login. The restored
+owner could read the retained login with the backup-era key. An attempted
+edit with the restored generation returned 409 and left revision 1 intact.
+The service denied a former member’s rotation request and rejected an
+owner rotation that omitted the retained item. The key state and item
+were unchanged.
+
+The owner replaced the key and re-encrypted revision 1. The generation
+advanced once. The former member could access neither the key wrap nor
+the items. A stale write still returned 409. The owner unlocked the
+replacement key from the service response, verified revision 1, saved a
+new password and verified revision 2. The previous key failed to decrypt
+both stored revisions. Previously copied backups can still contain data
+readable with the old key.
+
+All 17 focused checks passed on Windows with Node 24.21.0. The full
+local suite passed 135 tests and skipped the platform-specific Git
+signing and SSH tests. Type checking passed. This covers a local restore
+exercise for task 5.2. Hosted qualification, operational recovery and
+independent assessment remain open.
+
 [item-sharing]: https://support.1password.com/share-items/
 [shared-vaults]: https://support.1password.com/create-share-vaults-teams/
 [shared-guests]: https://support.1password.com/guests-teams/
@@ -1025,6 +1050,226 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+### Combined standalone checks before publication
+
+On December 15, 2026, the local integration run combined the Android build
+checks, QA launcher, recovery changes and wallet release checker against
+[assembly f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388).
+The test used code tree `b9ec9e754bb9948b80e61ef4b7deaa820300d860`.
+The cumulative code patch from [f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+had SHA-256 `392a4430b6020637258da46f1894e28e482923df3f90acfcc153ba732ad65c2b`.
+All 470 tracked input files matched their original hashes after the tests.
+This input has no release tag or updated assembly pins.
+
+| Local check | Observed result |
+| --- | --- |
+| Windows, Node 24.21.0 | Type checking and 143 Node tests passed. The Linux Git signing and SSH cases were skipped. See the [separate Linux run](#linux-signing-and-synthetic-tls-checks) for the same runtime and Node test sources. |
+| Chromium 159 on Windows | All 25 accessibility and vault cases passed, including offline access, sharing, independent recovery, QA renewal and provider denial. The 24 incident restore and sign-out cases passed, including retirement of the original offline browser. |
+| Native extension on Linux | Three cases passed in Chrome 159.0.8154.6 and one passed in Chrome 120.0.6099.109 using the toolbar shortcut. Both versions refused fill after navigation, a same-document route change, a replaced form, a stale revision and permission withdrawal. |
+| Capture on Chrome 159 | With openWallet absent and with an enrolled wallet offline, close and cancel attempted zero writes. Confirming Save and Update produced revisions 1 and 2 on the same item. Explicit Autofill used the exact revision 2 password with no form submission. |
+| Android transfer and emulation | Two round trips and eight refusals passed. Both Pixel 7 emulation cases passed. The Java importer verified exports at revisions 1 and 3. A stale selection, lock or permission withdrawal blocked export. |
+| Synthetic broker | Six Phase 2 client, four pilot client and 16 private dispatch checks passed. The loopback exercise confirmed versioned custody, request binding, grant loss and revocation, zero upstream contact on denial and correlated redacted audit. |
+| Wallet contracts | Six release checker tests passed. The proposed [lookup](https://github.com/opensoft/openWallet-spec/pull/24) and [handoff](https://github.com/opensoft/openWallet-spec/pull/25) artifacts matched their Git blobs and passed 27 lookup vectors, the absent-provider check, 18 reference vectors and 10 handoff outcomes. The [tagged inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml) still lacks all three artifacts. |
+
+Task 5.2 remains open. These synthetic tests used the unpacked extension.
+Hosted provider qualification, physical device acceptance, service credential
+retirement, the staffed support drill and independent signoff require separate
+evidence for the selected release. Integrated acceptance still needs released
+openWallet contracts. The private pilot stayed closed.
+
+### Android session retirement after mobile recovery
+
+On December 15, 2026, the Pixel 7 touch fixture ran in Chromium 159.0.8154.6
+on Windows with a disposable HTTPS vault and identity provider. It simulated
+Home Screen mode and app switching. Each row ran once with no wallet adapter
+and once with an enrolled adapter whose openWallet lookup was unreachable.
+
+| Runtime | No adapter | Enrolled adapter offline |
+| --- | --- | --- |
+| [Pinned code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847) from [assembly f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388) | Passed | Passed |
+| [Combined local candidate](#combined-standalone-checks-before-publication) | Passed | Passed |
+
+Only `tests/browser/mobile-vault.mjs` changed for these checks. The tested
+file had SHA-256 `2ae07ed38e3941933acdc45766cf1e9297be8078ca0784d53db5090bc0ed1554`.
+The original profile locked in the background and retained HTTP 200 access
+to the session and vault after the second profile signed in. Recovery in
+the second profile returned HTTP 200. On resume, both reads in the original
+profile returned HTTP 401. The original app required sign-in at its next
+online check and after reload. The test advanced the browser clock for that
+check. It did not measure elapsed revocation time on a handset.
+
+The replacement profile rejected the old passphrase and opened the saved
+revision 3 password with the new one. After background lock, explicit
+sign-out returned HTTP 200. Reload required sign-in and both reads returned
+HTTP 401. Neither signed-out view exposed items or protected fields.
+The checked responses specified `no-store`. The fresh profiles had no
+service worker registrations or Cache Storage entries. The Java importer
+verified Android exports at revisions 1 and 3 in all four runs.
+
+These local results support tasks 2.5, 2.9 and 5.2. Physical fresh installation,
+an enrolled-provider outage on the phone and attended sign-out still need
+separate evidence. Passkeys remain in openWallet.
+
+### Original profile after emergency recovery
+
+On December 15, 2026, local checks exercised both an absent openWallet
+adapter and an enrolled adapter whose lookup service was unreachable.
+The cumulative candidate patch against [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+had SHA-256 `2dfa70b22dd9fa7d4b39e7da43da41853914cb683c08b6eb10830b5f76e1727e`.
+
+After the replacement profile signed in, reloading the original profile
+returned HTTP 200 from the session endpoint and offered vault unlock.
+After recovery with the active emergency kit, the same endpoint returned
+HTTP 401 on reload. The original profile offered sign-in, hid unlock
+and contained no login buttons or revealed fields. The replacement
+rejected the old passphrase. The new passphrase unlocked the original
+saved password exactly. Sign-out persisted after reload.
+
+| Entry point | No wallet | Enrolled wallet offline |
+| --- | --- | --- |
+| Linux desktop launcher with Chromium 159 under a virtual display | 3 passed | 3 passed |
+| Linux web vault in Chromium 159 and Brave 1.100.62 | 2 passed | 2 passed |
+| Windows web vault in Chromium 159, Edge 159 and Firefox 159 | 3 passed | 3 passed |
+
+The desktop runs also verified the exact app origin, private profile,
+unsafe launch refusals, save, search, lock and unlock. Early attempts
+missed the replacement window or recovery confirmation. A diagnostic
+recorded 132 refusals at the container's 420-task limit. With room for
+896 tasks, the run peaked at 488 with no refusals. The original launch
+assertions and timeouts remained in place.
+
+These local results cover online session revocation on reload. They do
+not establish immediate revocation of a disconnected offline copy,
+Windows executable behavior, system-wide Autofill or physical mobile
+acceptance. Passkey storage stays in openWallet.
+
+### Linux signing and synthetic TLS checks
+
+On December 15, 2026, the local QA candidate passed all 145 Node tests in
+a disposable Ubuntu 24.04 container with only loopback networking. The
+cumulative patch against [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+had SHA-256 `c321f9fd728dcfd32a8bd65b7c1a55d13d8ef0aa7f10c22dab5ae5536e67f8b5`.
+The run verified all 325 source files before and after testing.
+
+- Node 24.22.3, Git 2.43 and OpenSSH 9.6 verified approval for the exact
+  Git tree and agent key. SSH refused a changed server key and refused a
+  connection after removal of the selected identity, even with a second
+  authorized identity still loaded. The session received no forwarded agent.
+- Type checking and 143 tests passed on Windows with Node 24.21.0. The
+  two skips were the Git signing and SSH cases covered on Linux.
+- Earlier Linux attempts failed in different tests during TLS setup.
+  A diagnostic recorded a clock rollback of about two seconds and five
+  early-certificate rejections in 2,700 handshakes. An operator enrollment
+  error and a synthetic broker timeout also occurred in earlier runs.
+  Their cause remains unconfirmed. Both passed on the final run with
+  the original timeouts.
+- The disposable OpenSSL certificates now start one minute before issuance,
+  matching the Windows OIDC fixture. All 2,700 repeat handshakes passed.
+  A separate verification at simulated times accepted a three-second
+  rollback and refused a two-minute rollback and expired certificates.
+  Wrong-purpose and wrong-host checks also refused access. Production
+  trust and certificate verification did not change.
+
+This covers local regression checks for task 5.2. Hosted qualification,
+independent assessment and release approval remain open.
+
+### Native QA popup through session renewal
+
+On December 15, 2026, a local Chromium 159.0.8154.6 rehearsal exercised the
+native toolbar with the QA profile. It used a disposable browser profile,
+a pinned loopback certificate, a synthetic provider and a simulated clock.
+The fixture bound the extension to the synthetic vault and pregranted a
+single synthetic login site in the test copy. The user-facing site approval
+still went through the popup. The staged manifest had no pregranted sites.
+
+Two runs with a copy of an older local QA package failed before the first
+fill. A diagnostic run recorded an unlock notification followed 738 ms
+later by an empty reply to an earlier state request. The reply overwrote
+the new state. Replacing just the worker's state read and connection
+handlers with the current implementation made the flow pass. The current
+worker keeps newer state notifications. Rebuild the QA extension from
+the reviewed source before the hosted run.
+
+- The source fixture and the package generated by the QA builder both
+  opened the native 480 CSS pixel popup without horizontal overflow.
+  The vault editor saved and updated a synthetic login. The test confirmed
+  revisions 2 and 1 before opening the toolbar.
+- Successful renewal left the idle vault locked and the picker hidden.
+  After unlock, toolbar Autofill matched the username and revision 2
+  password exactly. The form recorded zero submissions.
+- Revoking renewal cleared the badge, hid the picker and left both cleared
+  fields empty. The staged package also passed a fresh sign-in followed by
+  explicit sign-out. The session endpoint still refused access after reload.
+- Type checking passed. The local Windows suite passed 142 tests and
+  skipped Git signing and SSH. All nine staged runtime files matched the
+  reference fixture byte for byte. The builder refused mismatched origins,
+  an incorrect public key, reuse of the loopback identity and overwrite of
+  existing output.
+
+The synthetic run did not access the hosted provider, exercise a real
+site permission dialog or load an item from the Chrome Web Store. Hosted
+acceptance and release signoff remain open under task 5.2.
+
+### Standalone QA session and restore checks
+
+A local Windows run on December 15, 2026 combined the opt-in QA launcher,
+the [shared restore check](#shared-writes-after-backup-restoration) and the
+two separate accessibility cases. The base was [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847).
+The local code patch had SHA-256
+`748dcea5209237542838e746174e0f881cfd12bba4753674a17db15e761d92a6`. The pinned assembly does not include it.
+
+- Node 24.21.0 passed type checking and 141 tests. Windows skipped the
+  Git signing and SSH tests. The standalone session ended at its original
+  deadline. A separate QA case refused a newly signed assertion when the
+  required provider authentication was over five minutes old.
+- Chromium 159.0.8154.6 passed all 24 standalone accessibility and vault
+  cases, including recovery with no wallet and with an enrolled wallet
+  unavailable. A separate run of the QA session test passed on the same
+  browser. These are the two files selected by `npm run test:a11y`.
+- A disposable provider first refused sign-in. The signed-out Help link
+  worked and the protected session endpoint returned 401. A fresh sign-in
+  allowed the owner to create a vault. After 301 seconds of simulated idle
+  time, the session renewed, the vault remained locked and the passphrase
+  field was empty. The owner unlocked it again. With keyboard activity
+  keeping the vault open, provider refusal at the next renewal cleared the
+  unlocked view, returned to sign-in and left the session endpoint at 401.
+
+The test used loopback HTTPS, a browser-scoped certificate pin, a simulated
+clock and a synthetic extension identity. It checked the browser binding.
+It did not exercise the installed draft extension or the hosted identity
+provider. The hosted deployment, private support drill and independent
+assessment still require separate evidence for task 5.2.
+
+### Local QA launcher rehearsal for standalone Help
+
+On December 15, 2026, a local patch against
+[code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+exercised the QA launch and support paths on loopback. The tested code patch
+had SHA-256 `4e5525f35042653f003891ab735b4f70df8b1061fe50ec5f15a237bd5c1d2e20`.
+The pinned assembly did not include this patch.
+
+- The packaged launcher refused the hosted configuration without a separate
+  matching approval file. The synthetic QA host served Help before sign-in,
+  returned 401 for protected access and served the configured extension binding.
+- A simulated provider exercised concurrent renewal, rotation of the refresh
+  token, outages, invalid assertions, account changes, denied renewal and
+  sign-out during renewal. A simulated clock confirmed a fixed 24-hour QA
+  session limit. Standalone access ended at the original assertion expiry even
+  when the provider offered a refresh token. The vault lock policy did not change.
+- Type checking passed. Windows passed 139 tests including five profile tests.
+  The SSH and Git signing cases were skipped on that host. Six Chromium cases
+  passed for session loss, provider fallback, onboarding and recovery with
+  openWallet absent or an enrolled wallet offline as applicable.
+- A separate Chromium 159 loopback check confirmed the signed-out guide at
+  360 pixels, help after a refused provider sign-in, and recovery through a
+  fresh synthetic sign-in to the vault creation screen. The test browser
+  pinned a disposable certificate. No device trust change was needed.
+
+The hosted guide still returned 401 before sign-in on the existing deployment.
+Task 5.2 remains open. Verify the reviewed build in the authorized QA deployment
+with the actual provider and draft extension. The private escalation drill,
+independent assessment and integrated release checks still need separate evidence.
+
 ### Sign-in help with a single provider
 
 The single-provider web vault at [4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581)
@@ -1071,6 +1316,53 @@ temporary test certificate. The rerun verified both access denials through
 the browser using the fixture's certificate pin. No product change was
 needed for the rerun. Physical phone, packaged desktop launcher and staffed
 escalation acceptance remain separate.
+
+### Standalone source candidate f56a493
+
+On December 15, 2026, an engineering rehearsal used [assembly
+f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388)
+with [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+and [spec ce7bf6a](https://github.com/opensoft/openPass-spec/commit/ce7bf6ac4515794e01938c70fefcc3fbfb4822ee).
+The [assembly validation](https://github.com/opensoft/openPass/actions/runs/49397697205/job/152038679447)
+used the merged tree. Both leg digests recomputed locally. The unpublished
+source archive had SHA-256
+`04ca1453cc4f12b01b706346c24aba782b0a14718477cfa991ce439326d24c18`.
+All 459 tracked files matched their Git blobs and modes. The assembly
+builder included the code license and a source manifest. All 461 extracted
+files matched the archive before and after testing.
+
+Windows build 26300 ran Node 24.21.0, npm 11.19.0, Chromium 159.0.8154.6
+and Java 21.0.7 targeting Java 17. The locked offline install, type check
+after correcting the compiler path and strict validation of all five
+OpenSpec items passed. Tests used disposable data.
+
+| Extracted candidate check | Result |
+| --- | --- |
+| Core tests and broker | 134 tests passed. The [hosted Linux job](https://github.com/opensoft/openPass-code/actions/runs/49397275693/job/152041981642) passed Git signing and SSH, which Windows skipped. All 26 workflow fixture checks passed. After a sandbox process failure, the synthetic broker passed on the host. It verified zero custody reads and upstream calls on denial. |
+| Signed-out help | The standalone entry point served the guide and linked to it from the landing page. Both protected APIs refused signed-out access. No provider token request occurred. The separate hosted QA readback returned 401 for the guide and the three public assets checked differed from the candidate. |
+| Vault and accessibility | 22 of 23 passed on the initial run. The long temporary profile failed offline setup. Two long profiles rejected cache installation and two short profiles cached all 11 resources. A timed diagnostic on the short path completed offline verification but the combined case exceeded 120 seconds during item-link checks. Separating the personal and multi-account fixtures in a local test change preserved the assertions and allowed 120 seconds per case. The complete local suite then passed 24 of 24. |
+| Recovery and sign-out | 19 of 24 passed initially. The five cases affected by process and navigation timeouts passed on an unchanged serial retry. Recovery with openWallet absent and with an enrolled adapter offline retired the previous browser and verified replacements at a synthetic relying service. |
+| Android emulation and import | Both Pixel 7 emulation runs passed sign-in refusal, private help, retry, background lock and recovery. The Java importer verified revisions 1 and 3 in both runs. The separate transfer fixture passed two round trips and eight refusals. |
+
+The [merged code workflow](https://github.com/opensoft/openPass-code/actions/runs/49397275693)
+passed on its second attempt, including all 23 Chromium vault cases and
+24 recovery and sign-out cases. The [expanded workflow](https://github.com/opensoft/openPass-code/actions/runs/49387720831)
+passed on its third attempt. All eight enabled non-Apple jobs passed on
+the same code tree, including Brave and the three Edge NVDA scenarios.
+
+The pinned consumer passed all 27 lookup vectors, the absent-provider
+check, 18 reference vectors and 10 handoff outcomes from the proposed
+[lookup](https://github.com/opensoft/openWallet-spec/pull/24) and
+[handoff](https://github.com/opensoft/openWallet-spec/pull/25) inputs.
+Both Git blob IDs and SHA-256 values were checked. The
+[wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/0d2ff4a04ed75deafb96b9f5d84aa132ace30211/contracts/releases/wallet-v1.6.digests.yaml)
+still omits these three artifacts. The replay cannot establish acceptance
+of a released provider.
+
+Tasks 2.5, 2.9 and 5.2 remain open. Keep hosted QA qualification,
+physical device acceptance, operational credential rotation, the staffed
+support drill, independent signoff and released openWallet integration
+separate. No live pilot ran.
 
 ### Standalone source candidate 8174570
 
@@ -1755,6 +2047,8 @@ background behavior. A device run is still needed on the selected build.
 
 #### Hosted recovery with openWallet unavailable
 
+See the [original profile check](#original-profile-after-emergency-recovery) for the later local verification of peer session revocation in tasks 2.5 and 2.9.
+
 On December 12, 2026, the [expanded workflow](https://github.com/opensoft/openPass-code/actions/runs/49015917221/attempts/1)
 ran recovery checks on [1993f4a](https://github.com/opensoft/openPass-code/commit/1993f4a127ecda9e3cb91d1f84738ce8ccb1824a).
 Its Git tree matches [cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2),
@@ -1935,6 +2229,9 @@ VoiceOver on a phone require separate evidence.
 
 ### Android Password Autofill development
 
+See the [Android 14 emulator results](#android-14-autofill-with-an-enrolled-wallet-offline)
+for the standard build and the Android 12 QA package comparison under tasks 2.5 and 2.9.
+
 The [Android provider job](https://github.com/opensoft/openPass-code/actions/runs/49052234703/job/150883773273)
 passed lint and built the debug APK at code
 `4605b339455ea1ea7ad230cea1208be9c4c5b581`, pinned by
@@ -2072,6 +2369,47 @@ synthetic app entries (executable, resources and manifest) matched the
 new unsigned build byte for byte. Neither package contained native
 libraries. The [Motorola run](#motorola-android-12-autofill) also verified
 the installed copies against these same digests.
+
+#### Android 14 Autofill with an enrolled wallet offline
+
+On December 15, 2026, the standard provider ran on a disposable Android 14
+emulator (API 34, Google APIs x86_64 revision 14). [Assembly f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388)
+pins [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847).
+All 26 Android source and build files and the Android workflow matched their
+pinned Git blobs. The Android tree also matched the revision used in the
+[Motorola check](#motorola-android-12-autofill).
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Standard unsigned release build, minimum API 33 | `53af26d36594f8430c861b946750ce64874643499c06177d508d93b96f6232ca` |
+| Same build with a disposable QA signature | `b541bba5ebff5d67214dd7d396106f765035edc201daa13b148b0860c3ca291f` |
+| Signed synthetic target | `82de91cd8ad4fde4e69d9905cea0ae593a1998900066a0821c0f75581d0d98de` |
+
+Both provider release variants passed lint. The Android 12 QA rebuild matched
+all 12 payload entries of the signed Motorola provider. The synthetic app
+rebuild matched all three entries of the signed target. The standard provider
+differed from the QA variant in the manifest and two DEX files. Its 12 payload
+entries were unchanged by test signing. The emulator's installed APK hashes
+matched the signed files.
+
+A standalone Chromium vault saved a synthetic login. The enrolled fixture
+reported openWallet unavailable for that site. The browser exported an
+encrypted copy for the selected app and signer without another wallet call.
+Android Settings selected openPass through the provider consent screen.
+
+| Check | Observed result |
+| --- | --- |
+| Import and fill | The importer required the target package. After import, **Fill with openPass** opened confirmation. The target verified both exact values. |
+| Reuse and refusal | Clearing the fields within the same session and reselecting the suggestion left both empty. A new request required confirmation. Cancellation, an incorrect passphrase followed by cancellation, and confirmation after a 92-second hold each left both empty. |
+| Unsupported forms | Neither a duplicate username nor a mixed WebView form received a suggestion. Both field checks returned empty. |
+| Expiry and removal | The provider rejected an expired import and the previously valid login still filled exactly. Removing the copy withheld the suggestion and left both fields empty. |
+
+The test key was discarded. The operator removed the temporary emulator,
+test downloads and dedicated ADB server. The physical device was unchanged.
+The result covers a QA-signed standard build on an emulator. Production
+signing, distribution, a clean Home Screen install on current physical Chrome
+and the physical enrolled-wallet outage case remain separate. Tasks 2.5 and
+2.9 remain open. Passkey storage stays in openWallet.
 
 #### Motorola Android 12 Autofill
 

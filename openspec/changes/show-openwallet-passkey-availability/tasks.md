@@ -171,3 +171,35 @@ The [browser results](../expand-openpass-password-manager/parity-checklist.md#co
 cover the 55-second provider with synthetic approval. Before closing task
 1.1, align fixture expiry with the provider chosen for release, then rerun
 the checks against the approved inventory and assembly pins.
+
+### Tagged inventory and consumer replay on December 15
+
+[openWallet wallet-v1.6](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+was the only published wallet tag visible on December 15, 2026. Its
+inventory SHA-256 was `1939c8b9ac49f605da36f24f13e6aef4c7d83b1a9603abf245cb13051d0398c9`.
+The local checker verified both wallet gitlinks, both tree digests and all
+eight inventory entries against their raw Git bytes. It refused the current
+openWallet main commit as a substitute for the tag.
+
+The tag omitted the lookup vectors, reference schema and handoff vectors.
+The release check reported all three missing inputs and ran neither consumer
+check. Task 1.1 and Phase 5 task 4.1 remain open. A future approved release
+must include the matching files before both consumers and the provider
+authorization cases can be qualified together.
+
+A separate development replay used the code pinned by
+[openPass f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388).
+The local checkout had the same assembly tree and the same
+[code commit](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847).
+The lookup inputs matched [openWallet-spec #24](https://github.com/opensoft/openWallet-spec/pull/24)
+at `348f23509cc3864d20951ef9f11b42c7ffea4b4c`. The handoff inputs matched
+[openWallet-spec #25](https://github.com/opensoft/openWallet-spec/pull/25)
+at `10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90`. All three Git blob IDs matched
+before replay. The consumer passed 27 lookup vectors including unsupported
+capability handling, the separate no-provider check, 18 reference vectors
+and ten handoff outcomes. Replacing each artifact independently with an
+empty object caused the corresponding runner to fail.
+
+These results exercise consumer behavior only. The tagged assembly lacks
+the required contract, and the development replay does not establish
+provider expiry agreement, live account binding or a release approval.
