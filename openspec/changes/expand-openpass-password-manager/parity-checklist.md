@@ -20,7 +20,10 @@ for Windows, Linux, Android and the supported non-Apple browsers. See the
 [extracted assembly checks](#standalone-source-candidate-8174570) for task 5.2. Keep these
 checks separate from the remaining release decisions.
 
-- The [physical Motorola check](#motorola-android-12-autofill) covered fill,
+- The [Motorola Home Screen run](#motorola-android-12-home-screen-acceptance)
+  passed sign-in, save, background lock, unlock and recovery after a Chrome
+  upgrade on Android 12.
+- The [physical Motorola Autofill check](#motorola-android-12-autofill) covered fill,
   cancellation, expiry, removal, both themes and unsupported forms. Verify
   the release artifact and repeat affected cases if the provider, signer or profile changes.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
@@ -47,7 +50,7 @@ checks separate from the remaining release decisions.
 | [V08](#standalone-archive-and-retention-evidence) | Version history, archive, trash and restoration | All | Web, desktop, mobile | openPass | Recover a prior version and a trashed item with the same ID, and verify archive visibility and expired retention. | [Archive and delete][archive-delete] | Partial. Web archive, version restore, same-ID trash restore, and 30-day expiry. |
 | [V09](#standalone-password-workflow-evidence) | Password generation, capture and autofill | All | Extension, mobile, desktop where supported | openPass | Generate a password that matches site rules, save or update it and fill an approved form while refusing another origin. | [Plans][personal], [Save and fill][save-fill] | Partial. Standalone web generation, a Chromium field-side login picker, and [popup save and update prompts](../../specs/chromium-vault-interaction/spec.md#requirement-approved-site-save-and-update-offers) for approved HTTPS origins. [Android Password Autofill](#android-password-autofill-development) passed native system-picker fill on the Android 16 emulator and [signed QA checks on a Motorola running Android 12](#motorola-android-12-autofill). [iPhone Password AutoFill](#iphone-password-autofill-development) has a development build with signed device acceptance pending. |
 | [V10](#standalone-offline-item-evidence) | Offline unlock and synchronization | All | Desktop, mobile, extension where supported | openPass | Unlock offline, edit two copies and reconnect, then verify conflict retention and revocation limits. | [Features][features], [Sync][sync] | Partial. Standalone Chromium supports opt-in offline editing, explicit sync, and conflict recovery for personal items, including documents and attachments. |
-| [V11](#standalone-accessible-client-evidence) | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Native Android development](#android-password-autofill-development) passed system-picker fill on the emulator. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
+| [V11](#standalone-accessible-client-evidence) | Supported client and accessible workflows | All | Web, extension, desktop, mobile, watchOS where supported | openPass | Verify applicable sign-in, unlock, search, fill and recovery on each planned platform and check keyboard and screen-reader operation. | [Plans][business], [System requirements][system-requirements] | Partial. Keyboard, accessibility semantics, and narrow reflow verified in the Chromium development profile. Windows Edge app mode covers standalone vault workflows. The Android 16 emulator, physical Samsung Android 17, and physical iPhone each passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Motorola Android 12](#motorola-android-12-home-screen-acceptance) passed the vault workflow using an existing Home Screen icon after the Chrome update. [Native Android development](#android-password-autofill-development) passed system-picker fill on the emulator. [Native iPhone AutoFill acceptance](#iphone-password-autofill-development) is still open. |
 
 ## Security, device continuity, sharing and migration
 
@@ -260,7 +263,7 @@ The Chromium development profile used a disposable identity provider, HTTPS vaul
 | Chromium web vault | Keyboard sign-in, unlock, search, item actions, trash restoration, offline unlock and editing. [Hosted Chromium web vault with NVDA](#chromium-web-vault-nvda-development-evidence) verified the main standalone workflow and spoken feedback. [Hosted Keycloak account recovery](#keycloak-sign-in-account-recovery) restored sign-in while preserving the vault passphrase requirement. | Other configured identity providers. |
 | Chromium development extension | A user-assignable activation command is registered. The [hosted native popup fixture](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230) exercised field invocation and the Chrome 120 toolbar keyboard fallback, with explicit fill approval. [Hosted Chromium with NVDA](#chromium-native-popup-nvda-development-evidence) verified keyboard confirmation and spoken feedback in the native popup. | Broader browser and form layouts. |
 | Windows | [The published executable](#windows-desktop-development-evidence) passed hosted standalone sign-in, save and search, lock, unlock, recovery, and sign-out in its Edge app windows. [NVDA](#windows-nvda-development-evidence) queued the expected vault control and status announcements. | Native autofill, OS-backed unlock, signed distribution, and broader Windows accessibility qualification. |
-| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. The [signed native provider on Motorola](#motorola-android-12-autofill) filled the approved test app, exposed the picker label in both themes and withheld suggestions on ambiguous and mixed WebView forms. | Qualify the release artifact, distribution and rollout. |
+| Android | [Android 16 emulator](#android-emulator-acceptance) and [physical Android 17](#physical-android-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. [Motorola Android 12](#motorola-android-12-home-screen-acceptance) also passed sign-in, save, lock, unlock and recovery from its existing icon. [TalkBack on Android Chrome](#android-chrome-talkback-development-evidence) announced the main standalone vault controls. The [signed native provider on Motorola](#motorola-android-12-autofill) filled the approved test app, exposed the picker label in both themes and withheld suggestions on ambiguous and mixed WebView forms. | Qualify the release artifact, distribution and rollout. |
 | iPhone | [Physical iPhone](#physical-iphone-standalone-vault-acceptance) passed Home Screen installation, sign-in, background lock, and emergency-kit recovery. | [Signed native Password AutoFill acceptance](#iphone-password-autofill-development), rollout, and VoiceOver. |
 | Firefox | [Firefox standalone web vault evidence](#firefox-standalone-development-evidence) covers sign-in, save and search, lock, recovery, sign-out, offline behavior, and keyboard navigation with NVDA. [The temporary Firefox extension](#firefox-toolbar-extension-development-evidence) passed hosted toolbar save, update, and autofill. | Signed Firefox Add-ons distribution, broader screen-reader coverage and additional browser and form layouts. |
 | macOS Safari standalone web vault | [Hosted Safari acceptance](#macos-safari-standalone-development-evidence) passed sign-in, save and search, lock and unlock, offline editing and sync, conflict recovery, emergency-kit recovery, and sign-out. VoiceOver verified sign-in, search and lock on the earlier fix candidate. The current pin contains the search change. | VoiceOver rerun on the current pin, Safari extension and OS-generated reconnect-event coverage. |
@@ -315,12 +318,11 @@ qualify a released wallet provider.
 The [local Android sign-in test](#android-mobile-sign-in-rehearsal-at-8174570)
 also checked refusal, help and retry against the selected source.
 
-The [physical Home Screen test](#physical-android-standalone-vault-acceptance)
-predates changes to the web vault and its recovery tests. Repeat installation,
-provider sign-in, save, background lock, unlock and kit recovery on the selected
-physical Android release profile with trusted HTTPS. Keep that evidence separate
-from native Autofill and emulation. Tasks 2.5 and 2.9 remain open for current
-device and client qualification. Apple testing remains deferred.
+The [earlier Samsung test](#physical-android-standalone-vault-acceptance)
+predates the web vault changes. The [Motorola Home Screen run at f56a493](#motorola-android-12-home-screen-acceptance)
+covers the updated vault on a later assembly than this matrix. Tasks 2.5
+and 2.9 remain open for the other client and wallet conditions. Apple testing
+remains deferred.
 
 ### Hosted standalone checks at assembly 3dd02f5
 
@@ -1823,6 +1825,50 @@ vault and synthetic OpenID Connect account.
 The run used standalone openPass with no openWallet connection. The test app
 and handset trust certificate were removed after the run, along with the
 temporary USB forwarding.
+
+### Motorola Android 12 Home Screen acceptance
+
+On December 15, 2026, the standalone vault passed the attended Home Screen
+test on a physical Moto G Pure running Android 12 and Chrome 159.0.8154.58.
+[Assembly f56a493](https://github.com/opensoft/openPass/commit/f56a49306510eebd1a81e9aaffa9aa195a484388)
+pinned [code f66380e](https://github.com/opensoft/openPass-code/commit/f66380e44556fd439c10a4cf1f2dd0f2785af847)
+and [spec ce7bf6a](https://github.com/opensoft/openPass-spec/commit/ce7bf6ac4515794e01938c70fefcc3fbfb4822ee).
+The fixture checked all 316 tracked code files against that commit. It used
+an in-memory vault, a synthetic OpenID Connect owner, trusted HTTPS over USB
+and no openWallet adapter. Passkey storage stays in openWallet.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Home Screen launch | Pass after upgrade | The tester added the icon on Chrome 102 but could not create the vault. After the managed Chrome update, the same icon launched the vault in Android’s `WebappActivity`. |
+| Sign-in and vault creation | Pass | The server recorded three successful synthetic sign-ins during the run. The session and vault reads returned HTTP 200 and vault creation returned HTTP 201. |
+| Save and reopen | Pass | The tester saved a synthetic login, reopened it and confirmed the revealed password matched. |
+| Background lock and unlock | Pass | Android recorded the launcher taking focus and the standalone app resuming 21 seconds later. The tester saw the background lock, unlocked the vault and confirmed the password still matched. |
+| Emergency-kit recovery on the same phone | Pass | The tester used the emergency kit, confirmed the old passphrase failed and the new one unlocked the vault, then verified the original saved password again. |
+
+The server recorded sign-in and vault creation. It did not record individual
+item writes or the recovery request. The tester verified those outcomes on
+the phone. The evidence omits all passwords, passphrases and recovery codes.
+
+**Automated cross-check.** Both [mobile vault tests](https://github.com/opensoft/openPass-code/blob/f66380e44556fd439c10a4cf1f2dd0f2785af847/tests/browser/mobile-vault.mjs)
+passed on the same code in Chromium 159.0.8154.6 with Pixel 7 emulation.
+One ran without a wallet adapter and the other simulated an enrolled adapter
+that could not reach openWallet. In each case a fresh browser profile used
+the emergency kit, rejected the previous passphrase, unlocked with the new
+passphrase and verified the original password. These results are separate
+from the physical phone test.
+
+For tasks 2.5 and 2.9, a clean install on the target Chrome version and a
+physical run with an enrolled but unreachable openWallet adapter remain open.
+The physical run did not exercise a replacement browser, native Android Autofill or
+production distribution.
+
+**Cleanup.** On December 15 the two-hour timer stopped the in-memory
+vault and test provider. A separate check found no running fixture or USB
+bridge process, no test listeners and no test USB routes. Explicit sign-out
+before shutdown was not observed. The operator matched all three public
+certificate downloads to the test runs by SHA-256, removed the files and
+verified that no matching downloads remained. Removal of the temporary
+certificates from Android’s user trust store is still pending.
 
 ### Physical iPhone standalone vault acceptance
 
