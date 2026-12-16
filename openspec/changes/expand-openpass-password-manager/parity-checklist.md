@@ -1068,6 +1068,14 @@ The [full non-Apple suite](https://github.com/opensoft/openPass-code/actions/run
 - Keeping the phone allowed another device unlock. Confirming removal led to HTTP 401 on the next device check. The app signed out without a reload and cleared the item list and revealed fields. A new sign-in offered a new approval request and kept device unlock unavailable. The owner could still use the original passphrase and open the same password with only version 1 in its history.
 - The first timing test waited only for a second device check and timed out twice. A separate local repeat waited for a scheduled successful check before removal. In both wallet conditions the travel-policy poll then observed HTTP 401 first and ended the session. The regression requires a denial on one of these two checks and verifies the signed-out and re-entry states. All six standalone device and backup acceptance checks passed.
 
+**Android QA preflight on December 16, 2026.** The unsigned native client built offline from [2350e72](https://github.com/opensoft/openPass-code/commit/2350e7232529cb461443e05855d34908c71f8b70) using the locked dependencies. Lint and APK alignment passed. The manifest required API 31, targeted API 36, disabled backup and cleartext traffic, and requested verified HTTPS links for the expected host and exact Android return path. A managed Moto G Pure running Android 12 reported a secure lock screen and fingerprint hardware. The native vault client was absent. The existing Autofill provider and test form are separate apps.
+
+**Local QA profile regression.** The packaged server refused a missing operator profile and a malformed Android signing fingerprint. With an approved profile and a synthetic fingerprint, the public association returned the exact app package, relation and certificate without a redirect or session cookie. The wrong host was rejected. The app return pages and client modules loaded before sign-in. Session and vault data still required authentication. Without the fingerprint, the profile alone left the association and return pages disabled.
+
+Using a synthetic issuer over loopback, the simulated browser callback issued no vault session. Only the initiating app could redeem its return, and only once. The app session renewed after the first assertion expired and ended at the original 24-hour limit. TypeScript and all 15 focused profile, device, backup and Chromium checks passed locally, including simulated Android with openWallet absent and unreachable. The first sandboxed run could not create temporary backup hard links. The same checks passed with normal Windows temporary-file permissions.
+
+The existing QA host returned HTTP 401 for the association and the two new client modules when signed out. No account was opened. The unsigned build and loopback checks leave installed App Link verification, hosted SSO, Android Keystore enforcement and the real user prompts pending.
+
 **Pending physical qualification.** Verify the signed app association, system-browser return, per-use hardware-backed key checks, biometric and device credential prompts, cancellation, removal, recovery and re-enrollment on the supported device. Inspect redacted custody and audit evidence. Record the client, build, provider, supported local verification method and outcome for each case. Run with openWallet absent and unreachable using synthetic accounts. Verify a platform without protected keys takes the fallback path. Keep Apple qualification deferred. A successful SSO redirect or installed web app establishes no device-unlock result.
 
 | Case | Required evidence |
@@ -1119,6 +1127,18 @@ On December 8, 2026, the standalone engineering candidate used assembly `3d9d81a
 On December 4, 2026, the Chromium fixture checked the same-origin help page before sign-in, during provider failure, and when the vault is locked. It verifies keyboard operation, accessibility and 320-pixel reflow, standalone creation and unlock, private escalation guidance, and an explicit public issue navigation without a referrer or payload. The guide loads no vault data and has no support submission form. The release assurance runbook records the exact candidate, artifact identity, profile, control results, protected evidence references, and reviewer signoff. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/41)
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
+
+### Standalone engineering review at 2206e7d
+
+On December 16, 2026, two untagged builds of [assembly 2206e7d](https://github.com/opensoft/openPass/commit/2206e7d3c39dfa1b9d78c3756a4fbb690efbaaf7) produced source SHA-256
+5e1df268b0f3cd161d9d1cfe3fb0236eaadce14da5e306be791316950c302f4b.
+The archive reproduced all 492 tracked files and modes for the assembly, [code 2350e72](https://github.com/opensoft/openPass-code/commit/2350e7232529cb461443e05855d34908c71f8b70) and [spec 7486c94](https://github.com/opensoft/openPass-spec/commit/7486c940c14a6ec74c9eb63bf79587991e808d94). Verification reconstructed all three Git trees, both gitlinks and both manifest digests. The archive also includes the code license and a source manifest. All 393 extracted test inputs matched after the run.
+
+- On Windows build 26300 with Node 24.21.0, the locked install, TypeScript and 145 Node tests passed. The [Ubuntu job](https://github.com/opensoft/openPass-code/actions/runs/49807331039/job/153466779340) passed Git signing and the dedicated loopback SSH test skipped on Windows.
+- Chromium 159.0.8154.6 passed all 25 accessibility and session checks. The personal workflow timed out twice during offline enrollment in a restricted sandbox. The unchanged case passed in a normal disposable Windows profile, followed by the complete passing run. Two simulated Android cases passed with openWallet absent and unreachable.
+- The tests covered the offline deadline and removal, shared-vault write suspension and key replacement, denial with the previous key after rotation, and another backup and restore with the new key. The synthetic broker exercise, 26 workflow fixtures, nine wallet release checks and five strict OpenSpec validations passed.
+
+The checks used disposable accounts and fixtures. Task 5.2 still requires hosted and signed-device qualification, affected service retirement evidence, staffed support escalation and independent assessment. Integrated acceptance requires released wallet inputs. No live pilot was dispatched.
 
 ### Combined standalone checks before publication
 
