@@ -186,6 +186,47 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** openPass SHALL provide accessible control names and state, visible focus where applicable, and predictable focus after view changes
 - **AND** the client SHALL expose task feedback to assistive technology without announcing protected credential values as status messages
 
+### Requirement: Personal vault unlock on a trusted device
+
+After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, vault-specific device key, platform user verification and current online authorization. Passphrase unlock, device unlock and recovery SHALL work with openWallet absent or unreachable. First-party passkey storage and ceremonies SHALL remain in openWallet.
+
+#### Scenario: Explain what the owner needs after sign-in
+
+- **WHEN** the authenticated client looks up a personal vault
+- **THEN** it SHALL offer creation only on confirmed absence and explain how the vault passphrase differs from the sign-in credential
+- **AND** for an existing vault it SHALL identify the account and offer applicable unlock, device approval, account switching and recovery choices without implying the user created a passphrase
+- **AND** a failed lookup SHALL offer retry without creating or replacing a vault
+
+#### Scenario: Enroll the first device and approve a replacement
+
+- **GIVEN** an authenticated owner has unlocked the vault with the passphrase, completed authorized recovery or unlocked an already trusted device
+- **WHEN** the owner explicitly approves the named target and verifies its fresh pairing request
+- **THEN** openPass SHALL verify target key possession and bind the one-use approval to the account, provider binding, origin, vault generation and target key
+- **AND** the authorized client SHALL wrap the existing data key for that target without disclosing plaintext keys to the service or changing the passphrase or item revisions
+- **AND** denied, expired, replayed or redirected approvals SHALL leave trust and vault data unchanged
+
+#### Scenario: Return from SSO to the requesting client
+
+- **WHEN** sign-in completes on an enrolled device
+- **THEN** openPass SHALL return to the initiating client and offer device unlock for the bound account without prompting for the vault passphrase first
+- **AND** an expired or mismatched return, a different browser profile or a failed local check SHALL leave the vault locked. A fresh attempt SHALL require a new challenge
+
+#### Scenario: Unlock locally and lock again
+
+- **GIVEN** an active enrollment and a current authorized SSO session
+- **WHEN** the owner chooses device unlock and completes a supported biometric or device PIN check through the operating system
+- **THEN** the client SHALL unlock the same personal vault locally without requesting the vault passphrase or storing the PIN or biometric
+- **AND** cancellation, failed verification, missing key protection or loss of network access SHALL leave the vault locked and offer only policy-approved alternatives
+- **AND** manual lock, five minutes of inactivity or a shorter policy deadline, mobile backgrounding, expiry and sign-out SHALL clear decrypted state and pending unlocks. Returning or refreshing a session SHALL require fresh local verification for device unlock
+
+#### Scenario: Lose or remove a trusted device
+
+- **WHEN** the owner removes a lost device from another authorized client
+- **THEN** openPass SHALL invalidate the removed enrollment, its pending approvals and its sessions without revoking unrelated devices
+- **AND** if no trusted device remains, the owner SHALL be able to use the existing passphrase or previously established recovery process subject to account policy
+- **AND** recovery SHALL retire prior device authority and require explicit re-enrollment while preserving the original items. Without existing key authority or valid recovery the vault SHALL remain locked
+- **AND** device trust SHALL NOT grant offline enrollment, shared-vault access, passkey custody or agent authority
+
 ### Requirement: Standalone browser enrollment and removal
 
 The standalone browser vault SHALL require explicit enrollment for offline access. It SHALL require a current owner session and a profile-specific proof to renew offline access or submit offline revisions. It SHALL require the vault passphrase to decrypt locally cached records. openPass SHALL support this workflow while openWallet is unavailable.

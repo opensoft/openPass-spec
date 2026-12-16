@@ -203,3 +203,9 @@ empty object caused the corresponding runner to fail.
 These results exercise consumer behavior only. The tagged assembly lacks
 the required contract, and the development replay does not establish
 provider expiry agreement, live account binding or a release approval.
+
+### Consumer regression on the A03 candidate
+
+On December 15, 2026, the [local A03 candidate](../expand-openpass-password-manager/parity-checklist.md#a03-trusted-device-acceptance) matched the raw lookup input to [openWallet-spec #24](https://github.com/opensoft/openWallet-spec/pull/24) at `348f235` and both handoff inputs to [#25](https://github.com/opensoft/openWallet-spec/pull/25) at `10954f0`. The pinned-input runners accepted all 27 lookup cases, the no-provider case, 18 reference cases and ten handoff outcomes. Changing each expected digest separately caused all three checks to refuse the altered input.
+
+The published `wallet-v1.6` inventory still lacks these three contracts. Tasks 1.1 and Phase 5 4.1 remain open for a released provider, compatible expiry behavior and an approved assembly pin. Passkey storage remains in openWallet.
