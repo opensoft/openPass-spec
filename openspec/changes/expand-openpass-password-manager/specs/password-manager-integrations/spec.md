@@ -93,7 +93,7 @@ The standalone vault SHALL allow an account to use approved external identity pr
 
 - **GIVEN** an account has an explicit binding for the selected issuer and subject
 - **WHEN** the provider returns a current signed assertion for the configured client and sign-in transaction
-- **THEN** openPass SHALL open a session for the existing account and require the existing vault-unlock credentials for decryption
+- **THEN** openPass SHALL open a session for the existing account and keep the vault locked pending an authorized unlock
 - **AND** the sign-in flow SHALL use the provider's dedicated callback and enforce its approved authentication context where configured
 
 #### Scenario: Use approved fallback or deny an ineligible identity
@@ -107,6 +107,30 @@ The standalone vault SHALL allow an account to use approved external identity pr
 - **WHEN** an operator removes a binding or account from protected configuration and restarts the service
 - **THEN** openPass SHALL end existing online sessions and deny future sign-in for the removed identity
 - **AND** previously enrolled disconnected clients SHALL remain subject to their current offline access limits
+
+### Requirement: SSO authorization for trusted-device unlock
+
+openPass SHALL support opt-in online personal vault unlock on qualified devices after configured sign-in. It SHALL require a current, policy-compliant account session and independent vault-key authority. An identity assertion, browser session, administrator action or managed app installation alone SHALL NOT authorize enrollment or decryption.
+
+#### Scenario: Enforce account and provider boundaries
+
+- **GIVEN** a device enrolled for one personal vault
+- **WHEN** an unlock request uses a different origin, tenant, account, unapproved provider binding, vault, device or key generation
+- **THEN** openPass SHALL reject it without releasing a usable key or plaintext, even when email addresses match
+- **AND** a primary fallback SHALL honor the same provider policy and SHALL NOT inherit trust from a different binding
+
+#### Scenario: Reject stale authority and replay
+
+- **WHEN** a session expires, a user is suspended or deprovisioned, a binding is removed, travel policy denies access, or an enrollment is revoked during an unlock
+- **THEN** the service SHALL reject completion and the client SHALL discard any late result on observing invalidation
+- **AND** replayed, expired or substituted challenges and proofs SHALL fail across sessions and devices
+- **AND** fresh sign-in SHALL NOT reactivate a revoked device
+
+#### Scenario: Account for device operations
+
+- **WHEN** enrollment, approval, unlock, denial, removal or recovery changes or attempts to use device trust
+- **THEN** openPass SHALL record the outcome with time and scoped opaque account, device and request references
+- **AND** logs and receipts SHALL exclude passphrases, PINs, biometric data, tokens, device proofs, keys, recovery codes and vault contents
 
 ### Requirement: Standalone organization access policy
 

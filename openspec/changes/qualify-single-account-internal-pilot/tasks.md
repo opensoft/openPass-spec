@@ -192,3 +192,7 @@ At the end of this rehearsal, task 2.4 still needed the deployed private target'
 On December 12, the local candidate based on [25b0dcd](https://github.com/opensoft/openPass-code/commit/25b0dcdce8c747d6f382e0a0730b8afcc8ed32c8) passed the nine dispatch and four runner fixtures, QA and pilot audience isolation, and both audit checks. The loopback pilot verified version-specific custody and request binding, denied uses after grant loss and revocation without contacting the upstream, and correlated admission and completion in the redacted audit. No private runner was enrolled or dispatched.
 
 These results cover simulated inputs only. See the [target checks](#december-12-private-target-qualification) for deployed evidence and remaining approvals.
+
+### Offline regression on the A03 candidate
+
+On December 15, 2026, the [local A03 candidate](../expand-openpass-password-manager/parity-checklist.md#a03-trusted-device-acceptance) passed all 16 private dispatch readback fixtures, four pilot runner fixtures and six Phase 2 workflow fixtures. The Node suite verified audience isolation, expired fixture retirement, in-flight stop and replay, audit delivery gap recovery and delayed custody after restart. Only synthetic data and loopback services were used. The pilot remained closed. These results provide no deployed target evidence or live approval.
