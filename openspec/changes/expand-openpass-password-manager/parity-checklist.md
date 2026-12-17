@@ -1469,7 +1469,22 @@ The tester verified the password on the phone. The read-only check used
 counts and audit metadata. Opening the vault with the passphrase did
 not restore device trust.
 
-**Remaining physical qualification.** Re-enroll the Samsung explicitly and check the new registration and access to the original login. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung re-enrollment after removal
+
+**December 17, 2026. Task 3.9 explicit re-enrollment passed.** Starting
+with zero trusted devices, the tester approved the Samsung again in
+the isolated vault. The audit recorded successful enrollment at 15:04:42,
+proof at 15:04:44 and approval at 15:05:01 UTC (all HTTP 200).
+
+- All three events matched the sole active registration. Its identifier
+  differed from the one removed at 14:42:44 UTC. The removed registration
+  remained absent. The comparison returned counts without exposing either
+  identifier.
+- The Samsung displayed the new test name, "This device" and "Never used".
+  At 15:06:24 UTC the registration had no recorded unlock. The original
+  vault still held one item at revision 1, matching the original save.
+
+**Remaining physical qualification.** Unlock with a fingerprint using the new registration and compare the original password on the phone. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
