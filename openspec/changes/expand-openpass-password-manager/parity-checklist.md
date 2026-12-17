@@ -1699,6 +1699,51 @@ focus to the account menu. The order and label checks used a synthetic
 provider and the existing subject fallback.
 Physical confirmation of this navigation on the Samsung remains open.
 
+#### Session replacement across open vault tabs
+
+**December 17, 2026. Local browser checks for task 3.9.** Code
+`5cfa6eddeb1793ab02e9634d3ba4e04af7770819` used synthetic accounts and disposable vaults.
+
+- Before the fix, signing in again in another tab left drafts visible in
+  the original Personal and Shared views. Both scheduled access checks
+  succeeded under the replacement cookie.
+- With the fix, opening a session sends a notification without account
+  or vault details. Each existing view checks its session with the server.
+  Replacing the session cleared the previous identity, picker and drafts.
+  The new session stayed signed in and the vault stayed locked.
+- When no tab sent a notification, the next Personal and Shared checks
+  rejected the stale session proofs with HTTP 401. Both views closed
+  without ending the replacement session. Neither view reopened from a
+  delayed initial session response.
+- A simulated phone received a delayed successful device check after
+  switching to another account with the same display name. The old
+  view stayed closed. The second account had no vault. The original
+  owner could still open the unchanged login at revision 1. Both cases
+  passed with openWallet absent and unreachable.
+
+The sign-out suite passed 26 cases each in Chromium, Edge and Firefox.
+The 26 Chromium trusted-device and session renewal cases passed.
+TypeScript passed. The Linux Node suite passed 149 cases and skipped
+the optional SSH loopback case because this image lacks an SSH server.
+
+Two isolated Pixel 7 simulations in Linux Chromium passed with a second sign-in
+while a successful export check was held. The old tab received HTTP 401
+on recheck. No export was observed through delivery of the original
+response, and the transfer passphrase was cleared. Permission withdrawal,
+revision checks, recovery and sign-out passed in both wallet conditions.
+One concurrent run timed out on the first download. Both full mobile
+cases passed when run on their own.
+
+**Broader browser follow-up remains open.** In Windows Chromium the
+mobile and accessibility run passed 19 cases and timed out in seven.
+A separate blank page also started a download without completing it
+within the probe window. Linux Chromium passed the download cases
+across focused runs. On isolated Linux two keyboard and disconnect
+checks failed on both this build and its parent, at the passphrase
+field after travel and at the interrupted Shared unlock. Both passed
+in Windows Chromium. A clean full rerun remains open.
+These checks do not replace physical phone acceptance or hosted checks.
+
 #### Personal menu and padlock in Android WebView
 
 **December 17, 2026. Local Android 14 emulator.** Code
