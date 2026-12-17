@@ -1170,11 +1170,10 @@ the second phone's session. Both Chromium runs passed with openWallet absent
 and unreachable respectively. This check used simulated hardware and did
 not exercise a physical Android backup or restore.
 
-The physical Samsung showed the signed-in locked screen and offered device
-unlock and passphrase access. The isolated gateway showed a session check,
-vault lookup and device list after resuming, with no sign-out or fresh
-Android redemption in the observed interval. Verify the two transitions
-separately on the phone before closing the physical sign-in case.
+The initial Samsung check captured a resumed session with both unlock choices.
+It did not capture a sign-out or a fresh Android return. The [December 17
+physical test](#samsung-sign-out-and-fingerprint-unlock-after-sign-in) tracked
+the two unlocks on either side of an explicit sign-out.
 
 #### Recovery after losing the only trusted Android phone
 
@@ -1310,7 +1309,37 @@ configuration. Physical transfer and hardware enforcement remain open.
 - **Timed foreground check.** The signed Samsung client passed the five-minute idle check on a fresh unlock. Android recorded user activity about 130 seconds after the successful device unlock. The vault stayed open five minutes after unlock. Measured from the last recorded activity, the foreground check at 4:54 to 4:56 showed the vault unlocked. The check at 5:01 to 5:03 showed "Vault locked after inactivity." and offered "Unlock with this device". The screen stayed awake with no vault stop, pause or Home transition. These samples bracket the timeout. The exact transition time was not measured.
 - **Separate regression checks.** Version 3 failed the rotation test on a foldable emulator. Version 4 kept the same unlocked synthetic item through rotation and both display handoffs with the test window kept awake during folding. Backgrounding cleared the page and returning showed a locked vault. A simulated clock test of the idle timer with display events stayed unlocked at 299,999 ms and locked at 300,000 ms. Both hosted lock modules matched the locally tested files.
 
-**Remaining physical qualification.** Check passphrase fallback, the original synthetic item and unchanged revisions, manual lock and a fresh system-browser sign-in on the enrolled build. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung sign-out and fingerprint unlock after sign-in
+
+**December 17, 2026. A03.3 sign-out and return passed on the Samsung.** The Galaxy Z Fold6
+on Android 17 used signed openPass Vault QA build 4 with the isolated
+vault web changes from [openPass code `f5d210e`](https://github.com/opensoft/openPass-code/commit/f5d210ef7ca5db9ab81e6003b3f0e1082c6b11a1).
+All times below are UTC.
+
+1. After sign-in the locked vault offered both "Unlock with this device"
+   and "Vault passphrase". Device verification finished at 13:46:50.
+   The phone showed "New item" and "Sign out".
+2. After explicit sign-out the phone showed "Signed out of openPass.",
+   "Open your vault" and "Sign in". At 13:49:52 and 13:50:16 neither
+   device unlock nor "New item" was visible.
+3. The tester signed in again and used a fingerprint. The next unlock
+   challenge at 13:51:31 finished at 13:51:33. At 13:54:37 the phone
+   again showed "Personal vault", "Sign out" and "New item".
+
+The isolated QA gateway recorded HTTP 200 for sign-out at 13:48.
+It then recorded a fresh SSO callback (303), Android return (200),
+redemption (200) and session check (200) at 13:51. The app completed a separate
+device check after sign-in.
+
+The isolated audit recorded HTTP 200 for both challenge and
+finish pairs. Both completions matched the one existing registration,
+which predated the first unlock. The tester identified fingerprint use
+on both attempts. The audit confirms device verification without identifying
+the method. This test did not exercise the old session cookie or read a
+saved password. The [hosted browser suite](https://github.com/opensoft/openPass-code/actions/runs/50062036253/job/154335041376)
+passed 12 simulated trusted-device cases separately.
+
+**Remaining physical qualification.** Check manual lock, passphrase fallback, the original synthetic item and unchanged revisions. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
