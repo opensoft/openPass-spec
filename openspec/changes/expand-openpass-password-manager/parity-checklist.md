@@ -1699,6 +1699,44 @@ focus to the account menu. The order and label checks used a synthetic
 provider and the existing subject fallback.
 Physical confirmation of this navigation on the Samsung remains open.
 
+#### Personal menu and padlock in Android WebView
+
+**December 17, 2026. Local Android 14 emulator.** Code
+`b94fff555adecd61f1d5a6e6db3a0cdbe9c94761` passed the offline release build and
+lint. The unsigned `vault.invalid` APK had SHA-256
+`24a4d7ca65f12e94ad042460ece9eb754a650eec108a7f1977b68dd69ae92269`.
+The disposable test used WebView 113.0.5672.136, an in-memory sign-in
+fixture and a generated encrypted item with no openWallet connection.
+
+- Android touch events opened and closed the device explanation and
+  Account dialog. The account menu displayed the provider's synthetic
+  name above Vaults, Offline Mode, Account and Sign out, in that order.
+  Only Personal was selected. Add vault was disabled. Selecting Personal
+  left the vault locked below the device verification bar.
+- Tapping either the input or the closed padlock displayed the keyboard
+  with the passphrase field and Unlock button both visible. Both padlock unlocks
+  succeeded with one tap on Unlock while the keyboard was still open.
+  The test did not scroll the button into view before tapping it.
+  After passphrase unlock the device still showed **Not verified**.
+  The open padlock cleared the item list and passphrase. The second
+  unlock displayed the same synthetic item.
+- Rotation in both directions preserved the unlocked view. Leaving the
+  app cleared it and returning required another unlock. Tapping Sign out
+  from the visible menu ended the synthetic session, removed the displayed
+  identity and hid the selected vault.
+
+The previous probe used a hidden sign-out control directly. The revised
+probe checks the visible touch target. An early check compared
+adjoining edges exactly and failed on a difference below 0.00001 CSS
+pixels. The test allows 0.001 CSS pixels for rounding. Early attempts
+also missed taps around keyboard resizing. The probe now waits for the
+WebView to draw, checks the hit target and requires a trusted click.
+The same test passed at 1080 by 2400, then at 840 by 1840, then again
+at the original size, all at 420 dpi. The runner removed both temporary
+apps after each run. The test emulator and its dedicated bridge were
+retired and its profile was deleted. This verifies the passphrase fallback. Live provider sign-in,
+hardware-backed verification and the Samsung retest remain separate.
+
 #### Personal vault in Windows Edge and QA session renewal
 
 **December 17, 2026. Local evidence.** Code `bd297fcdba4e3c2af833d97ec330a9825dff7c17`
