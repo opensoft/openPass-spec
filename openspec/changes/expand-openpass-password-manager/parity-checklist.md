@@ -1699,6 +1699,55 @@ focus to the account menu. The order and label checks used a synthetic
 provider and the existing subject fallback.
 Physical confirmation of this navigation on the Samsung remains open.
 
+#### Reconnect and clock rollback checks
+
+**December 17, 2026. Local standalone checks for 2.9 and 5.2.**
+Code `97460b4d32020c33545ec5b3646e419453068b70` changed test fixtures only.
+All accounts, logins and organization data were synthetic.
+
+- Keyboard tests wait for the target to appear, then use the same
+  Tab, Shift+Tab and Enter interactions. On a loopback-only network,
+  the test browser can report offline while it reaches the vault.
+  The reconnect cases require an actual failed session fetch while
+  disconnected and HTTP 200 after reconnection. Only the fixture
+  supplies an online hint when the browser still reports offline.
+- An interruption during Shared unlock must clear the unlock code
+  and keep the vault locked after the successful response arrives.
+  Separate checks suppress browser offline notifications and verify
+  that an interaction clears both a revealed password and an edit.
+  A missed Personal reconnect must lock without sending a write,
+  losing the pending draft or extending its offline window.
+- In a separate test a two-second backwards clock step while editing
+  locked Personal and Shared, cleared both drafts and closed the
+  Personal picker. Correcting the clock kept both vaults locked
+  while the session remained valid. That test and the two-tab
+  sign-in replacement check passed in Chromium, Edge and Firefox
+  on Windows and Chromium on Linux.
+
+Windows Chromium passed 27 of 27 in one run, including the two
+Pixel 7 simulations, the web accessibility suite and QA renewal.
+This includes all seven cases that previously timed out on Windows.
+Edge and Firefox each passed all six offline and shared access cases.
+
+On network-isolated Linux Chromium, 23 of 25 accessibility and QA
+session cases passed together. Offline document sync timed out while
+setting up an identity. The recovery and sharing test reached the
+credential health step and timed out waiting for a request. Both
+passed on Windows and both passed when rerun together on Linux from
+the same tree with the same timeouts.
+
+During a separate diagnostic run of the offline document test, the
+browser clock moved backwards between keystrokes. The vault locked
+and returned focus to the passphrase field. An 80-second Linux
+measurement found three backward wall-clock steps of about 665 to
+670 ms while monotonic time advanced. The two passing reruns also
+experienced wall-clock reversals. The timing of a reversal matters.
+The cause of the credential health timeout remains unconfirmed.
+Repeat the full Linux suite on a stable clock before closing this gate.
+
+These local checks do not qualify a signed device, replace hosted
+checks or authorize a release.
+
 #### Session replacement across open vault tabs
 
 **December 17, 2026. Local browser checks for task 3.9.** Code
