@@ -1452,7 +1452,24 @@ The sign-in left the vault locked. The session check alone cannot show
 whether removal or the intervening restart invalidated the old session.
 A controlled check of the prior session remains open.
 
-**Remaining physical qualification.** Check passphrase access to the original login after removal, per-use hardware protection, second-device approval, isolation, removal during a pending unlock, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung passphrase access after device removal
+
+**December 17, 2026. Task 3.9 passphrase fallback passed.** After
+signing back in on the removed Samsung, the tester unlocked the isolated
+vault with the vault passphrase and confirmed that the original synthetic
+login password still matched.
+
+At 15:01:14 UTC the isolated audit recorded successful item list and
+collection reads (HTTP 200). At 15:01:58 UTC the original vault still
+had zero trusted devices and one item at revision 1. The revision matched
+the original save. No device unlock, approval or item write appeared in
+the audit between removal and this check.
+
+The tester verified the password on the phone. The read-only check used
+counts and audit metadata. Opening the vault with the passphrase did
+not restore device trust.
+
+**Remaining physical qualification.** Re-enroll the Samsung explicitly and check the new registration and access to the original login. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
