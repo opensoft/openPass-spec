@@ -1524,6 +1524,34 @@ authenticated before the vault reopened.
   transition or explain why the first challenge lacked a finish.
   This test did not interrupt an in-flight response.
 
+#### Samsung verification interface in Chromium
+
+**December 17, 2026. Local browser evidence.** The Android verification
+interface in code `1652cce9a9352d70b7f103f9dba7097e5655770e` passed with a
+simulated device bridge at 360 CSS pixels in Chromium. Physical Samsung
+acceptance of this interface is pending.
+
+- Offline, the red **Not verified** bar explains that the server could
+  not be reached. **Explain** opens connection tips with a close button
+  and Escape support. After a failed reconnect, **Verify device** retried
+  the registration lookup. The vault stayed locked. Cancelling the phone
+  prompt also kept it locked.
+- A fresh device unlock and online check showed green **Device verified**.
+  **Reverify** and the next scheduled check both received HTTP 200 without
+  a second unlock. The countdown measures the 15 seconds to the next
+  server check. Routine checks kept focus and left the live region
+  unchanged. A failed recheck locked the vault, removed protected fields
+  and cleared the green state.
+- The account button exposes shared and offline vault destinations and
+  sign-out. Escape restored focus to the button. Sign-out cleared the
+  verification bar and closed the menu.
+- Local checks passed during development, including type checking, seven
+  standalone vault tests, fourteen trusted-device tests, twenty-four
+  mobile and sign-out tests and eight Chromium accessibility and navigation
+  cases. The focused phone test passed again after the focus and
+  announcement refinement. Hardware and screen-reader speech still need
+  direct observation on the phone.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
