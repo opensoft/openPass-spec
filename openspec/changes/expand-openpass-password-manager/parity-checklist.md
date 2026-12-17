@@ -1484,7 +1484,28 @@ proof at 15:04:44 and approval at 15:05:01 UTC (all HTTP 200).
   At 15:06:24 UTC the registration had no recorded unlock. The original
   vault still held one item at revision 1, matching the original save.
 
-**Remaining physical qualification.** Unlock with a fingerprint using the new registration and compare the original password on the phone. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung first unlock after re-enrollment
+
+**December 17, 2026. First use of the replacement registration passed.**
+The tester unlocked the isolated vault with a fingerprint and confirmed
+on the phone that the original synthetic login password still matched.
+
+- The audit recorded a challenge at 15:08:13 UTC and a successful finish
+  at 15:08:15 UTC. Both events matched the sole registration approved at
+  15:05:01 UTC. Its last-use timestamp advanced from unused to the finish
+  time. The previously removed identifier was absent from the active
+  registrations and matched neither event.
+- The isolated gateway returned HTTP 200 for the online device checks.
+  The vault audit recorded a successful item list read at 15:08:16 UTC.
+- At 15:08:49 UTC the original vault still held one item and one
+  populated revision, version 1, matching the original save. No item
+  write occurred after removal.
+
+The read-only checks establish which registration completed the unlock.
+The tester identified the biometric method and compared the password.
+The test did not attempt to reuse a revoked credential.
+
+**Remaining physical qualification.** Check offline refusal and require a fresh unlock after reconnecting. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
