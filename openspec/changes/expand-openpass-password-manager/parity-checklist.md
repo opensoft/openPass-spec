@@ -1107,6 +1107,29 @@ sign-out and server device tests passed. The change affects the vault web
 module. The signed Android package is unchanged. Hosted deployment and
 physical verification of this change remain pending.
 
+#### Standalone regression results after the enrollment fix
+
+On December 16, both local test environments verified all 348 files against
+Git before and after testing code `12c2b1007b861b95335eb8e74527307b44cefa74`.
+TypeScript checks passed on both platforms.
+
+- Windows with Node 24.21.0 passed 146 tests. The two skipped cases cover
+  Linux SSH and Git signing.
+- Ubuntu 24.04 with Node 24.24.0 ran without external networking after
+  dependency installation. The first run passed 147 of 148 tests. The
+  configured-provider test for account binding and fallback reported an
+  assertion failure. The retained output did not identify the assertion.
+  The same test passed 24 consecutive isolated runs. The full rerun passed
+  all 148 cases, including SSH and Git signing, with no skips. The cause
+  of the first failure remains unknown.
+- The same Linux fixture passed six Phase 2 client tests, four Phase 3
+  client tests and sixteen private dispatch readback tests. All used
+  synthetic inputs. No live workflow ran.
+
+These results cover local regressions for A03 and task 5.2. Physical
+sign-out, sign-in and unlock still need a fresh observation on the
+isolated QA service.
+
 #### Trusted-device sign-out and return
 
 **December 16, 2026.** Local openPass code `2298b6eb5223efd547a16de2193e3d0ab06c046e`
