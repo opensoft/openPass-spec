@@ -1629,6 +1629,42 @@ The [attended SSH step](https://github.com/opensoft/openPass-code/actions/runs/5
 passed on the earlier draft head `f5d210e`. A fresh hosted run remains
 open for this revision.
 
+#### Android verification retry and session expiry
+
+**December 17, 2026. A03.3–A03.5, local Chromium.** The tests used
+disposable HTTPS services and simulated phone keys. Each phone case
+passed with openWallet absent and with an enrolled lookup that failed.
+
+- **Access check failure.** Before the fix, the vault locked but an
+  automatic inventory lookup replaced the connection explanation.
+  At `90c876912dfb294a8afb100559385cc708116ea3`, a dropped manual
+  recheck and an HTTP 503 on the scheduled check each locked Personal,
+  cleared the login and kept the red connection notice visible even
+  while the browser reported connectivity. Explain gave connection
+  steps. Verify device fetched the inventory without another proof.
+  The vault stayed locked until an explicit unlock. Suspending the
+  account in the test directory produced HTTP 401 at recheck and
+  removed the session, verification bar and displayed identity.
+- **Renewal and absolute expiry.** Test revision
+  `832dd86ca639b47037c4a283e5b8d20121a0b704` exercised the QA renewal
+  profile with separate app and external browser contexts. The external
+  browser received no vault session. At 301 seconds of simulated idle
+  time the app was locked. Renewal preserved the original deadline.
+  Cancelling local verification sent no proof. Fresh verification
+  recovered the same password at revision 1. Another renewal and a
+  successful unlock one minute before the 24-hour deadline left that
+  deadline unchanged. At expiry the service returned HTTP 401 without
+  further renewal and the app cleared the identity and protected fields.
+- **Regression scope.** At `90c8769`, type checking and 46 browser
+  cases passed. The three packaged Windows checks still need a
+  disposable Windows runner. All 149 Linux tests passed in a container
+  without external networking, including Git signing and attended SSH.
+  All 349 tracked inputs matched after testing. At the test-only
+  follow-up, 22 trusted-device and QA session cases passed.
+
+These runs used simulated time and local sign-in. Hosted Keycloak,
+physical phone prompts and provider custody need separate evidence.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |

@@ -236,6 +236,15 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **AND** cancellation, failed verification, missing key protection or loss of network access SHALL leave the vault locked and offer only policy-approved alternatives
 - **AND** manual lock, five minutes of inactivity or a shorter policy deadline, mobile backgrounding, expiry and sign-out SHALL clear decrypted state and pending unlocks. Returning or refreshing a session SHALL require fresh local verification for device unlock
 
+#### Scenario: Recover from a failed device access check
+
+- **GIVEN** the owner unlocked Personal with a trusted device
+- **WHEN** a manual or scheduled check cannot contact openPass
+- **THEN** openPass SHALL lock the vault, clear protected content and replace the verified state with a visible connection explanation and a retry action
+- **AND** the explanation SHALL offer troubleshooting and a control to close it
+- **AND** a successful registration retry SHALL leave the vault locked until a fresh authorized unlock
+- **AND** if the service reports an expired or revoked session, openPass SHALL return to sign-in and clear the account and verification display
+
 #### Scenario: Lose or remove a trusted device
 
 - **WHEN** the owner removes a lost device from another authorized client
