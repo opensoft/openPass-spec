@@ -34,6 +34,9 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 - [ ] 3.8 Implement opt-in trusted-device enrollment, approval from another unlocked device and platform-protected local unlock under [A03](design.md#a03-trusted-device-unlock-after-sso). Test per-use biometric or PIN verification, lock boundaries, replay and unsupported clients under A03.2–A03.4. Local implementation and simulated checks passed. Signed on-device verification remains open.
 - [ ] 3.9 Implement device inventory, removal, session invalidation, recovery and key-generation retirement. Qualify [A03.1–A03.6](parity-checklist.md#a03-trusted-device-acceptance) per supported client with openWallet absent and unreachable. Keep passkey storage in openWallet and record redacted evidence before claiming parity. Lifecycle checks passed locally. Physical qualification remains open.
 
+- [ ] 3.7 Implement [saved login breach monitoring and audits](specs/password-manager-integrations/spec.md#requirement-saved-login-breach-monitoring-and-audits). Verify automatic catalog updates, private domain matching, deduplicated alerts, on-demand and daily or weekly full audits, and catch-up after an interruption.
+- [ ] 3.8 Implement [automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades). Verify batch approval, site-specific password limits, same-account and origin checks, MFA continuation with a linked or user-supplied code, guided handoff, and interrupted-change recovery.
+
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [development compatibility check](../show-openwallet-passkey-availability/tasks.md#lookup-and-handoff-compatibility-at-8174570) for the release dependency.

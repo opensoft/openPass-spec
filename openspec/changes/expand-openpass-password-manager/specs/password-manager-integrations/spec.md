@@ -34,6 +34,61 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Saved login breach monitoring and audits
+
+openPass SHALL let users opt in to monitoring for reported breaches affecting their active saved login domains. It SHALL refresh a trusted breach catalog automatically, match new notices as soon as they are available to the client, and support full audits on demand or on a user-selected daily or weekly schedule. A full audit SHALL check all eligible saved login domains in authorized vaults against the current catalog, including notices reported before monitoring was enabled. openPass SHALL identify which vaults and domains were covered and when the last complete audit ran.
+
+openPass SHALL match saved sites on an authorized device without sending saved hostnames, usernames, passwords, or password-derived values to the breach source. It SHALL distinguish a reported site breach from evidence that a specific account or password was exposed. Password-strength and reuse checks that need decrypted values SHALL run only in the unlocked client.
+
+#### Scenario: Alert when a newly reported breach matches a saved login
+
+- **WHEN** a trusted catalog update reports a previously unseen breach affecting an active saved login's hostname, including a notice that explicitly covers that hostname under a parent domain
+- **THEN** openPass SHALL show the affected site, report date, and source to the authorized user and alert once per breach and affected site
+- **AND** notifications outside the vault SHALL use generic text that omits the domain and credential details
+
+#### Scenario: Audit all eligible saved sites
+
+- **WHEN** the user requests a full audit or the daily or weekly audit is due
+- **THEN** openPass SHALL check the current catalog against every eligible domain in the authorized scope and report any findings, skipped logins, and the catalog's freshness
+- **AND** re-running the audit SHALL surface existing findings without issuing duplicate new-breach alerts
+
+#### Scenario: Resume after an interruption
+
+- **WHEN** the catalog is stale or unavailable, or the device cannot perform authorized checks while locked, offline, or suspended
+- **THEN** openPass SHALL show the pending or incomplete status, retain the timestamp of the last successful check, and catch up when an authorized client can resume with a current catalog
+
+### Requirement: Automatic password upgrades
+
+openPass SHALL let an authorized user review all active saved logins in the selected vault scope and approve a bulk password upgrade for selected accounts. It SHALL prioritize credentials with evidence of exposure, then weak or reused passwords. A reported site breach and a scheduled audit MAY suggest upgrades for review. Each batch SHALL require user approval to change passwords.
+
+For each selected account on a supported site, openPass SHALL generate a unique password locally with cryptographically secure randomness. It SHALL use the longest length reliably known to be supported by the site, using the allowed characters and required composition. If the maximum is unknown, it SHALL use a strong configurable default, such as 32 characters, within known site rules.
+
+#### Scenario: Review and approve a batch
+
+- **WHEN** a user opens the upgrade workflow from the vault or a credential health finding
+- **THEN** openPass SHALL identify eligible accounts and accounts that need guided changes, show which accounts would be changed, and wait for approval
+- **AND** openPass SHALL revalidate the selected account, current vault item revision, and approved HTTPS origin before submitting a change
+
+#### Scenario: Verify a supported password change
+
+- **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
+- **THEN** openPass SHALL promote the newly generated password to the active vault item and show the account as updated
+- **AND** openPass SHALL keep the current and candidate passwords encrypted during the pending change and prevent overlapping attempts for the same account
+- **AND** openPass SHALL keep password values out of reports, logs, and any service other than the approved site's password change and sign-in flows
+
+#### Scenario: Continue after completing MFA
+
+- **WHEN** the approved site requests MFA during the password change or verification and openPass has an authorized TOTP setup key linked to that exact account, or the user supplies a current code for the challenge
+- **THEN** openPass SHALL submit the fresh code only to the active challenge on the approved HTTPS origin and continue the same upgrade once the site accepts it
+- **AND** openPass SHALL keep codes and setup keys out of reports and logs
+
+#### Scenario: Hand off or recover an incomplete change
+
+- **WHEN** a supported MFA response is unavailable or rejected, the site needs user interaction for an authenticator prompt, CAPTCHA, or another manual step, or openPass cannot verify the result of a submission
+- **THEN** openPass SHALL show the account as needing attention or pending verification and guide the user through completion
+- **AND** openPass SHALL resume a paused MFA step once the approved site confirms the user completed the challenge
+- **AND** after an uncertain submission or interruption, openPass SHALL preserve the encrypted recovery state and require verification before retrying the change or replacing the active vault password
+
 ### Requirement: Standalone organization reports and event access
 
 openPass SHALL provide organization administrators with usage and access-health metrics scoped to their current issuer, tenant, and organization. openPass SHALL provide an authenticated read-only event feed to each explicitly configured organization subscriber. Each emitted event SHALL contain only an opaque ID, timestamp, approved action and category, and outcome. Credential-health scans that need decrypted vault items SHALL remain in the unlocked client.
