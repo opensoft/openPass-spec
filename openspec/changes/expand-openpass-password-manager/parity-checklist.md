@@ -1393,7 +1393,24 @@ At 14:30:01 UTC the vault still contained one item at revision 1. Its
 only write was the original save at 14:19:03 UTC. The read-only check
 used counts and audit metadata without retrieving the password.
 
-**Remaining physical qualification.** Check the trusted-device list against the single active registration. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung trusted device inventory
+
+**December 17, 2026. Task 3.9 inventory check passed.** The tester
+opened "Trusted devices" on the signed Samsung build and selected
+"Refresh devices". The isolated QA gateway recorded successful list
+requests at 14:37:05 and 14:37:25 UTC (HTTP 200).
+
+The phone showed one entry with "Enrolled", "Last used" and one enabled
+"Remove" button. Both displayed times matched the single registration
+to the second after converting from UTC to the phone's local time.
+The last use also matched a successful unlock on that registration.
+The vault still contained one synthetic item at revision 1.
+
+No device was removed in this check. Removing the current device and
+testing removal during a pending unlock on another device are separate
+checks.
+
+**Remaining physical qualification.** Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
