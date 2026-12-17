@@ -228,6 +228,23 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **THEN** openPass SHALL return to the initiating client and offer device unlock for the bound account without prompting for the vault passphrase first
 - **AND** an expired or mismatched return, a different browser profile or a failed local check SHALL leave the vault locked. A fresh attempt SHALL require a new challenge
 
+#### Scenario: Qualify a phone without opening a vault
+
+- **WHEN** the owner selects **Qualify device** on the Android sign-in page, Personal screen or under **Account → Device security**
+- **THEN** the private Key Check activity SHALL use temporary keys and random samples without requiring an account, openWallet, a vault key or network access during the diagnostic
+- **AND** leaving the vault for Key Check SHALL lock an open vault. Returning SHALL NOT open it
+- **AND** only a complete successful test of protected key agreement, biometric encryption and signing on a supported Android Keystore with confirmed test-key cleanup SHALL display **Device qualified**
+- **AND** other results SHALL explain the limitation and preserve passphrase access. Qualification SHALL NOT enroll, verify, unlock, or imply PIN support
+
+#### Scenario: Verify while Personal stays locked
+
+- **GIVEN** a signed-in owner has an enrolled Android phone and a locked Personal vault
+- **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
+- **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
+- **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
+- **AND** cancellation, timeout, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
+- **AND** opening Personal with the padlock SHALL require separate fresh authentication and authorization
+
 #### Scenario: Unlock locally and lock again
 
 - **GIVEN** an active enrollment and a current authorized SSO session

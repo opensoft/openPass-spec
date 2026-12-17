@@ -3763,3 +3763,10 @@ handoff transport, and supported-site acceptance. See
 for the four standalone vault checks in Task 2.5.
 
 [openPass clock-skew fix](https://github.com/opensoft/openPass-code/pull/54) · [openWallet Android QA provider](https://github.com/opensoft/openWallet-code/pull/15)
+
+### Android device qualification and locked verification
+
+- Android Vault QA version 5 built with the private diagnostic. App and library release lint reported no issues. The signing certificate and permissions match version 4.
+- Local report tests covered completion, partial hardware support and cleanup. The trusted-device server suite rejected proof replay, session substitution and verification proofs presented to unlock.
+- Simulated Android clients with openWallet absent and unreachable verified while locked. Tests covered cancellation, refusal to release keys, rechecks, connectivity loss, recovery without automatic unlock and a separate successful unlock.
+- Physical acceptance of this build is pending. Verify Key Check cleanup and the separate green and locked states on hardware before recording a pass.

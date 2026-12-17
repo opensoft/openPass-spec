@@ -126,9 +126,17 @@ openPass SHALL support opt-in online personal vault unlock on qualified devices 
 - **AND** replayed, expired or substituted challenges and proofs SHALL fail across sessions and devices
 - **AND** fresh sign-in SHALL NOT reactivate a revoked device
 
+#### Scenario: Separate device verification from key release
+
+- **WHEN** the owner verifies a registered phone
+- **THEN** the client SHALL sign a purpose-specific message without key agreement. The service SHALL bind the one-time challenge to the session, enrollment, provider, vault generation and current policy
+- **AND** the service SHALL reject expired, replayed, substituted or cross-purpose proofs and recheck enrollment at confirmation and subsequent observations
+- **AND** confirmation SHALL return only the matching scope. It SHALL NOT release an envelope, confer unlock authority or change the last-unlock record
+- **AND** the client SHALL ignore results from superseded operations
+
 #### Scenario: Account for device operations
 
-- **WHEN** enrollment, approval, unlock, denial, removal or recovery changes or attempts to use device trust
+- **WHEN** enrollment, approval, verification, unlock, denial, removal or recovery changes or attempts to use device trust
 - **THEN** openPass SHALL record the outcome with time and scoped opaque account, device and request references
 - **AND** logs and receipts SHALL exclude passphrases, PINs, biometric data, tokens, device proofs, keys, recovery codes and vault contents
 
