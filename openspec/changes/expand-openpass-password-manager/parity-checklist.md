@@ -1665,6 +1665,35 @@ passed with openWallet absent and with an enrolled lookup that failed.
 These runs used simulated time and local sign-in. Hosted Keycloak,
 physical phone prompts and provider custody need separate evidence.
 
+#### Personal device trust boundaries
+
+**December 17, 2026. A03.4 and A03.6, local evidence.** Code
+`90333206423a68d49b749a134872c7d8d90cd3ca` passed 24 Chromium device
+and session tests and all 150 Linux regression tests with zero skips.
+The phone simulations ran with openWallet both absent and unreachable.
+
+- **Vaults.** After a device unlock of Personal, Shared vaults opened
+  locked. The Personal passphrase failed. The separate shared code
+  opened the expected login. Returning to Personal required a fresh
+  unlock and preserved the original login at revision 1.
+- **Offline Mode.** The device had no offline enrollment. An incorrect
+  passphrase created no local copy and sent no enrollment request.
+  Explicit opt-in with the correct passphrase enrolled one browser.
+  The offline vault contained only the Personal login, required the
+  passphrase and locked again when connectivity returned. Personal
+  stayed locked until the user tapped the padlock.
+- **Service checks.** The local offline service rejected the device
+  proof and scope. The synthetic broker rejected the Personal session
+  for operator access and the proof for both workload identity and
+  wallet authorization. Denials triggered zero credential reads and
+  zero upstream calls. Independent test credentials succeeded.
+- **Storage checks.** The device record and offline copy matched the
+  expected fields and contained none of the tested plaintext markers.
+  The stored envelope failed to open with an unrelated agreement secret.
+
+These tests used simulated keys and disposable local services.
+Physical key protection and hosted qualification remain open.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
