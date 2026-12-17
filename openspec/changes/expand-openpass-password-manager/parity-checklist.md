@@ -1130,6 +1130,33 @@ vault lookup and device list after resuming, with no sign-out or fresh
 Android redemption in the observed interval. Verify the two transitions
 separately on the phone before closing the physical sign-in case.
 
+#### Recovery after losing the only trusted Android phone
+
+**December 16, 2026. A03.5, partial.** Local openPass code
+`bc3ff906bcbb0abda7ec125813d1f58aafe2e6ff` passed all four Chromium cases in
+`tests/browser/trusted-devices.mjs`. The tests used the app's sign-in return,
+an isolated vault, simulated Android keys and separate browser contexts.
+Both enrollment and recovery ran with openWallet absent and with an
+unreachable provider. The latter run verified a failed provider lookup for
+the saved item on both phones.
+
+- Before kit activation, the recovery form was unavailable. Activating the
+  kit cleared its displayed code and locked the vault. The owner unlocked
+  again and enrolled the original phone as the sole trusted device.
+- The replacement phone needed no action from the original phone. A wrong
+  recovery code cleared the field and sent zero recovery requests. The saved
+  code sent exactly one. The vault stayed locked and rejected the old
+  passphrase without showing items or protected fields.
+- The original phone's session returned HTTP 200 before recovery and 401
+  afterward. Fresh sign-in on that phone offered an approval request. The
+  retired device could no longer unlock, and the used kit was unavailable.
+- The replacement unlocked with the new passphrase and showed no trusted
+  devices. After explicit enrollment, it showed one device. A manual lock
+  and device unlock reopened the same synthetic password at revision 1.
+
+This exercise covers simulated device loss. Hardware enforcement, physical
+recovery and the rest of A03.5 remain open.
+
 #### Samsung trusted-device unlock and display changes
 
 **December 16, 2026 - A03.2-A03.3 - partial.** The isolated Keycloak QA vault used a Galaxy Z Fold6 running Android 17 (API 37). The phone retained its enrollment across the signed openPass Vault update from version code 3 to 4. The installed APK matched the signed QA build from local code commit `2473be0faf393a7edc371480424374f529b3ed6f`. Android verified the HTTPS App Link and resolved the return path to the vault activity.
