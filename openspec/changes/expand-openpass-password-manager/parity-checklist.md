@@ -171,7 +171,7 @@ The V09 Chromium follow-up qualified the supported standalone extension flow for
 
 **December 15, 2026 regression.** All three `tests/browser/standalone-native-autofill.mjs` cases passed locally on the [A03 candidate](#a03-trusted-device-acceptance) with Chromium 159.0.8154.6 and unpacked extension 0.1.1. With openWallet absent or unreachable, cancellation and dismissal wrote nothing. Save and Update wrote revisions 1 and 2 of one login. The native picker filled revision 2 only on confirmation and did not submit. Simulated popup refusal left the toolbar usable. Navigation, a same-document route change during the final read, form replacement, revision mismatch and withdrawn site access all prevented fill. Reopening the picker after withdrawal did not restore access.
 
-The separate [hosted Chrome 120 fallback check](https://github.com/opensoft/openPass-code/actions/runs/49645679208/job/152904362221) passed on `fe6ca5e`, whose tree matched the pinned code `269e7e4`. The local A03 changes have not run on Chrome 120 or in that hosted job.
+The separate [hosted Chrome 120 fallback check](https://github.com/opensoft/openPass-code/actions/runs/49645679208/job/152904362221) passed on `fe6ca5e`, whose tree matched the pinned code `269e7e4`. At that point the A03 changes still needed local Chrome 120 and hosted qualification.
 
 On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.com/opensoft/openPass-code/commit/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) exercised temporary extensions on Windows with synthetic logins and a loopback vault. Each browser ran with openWallet absent and with an enrolled adapter that failed every provider request.
 
@@ -185,6 +185,57 @@ On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.c
 With the enrolled adapter offline, opening the saved item showed “OpenWallet unavailable”. The provider received only the lookup operation, contract version, correlation ID and exact origin. Toolbar lock cleared the picker. Unlock left the form blank. Explicit autofill placed the exact revision 2 username and password into the approved form without submitting it. Unlock and fill made no further provider requests.
 
 The Chromium test distinguishes the read-only availability POST from a wallet save on the same route. It still rejects unexpected item writes. The separate Firefox run uses the native extension in headless Firefox. These local checks cover synthetic password logins. They leave signed distribution, physical device acceptance and released-provider qualification open.
+
+#### Native toolbar after recovery in another profile
+
+**December 17, 2026. Local checks for 2.9 and 5.2.** Code
+`3855e0f53dc97f6a0d0b6f481af61d58aa5a000e` ran against a synthetic HTTPS
+vault with an unpacked 0.1.1 extension and a separate browser for
+emergency recovery. The fixture granted browser permission for one
+loopback host. The test explicitly approved the exact site through the popup.
+
+Chrome for Testing 159.0.8154.6 exercised all four recovery cases below.
+Each started with a confirmed save and update of the same login and an
+explicit fill matching revision 2. The old toolbar then stayed open while
+a fresh browser profile recovered the vault.
+
+| Pending action | openWallet absent | Enrolled provider unreachable |
+| --- | --- | --- |
+| Autofill | Scheduled check cleared the picker | Click rejected by session check |
+| Update login | Click rejected by session check | Scheduled check cleared the confirmation |
+
+- With no click, the next real 30-second policy check returned HTTP 401.
+- For the stale clicks, the fixture blocked the scheduled check.
+  Each action's own session request returned HTTP 401.
+- The original toolbar showed **Signed out**, cleared its badge, removed
+  the login details and offered no fill. The empty form stayed blank.
+  The pending update left the typed fields intact. No form submitted
+  and no stale action attempted an item write. The recovered vault
+  still held revisions 2 and 1 with the exact current password.
+- The first fixture missed the kit checkbox in the toolbar profile.
+  A later attempt missed the download event and the following fixture
+  could not bind the port. The final setup used a separate profile,
+  waited for the download and keyboard action together and checked
+  the saved-kit confirmation before activating the kit.
+
+All five current Chrome cases and the separate Chrome 120.0.6099.109
+case passed in an isolated Linux display. Both versions verified the
+480 CSS pixel popup, field invocation, toolbar fallback, navigation,
+form replacement, permission withdrawal and stale revision refusal.
+Chrome 120 used its toolbar shortcut after simulated popup rejection.
+Only Chrome 159 exercised recovery in the native popup.
+
+One Chrome 120 run timed out waiting for the first saved item heading
+before it reached the popup. Three clean profiles passed on that
+intermediate tree. Both browsers passed together after the kit fixture
+change. The first Chrome 120 timeout remains unexplained.
+
+The same candidate passed TypeScript, 12 web recovery and credential
+rotation checks on Windows across Chromium, Edge and Firefox, both Linux
+desktop launcher checks and 26 offline workflow checks. The two Linux
+cases also verified that recovery closed the Personal picker and cleared
+the original identity and password. These local results cover synthetic
+data only. Hosted checks and physical device acceptance remain separate.
 
 ### Microsoft Edge extension development evidence
 
