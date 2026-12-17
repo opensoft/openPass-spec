@@ -1106,6 +1106,13 @@ All 30 local QA profile, session and sign-out checks passed, including
 one-use Android returns, app-only renewal, idle lock through renewal and
 provider revocation.
 
+Local type checking passed on Windows and Ubuntu 24.04. On Windows the
+Node suite passed 146 tests and skipped the two Linux-only checks. On Ubuntu
+all 148 tests passed, including Git signing and SSH. The disposable Linux
+container had no external network during testing. All 347 tracked files
+matched the candidate before and after the run. These are local results.
+Hosted checks and physical acceptance remain separate.
+
 The physical Samsung showed the signed-in locked screen and offered device
 unlock and passphrase access. The isolated gateway showed a session check,
 vault lookup and device list after resuming, with no sign-out or fresh
