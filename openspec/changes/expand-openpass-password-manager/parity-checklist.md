@@ -1032,6 +1032,50 @@ The Windows .NET 8 release build and launcher argument and profile checks passed
 
 **Local Windows Sandbox run.** On December 15, 2026, an offline Windows Sandbox run used the same executable and desktop tests with code patch `58126ed169922a86f995410f3bb031b3e8e80b45dfcb377fc63f90709d68737f`. The first bundle lacked a runtime dependency. With the corrected bundle, the TLS launch check and both executable recovery cases failed before sign-in (0 passed, 3 failed, 0 skipped). Windows Application Control blocked the unsigned executable with error `4551`. Its SHA-256 matched the local build. Both disposable sessions were retired with protection unchanged. A hosted Windows runner subsequently passed all three cases. The Edge app-mode results above cover a separate entry point.
 
+#### Personal vault recovery with the picker open
+
+**December 17, 2026. Local acceptance for 2.5 and 2.9.** Code
+`871a0f6aa69739b9e8ada12a00733afe28d1ea74` ran against a disposable identity
+provider and a local HTTPS vault. Two profiles signed in independently.
+The owner selected Personal with the keyboard while unlocked and locked.
+Selection preserved the lock state and returned focus to the account menu.
+The closed padlock focused the empty passphrase field.
+
+Before the fix, a Linux desktop with only loopback connectivity skipped
+the scheduled check because Chromium reported it was offline. Both
+launcher cases timed out. A separate Chromium reproduction confirmed
+that the service returned HTTP 401 after recovery while the original
+page still showed the picker, account name and revealed login.
+
+The signed-in Personal vault now checks the service even when the
+browser reports offline. Each case opened the picker over the original
+password, recovered from a second profile and advanced the first page
+to its next 30-second policy check. HTTP 401 closed the picker, cleared
+the identity and protected fields and returned to sign-in before reload.
+Reload confirmed the old session was still invalid. The replacement
+rejected the old passphrase and recovered the exact saved password.
+
+| Local entry point | No openWallet | Enrolled wallet unreachable |
+| --- | --- | --- |
+| Chromium 159 web vault | Passed | Passed |
+| Edge 159 web vault | Passed | Passed |
+| Firefox 159 web vault | Passed | Passed |
+| Edge 159 app mode on Windows | Passed | Passed |
+| Linux desktop launcher under Xvfb with Chrome for Testing 159 | Passed | Passed |
+
+The web tests without openWallet explicitly simulated a false connectivity
+indicator. Linux used a network-isolated container with real loopback HTTPS.
+The offline browser enrollment and trusted-device unlock rules were unchanged.
+The 30-second policy check runs independently of the 15-second
+authorization check after trusted-device unlock.
+
+TypeScript and all 150 Linux tests passed. In addition to the ten cases
+above, Chromium passed 24 device and session tests, 26 mobile emulation,
+incident restore and sign-out cases, and seven travel, offline and session
+policy checks. All these runs used synthetic data and skipped zero cases.
+The packaged Windows launcher, hosted run and physical phone still need
+confirmation on this revision.
+
 ### A03 trusted-device acceptance
 
 **Local implementation evidence, December 15, 2026.** The candidate based on code `269e7e4` adds an opt-in Android vault client. Ordinary browsers keep passphrase unlock, recovery and owner approval. The Home Screen app and the Android Autofill service do not hold the new device keys.

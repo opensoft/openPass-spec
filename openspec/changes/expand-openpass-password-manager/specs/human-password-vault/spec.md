@@ -283,6 +283,13 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **AND** the owner SHALL be able to unlock the original encrypted items with the new passphrase
 - **AND** the service SHALL revoke existing offline enrollments and peer sessions for the recovered account under the documented deployment policy
 
+#### Scenario: Retire an open Personal vault after recovery elsewhere
+
+- **GIVEN** the original signed-in browser has the Vaults picker open over a revealed Personal login
+- **WHEN** the owner recovers the vault in another profile and the service remains reachable
+- **THEN** the original page SHALL perform its next scheduled access check even when the browser reports it is offline
+- **AND** on session rejection the page SHALL close the picker, remove identity and decrypted item details and return to sign-in without requiring a reload
+
 #### Scenario: Refuse unauthorized or stale recovery
 
 - **WHEN** a recovery request lacks the owner's session, the current kit proof, or the vault-key proof, or uses a stale generation or altered replacement
