@@ -1084,6 +1084,34 @@ The existing QA host returned HTTP 401 for the association and the two new clien
 
 **Hosted checks for [code #117](https://github.com/opensoft/openPass-code/pull/117).** The [PR run](https://github.com/opensoft/openPass-code/actions/runs/49826415927) and [eight non-Apple jobs](https://github.com/opensoft/openPass-code/actions/runs/49826410336) passed at [a3e5036](https://github.com/opensoft/openPass-code/commit/a3e50367761f514a64b42684a88188aec3e716a7) after retries on Windows and Edge. The [server and browser job](https://github.com/opensoft/openPass-code/actions/runs/49826410336/job/153534711568) verified the packaged listener, single-use app return, renewal and simulated trusted-device flows with openWallet absent and unreachable. The [Android job](https://github.com/opensoft/openPass-code/actions/runs/49826410336/job/153534805784) built and linted the unsigned client for a placeholder domain. Tasks 3.8 and 3.9 remain open.
 
+#### Trusted-device sign-out and return
+
+**December 16, 2026.** Local openPass code `2298b6eb5223efd547a16de2193e3d0ab06c046e`
+exercised the standalone browser with the Android bridge simulated. The test
+used a disposable HTTPS issuer, a separate sign-in browser, and the real vault
+session endpoints. It passed in Chromium with openWallet absent and again
+with the provider unreachable.
+
+- A separate browser context held the original synthetic session. Its session
+  check returned HTTP 200 before sign-out and 401 afterward. The app received
+  a successful sign-out response, confirmed sign-out and hid device unlock.
+- The fresh Android return redeemed successfully. The sign-in browser had
+  no open vault session. The app offered device unlock with an empty
+  passphrase field and made no enrollment or unlock request automatically.
+- Cancelling local verification sent a challenge without a finish and
+  exposed no items or protected fields. A later explicit unlock retrieved
+  the original synthetic password at revision 1.
+
+All 30 local QA profile, session and sign-out checks passed, including
+one-use Android returns, app-only renewal, idle lock through renewal and
+provider revocation.
+
+The physical Samsung showed the signed-in locked screen and offered device
+unlock and passphrase access. The isolated gateway showed a session check,
+vault lookup and device list after resuming, with no sign-out or fresh
+Android redemption in the observed interval. Verify the two transitions
+separately on the phone before closing the physical sign-in case.
+
 #### Samsung trusted-device unlock and display changes
 
 **December 16, 2026 - A03.2-A03.3 - partial.** The isolated Keycloak QA vault used a Galaxy Z Fold6 running Android 17 (API 37). The phone retained its enrollment across the signed openPass Vault update from version code 3 to 4. The installed APK matched the signed QA build from local code commit `2473be0faf393a7edc371480424374f529b3ed6f`. Android verified the HTTPS App Link and resolved the return path to the vault activity.
