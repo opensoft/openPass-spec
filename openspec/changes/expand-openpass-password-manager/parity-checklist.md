@@ -1428,7 +1428,31 @@ The phone displayed "Device removed", "Open your vault" and an enabled
 "Sign in" link. The tester also reported sign-out. This check did not
 replay the prior session or attempt a new unlock after removal.
 
-**Remaining physical qualification.** Sign in again and verify that device unlock stays unavailable until fresh approval. Check passphrase access to the original login, per-use hardware protection, second-device approval, isolation, removal during a pending unlock, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung sign-in after device removal
+
+**December 17, 2026. Task 3.9 passed for sign-in without automatic
+re-enrollment.** After the tester removed the Samsung at 14:42:44 UTC,
+the isolated QA service rolled out a new image at 14:53 UTC. Both
+versions used the same storage claim. Its identity matched the
+original bound claim, and the original save and removal events were
+still present.
+
+- The gateway recorded a session check returning 401 at 14:55:13 UTC,
+  followed by a fresh SSO callback (303) and Android return and redemption
+  (both 200). The session, vault and device-list requests succeeded at
+  14:55:25 UTC (all 200).
+- The Samsung showed "Unlock your vault", an enabled passphrase field,
+  "Unlock" and "Ask another device to approve". The tester and the
+  screen check confirmed that "Unlock with this device" was absent.
+- At 14:57:35 UTC the isolated vault still had zero device registrations.
+  The original login was the only item, with one populated revision at
+  version 1. No new approval or device unlock appeared in the audit.
+
+The sign-in left the vault locked. The session check alone cannot show
+whether removal or the intervening restart invalidated the old session.
+A controlled check of the prior session remains open.
+
+**Remaining physical qualification.** Check passphrase access to the original login after removal, per-use hardware protection, second-device approval, isolation, removal during a pending unlock, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
