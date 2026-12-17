@@ -1113,6 +1113,17 @@ container had no external network during testing. All 347 tracked files
 matched the candidate before and after the run. These are local results.
 Hosted checks and physical acceptance remain separate.
 
+**A03.4 browser storage isolation.** Local test revision
+`f169936bce615ca5eadcdd50d6cb886a84e50eb7` added a second simulated phone
+with its own keystore. The fixture transferred the enrolled phone's synthetic
+browser state in memory, including cookies, local storage and IndexedDB.
+While the session still returned HTTP 200, the enrolled phone offered device
+unlock. The second phone offered an approval request, stayed locked and
+showed no items, passphrase or protected fields. Sign-out then invalidated
+the second phone's session. Both Chromium runs passed with openWallet absent
+and unreachable respectively. This check used simulated hardware and did
+not exercise a physical Android backup or restore.
+
 The physical Samsung showed the signed-in locked screen and offered device
 unlock and passphrase access. The isolated gateway showed a session check,
 vault lookup and device list after resuming, with no sign-out or fresh
