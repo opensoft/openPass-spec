@@ -1505,7 +1505,26 @@ The read-only checks establish which registration completed the unlock.
 The tester identified the biometric method and compared the password.
 The test did not attempt to reuse a revoked credential.
 
-**Remaining physical qualification.** Check offline refusal and require a fresh unlock after reconnecting. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung offline refusal and reconnect
+
+**December 17, 2026. A03.4 locked-vault reconnect passed.** The tester
+reported that device unlock was unavailable offline and that the vault
+stayed locked when connectivity returned. The tester explicitly
+authenticated before the vault reopened.
+
+- The isolated gateway recorded a device list at 15:12:45 UTC. The
+  audit recorded two new challenges at 15:14:18 and 15:14:32 UTC, one
+  successful finish at 15:14:34 UTC and a successful item list read
+  immediately afterward. Both challenges and the finish matched the
+  replacement registration. The gateway confirmed online access checks.
+- The later phone inspection showed an open vault. The server still
+  held one registration and the original item at revision 1.
+- The tester observed the offline and reconnect screens. The audit
+  corroborates a fresh unlock but does not timestamp the network
+  transition or explain why the first challenge lacked a finish.
+  This test did not interrupt an in-flight response.
+
+**Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
