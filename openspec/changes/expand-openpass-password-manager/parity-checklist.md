@@ -1201,6 +1201,36 @@ keys and one temporary vault database across service restarts.
 These local checks used simulated device keys. The binding change affected
 only the disposable service. Physical and hosted results remain separate.
 
+#### Android device trust after backup and restore
+
+**December 16, 2026. A03.4–A03.6, partial.** Local openPass code
+`2aadaf1783aeab84dd65dd618d195b05614a2fd6` passed all ten Chromium cases in
+`tests/browser/trusted-devices.mjs`. The two restore cases used disposable
+vaults and simulated Android keys with openWallet absent and unreachable.
+
+- The owner enrolled a phone through the app and used it to unlock the
+  saved login. The backup fixture inspected the stored enrollment fields,
+  created an encrypted backup and verified its digest. The decrypted
+  snapshot and staged restore had zero device registrations. A byte scan of
+  the archive and both database copies found none of the tested envelope
+  fields, vault passphrase or login password. Audit records can retain the
+  opaque device identifier.
+- The original phone still unlocked the source vault. The restored database
+  refused to open until release against the verified digest. Restore changed
+  the key generation and set a travel hold. The app hid both unlock methods
+  until the tester turned off personal travel on the disposable copy.
+- After fresh sign-in with the same account, issuer, origin and simulated
+  keystore, device inventory was empty. The app required approval for
+  device unlock. The passphrase reopened the original password at revision
+  1. A replacement phone enrolled explicitly and reopened that same login.
+
+**Signed package inspection.** The local Android QA APK matched the recorded
+version 4 digest and passed signing and alignment verification. Its compiled
+manifest disabled backup, full backup and cleartext traffic. The referenced
+extraction rules excluded the root, shared preferences, database and file
+domains from cloud backup and device transfer. This verifies the package
+configuration. Physical transfer and hardware enforcement remain open.
+
 #### Samsung trusted-device unlock and display changes
 
 **December 16, 2026 - A03.2-A03.3 - partial.** The isolated Keycloak QA vault used a Galaxy Z Fold6 running Android 17 (API 37). The phone retained its enrollment across the signed openPass Vault update from version code 3 to 4. The installed APK matched the signed QA build from local code commit `2473be0faf393a7edc371480424374f529b3ed6f`. Android verified the HTTPS App Link and resolved the return path to the vault activity.
