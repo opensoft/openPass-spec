@@ -264,6 +264,14 @@ The standalone browser vault SHALL require explicit enrollment for offline acces
 - **THEN** openPass SHALL enroll the profile and prepare an encrypted local copy under the documented offline limit
 - **AND** another account or a profile without the enrollment proof SHALL be unable to act on that enrollment
 
+#### Scenario: A new sign-in replaces the session in an offline editor
+
+- **GIVEN** an owner has opened Offline Mode and saved an encrypted local edit
+- **WHEN** a different account signs in using the same browser profile
+- **THEN** Offline Mode SHALL check the session that opened the view on a sign-in notice, at the next periodic check and before synchronizing edits
+- **AND** if the service rejects that session, the client SHALL lock, clear decrypted content and suspend offline unlock without submitting the edit or signing out the replacement account
+- **AND** the original owner SHALL be able to recover the preserved edit after signing back in and unlocking the same vault
+
 #### Scenario: Remove an offline browser
 
 - **WHEN** the authorized vault owner removes an enrolled browser

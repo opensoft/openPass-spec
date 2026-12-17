@@ -1699,6 +1699,53 @@ focus to the account menu. The order and label checks used a synthetic
 provider and the existing subject fallback.
 Physical confirmation of this navigation on the Samsung remains open.
 
+#### Offline Mode after an account change
+
+**December 17, 2026. Local standalone evidence for 2.9, 3.9 and 5.2.**
+Code `ec0a2eb1ae46d37db01ae56b6622750356f20dde` used synthetic accounts with
+different subjects and the same display name. The original account
+saved an encrypted draft and revealed its test password in Offline
+Mode. The second account signed in through another tab in the same
+browser profile.
+
+Before the fix, the first editor still showed the test password after
+the browser confirmed the second account. Offline Mode now checks the
+session that authorized the view. It keeps the session proof in memory
+and clears it on lock. A notification prompts a service check. Opening
+another tab with the same session kept the draft open.
+
+Six Chromium cases passed. The tests ran with openWallet absent and
+with the lookup service unreachable. Each configuration exercised
+three paths.
+
+- A sign-in notice prompted an immediate check.
+- When the landing script did not run, the next 30-second poll
+  detected the replacement.
+- Selecting Sync before that poll checked access before sending any
+  edits. Both missed-notice tests reported offline in the browser
+  while the loopback service remained reachable.
+
+The service rejected the prior proof with HTTP 401. The old view
+locked and cleared the editor, item title, password, lists and expiry
+label. The old tab sent no writes. Local unlock was suspended and
+one encrypted draft remained. The second account stayed signed in.
+After the original owner signed back in and unlocked, the pending
+edit and original password were available. The online login still
+had only revision 1.
+
+The final Windows fixture passed all 31 Chromium trusted-device
+cases in two runs with no overlapping test names. The six cases
+above are included in that count. The offline and shared-vault
+suite passed six cases each on Chromium, Edge and Firefox. Two
+Chromium incident recovery tests passed with rekeyed backups and
+rotation at synthetic relying services. The Android bridge was simulated.
+
+TypeScript, all 150 Linux Node tests and 26 Python workflow tests
+passed. The network-isolated Linux run included the opt-in loopback
+SSH check. It used disposable keys and had no external interface.
+These results cover local fixtures. Signed hardware, hosted checks,
+independent acceptance and live pilot authorization remain separate.
+
 #### Reconnect and clock rollback checks
 
 **December 17, 2026. Local standalone checks for 2.9 and 5.2.**
