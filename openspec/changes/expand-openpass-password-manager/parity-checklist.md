@@ -1174,8 +1174,32 @@ Android keys. They ran with openWallet absent and with the provider unreachable.
   listed the former device as ineligible and offered a new approval request.
   The passphrase reopened the unchanged password at revision 1.
 
-Provider binding removal, physical hardware qualification and a managed
-directory deployment require separate evidence.
+Physical hardware qualification and a managed directory deployment require
+separate evidence.
+
+#### Trusted-device unlock after replacing an SSO binding
+
+**December 16, 2026. A03.5, partial.** Local openPass code
+`d8613b1144bb70974fe0ed3c20cf7f1e29c97234` passed all eight Chromium cases in
+`tests/browser/trusted-devices.mjs`. Each of the four scenarios ran with
+openWallet absent and with a configured provider that failed the item
+lookup. The outage checks observed the failed lookup in the vault UI.
+
+The binding check used two disposable sign-in issuers, simulated Android
+keys and one temporary vault database across service restarts.
+
+- With the same issuer and subject, fresh app sign-in after a service
+  restart preserved the phone's eligibility. Explicit device verification
+  opened the original synthetic login.
+- A second restart replaced the external subject bound to that same vault
+  account. The old subject's sign-in callback returned HTTP 401.
+- The replacement subject signed in on the same phone and saw the vault
+  locked. The existing phone was ineligible. The app offered a new approval
+  request and hid device unlock. Passphrase unlock preserved the password
+  and its single revision.
+
+These local checks used simulated device keys. The binding change affected
+only the disposable service. Physical and hosted results remain separate.
 
 #### Samsung trusted-device unlock and display changes
 
