@@ -1339,7 +1339,25 @@ the method. This test did not exercise the old session cookie or read a
 saved password. The [hosted browser suite](https://github.com/opensoft/openPass-code/actions/runs/50062036253/job/154335041376)
 passed 12 simulated trusted-device cases separately.
 
-**Remaining physical qualification.** Check manual lock, passphrase fallback, the original synthetic item and unchanged revisions. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung manual lock and passphrase fallback
+
+**December 17, 2026. A03.3 manual test passed.** On the same signed
+Samsung build the tester tapped "Lock vault", entered the isolated vault
+passphrase and tapped "Unlock". The tester observed the lock and identified
+the unlock method.
+
+- At 14:12:04 UTC the isolated vault audit recorded one successful item
+  list and one successful collection read (both HTTP 200).
+- At 14:12:33 UTC the Samsung showed "Vault items", "New item", "Lock vault"
+  and "Sign out". The one registration still showed 13:51:33 UTC as its
+  last use. No new trusted-device challenge or completion appeared between
+  the previous fingerprint unlock and this readback.
+- The isolated vault had zero item revisions. This confirms the empty
+  starting point for the saved-login test. The screen and audit corroborate
+  the reopened vault. Neither captures the manual lock gesture or the
+  passphrase itself.
+
+**Remaining physical qualification.** Save a synthetic login and verify the same password and unchanged revision after device unlock. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
