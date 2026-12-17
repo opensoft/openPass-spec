@@ -1157,6 +1157,26 @@ the saved item on both phones.
 This exercise covers simulated device loss. Hardware enforcement, physical
 recovery and the rest of A03.5 remain open.
 
+#### Trusted-device unlock during directory suspension
+
+**December 16, 2026. A03.5, partial.** All six local Chromium cases passed at
+`3f243bcc1ab29adfd0c50cce1065d09f9dcedb35`. The two suspension cases used a disposable
+directory, the vault's directory API, an HTTPS sign-in fixture and simulated
+Android keys. They ran with openWallet absent and with the provider unreachable.
+
+- The enrolled phone opened the original password at revision 1 before
+  suspension. The test held the next device proof until the directory
+  confirmed suspension. The vault rejected that proof with HTTP 401,
+  showed sign-in and displayed no items or protected fields.
+- The existing web session went from HTTP 200 to 401. The sign-in callback
+  also returned 401 for a new browser while the account was suspended.
+- After reactivation, the web session remained invalid. Fresh app sign-in
+  listed the former device as ineligible and offered a new approval request.
+  The passphrase reopened the unchanged password at revision 1.
+
+Provider binding removal, physical hardware qualification and a managed
+directory deployment require separate evidence.
+
 #### Samsung trusted-device unlock and display changes
 
 **December 16, 2026 - A03.2-A03.3 - partial.** The isolated Keycloak QA vault used a Galaxy Z Fold6 running Android 17 (API 37). The phone retained its enrollment across the signed openPass Vault update from version code 3 to 4. The installed APK matched the signed QA build from local code commit `2473be0faf393a7edc371480424374f529b3ed6f`. Android verified the HTTPS App Link and resolved the return path to the vault activity.
