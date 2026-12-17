@@ -1376,7 +1376,24 @@ The tester identified the authentication method and compared the password
 on the phone. The read-only checks used audit events and revision metadata.
 The earlier PIN test preceded the first save.
 
-**Remaining physical qualification.** Verify the same password and revision after unlocking with the Samsung screen-lock PIN. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung saved login after PIN unlock
+
+**December 17, 2026. A03.3 PIN retrieval passed.** On the same signed
+Samsung build, the tester used the screen-lock PIN and confirmed that
+the original synthetic password still matched.
+
+After the fingerprint test, the isolated QA audit recorded two more
+successful device unlocks on the same registration. They completed at
+14:28:41 and 14:29:04 UTC. Each challenge, completion and subsequent item
+list read returned HTTP 200. The audit does not distinguish PIN from
+biometric verification. The tester identified the method and compared
+the password on the phone.
+
+At 14:30:01 UTC the vault still contained one item at revision 1. Its
+only write was the original save at 14:19:03 UTC. The read-only check
+used counts and audit metadata without retrieving the password.
+
+**Remaining physical qualification.** Check the trusted-device list against the single active registration. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
