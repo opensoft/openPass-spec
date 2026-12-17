@@ -1084,6 +1084,29 @@ The existing QA host returned HTTP 401 for the association and the two new clien
 
 **Hosted checks for [code #117](https://github.com/opensoft/openPass-code/pull/117).** The [PR run](https://github.com/opensoft/openPass-code/actions/runs/49826415927) and [eight non-Apple jobs](https://github.com/opensoft/openPass-code/actions/runs/49826410336) passed at [a3e5036](https://github.com/opensoft/openPass-code/commit/a3e50367761f514a64b42684a88188aec3e716a7) after retries on Windows and Edge. The [server and browser job](https://github.com/opensoft/openPass-code/actions/runs/49826410336/job/153534711568) verified the packaged listener, single-use app return, renewal and simulated trusted-device flows with openWallet absent and unreachable. The [Android job](https://github.com/opensoft/openPass-code/actions/runs/49826410336/job/153534805784) built and linted the unsigned client for a placeholder domain. Tasks 3.8 and 3.9 remain open.
 
+#### Cancelling device enrollment during verification
+
+**December 16, 2026. A03.2, local Chromium.** The regression test paused
+cryptographic confirmation after the simulated phone had verified the
+request. It selected **Cancel request**, waited for the vault to lock,
+then let confirmation finish. The test waited for the entire enrollment
+handler and counted requests other than device inventory reads.
+
+- At `2aadaf1783aeab84dd65dd618d195b05614a2fd6` both runs sent the proof
+  after cancellation and then asked the service to cancel it. Neither
+  run approved the phone.
+- At `12c2b1007b861b95335eb8e74527307b44cefa74` the client rechecked
+  the current operation before sending the proof. Only the initial
+  enrollment request was sent. The approval form and device unlock stayed
+  hidden, no items or protected fields appeared, and a fresh enrollment
+  succeeded after explicit passphrase unlock.
+
+All ten trusted-device browser cases passed across both wallet conditions
+(absent and unreachable). All 31 additional local QA profile, session,
+sign-out and server device tests passed. The change affects the vault web
+module. The signed Android package is unchanged. Hosted deployment and
+physical verification of this change remain pending.
+
 #### Trusted-device sign-out and return
 
 **December 16, 2026.** Local openPass code `2298b6eb5223efd547a16de2193e3d0ab06c046e`
