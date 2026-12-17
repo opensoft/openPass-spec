@@ -1410,7 +1410,25 @@ No device was removed in this check. Removing the current device and
 testing removal during a pending unlock on another device are separate
 checks.
 
-**Remaining physical qualification.** Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung removal of the current device
+
+**December 17, 2026. Task 3.9 removal and visible sign-out passed.**
+The tester removed the only registered device from the signed Samsung
+app. At 14:42:44 UTC the isolated QA audit recorded one retirement
+challenge and one completed removal, both HTTP 200. Both matched the
+registration used for the last successful unlock at 14:35:33 UTC.
+
+At 14:43:18 UTC the registration count had fallen from one to zero.
+The vault still held one item with one populated revision, version 1.
+The original save at 14:19:03 UTC was the only write to that item.
+The read-only comparison used audit and revision metadata. It did not
+retrieve the password.
+
+The phone displayed "Device removed", "Open your vault" and an enabled
+"Sign in" link. The tester also reported sign-out. This check did not
+replay the prior session or attempt a new unlock after removal.
+
+**Remaining physical qualification.** Sign in again and verify that device unlock stays unavailable until fresh approval. Check passphrase access to the original login, per-use hardware protection, second-device approval, isolation, removal during a pending unlock, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
