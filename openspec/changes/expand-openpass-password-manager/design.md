@@ -20,6 +20,34 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 
 
 
+### Personal organization and vault navigation
+
+A top-level entry in **Vaults** represents an organization. The MVP
+selects **Personal** for the signed-in owner. The existing encrypted
+personal vault stays in place. This is a navigation choice and requires
+no data migration, new key, invitation or extra identity provider.
+Keep shared vaults accessible through a separate link in the picker.
+Offline Mode opens the existing offline workflow for the personal
+vault. Entering the menu never enables offline access.
+
+The account menu displays the verified sign-in's preferred user name,
+then its display name if needed, and finally the configured account
+subject. These are presentation choices. Use the existing issuer,
+tenant, subject and provider binding for authorization. Clear the
+displayed identity when the session ends. Keep the current vault and
+its lock state separate from the device verification result.
+
+**Later organization registration.** Add vault will let an owner create
+an organization or request membership in one. Associate each organization
+with its own stable identifier and groups. Verify control of the
+organization domain before enabling discovery. A verified email with an
+exact matching domain can suggest a join request under the organization's
+registration policy. Completing registration still requires the
+organization's membership decision. Apply group and role grants
+separately. A matching address alone grants no membership, vault keys
+or access to Personal. An organization switch must clear the prior
+vault context and require authorization for the destination.
+
 ### Deployment profiles, rollback, and acceptance
 
 **Standalone.** Deploy the vault with the configured identity provider and no openWallet adapter or enrolled wallet connection. The human vault handles passwords, versioned items, offline access, sharing, migration, and recovery independently. A provider-held passkey used for sign-in follows that provider's policy. Keep workload credential admission closed when the broker lacks its configured grant or proof provider.

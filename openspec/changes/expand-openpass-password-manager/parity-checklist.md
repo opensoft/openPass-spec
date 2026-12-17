@@ -1583,6 +1583,27 @@ The local type check, 16 trusted-device browser cases and 7 standalone
 HTTPS tests passed. These tests use simulated keys. The physical
 two-device check still requires a second compatible phone.
 
+#### Personal organization navigation
+
+**December 17, 2026. Local Chromium evidence.** Code `99ba42e19f16b823850f6a2df629f53e8d56e293`
+used a synthetic signed-in name and a simulated Android device. The
+menu showed the signed-in name above Vaults, Offline Mode, Account
+and Sign out. The picker kept Personal selected and Add vault disabled.
+The current-vault row stayed below device verification. The padlock
+started local verification on an enrolled device, focused the passphrase
+field without device access and locked the open vault. After another
+device unlock the original test login still matched at revision 1.
+A connection loss closed the account panel and locked the vault.
+Sign-out cleared the displayed identity and hid the current vault.
+
+Local checks passed across focused runs, including TypeScript, seven
+standalone HTTPS tests, 17 trusted-device browser cases, 24 mobile and
+sign-out cases and ten Chromium accessibility and integration cases.
+The narrow keyboard checks covered both dialogs, Escape and return of
+focus to the account menu. The order and label checks used a synthetic
+provider and the existing subject fallback.
+Physical confirmation of this navigation on the Samsung remains open.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
