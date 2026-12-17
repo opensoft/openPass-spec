@@ -1790,7 +1790,38 @@ measurement found three backward wall-clock steps of about 665 to
 670 ms while monotonic time advanced. The two passing reruns also
 experienced wall-clock reversals. The timing of a reversal matters.
 The cause of the credential health timeout remains unconfirmed.
-Repeat the full Linux suite on a stable clock before closing this gate.
+
+#### Browser qualification after the Offline Mode fix
+
+**December 17, 2026. Task 5.2, local candidate `ec0a2eb1ae46d37db01ae56b6622750356f20dde`.**
+Chrome for Testing 159.0.8154.6 ran the complete accessibility and
+QA session suites with the standard timeouts. Windows passed all 25
+cases plus two Pixel 7 simulations in one run. Linux passed 22 of 25
+in one run. Recovery, travel, credential health and sharing passed
+together on both systems.
+
+The Linux run recorded ten backward wall-clock steps of roughly
+0.7 seconds in 303 seconds. Three keyboard workflows timed out.
+Each passed unchanged in a separate run during which the observer
+recorded no backward step. The container had only loopback networking.
+All 350 tracked inputs matched before and after the run.
+
+| Linux case | Timeout in the full run | Separate diagnostic spanning a clock step |
+| --- | --- | --- |
+| Offline attachment conflict | Selecting the saved document in the other profile | Passed |
+| Migration with an unreachable wallet | Waiting for the edited heading | Locked while awaiting the earlier import report |
+| Directory suspension and offline expiry | Entering the initial password during setup | Passed |
+
+A read-only browser observer in the migration diagnostic measured
+158 ms backward between trusted inputs while monotonic time advanced
+636 ms. Four milliseconds later the vault reported an inactivity lock.
+The import report timed out. This demonstrates how a rollback can
+interrupt editing. It does not establish the cause of every timeout.
+No clock, product code, vault timeout or assertion was changed.
+
+Keep the Linux gate open until both complete suites pass together
+on a stable runner. Retain the independent clock rollback test and
+the five-minute lock.
 
 These local checks do not qualify a signed device, replace hosted
 checks or authorize a release.
