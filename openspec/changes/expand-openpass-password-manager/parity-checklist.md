@@ -1357,7 +1357,26 @@ the unlock method.
   the reopened vault. Neither captures the manual lock gesture or the
   passphrase itself.
 
-**Remaining physical qualification.** Save a synthetic login and verify the same password and unchanged revision after device unlock. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+#### Samsung saved login after fingerprint unlock
+
+**December 17, 2026. A03.3 fingerprint retrieval passed.** On the same
+signed build, the tester saved a synthetic login in the empty isolated
+vault. The phone displayed the test title. The audit recorded one
+successful write at 14:19:03 UTC (HTTP 201). At 14:20:17 UTC the vault
+contained one item and one revision, version 1.
+
+After locking the vault, the tester unlocked it with a fingerprint,
+opened the original login and confirmed the revealed password matched.
+The audit recorded a new challenge and completion on the same enrolled
+device at 14:21:30 UTC, followed by a successful item list read (all
+HTTP 200). At 14:22:12 UTC the vault still had one item and one
+revision, version 1. No second write occurred.
+
+The tester identified the authentication method and compared the password
+on the phone. The read-only checks used audit events and revision metadata.
+The earlier PIN test preceded the first save.
+
+**Remaining physical qualification.** Verify the same password and revision after unlocking with the Samsung screen-lock PIN. Verify per-use hardware protection, second-device approval, isolation, removal, recovery and re-enrollment. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
