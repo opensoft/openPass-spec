@@ -1552,6 +1552,37 @@ acceptance of this interface is pending.
   announcement refinement. Hardware and screen-reader speech still need
   direct observation on the phone.
 
+#### Removing a phone while it unlocks
+
+**December 17, 2026. A03.5 browser evidence.** Code `4ceb90b08c33f3c6f7fe5f4173e32c23d5ff0b7e`
+passed both removal timings in Chromium with two simulated phone key
+stores and the standalone HTTPS service. The suite ran with openWallet
+absent and with an enrolled lookup adapter that could not reach it.
+
+- Before submission, the test held a signed finish request from a fresh
+  sign-in until the other phone confirmed removal. The server rejected
+  the proof with HTTP 403. The first run exposed a stale unlock button
+  even though the vault stayed locked. The fix cleared the cached device
+  and the button. **Verify device** then showed **Device not registered**.
+  A new sign-in listed only the surviving registration. The removed
+  phone remained locked and displayed no item data.
+- After acceptance, the test held the HTTP 200 finish response until
+  removal. The subsequent access check received HTTP 401. The client
+  returned to sign-in and exposed no item. Signing back in did not
+  restore the removed phone's access.
+- In both cases the other phone had a valid session and completed a fresh
+  device unlock after locking. The original password matched and the
+  history still contained only revision 1. The unavailable lookup stayed
+  separate from password access.
+- The phone-width test also interrupted an unlock request while
+  the browser still reported connectivity. The connection explanation
+  appeared, and checking the registration again sent no finish request
+  and left the vault locked.
+
+The local type check, 16 trusted-device browser cases and 7 standalone
+HTTPS tests passed. These tests use simulated keys. The physical
+two-device check still requires a second compatible phone.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
