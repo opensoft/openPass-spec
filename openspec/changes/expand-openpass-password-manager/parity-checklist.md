@@ -1203,6 +1203,26 @@ the saved item on both phones.
 This exercise covers simulated device loss. Hardware enforcement, physical
 recovery and the rest of A03.5 remain open.
 
+#### Android device unlock after a passphrase change
+
+On December 16, local Chromium tested code `e667fadefcc2a7e28f57a69d4d25020fc93bf43e`
+with simulated Android keys and a disposable HTTPS vault. Both runs used
+the vault and sign-in endpoints. One ran without openWallet and the other
+with its lookup service unreachable.
+
+The phone first unlocked the saved login at revision 1. The test held a
+successful response from the next device unlock while the owner changed
+the vault passphrase in a separate browser. When the phone received the
+old device wrap, the final access check returned HTTP 401. The phone
+showed sign-in and no items or protected fields. The device removal test
+also required HTTP 401 after releasing the delayed response.
+
+Fresh sign-in returned an empty device inventory. Device unlock was
+unavailable and the previous passphrase failed. The new passphrase let
+the owner explicitly enroll the phone again. Device unlock then opened the
+original password at revision 1. All 12 trusted-device browser cases
+passed locally. Hardware and hosted checks remain separate.
+
 #### Trusted-device unlock during directory suspension
 
 **December 16, 2026. A03.5, partial.** All six local Chromium cases passed at
