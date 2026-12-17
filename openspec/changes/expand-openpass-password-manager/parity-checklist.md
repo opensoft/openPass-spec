@@ -1604,6 +1604,31 @@ focus to the account menu. The order and label checks used a synthetic
 provider and the existing subject fallback.
 Physical confirmation of this navigation on the Samsung remains open.
 
+#### Personal vault in Windows Edge and QA session renewal
+
+**December 17, 2026. Local evidence.** Code `bd297fcdba4e3c2af833d97ec330a9825dff7c17`
+passed both Edge app-mode runs on Windows with openWallet absent and
+unreachable respectively. Keyboard selection of Personal preserved the
+lock state and returned focus to the menu. The closed padlock focused an
+empty passphrase field. The open padlock hid protected content. Both runs
+preserved the saved test password through recovery and cleared the
+identity on sign-out. The packaged Windows launcher and physical Android
+navigation still need qualification on this build.
+
+A separate Chromium test used a simulated QA identity provider. After
+301 seconds of simulated inactivity, session renewal closed the picker
+and left Personal locked with the signed-in name visible. Refusing the
+next renewal while Account was open closed the dialog, hid Personal and
+cleared the account name. The session endpoint returned 401.
+
+TypeScript passed. The Windows regression run passed 147 tests with
+zero failures. The two Linux-only tests were skipped. The Linux run
+passed the Git signing and certificate tests. The disposable TLS fixture
+also passed on Windows without a machine-wide OpenSSL configuration.
+The [attended SSH step](https://github.com/opensoft/openPass-code/actions/runs/50062034658/job/154335024622)
+passed on the earlier draft head `f5d210e`. A fresh hosted run remains
+open for this revision.
+
 **Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
