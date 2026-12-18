@@ -669,6 +669,31 @@ An Android 14 emulator passed the five cases on retest. On Android 16, the consu
 
 These are development results. The released provider, physical native clients, holder verification and external provider interoperability still require acceptance.
 
+#### Connected browser checks on the locked verification candidate
+
+On December 17, 2026, local code `fe175418edb13c747db4c967b963f679cf048f81`
+used the five Git-verified Python modules from the
+[openWallet development provider](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac).
+The browser fixture passed through the provider’s 55-second expiry unchanged.
+Each run used disposable accounts and simulated holder approval.
+
+| Windows browser | Connected lifecycle | Standalone compatibility |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 5 of 5 | 2 of 2 |
+| Firefox 159.0 | 5 of 5 | 2 of 2 |
+| Edge 159.0.4402.55 | 5 of 5 | 2 of 2 |
+
+The site checked the signature against the original registration after
+creation, sync, sharing, encrypted transfer and recovery. Retirement
+blocked the next handoff. The export omitted the holder binding and opaque
+reference. Passkey storage stayed in openWallet. An unsupported lookup
+version and a malformed capability each preserved existing handoff and
+password access.
+
+These are browser results for a development provider. Tasks 4.1 and 4.3
+still need the [released contracts](../show-openwallet-passkey-availability/tasks.md#tagged-inventory-and-consumer-replay-on-fe17541),
+supported native clients and external provider interoperability.
+
 #### Connected browser checks at 8174570
 
 The December 14, 2026 run used the [extracted assembly](#standalone-source-candidate-8174570)
@@ -2203,6 +2228,28 @@ Windows executable behavior, system-wide Autofill or physical mobile
 acceptance. Passkey storage stays in openWallet.
 
 ### Linux signing and synthetic TLS checks
+
+#### Full Linux suite with attended SSH enabled
+
+On December 17, 2026, all 150 Node tests passed with zero skips on the
+local candidate `fe175418edb13c747db4c967b963f679cf048f81`. This run covers the
+optional SSH case skipped in the earlier Android verification run. The Git
+archive had SHA-256 `949823083b1a3798f8ae8246db40950c5937c9a8880d20a568b4a81afa97708b`.
+All 374 tracked files matched after testing.
+
+The disposable Ubuntu 24.04 container had only a loopback interface. With
+Node 24.21.0 and OpenSSH 9.6, the tests refused unattended use, cancelled
+before connecting, rejected a changed host key and opened one approved
+session without agent forwarding. Removing the selected identity prevented
+another connection even though the agent retained a second authorized key.
+The test verified the audit outcomes and the absence of key material and
+agent paths in the audit. Git signing required the approved tree and key.
+
+Type checking, the 26 workflow checks and the synthetic broker exercise
+also passed. This local task 5.2 result leaves the hosted checks, release
+approval and live pilot gates unchanged.
+
+#### Earlier Linux signing and TLS evidence
 
 On December 15, 2026, the local QA candidate passed all 145 Node tests in
 a disposable Ubuntu 24.04 container with only loopback networking. The
