@@ -186,6 +186,44 @@ With the enrolled adapter offline, opening the saved item showed “OpenWallet u
 
 The Chromium test distinguishes the read-only availability POST from a wallet save on the same route. It still rejects unexpected item writes. The separate Firefox run uses the native extension in headless Firefox. These local checks cover synthetic password logins. They leave signed distribution, physical device acceptance and released-provider qualification open.
 
+#### Linux desktop and Chromium on the verified lock candidate
+
+On December 17, 2026, local tasks 2.5, 2.9 and 5.2 used the archive of
+`fe175418edb13c747db4c967b963f679cf048f81`. All 374 tracked files matched
+after the runs. Each container had only loopback networking and used a
+private virtual display.
+
+The Linux desktop launcher refused unsafe addresses and profiles. In both
+wallet states, absent and enrolled but unreachable, the owner signed in,
+saved and reopened a login, locked and unlocked Personal, then recovered
+in a fresh profile. Recovery ended the original session and preserved the
+exact login. Sign-out survived reload.
+
+Chrome for Testing 159.0.8154.6 and 120.0.6099.109 both passed the native
+popup and fallback check on unpacked extension 0.1.1. The field control
+opened the picker. Explicit fill matched revision 2. After a simulated
+popup refusal the toolbar still worked, including the registered keyboard
+shortcut on Chrome 120. Navigation, a same-document route change during
+the final read, form replacement, a stale revision and withdrawal of site
+approval each blocked fill.
+
+The first Chrome 159 run passed four of five cases. The popup failed to
+acknowledge fill after an offline-wallet lock and unlock. A fresh run of
+the same five tests passed without changing the source or timeouts. One
+save and one update wrote revisions 1 and 2 of the same item. Dismissal
+and cancellation wrote nothing. Recovery blocked pending updates and fills.
+Unlock and fill made no wallet calls.
+
+Five of six diagnostic repeats filled both exact fields without a submission
+or write. One stopped before the click because the toolbar did not report
+an unlocked vault. The container clock stepped backward during both passing
+and failing runs. In a disposable copy, stepping the vault page clock back
+576 ms during the session check reproduced the missed acknowledgement.
+That check and a three-second rollback both locked the vault with zero
+field inputs, submissions or writes. A fresh unlock and selection filled
+revision 2. The first run had no clock trace, so its cause remains unconfirmed.
+Hosted qualification of this revision is still pending.
+
 #### Native toolbar after recovery in another profile
 
 **December 17, 2026. Local checks for 2.9 and 5.2.** Code
