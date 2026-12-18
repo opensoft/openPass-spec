@@ -1822,6 +1822,35 @@ confirm real domain association, one Keycloak sign-in without a browser
 chooser or manual continuation, cancellation and a separate device unlock.
 The QA 7 lock observations above do not qualify this client.
 
+#### One sign-in during Android browser return
+
+On December 18 the local QA 9 test held the server exchange open after
+the browser returned. Activating **Sign in** again started a second native
+request. This reproduced a way to trigger a second prompt. The cause of
+the earlier Samsung report is still unknown.
+
+At `337cf334db6eb982b7b40cd6f9fda0447351c8d1`, the sign-in control
+remained disabled through the exchange. A second activation started no
+additional request. A service failure, an expired return and a cancelled
+prompt each restored the action for an explicit retry. All 44 Chromium
+trusted-device checks passed using a simulated phone. Five separate
+standalone checks passed without the Android bridge, including recovery
+with openWallet absent and unreachable, accessibility, unsupported wallet
+lookup and provider session renewal and revocation.
+
+The first Android 14 emulator run ended when Android stopped the app
+after a system font provider failure. The unchanged rerun passed. The
+WebView received a second touch while the exchange was pending. The probe
+counted one browser launch, one redemption and a locked return. The App
+Link fallback, keyboard, rotation, manual lock, background lock and
+sign-out also passed. The probe used a test activity and local responses.
+Both test packages and the disposable emulator were removed.
+
+The QA association file matched the installed Samsung QA 7 package and
+certificate. The hosted device controls still matched the earlier QA 7
+source. The busy state comes from the service. Test the updated page and
+signed QA 9 app together on the phone before accepting the Keycloak flow.
+
 #### Motorola Android 12 compatibility mode
 
 **Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
