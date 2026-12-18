@@ -1791,12 +1791,37 @@ without replaying the completion animation. The enrollment copy no longer
 promises a PIN on every phone. The suite covered openWallet absent and
 unreachable. A page reload cannot establish physical restart behavior.
 
-**Pending on signed QA 8.** Run **Qualify device** once after upgrading.
-QA 7 stored no durable result. Check the label after force-stop and reboot,
-with no repeat animation or automatic unlock. Confirm that an interrupted
-retest clears the label without changing approval. Recheck the two-prompt
-unlock and remote removal separately. Broader A03 acceptance and security
-review remain open.
+#### Motorola QA 8 restart and fingerprint acceptance
+
+**All three upgrade checks passed on the managed Moto G Pure running Android 12.**
+The signed Android Vault app (0.1.0-qa.8) came from
+[code #118 at 02686c1](https://github.com/opensoft/openPass-code/commit/02686c11def5cd944f83abff95ee0e8bdd87d553).
+The [PR checks](https://github.com/opensoft/openPass-code/actions/runs/50333715208)
+and [eight non-Apple jobs](https://github.com/opensoft/openPass-code/actions/runs/50333714738)
+passed after retrying the Windows desktop and Edge NVDA permissions jobs.
+The QA signing certificate and permissions matched QA 7. Intune updated the
+existing one-phone assignment in place. The installed APK digest matched the
+signed package and Android verified the app link.
+
+The tester ran **Qualify device** once after the upgrade because QA 7 had
+no saved result. The app showed **Device qualified** on the sign-in screen.
+
+| Check | Evidence |
+| --- | --- |
+| Force-stop and reopen | A different app process started with the same OS boot count. **Device qualified** and **Check again** appeared alongside **Sign in**. The vault stayed closed. |
+| Reboot and reopen | The OS boot count increased by one and startup completed. The reopened app still showed **Device qualified** and **Sign in**. No repeat diagnostic or automatic unlock occurred. |
+| Fingerprint unlock after reboot | The tester completed both fingerprint prompts and confirmed that the synthetic password still matched. In the same post-reboot process, the device showed **Device qualified**, **Device verified** and the unlocked **New item** control. |
+
+The isolated service recorded an unlock after reboot on the existing replacement
+Motorola registration. Verification alone cannot update that timestamp. The
+revoked registration remained absent and the Samsung registration remained
+enrolled. The single saved item still had one revision, version 1. The service
+check read only metadata. The tester compared the password on the phone.
+
+**Scope.** The restart checks confirm the QA 7 label defect is fixed on this
+phone. The no-repeat animation check used Chromium and the interrupted-retest
+check used local Java tests. The physical remote-removal result above is from
+QA 7. Broader A03 hardware coverage and security review remain open.
 
 #### Android verification deadline and retry
 
