@@ -1148,6 +1148,30 @@ The Windows .NET 8 release build and launcher argument and profile checks passed
 
 **Local Windows Sandbox run.** On December 15, 2026, an offline Windows Sandbox run used the same executable and desktop tests with code patch `58126ed169922a86f995410f3bb031b3e8e80b45dfcb377fc63f90709d68737f`. The first bundle lacked a runtime dependency. With the corrected bundle, the TLS launch check and both executable recovery cases failed before sign-in (0 passed, 3 failed, 0 skipped). Windows Application Control blocked the unsigned executable with error `4551`. Its SHA-256 matched the local build. Both disposable sessions were retired with protection unchanged. A hosted Windows runner subsequently passed all three cases. The Edge app-mode results above cover a separate entry point.
 
+#### Windows desktop and session checks on fe17541
+
+On December 17, 2026, local Windows tests used Node 24.21.0, disposable
+profiles and synthetic accounts. All 374 source files matched
+`fe175418edb13c747db4c967b963f679cf048f81` after the runs.
+
+| Check | Result |
+| --- | --- |
+| Edge app mode, keyboard navigation | 2 of 2 passed. Recovery closed the Personal picker and cleared the original profile before reload. Sign-out cleared the revealed password and persisted after reload. |
+| Edge 159.0.4402.55 | 27 session tests and 2 incident recovery tests passed. |
+| Playwright Firefox 159.0 | 27 session tests and 2 incident recovery tests passed. |
+
+Both browsers locked Personal and Shared on clock rollback and discarded
+late responses after a session change. Each recovery test checked backup
+digests, service credential rotation and offline access after re-enrollment.
+The recovery and app-mode cases ran both without openWallet and with an
+enrolled wallet unreachable.
+
+The .NET 8.0.428 Release build and launcher argument and profile checks
+passed despite a workload verification warning. The Edge tests started
+app mode directly. Launching the published executable still needs a
+disposable Windows runner on this revision. These local checks leave
+hosted validation and physical Android lock acceptance open.
+
 #### Personal vault recovery with the picker open
 
 **December 17, 2026. Local acceptance for 2.5 and 2.9.** Code
@@ -3984,4 +4008,5 @@ for the four standalone vault checks in Task 2.5.
 - Local follow-up on `fe175418edb13c747db4c967b963f679cf048f81` for A03. After approval by another unlocked browser, the locked phone now offers **Verify device** immediately. Registration alone leaves the bar unverified. A fresh sign-in that verifies without unlocking now ends on device removal. Previously the next device check failed while the signed-in session remained usable.
 - The local server and Chromium suite passed 39 checks with simulated phone hardware, including both absent and unreachable openWallet. The next scheduled check after removal returned HTTP 401. The phone returned to sign-in with no visible items. After signing back in, it had no device unlock option. The other browser kept its session and could reopen the saved login. Verification alone could neither authorize a vault unlock nor update the last-unlock time.
 - All 28 local Chromium sign-out and session checks passed. The same source passed typechecking, 26 workflow checks and the synthetic loopback exercise. The Linux suite passed 149 tests and skipped the optional SSH test. This follow-up has no hosted or physical-device result.
+- On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
 - Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
