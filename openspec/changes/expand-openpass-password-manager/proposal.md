@@ -8,6 +8,7 @@ People should be able to use openPass as a standalone password manager while tea
 - Add household and organization administration, security alerts, and developer and workload workflows. Track functional parity against published 1Password Personal, Families, Teams, Business, and Developer workflows by supported platform and plan.
 - Make openWallet optional for human sign-in and every non-wallet vault workflow. A person can authenticate to openPass using a passkey registered with their configured identity provider.
 - Extend A03 with opt-in personal vault unlock after single sign-on (SSO) on approved devices. Require local user verification, an independent device key, explicit enrollment and revocation, and a recovery path for owners who lose a device.
+- Preserve Android hardware qualification across restarts and propose explicit biometric compatibility mode for older eligible phones. Keep the device check independent of vault authority.
 - Integrate openWallet for first-party passkey creation, storage, use, sharing, and transfer. OpenPass displays an opaque passkey reference and hands off through a versioned openWallet contract.
 - Preserve verified workload identity, a current grant, and exact-request wallet proof for brokered agent use.
 

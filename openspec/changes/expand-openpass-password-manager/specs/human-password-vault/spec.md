@@ -205,7 +205,7 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 
 ### Requirement: Personal vault unlock on a trusted device
 
-After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, vault-specific device key, platform user verification and current online authorization. Passphrase unlock, device unlock and recovery SHALL work with openWallet absent or unreachable. First-party passkey storage and ceremonies SHALL remain in openWallet.
+After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, vault-specific signing key, protected agreement material, platform user verification and current online authorization. Passphrase unlock, device unlock and recovery SHALL work with openWallet absent or unreachable. First-party passkey storage and ceremonies SHALL remain in openWallet.
 
 #### Scenario: Explain what the owner needs after sign-in
 
@@ -236,6 +236,25 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **AND** leaving the vault for Key Check SHALL lock an open vault. Returning SHALL NOT open it
 - **AND** only a complete successful test of protected key agreement, biometric encryption and signing on a supported Android Keystore with confirmed test-key cleanup SHALL display **Device qualified**
 - **AND** other results SHALL explain the limitation and preserve passphrase access. Qualification SHALL NOT enroll, verify, unlock, or imply PIN support
+
+#### Scenario: Restore only the Android qualification indicator
+
+- **GIVEN** the owner completed Key Check and the temporary keys were removed
+- **WHEN** the Android app restarts or the phone reboots
+- **THEN** the qualification row SHALL restore the last successful result for this installation and protection method without replaying the success animation
+- **AND** it SHALL persist only a versioned capability marker in app-private storage excluded from backup and transfer. The marker SHALL NOT contain keys, biometric data, reports, device identifiers, account data or authorization
+- **AND** starting another test SHALL invalidate the previous result before creating test keys. An interrupted or unsuccessful test, missing or invalid marker, unsupported hardware or changed method SHALL NOT restore a pass
+- **AND** the marker SHALL NOT enable enrollment, satisfy verification, recover a session or open a vault. An enrollment alone SHALL NOT produce a qualification result
+
+#### Scenario: Opt into biometric compatibility mode on older Android hardware
+
+- **GIVEN** a new enrollment on an eligible phone with Android Keystore feature version 40 through 99
+- **WHEN** the owner opts in after seeing the software agreement key exposure and two-prompt requirement
+- **THEN** the client SHALL require separate non-exportable hardware-protected AES-256-GCM and P-256 signing keys, each requiring a fresh strong biometric per operation. The device PIN alone SHALL NOT suffice
+- **AND** the client SHALL keep the separate P-256 agreement private key sealed at rest and bind it to the enrollment and scope. Key Check SHALL exercise a temporary sealed agreement key with a matching peer result
+- **AND** verification alone SHALL use a separate signed challenge. Unlock SHALL require both signing and opening the sealed key with separate confirmations and current server approval. Cancellation of either prompt SHALL release no partial proof or vault data
+- **AND** missing hardware protection, a failed native agreement operation or an offline client SHALL NOT select a weaker unlock path. Authorized passphrase access remains available independently
+- **AND** device removal SHALL end that enrollment’s access, including after a new sign-in or restart. Restoring trust SHALL require explicit approval
 
 #### Scenario: Verify while Personal stays locked
 

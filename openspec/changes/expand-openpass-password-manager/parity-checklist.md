@@ -1754,6 +1754,75 @@ acceptance of this interface is pending.
 - On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
 - Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
 
+#### Motorola Android 12 compatibility mode
+
+**Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
+signed Android Vault build 0.1.0-qa.7 through the existing managed channel.
+The installed package matched the QA build and the app return link verified.
+Keystore feature version 41 lacked native hardware-backed P-256 agreement.
+The tester completed the compatibility check and explicitly chose compatibility
+mode for the isolated Personal vault. Management restrictions stayed in place.
+
+| Check | Observed result |
+| --- | --- |
+| Enrollment and unlock | The owner approved the phone. Two fingerprint prompts opened Personal. The registration showed use and the verification bar turned green. |
+| Cancel the second prompt | Personal stayed locked. No saved item was exposed. |
+| Verify while locked | One fingerprint turned the verification bar green while Personal stayed locked. Opening it still required both prompts. |
+| Disconnect and reconnect | With no active network, the vault locked, verification turned red and device unlock was unavailable. Restoring Wi-Fi left the vault locked. Deliberate two-prompt unlock succeeded. |
+| Remote removal | Removal in a separate browser ended the phone session. Fresh sign-in offered only the passphrase. The Motorola registration was gone and the existing Samsung registration remained. |
+| Fallback and replacement | The passphrase reopened Personal. The tester confirmed the synthetic password still matched. Explicit approval created a distinct Motorola registration. Only the replacement and the original Samsung remained. The replacement showed use after fingerprint unlock. |
+| Sign-out and return | The approved phone returned to locked Personal. Two prompts restored access. |
+| Force-stop and reboot | A fresh app process and a later increase in the phone boot count confirmed both restarts. The tester saw a locked vault after each. Approval survived and a fresh two-prompt unlock succeeded each time. After reboot the successful unlock count advanced from four to five. The one saved login remained at revision 1 and the tester confirmed its password matched. |
+| Foreground idle lock | With the display awake and the last input unchanged, Personal was open at 296.7 seconds and locked by 302.2 seconds. The inactivity notice replaced the unlocked controls. Verification remained visible with the next check countdown and device unlock was available. |
+
+**QA 7 defect.** After both restarts the qualification row reverted to
+“Device not tested” even though the approval survived. A successful unlock
+does not establish that the separate diagnostic was completed.
+
+**QA 8 local candidate.** The unsigned placeholder-host build, release lint,
+alignment and permission comparison with QA 7 passed. Separate Java processes
+wrote and restored both kinds of qualification marker. Retest, cleanup, invalid
+data, incompatible method and sealed agreement checks passed. The local
+standalone lifecycle suite passed with its usual test peer and with a synthetic
+Java agreement peer. These runs used simulated keys for the server tests.
+All 41 local Chromium trusted-device tests passed with simulated Android
+hardware. A restored success label after a page reload left Personal locked
+without replaying the completion animation. The enrollment copy no longer
+promises a PIN on every phone. The suite covered openWallet absent and
+unreachable. A page reload cannot establish physical restart behavior.
+
+#### Motorola QA 8 restart and fingerprint acceptance
+
+**All three upgrade checks passed on the managed Moto G Pure running Android 12.**
+The signed Android Vault app (0.1.0-qa.8) came from
+[code #118 at 02686c1](https://github.com/opensoft/openPass-code/commit/02686c11def5cd944f83abff95ee0e8bdd87d553).
+The [PR checks](https://github.com/opensoft/openPass-code/actions/runs/50333715208)
+and [eight non-Apple jobs](https://github.com/opensoft/openPass-code/actions/runs/50333714738)
+passed after retrying the Windows desktop and Edge NVDA permissions jobs.
+The QA signing certificate and permissions matched QA 7. Intune updated the
+existing one-phone assignment in place. The installed APK digest matched the
+signed package and Android verified the app link.
+
+The tester ran **Qualify device** once after the upgrade because QA 7 had
+no saved result. The app showed **Device qualified** on the sign-in screen.
+
+| Check | Evidence |
+| --- | --- |
+| Force-stop and reopen | A different app process started with the same OS boot count. **Device qualified** and **Check again** appeared alongside **Sign in**. The vault stayed closed. |
+| Reboot and reopen | The OS boot count increased by one and startup completed. The reopened app still showed **Device qualified** and **Sign in**. No repeat diagnostic or automatic unlock occurred. |
+| Fingerprint unlock after reboot | The tester completed both fingerprint prompts and confirmed that the synthetic password still matched. In the same post-reboot process, the device showed **Device qualified**, **Device verified** and the unlocked **New item** control. |
+
+The isolated service recorded an unlock after reboot on the existing replacement
+Motorola registration. Verification alone cannot update that timestamp. The
+revoked registration remained absent and the Samsung registration remained
+enrolled. The single saved item still had one revision, version 1. The service
+check read only metadata. The tester compared the password on the phone.
+
+**Scope.** The restart checks confirm the QA 7 label defect is fixed on this
+phone. The no-repeat animation check used Chromium and the interrupted-retest
+check used local Java tests. The physical remote-removal result above is from
+QA 7. Broader A03 hardware coverage and security review remain open.
+
 #### Android verification deadline and retry
 
 On December 17, 2026, local test commit `9ba573cd7366eef9f669065358d9dafb8e798e2b` exercised the web
