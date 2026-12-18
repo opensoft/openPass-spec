@@ -2278,6 +2278,37 @@ service upgrade with disposable profiles. They leave signed app updates,
 physical prompts, other clients and hosted qualification open. No beta
 descriptor or tag was created.
 
+#### Shared rotation and migration across the alpha upgrade
+
+On December 17, 2026 we upgraded the same published alpha to local code
+`32f20f0e242b6842cadfd90fccf0e06bd5851f21` on Windows with Node 24.21.0.
+All six local runs passed. Chromium 159.0.8154.6, Edge 159.0.4402.55
+and Firefox 159.0 each ran once without openWallet and once with
+it unreachable. Each run used two disposable accounts and browser profiles
+restricted to loopback. Firefox accepted the test certificate in its
+disposable context.
+
+- **Removal before upgrade.** Removing the shared editor cleared the
+  revealed password on the next access check. The editor lost read access
+  and the owner could no longer write. We restarted on the same database
+  before rotating the key. Both old sessions returned HTTP 401. After
+  sign-in the removed editor still received HTTP 403 and the owner's
+  write still returned HTTP 409.
+- **Rotation after upgrade.** The replacement key opened the same item at
+  revision 1. The old code failed to open the new key, the old key failed
+  to decrypt the rotated summary and password, and a generation 1 write
+  still returned HTTP 409. The owner's next edit reached revision 2 with
+  the original password. The removed editor still had no access.
+- **Migration.** Alpha imported a login and directed the synthetic passkey
+  to openWallet. Retrying on the candidate preserved both Personal items
+  at revision 1 and the single encrypted import receipt. Retrying after
+  editing the title kept the edit. The passphrase-confirmed export held
+  exactly the two expected logins and excluded the passkey marker.
+
+The sampled browser request bodies, database and write-ahead log contained
+none of the tested plaintext passwords, passphrase, shared codes or passkey
+marker. Hosted checks and independent acceptance remain open.
+
 ### Standalone engineering review at 2206e7d
 
 On December 16, 2026, two untagged builds of [assembly 2206e7d](https://github.com/opensoft/openPass/commit/2206e7d3c39dfa1b9d78c3756a4fbb690efbaaf7) produced source SHA-256
