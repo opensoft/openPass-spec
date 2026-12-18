@@ -2374,6 +2374,42 @@ the browser using the fixture's certificate pin. No product change was
 needed for the rerun. Physical phone, packaged desktop launcher and staffed
 escalation acceptance remain separate.
 
+### Standalone code archive 93ef5fe
+
+**December 17, 2026. Local task 5.2 checks.** The archive of
+`93ef5feea8f97c27f37078b0c51b8814dfc7f60c` contained 374 tracked files.
+Its SHA-256 was
+`bb5ebd23d22d8045958eb818416f92e9392e27132ff3cfc242de8bbde8dfc366`.
+Both environments used Node 24.21.0 and npm 11.19.0. Source hashes
+matched after testing. The assembly still needs to pin a reviewed candidate.
+
+| Local check | Result |
+| --- | --- |
+| Linux with external networking disabled | Typecheck, 26 workflow and verification tests and the synthetic loopback broker exercise passed. The Node suite passed 149 tests and skipped the opt-in SSH server test. |
+| Windows Chromium with Android emulation and Java import | Both runs passed with openWallet absent or unreachable. Downloads at revisions 1 and 3 imported correctly. Lock, session replacement and permission withdrawal blocked export. Recovery rejected the old passphrase and sign-out survived reload. |
+| Windows Chromium incident restore and sign-out | All 29 checks passed, including personal and shared vault views. |
+| Linux Chromium accessibility and QA renewal | 21 of 25 passed. The failures involved account menu focus, health scan, recovery code and a delayed wallet reply. The stalled test worker needed manual cleanup. The clock monitor observed 14 backward steps, with a maximum of 654 ms. |
+
+The [earlier hosted SSH check](https://github.com/opensoft/openPass-code/actions/runs/50159671593/job/154694055623)
+passed on `c22c47b2f619e83bef5bf3aad75750a3d23f141b`. That result covers
+the earlier revision only.
+
+**Delayed wallet responses.** A disposable copy suppressed one refresh.
+The original test reported an unhandled rejection at eight seconds and
+was still waiting when a twelve-second watchdog interrupted it. Test
+change `b5490e287ac5ab7281cd438db2cd40624a55d2c8` uses the existing
+response deadline to end the wait for the intercepted lookup. The same
+missing refresh failed at eight seconds and the fixture closed on its own.
+The timeout, offline and item-switch assertions remain in place.
+
+With the change, all 25 Windows Chromium checks passed. A focused Linux
+rerun passed three of the four cases, including the delayed reply.
+Recovery and travel timed out waiting for the managed travel button.
+The monitor recorded no backward steps during that retry. The cause
+remains open. Require a complete passing Linux run and hosted checks
+before closing this gate. Physical Samsung acceptance is tracked
+[separately](#a03-trusted-device-acceptance).
+
 ### Standalone source candidate f56a493
 
 On December 15, 2026, an engineering rehearsal used [assembly
