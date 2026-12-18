@@ -209,3 +209,21 @@ provider expiry agreement, live account binding or a release approval.
 On December 15, 2026, the [local A03 candidate](../expand-openpass-password-manager/parity-checklist.md#a03-trusted-device-acceptance) matched the raw lookup input to [openWallet-spec #24](https://github.com/opensoft/openWallet-spec/pull/24) at `348f235` and both handoff inputs to [#25](https://github.com/opensoft/openWallet-spec/pull/25) at `10954f0`. The pinned-input runners accepted all 27 lookup cases, the no-provider case, 18 reference cases and ten handoff outcomes. Changing each expected digest separately caused all three checks to refuse the altered input.
 
 The published `wallet-v1.6` inventory still lacks these three contracts. Tasks 1.1 and Phase 5 4.1 remain open for a released provider, compatible expiry behavior and an approved assembly pin. Passkey storage remains in openWallet.
+
+### Tagged inventory and consumer replay on fe17541
+
+On December 17, 2026, the [openPass assembly checker](https://github.com/opensoft/openPass/blob/0fd26b38aa359a9425f45a292fabd46775eb5ec6/scripts/check_wallet_release.py)
+verified both legs of the [wallet-v1.6 tag](https://github.com/opensoft/openWallet/tree/b0af7c2ce53d63786a08a20aa3602a6f90345606)
+and all eight [inventory entries](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml).
+The inventory omits the lookup fixtures, reference schema and handoff fixtures.
+The published openPass code pin matched its tree digest. All eight consumer
+inputs matched the local candidate `fe175418edb13c747db4c967b963f679cf048f81` byte for byte.
+
+The separate development replay matched the original Git blobs from
+[lookup](https://github.com/opensoft/openWallet-spec/commit/348f23509cc3864d20951ef9f11b42c7ffea4b4c)
+and [handoff](https://github.com/opensoft/openWallet-spec/commit/10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90).
+All 27 lookup, 18 reference and 10 outcome cases passed, along with the
+no-provider check. Replacing each expected digest in turn caused rejection.
+[Browser checks](../expand-openpass-password-manager/parity-checklist.md#connected-browser-checks-on-the-locked-verification-candidate)
+used a draft provider. Task 1.1 remains open until the released assembly
+supplies the contract and conformance fixtures.

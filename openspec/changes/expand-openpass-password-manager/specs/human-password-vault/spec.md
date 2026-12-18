@@ -15,6 +15,23 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **THEN** openPass SHALL allow the human to manage and use authorized vault items
 - **AND** openPass SHALL require only the configured sign-in and vault-unlock dependencies
 
+#### Scenario: Personal organization in the vault picker
+
+- **WHEN** the signed-in owner opens the personal vault account menu
+- **THEN** openPass SHALL show the signed-in user name in prominent bold text, followed by Vaults, Offline Mode, Account and Sign out in that order
+- **AND** the MVP Vaults screen SHALL list Personal as the only selectable organization, mark it selected and explain why Add vault is unavailable
+- **AND** entering the picker SHALL preserve the current vault, permissions and lock state
+- **AND** sign-out SHALL clear the displayed user name and hide the current vault
+
+#### Scenario: Lock the selected vault independently of device verification
+
+- **GIVEN** a signed-in owner has a personal vault available
+- **WHEN** openPass shows the active vault
+- **THEN** it SHALL display Personal and the current lock state below device verification, with an accessible lock control
+- **AND** activating the open padlock SHALL lock the vault and clear protected content
+- **AND** activating the closed padlock SHALL start the existing device unlock when eligible or focus the vault passphrase input otherwise
+- **AND** selecting Personal or checking the device registration SHALL NOT unlock the vault
+
 #### Scenario: Vault and tenant isolation
 
 - **WHEN** a signed-in human attempts to access an item outside their effective vault permissions or tenant
@@ -203,6 +220,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** the owner explicitly approves the named target and verifies its fresh pairing request
 - **THEN** openPass SHALL verify target key possession and bind the one-use approval to the account, provider binding, origin, vault generation and target key
 - **AND** the authorized client SHALL wrap the existing data key for that target without disclosing plaintext keys to the service or changing the passphrase or item revisions
+- **AND** when a locked Android phone with verification support checks a successful approval from another client, it SHALL immediately show **Device registered** and offer **Verify device** without requiring a reload or opening Personal
 - **AND** denied, expired, replayed or redirected approvals SHALL leave trust and vault data unchanged
 
 #### Scenario: Return from SSO to the requesting client
@@ -210,6 +228,32 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** sign-in completes on an enrolled device
 - **THEN** openPass SHALL return to the initiating client and offer device unlock for the bound account without prompting for the vault passphrase first
 - **AND** an expired or mismatched return, a different browser profile or a failed local check SHALL leave the vault locked. A fresh attempt SHALL require a new challenge
+
+#### Scenario: Qualify a phone without opening a vault
+
+- **WHEN** the owner selects **Qualify device** on the Android sign-in page, Personal screen or under **Account → Device security**
+- **THEN** the private Key Check activity SHALL use temporary keys and random samples without requiring an account, openWallet, a vault key or network access during the diagnostic
+- **AND** leaving the vault for Key Check SHALL lock an open vault. Returning SHALL NOT open it
+- **AND** only a complete successful test of protected key agreement, biometric encryption and signing on a supported Android Keystore with confirmed test-key cleanup SHALL display **Device qualified**
+- **AND** other results SHALL explain the limitation and preserve passphrase access. Qualification SHALL NOT enroll, verify, unlock, or imply PIN support
+
+#### Scenario: Verify while Personal stays locked
+
+- **GIVEN** a signed-in owner has an enrolled Android phone and a locked Personal vault
+- **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
+- **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
+- **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
+- **AND** cancellation or timeout of the verification challenge, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
+- **AND** opening Personal with the padlock SHALL require separate fresh authentication and authorization
+
+#### Scenario: Keep a verified Android device verified across a vault lock
+
+- **GIVEN** a signed-in owner has opened Personal with an enrolled device and the server still authorizes it
+- **WHEN** the owner locks Personal or the five-minute idle timer locks it
+- **THEN** openPass SHALL immediately discard the vault key, hide the items, clear sensitive fields and invalidate pending operations
+- **AND** it SHALL keep **Device verified** green as it starts a fresh check of the same device and session, then resume the 15-second countdown on success without a biometric prompt
+- **AND** neither the lock nor its checks SHALL release a key, extend the session or change the last-unlock record. Opening Personal again SHALL require fresh local authentication and online authorization
+- **AND** a failed check, disconnect, changed scope, revocation, session expiry or sign-out SHALL clear verified status. A late reply SHALL NOT restore it
 
 #### Scenario: Unlock locally and lock again
 
@@ -219,10 +263,20 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **AND** cancellation, failed verification, missing key protection or loss of network access SHALL leave the vault locked and offer only policy-approved alternatives
 - **AND** manual lock, five minutes of inactivity or a shorter policy deadline, mobile backgrounding, expiry and sign-out SHALL clear decrypted state and pending unlocks. Returning or refreshing a session SHALL require fresh local verification for device unlock
 
+#### Scenario: Recover from a failed device access check
+
+- **GIVEN** the owner unlocked Personal with a trusted device
+- **WHEN** a manual or scheduled check cannot contact openPass
+- **THEN** openPass SHALL lock the vault, clear protected content and replace the verified state with a visible connection explanation and a retry action
+- **AND** the explanation SHALL offer troubleshooting and a control to close it
+- **AND** a successful registration retry SHALL leave the vault locked until a fresh authorized unlock
+- **AND** if the service reports an expired or revoked session, openPass SHALL return to sign-in and clear the account and verification display
+
 #### Scenario: Lose or remove a trusted device
 
 - **WHEN** the owner removes a lost device from another authorized client
 - **THEN** openPass SHALL invalidate the removed enrollment, its pending approvals and its sessions without revoking unrelated devices
+- **AND** this SHALL include a fresh sign-in that verified the device while Personal remained locked. The next authorization check SHALL return the phone to sign-in and clear the verification indicator. The owner’s other authorized sessions SHALL remain usable
 - **AND** if no trusted device remains, the owner SHALL be able to use the existing passphrase or previously established recovery process subject to account policy
 - **AND** recovery SHALL retire prior device authority and require explicit re-enrollment while preserving the original items. Without existing key authority or valid recovery the vault SHALL remain locked
 - **AND** device trust SHALL NOT grant offline enrollment, shared-vault access, passkey custody or agent authority
@@ -237,6 +291,14 @@ The standalone browser vault SHALL require explicit enrollment for offline acces
 - **WHEN** the owner enables offline access and unlocks with the current vault passphrase
 - **THEN** openPass SHALL enroll the profile and prepare an encrypted local copy under the documented offline limit
 - **AND** another account or a profile without the enrollment proof SHALL be unable to act on that enrollment
+
+#### Scenario: A new sign-in replaces the session in an offline editor
+
+- **GIVEN** an owner has opened Offline Mode and saved an encrypted local edit
+- **WHEN** a different account signs in using the same browser profile
+- **THEN** Offline Mode SHALL check the session that opened the view on a sign-in notice, at the next periodic check and before synchronizing edits
+- **AND** if the service rejects that session, the client SHALL lock, clear decrypted content and suspend offline unlock without submitting the edit or signing out the replacement account
+- **AND** the original owner SHALL be able to recover the preserved edit after signing back in and unlocking the same vault
 
 #### Scenario: Remove an offline browser
 
@@ -256,6 +318,13 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **THEN** the service SHALL authorize only the signed, current-generation replacement and consume the kit in the same transaction
 - **AND** the owner SHALL be able to unlock the original encrypted items with the new passphrase
 - **AND** the service SHALL revoke existing offline enrollments and peer sessions for the recovered account under the documented deployment policy
+
+#### Scenario: Retire an open Personal vault after recovery elsewhere
+
+- **GIVEN** the original signed-in browser has the Vaults picker open over a revealed Personal login
+- **WHEN** the owner recovers the vault in another profile and the service remains reachable
+- **THEN** the original page SHALL perform its next scheduled access check even when the browser reports it is offline
+- **AND** on session rejection the page SHALL close the picker, remove identity and decrypted item details and return to sign-in without requiring a reload
 
 #### Scenario: Refuse unauthorized or stale recovery
 

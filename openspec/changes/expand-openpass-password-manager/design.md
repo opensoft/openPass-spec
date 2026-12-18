@@ -20,6 +20,34 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 
 
 
+### Personal organization and vault navigation
+
+A top-level entry in **Vaults** represents an organization. The MVP
+selects **Personal** for the signed-in owner. The existing encrypted
+personal vault stays in place. This is a navigation choice and requires
+no data migration, new key, invitation or extra identity provider.
+Keep shared vaults accessible through a separate link in the picker.
+Offline Mode opens the existing offline workflow for the personal
+vault. Entering the menu never enables offline access.
+
+The account menu displays the verified sign-in's preferred user name,
+then its display name if needed, and finally the configured account
+subject. These are presentation choices. Use the existing issuer,
+tenant, subject and provider binding for authorization. Clear the
+displayed identity when the session ends. Keep the current vault and
+its lock state separate from the device verification result.
+
+**Later organization registration.** Add vault will let an owner create
+an organization or request membership in one. Associate each organization
+with its own stable identifier and groups. Verify control of the
+organization domain before enabling discovery. A verified email with an
+exact matching domain can suggest a join request under the organization's
+registration policy. Completing registration still requires the
+organization's membership decision. Apply group and role grants
+separately. A matching address alone grants no membership, vault keys
+or access to Personal. An organization switch must clear the prior
+vault context and require authorization for the destination.
+
 ### Deployment profiles, rollback, and acceptance
 
 **Standalone.** Deploy the vault with the configured identity provider and no openWallet adapter or enrolled wallet connection. The human vault handles passwords, versioned items, offline access, sharing, migration, and recovery independently. A provider-held passkey used for sign-in follows that provider's policy. Keep workload credential admission closed when the broker lacks its configured grant or proof provider.
@@ -177,6 +205,8 @@ This development profile adds an approval requirement to owner-held emergency ki
 
 The development Chromium client has one personal vault. Its owner can exclude that vault through signed-in Travel settings. A separately configured administrator can set managed travel for a selected account in the same issuer, tenant, and organization. Either flag restricts the vault. The active policy withholds vault and key material, item reads and writes, offline enrollment, and recovery while allowing signed-in travel settings and sign-out. Administration grants no access to the member's vault.
 
+During sign-in, apply the travel policy before requesting vault data. Show Travel settings only after the initial locked or travel-restricted view and the session deadline are in place. This keeps the initial lock from invalidating a member list requested from an already visible control. Hide Travel settings and clear the list on sign-out.
+
 Turning on a restriction increments a per-account generation and retires offline enrollments in the same transaction as the policy and audit record. A connected client polling or reconnecting locks and discards the matching offline snapshot, including unsynced drafts. The browser confirms activation with an explanation of this effect. The initiating browser applies the policy from the acknowledged write even if a subsequent status request is unavailable. Travel denials identify the affected vault and generation. A browser can then remove its copy without a second request. When a denial arrives without that metadata, the client suspends offline unlock before attempting to refresh the policy. A stale snapshot is invalidated by the new generation even if the browser missed the active travel window. Encrypted server revisions remain available to the owner after releasing all restrictions. Returning to offline use requires explicit enrollment again.
 
 A disconnected browser can only act when it learns about the policy. Existing offline limits still apply before that point. The workflow does not erase previously copied material or data elsewhere. This slice covers the Chromium web and offline vault, and managed settings for statically configured accounts. Per-vault safe-for-travel selection, shared vaults, directory-managed roles, native clients, and extension qualification remain open. Passkeys stay in openWallet.
@@ -253,7 +283,9 @@ This development profile uses static provider settings and protected configurati
 - **Authorize enrollment.** The target creates a non-exportable device key under platform access controls. An owner with current key authority approves the specific device and verifies a short-lived pairing challenge. On a new device this can happen on an already trusted, unlocked client. The target proves possession of its key. Bind approval to the service origin, tenant, canonical account, authorized issuer and subject, vault, key generation, device public key and single-use request. Consume the approval atomically. A recovery flow must restore owner authority before fresh enrollment.
 - **Protect the key.** The authorized client wraps the existing vault data key for the approved device using an authenticated, reviewed encryption scheme. The service stores the protected envelope and enrollment metadata. Keep the device private key in the platform keystore and require local verification at each use. No reusable vault passphrase, biometric sample, PIN or passkey enters the enrollment record. Exclude device credentials from backups, sync, migration and exports. Never derive a wrapping key from an OIDC token, a cookie or an account identifier. Enabling trust preserves the current vault, items and passphrase wrap.
 - **Unlock online.** Check the current session, provider assurance and account policy, then require a fresh, single-use proof bound to this session, device and vault generation. Recheck enrollment and authorization before releasing the envelope. The client verifies the binding and unwraps locally. Discard late responses on lock, account switch, session replacement or revocation. A live session avoids another provider prompt only while policy permits. A renewed session never unlocks the vault silently.
-- **Retire trust.** List devices by recognizable label with enrollment and last-use times. On removal, deny outstanding requests and future unlocks for that device and end its sessions. Clear active keys on observed invalidation. Recovery, key replacement or an incident restore invalidates obsolete approvals and device wraps. Require fresh enrollment after recovery. Remote removal cannot erase previously copied material. Suspected exposure still requires the separate data-key rotation procedure.
+- **Retire trust.** List devices by recognizable label with enrollment and last-use times. On removal, deny outstanding requests and future unlocks for that device and end its sessions. Include sessions that proved possession after a fresh sign-in even if Personal never opened. Bind a successful verification to that session for removal and reject a switch to another device within the session. Clear that binding when recovery or key replacement retires trust. Clear active keys on observed invalidation. Recovery, key replacement or an incident restore invalidates obsolete approvals and device wraps. Require fresh enrollment after recovery. Remote removal cannot erase previously copied material. Suspected exposure still requires the separate data-key rotation procedure.
+- **Qualify locally.** Require a user gesture on the configured top-level Android Vault page to launch private Key Check. Test protected P-256 agreement, biometric AES-GCM including cancellation and refusal without a prompt, and biometric P-256 signing including altered-data rejection. Only after cleanup show a process-local result. It confers no authority and resets on retest or process exit.
+- **Verify while locked.** Registration lookup alone leaves Personal unverified. After approval from another client, offer **Verify device** as soon as the locked phone confirms its registration. Issue a 90-second challenge for an authenticated signature over the verification-only prefix and nonce. Keep the resulting status separate from unlock authority. Recheck on demand and every 15 seconds while verified. Invalidate stale replies on lock, disconnect, navigation or session change. When an already verified, device-unlocked Personal vault locks manually or after five idle minutes, immediately discard the key, decrypted content and pending operations. Keep the verification indicator green while starting a fresh authorization check for that same device and session. Continue the 15-second checks while locked. No secret, unlock proof or access deadline carries over from an unlock. Clear the indicator on loss of authority, connectivity or session. A registration lookup or passphrase alone cannot restore it. Only the separate unlock operation performs key agreement and releases an envelope.
 - **Qualify each client.** A web app installation, Intune assignment, browser profile or offline proof supplies no device-key authority. Where protected storage and per-use verification are unavailable, explain the limitation and offer the authorized passphrase path. Keep S04 offline enrollment separate, including its explicit opt-in, passphrase requirement and 24-hour limit. Shared vault access stays online and independently authorized. No change to agent grants or wallet custody.
 
 ### Standalone directory lifecycle
