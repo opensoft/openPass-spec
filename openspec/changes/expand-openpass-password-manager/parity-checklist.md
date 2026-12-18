@@ -1819,6 +1819,26 @@ The import report timed out. This demonstrates how a rollback can
 interrupt editing. It does not establish the cause of every timeout.
 No clock, product code, vault timeout or assertion was changed.
 
+**December 17, 2026. Version 7 follow-up for task 5.2.** Both platforms
+used the same source archive from `f35e878b1a96b6234e66d151cb367d56a9dba61d`,
+Playwright 1.65.2 and Chrome for Testing 159.0.8154.6. Each ran both
+suites serially with the original timeouts and synthetic accounts.
+
+| Local environment | Combined result | Follow-up |
+| --- | --- | --- |
+| Windows, Node 24.21.0 | 25 of 25 passed | Both accessibility workflows and the idle lock during session renewal passed. |
+| Linux, Node 24.24.0, loopback only | 23 of 25 passed | All eight offline vault tests passed separately, including the deadline and clock rollback checks. |
+
+The Linux cases for attachment conflicts, migration and directory
+suspension passed together. The item editor timed out waiting for its
+first save response. The next fixture could not bind its loopback port.
+A read-only monitor sampled four backward clock steps in 156 seconds,
+the largest about 759 ms. In fresh containers the item workflow passed,
+and the recovery workflow reached the managed travel step before timing
+out waiting for its button. Clock steps occurred in both reruns, so the
+observations alone cannot establish the cause. Source hashes matched
+before and after the runs.
+
 Keep the Linux gate open until both complete suites pass together
 on a stable runner. Retain the independent clock rollback test and
 the five-minute lock.
