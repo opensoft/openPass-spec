@@ -220,6 +220,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** the owner explicitly approves the named target and verifies its fresh pairing request
 - **THEN** openPass SHALL verify target key possession and bind the one-use approval to the account, provider binding, origin, vault generation and target key
 - **AND** the authorized client SHALL wrap the existing data key for that target without disclosing plaintext keys to the service or changing the passphrase or item revisions
+- **AND** when a locked Android phone with verification support checks a successful approval from another client, it SHALL immediately show **Device registered** and offer **Verify device** without requiring a reload or opening Personal
 - **AND** denied, expired, replayed or redirected approvals SHALL leave trust and vault data unchanged
 
 #### Scenario: Return from SSO to the requesting client
@@ -275,6 +276,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 
 - **WHEN** the owner removes a lost device from another authorized client
 - **THEN** openPass SHALL invalidate the removed enrollment, its pending approvals and its sessions without revoking unrelated devices
+- **AND** this SHALL include a fresh sign-in that verified the device while Personal remained locked. The next authorization check SHALL return the phone to sign-in and clear the verification indicator. The owner’s other authorized sessions SHALL remain usable
 - **AND** if no trusted device remains, the owner SHALL be able to use the existing passphrase or previously established recovery process subject to account policy
 - **AND** recovery SHALL retire prior device authority and require explicit re-enrollment while preserving the original items. Without existing key authority or valid recovery the vault SHALL remain locked
 - **AND** device trust SHALL NOT grant offline enrollment, shared-vault access, passkey custody or agent authority
