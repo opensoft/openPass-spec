@@ -4070,3 +4070,33 @@ for the four standalone vault checks in Task 2.5.
 - All 28 local Chromium sign-out and session checks passed. The same source passed typechecking, 26 workflow checks and the synthetic loopback exercise. The Linux suite passed 149 tests and skipped the optional SSH test. This follow-up has no hosted or physical-device result.
 - On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
 - Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
+
+#### Android verification deadline and retry
+
+On December 17, 2026, local test commit `9ba573cd7366eef9f669065358d9dafb8e798e2b` exercised the web
+and server code from `b0ab6b0`. The two new test paths used synthetic
+accounts and independent clocks.
+
+- The HTTPS server issued verification challenges one millisecond apart.
+  At the same instant it rejected the 90,000 ms proof with HTTP 403 and
+  accepted the 89,999 ms proof. The expired proof permitted neither
+  observation nor a device access check. Last use stayed empty.
+- Chromium held both signed replies at the simulated Android boundary.
+  After the first prompt timed out, the vault stayed locked and the bar
+  reported **Verification incomplete**. Delivering that reply during a
+  retry sent no confirmation. The fresh reply turned the bar green while
+  Personal remained locked. A separate unlock returned the original login.
+  This passed with openWallet absent and with its adapter unreachable.
+- Moving the server check one millisecond earlier or later and delivering
+  the current phone reply first each caused the expected assertion to fail
+  in disposable copies. The original suite passed all 41 browser cases
+  and both server checks on Windows. Type checking passed.
+
+For task 5.2 the same 374-file source archive had SHA-256
+`7f9abeaf08cf77b8bee26a04799271e3ac982bc8ab6ee49c5a07d8b81ff77d9b`. With only loopback networking, Linux passed type checking,
+150 Node tests with no skips, 26 Python workflow tests and the synthetic
+broker exercise. The run included the attended SSH and Git signing fixtures.
+All source hashes matched afterward.
+
+Physical version 7 confirmation, hosted checks for this commit, the
+released wallet contracts and live pilot approval remain separate.
