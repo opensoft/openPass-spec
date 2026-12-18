@@ -2072,6 +2072,36 @@ apps after each run. The test emulator and its dedicated bridge were
 retired and its profile was deleted. This verifies the passphrase fallback. Live provider sign-in,
 hardware-backed verification and the Samsung retest remain separate.
 
+#### Android keyboard and lock after opening Personal
+
+On December 17, 2026, local commit `b0ab6b070a91269d4bfe2a6e11b258e0704bad24` passed two consecutive
+runs on a disposable Android 14 Pixel Fold emulator with WebView
+113.0.5672.136. The test used a synthetic sign-in return and an encrypted
+item. The unsigned version 7 APK for `vault.invalid` had SHA-256
+`34e5d93853e5935e84c36d02a85524e656eedf58645259192c0e03ba604b359d`.
+The test package supplied the candidate web modules.
+
+- Before the focus change, Search reopened the keyboard and scrolled Lock
+  out of view. The new focus assertion failed on the previous web code.
+  In both final runs the probe tapped Unlock with the keyboard visible.
+  Personal took focus, the keyboard closed, the WebView regained its full
+  height and Lock worked without scrolling. The list and passphrase cleared.
+  Reopening required the passphrase and left device verification off.
+- Rotation and uninterrupted display changes preserved the open item.
+  In one run Android hid the page while folding. The probe observed a
+  locked vault and empty fields at that event and required a new unlock.
+  In both runs leaving the app cleared the vault and returning showed it
+  locked. The runner removed both test packages after each run.
+- All 39 Chromium trusted-device cases passed, including the checks for
+  locking and verification. The phone layout kept Lock visible after
+  passphrase and simulated device unlock. Both Windows Edge keyboard
+  cases retained Search focus.
+
+An earlier cold run timed out on sign-in return and a diagnostic run
+stopped with a process crash. Neither recurred in the two final runs.
+The cause of those interruptions remains unconfirmed. These local tests
+do not qualify the signed Samsung build or a real biometric prompt.
+
 #### Personal vault in Windows Edge and QA session renewal
 
 **December 17, 2026. Local evidence.** Code `bd297fcdba4e3c2af833d97ec330a9825dff7c17`
