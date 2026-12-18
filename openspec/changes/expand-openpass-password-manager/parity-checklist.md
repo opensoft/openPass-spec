@@ -1767,6 +1767,36 @@ The local type check, 16 trusted-device browser cases and 7 standalone
 HTTPS tests passed. These tests use simulated keys. The physical
 two-device check still requires a second compatible phone.
 
+#### Removing the last phone after a vault lock
+
+On December 17, 2026, Chromium used a simulated Android client and the
+standalone HTTPS service. The local test commit
+`6048a768d679a48b1d6bcca76d031578e9fd06ea` used the unchanged runtime from `fe17541`.
+All 39 trusted-device browser cases, both server checks and the TypeScript
+check passed. The four removal cases also passed separately.
+
+- With openWallet absent and with its enrolled adapter unreachable, the
+  owner removed the last phone from a separate browser. One test kept
+  Personal locked after verification. The other opened Personal and
+  locked it again. In both cases, the next scheduled check returned
+  HTTP 401. The phone returned to sign-in with no visible items or
+  verification bar. The other session remained authorized.
+- After sign-in, the removed phone listed zero registrations. The relock
+  case had no emergency kit. An incorrect passphrase cleared the input
+  and left Personal locked. The page offered neither recovery nor vault
+  creation. The original passphrase opened the saved login at revision 1.
+  Locking again showed an unregistered device with no device unlock option.
+
+A separate local rehearsal used the same browser fixture with real timers
+and two disposable vaults. Each stayed green through a scheduled check
+after manual lock. After a fresh unlock, both locked automatically with
+20 successful checks by the time the lock appeared. The measured waits
+were 299.992 seconds without openWallet and 300.001 seconds with the
+unreachable adapter. The next scheduled check succeeded while locked.
+Neither the session deadline nor the last-use time changed during the wait.
+Each subsequent unlock required a new challenge and completion and reopened
+the original password at revision 1. Physical testing of the signed app remains open.
+
 #### Personal organization navigation
 
 **December 17, 2026. Local Chromium evidence.** Code `99ba42e19f16b823850f6a2df629f53e8d56e293`
