@@ -2244,6 +2244,40 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+### Standalone upgrade from v0.2.0-alpha
+
+On December 17, 2026 the [published alpha](https://github.com/opensoft/openPass/releases/tag/v0.2.0-alpha)
+and local code `9ba573cd7366eef9f669065358d9dafb8e798e2b` were tested on
+Windows using Node 24.21.0, Chromium and the simulated Android interface.
+The [alpha tag](https://github.com/opensoft/openPass/tree/2206e7d3c39dfa1b9d78c3756a4fbb690efbaaf7)
+resolved to the assembly with code `2350e72` and spec `7486c94`.
+The downloaded source matched the GitHub digest and published checksum.
+Repacking all 492 Git files in tree order with the verified modes, timestamps,
+license and manifest reproduced the exact gzip bytes and SHA-256
+`497c4755eb3c721591683b5b2701645503663dcdb000be0e4feff8a7ad5661a2`.
+
+The local rehearsal used the released service and web files to save a
+synthetic login, activate an emergency kit and approve a phone from a
+separate browser. The candidate then opened the same stopped service's
+SQLite database with the same origin, issuer and account. Two runs passed,
+first with no openWallet adapter and then with an enrolled adapter whose
+lookup was unreachable.
+
+| Check | Observed on both runs |
+| --- | --- |
+| In-place startup | Both old sessions returned HTTP 401. The vault ID and wrapped key, encrypted item at revision 1, single enrollment and last-use timestamp matched before and after the restart. |
+| Previous phone interface | Fresh sign-in returned to a locked vault. Cancelling authentication sent no completion and left last use unchanged. A fresh device unlock opened the original login without requesting a verification-only proof. |
+| Updated phone interface | The same keys verified while Personal stayed locked. A manual recheck left the item, enrollment and last use unchanged. A separate authenticated unlock showed the same password at revision 1. Manual lock kept the green indicator. |
+| Owner access and recovery | The original passphrase worked after the upgrade. Recovery with the alpha emergency kit retired registration and prior sessions. The old passphrase failed and the new one opened the original item. |
+| Encrypted alpha backup | A restore to a separate database remained held at startup and after an incorrect release digest. With the trusted digest and the personal travel hold cleared, the snapshot passphrase opened revision 1. No trusted device was restored. |
+
+The alpha and candidate used identical dependency manifests and lockfiles.
+The operator procedure and client matrix are in `docs/standalone-vault.md`
+at local documentation commit `32f20f0`. These checks cover a local
+service upgrade with disposable profiles. They leave signed app updates,
+physical prompts, other clients and hosted qualification open. No beta
+descriptor or tag was created.
+
 ### Standalone engineering review at 2206e7d
 
 On December 16, 2026, two untagged builds of [assembly 2206e7d](https://github.com/opensoft/openPass/commit/2206e7d3c39dfa1b9d78c3756a4fbb690efbaaf7) produced source SHA-256
