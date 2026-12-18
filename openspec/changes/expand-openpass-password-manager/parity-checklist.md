@@ -75,7 +75,7 @@ checks separate from the remaining release decisions.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
 | [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
-| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. |
+| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
 | [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | [A05](#standalone-organization-reporting-evidence) | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed with a durable SQLite collector. |
 | [A06](#standalone-family-sponsorship-evidence) | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Preconfigured work and personal accounts can link and unlink sponsorship in the standalone web vault. |
@@ -1735,6 +1735,85 @@ acceptance of this interface is pending.
   cases. The focused phone test passed again after the focus and
   announcement refinement. Hardware and screen-reader speech still need
   direct observation on the phone.
+
+#### Android device qualification and locked verification
+
+- Android Vault QA version 5 built with the private diagnostic. App and library release lint reported no issues. The signing certificate and permissions match version 4.
+- Local report tests covered completion, partial hardware support and cleanup. The trusted-device server suite rejected proof replay, session substitution and verification proofs presented to unlock.
+- Simulated Android clients with openWallet absent and unreachable verified while locked. Tests covered cancellation, refusal to release keys, rechecks, connectivity loss, recovery without automatic unlock and a separate successful unlock.
+- On the Samsung running the signed version 6 app, the tester saw the red retry step on unintended authentication during Test Cancel, the qualification result and five pulses. The phone exposed **Device qualified** on return. Qualification requires the cleanup check. No report was shared.
+- The tester confirmed fingerprint verification, the manual countdown reset and cancellation of an unlock. A read-only inspection found **Device verified** and **Locked** together through two automatic countdown resets. The service recorded verification without an unlock. A separate device unlock then opened the existing login. The audit recorded one uncompleted challenge followed by completed unlocks for the same registration.
+- Airplane mode with Wi-Fi off left Personal locked, removed the device unlock action and showed **Not verified** and **Can’t reach openPass**. The tester saw the help popup. Its contents were not independently read on hardware. After a workstation reboot the tester repeated the offline cycle and saw the prompt to verify on reconnect. A fresh confirmation restored the countdown while locked. One registered device and one login at revision 1 remained.
+- Version 6 dropped the verification indicator on manual lock. Version 7 separates these states. On code `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the existing manual and idle lock tests reproduced the issue with the previous runtime and the new expectations. The corrected runtime passed 35 local Chromium tests with simulated Android hardware and 2 server acceptance tests. Coverage includes a five-minute idle lock with session renewal, a manual lock, clearing protected fields, a new authorization check, scheduled polling while locked, denial followed by a delayed pre-lock success, a fresh authenticated unlock, connectivity loss, expiry and sign-out. The standalone cases cover both absent and unreachable openWallet. Typechecking, release build, app and library lint, APK alignment and signing identity checks passed.
+- The isolated QA image matched all 139 runtime files. The health check and 14 HTTPS checks passed, including the web module hashes, app link, return route and unauthenticated session denial. The version 7 in-place Samsung install retained the original install metadata. The installed APK hash matched the signed package and Android verified the return link. Before and after checks matched the same storage, vault, registration and single login at revision 1.
+- The Android workflow candidate at `93ef5feea8f97c27f37078b0c51b8814dfc7f60c` adds two checks for task 3.11. The extracted Java check passed locally on Linux with JDK 17 and on Windows with JDK 21, both targeting Java 11. It covered incorrect authentication during Test Cancel, retries, partial results, cleanup before qualification and a single return highlight.
+- The packaged activity check passed locally on the unsigned version 7 vault APK using Linux Android Build Tools 35.0.0 and the installed SDK analyzer libraries. The Windows SDK also confirmed the private activity in both the signed and unsigned APKs. The check refused six altered manifests covering an exported activity, missing export declaration, missing or duplicate activity, intent filter and activity alias. These checks used the existing APKs and did not exercise new phone prompts or run on GitHub.
+- Local follow-up on `fe175418edb13c747db4c967b963f679cf048f81` for A03. After approval by another unlocked browser, the locked phone now offers **Verify device** immediately. Registration alone leaves the bar unverified. A fresh sign-in that verifies without unlocking now ends on device removal. Previously the next device check failed while the signed-in session remained usable.
+- The local server and Chromium suite passed 39 checks with simulated phone hardware, including both absent and unreachable openWallet. The next scheduled check after removal returned HTTP 401. The phone returned to sign-in with no visible items. After signing back in, it had no device unlock option. The other browser kept its session and could reopen the saved login. Verification alone could neither authorize a vault unlock nor update the last-unlock time.
+- All 28 local Chromium sign-out and session checks passed. The same source passed typechecking, 26 workflow checks and the synthetic loopback exercise. The Linux suite passed 149 tests and skipped the optional SSH test. This follow-up has no hosted or physical-device result.
+- On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
+- Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
+
+#### Android verification deadline and retry
+
+On December 17, 2026, local test commit `9ba573cd7366eef9f669065358d9dafb8e798e2b` exercised the web
+and server code from `b0ab6b0`. The two new test paths used synthetic
+accounts and independent clocks.
+
+- The HTTPS server issued verification challenges one millisecond apart.
+  At the same instant it rejected the 90,000 ms proof with HTTP 403 and
+  accepted the 89,999 ms proof. The expired proof permitted neither
+  observation nor a device access check. Last use stayed empty.
+- Chromium held both signed replies at the simulated Android boundary.
+  After the first prompt timed out, the vault stayed locked and the bar
+  reported **Verification incomplete**. Delivering that reply during a
+  retry sent no confirmation. The fresh reply turned the bar green while
+  Personal remained locked. A separate unlock returned the original login.
+  This passed with openWallet absent and with its adapter unreachable.
+- Moving the server check one millisecond earlier or later and delivering
+  the current phone reply first each caused the expected assertion to fail
+  in disposable copies. The original suite passed all 41 browser cases
+  and both server checks on Windows. Type checking passed.
+
+For task 5.2 the same 374-file source archive had SHA-256
+`7f9abeaf08cf77b8bee26a04799271e3ac982bc8ab6ee49c5a07d8b81ff77d9b`. With only loopback networking, Linux passed type checking,
+150 Node tests with no skips, 26 Python workflow tests and the synthetic
+broker exercise. The run included the attended SSH and Git signing fixtures.
+All source hashes matched afterward.
+
+Physical version 7 confirmation, hosted checks for this commit, the
+released wallet contracts and live pilot approval remain separate.
+
+#### First authorization check after locking Personal
+
+On December 18, 2026 UTC, four local Chromium runs passed with simulated
+Android keys. Each runtime ran once without openWallet and once with its
+adapter unreachable. We compared 198 tracked inputs per build with the
+corresponding Git blobs before and after the runs.
+
+| Runtime | Check after the owner tapped Lock |
+| --- | --- |
+| Samsung QA version 7 source `f35e878b1a96b6234e66d151cb367d56a9dba61d` | Both runs passed |
+| Local candidate `32f20f0e242b6842cadfd90fccf0e06bd5851f21` | Both runs passed |
+
+1. Hold the first successful access reply after locking. Personal immediately
+   hid its items and cleared the protected fields. The green bar showed
+   **Checking access…** while the reply was pending.
+2. Disconnect, reconnect and release that reply. The bar stayed red. The
+   old reply could neither verify the device nor reopen Personal.
+3. Unlock again, lock and withhold the next reply until the request times
+   out. After 15.197 to 15.226 seconds of real time, the bar turned red and
+   showed **Can’t reach openPass**. Retrying the registration lookup
+   left Personal locked and the device unverified.
+4. Verify separately in each case. The session deadline, registration
+   and last-use time stayed unchanged. Only a fresh device unlock showed
+   the original password at revision 1.
+
+Both revisions used identical Android Vault and Key Check sources. The
+candidate changes the service and web client. These local results leave
+the [signed phone checks](#android-device-qualification-and-locked-verification)
+open for task 3.11. Test manual and idle lock with the existing login.
+Use a separate disposable vault for removal and recovery drills.
 
 #### Removing a phone while it unlocks
 
@@ -4117,51 +4196,3 @@ handoff transport, and supported-site acceptance. See
 for the four standalone vault checks in Task 2.5.
 
 [openPass clock-skew fix](https://github.com/opensoft/openPass-code/pull/54) · [openWallet Android QA provider](https://github.com/opensoft/openWallet-code/pull/15)
-
-### Android device qualification and locked verification
-
-- Android Vault QA version 5 built with the private diagnostic. App and library release lint reported no issues. The signing certificate and permissions match version 4.
-- Local report tests covered completion, partial hardware support and cleanup. The trusted-device server suite rejected proof replay, session substitution and verification proofs presented to unlock.
-- Simulated Android clients with openWallet absent and unreachable verified while locked. Tests covered cancellation, refusal to release keys, rechecks, connectivity loss, recovery without automatic unlock and a separate successful unlock.
-- On the Samsung running the signed version 6 app, the tester saw the red retry step on unintended authentication during Test Cancel, the qualification result and five pulses. The phone exposed **Device qualified** on return. Qualification requires the cleanup check. No report was shared.
-- The tester confirmed fingerprint verification, the manual countdown reset and cancellation of an unlock. A read-only inspection found **Device verified** and **Locked** together through two automatic countdown resets. The service recorded verification without an unlock. A separate device unlock then opened the existing login. The audit recorded one uncompleted challenge followed by completed unlocks for the same registration.
-- Airplane mode with Wi-Fi off left Personal locked, removed the device unlock action and showed **Not verified** and **Can’t reach openPass**. The tester saw the help popup. Its contents were not independently read on hardware. After a workstation reboot the tester repeated the offline cycle and saw the prompt to verify on reconnect. A fresh confirmation restored the countdown while locked. One registered device and one login at revision 1 remained.
-- Version 6 dropped the verification indicator on manual lock. Version 7 separates these states. On code `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the existing manual and idle lock tests reproduced the issue with the previous runtime and the new expectations. The corrected runtime passed 35 local Chromium tests with simulated Android hardware and 2 server acceptance tests. Coverage includes a five-minute idle lock with session renewal, a manual lock, clearing protected fields, a new authorization check, scheduled polling while locked, denial followed by a delayed pre-lock success, a fresh authenticated unlock, connectivity loss, expiry and sign-out. The standalone cases cover both absent and unreachable openWallet. Typechecking, release build, app and library lint, APK alignment and signing identity checks passed.
-- The isolated QA image matched all 139 runtime files. The health check and 14 HTTPS checks passed, including the web module hashes, app link, return route and unauthenticated session denial. The version 7 in-place Samsung install retained the original install metadata. The installed APK hash matched the signed package and Android verified the return link. Before and after checks matched the same storage, vault, registration and single login at revision 1.
-- The Android workflow candidate at `93ef5feea8f97c27f37078b0c51b8814dfc7f60c` adds two checks for task 3.11. The extracted Java check passed locally on Linux with JDK 17 and on Windows with JDK 21, both targeting Java 11. It covered incorrect authentication during Test Cancel, retries, partial results, cleanup before qualification and a single return highlight.
-- The packaged activity check passed locally on the unsigned version 7 vault APK using Linux Android Build Tools 35.0.0 and the installed SDK analyzer libraries. The Windows SDK also confirmed the private activity in both the signed and unsigned APKs. The check refused six altered manifests covering an exported activity, missing export declaration, missing or duplicate activity, intent filter and activity alias. These checks used the existing APKs and did not exercise new phone prompts or run on GitHub.
-- Local follow-up on `fe175418edb13c747db4c967b963f679cf048f81` for A03. After approval by another unlocked browser, the locked phone now offers **Verify device** immediately. Registration alone leaves the bar unverified. A fresh sign-in that verifies without unlocking now ends on device removal. Previously the next device check failed while the signed-in session remained usable.
-- The local server and Chromium suite passed 39 checks with simulated phone hardware, including both absent and unreachable openWallet. The next scheduled check after removal returned HTTP 401. The phone returned to sign-in with no visible items. After signing back in, it had no device unlock option. The other browser kept its session and could reopen the saved login. Verification alone could neither authorize a vault unlock nor update the last-unlock time.
-- All 28 local Chromium sign-out and session checks passed. The same source passed typechecking, 26 workflow checks and the synthetic loopback exercise. The Linux suite passed 149 tests and skipped the optional SSH test. This follow-up has no hosted or physical-device result.
-- On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
-- Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
-
-#### Android verification deadline and retry
-
-On December 17, 2026, local test commit `9ba573cd7366eef9f669065358d9dafb8e798e2b` exercised the web
-and server code from `b0ab6b0`. The two new test paths used synthetic
-accounts and independent clocks.
-
-- The HTTPS server issued verification challenges one millisecond apart.
-  At the same instant it rejected the 90,000 ms proof with HTTP 403 and
-  accepted the 89,999 ms proof. The expired proof permitted neither
-  observation nor a device access check. Last use stayed empty.
-- Chromium held both signed replies at the simulated Android boundary.
-  After the first prompt timed out, the vault stayed locked and the bar
-  reported **Verification incomplete**. Delivering that reply during a
-  retry sent no confirmation. The fresh reply turned the bar green while
-  Personal remained locked. A separate unlock returned the original login.
-  This passed with openWallet absent and with its adapter unreachable.
-- Moving the server check one millisecond earlier or later and delivering
-  the current phone reply first each caused the expected assertion to fail
-  in disposable copies. The original suite passed all 41 browser cases
-  and both server checks on Windows. Type checking passed.
-
-For task 5.2 the same 374-file source archive had SHA-256
-`7f9abeaf08cf77b8bee26a04799271e3ac982bc8ab6ee49c5a07d8b81ff77d9b`. With only loopback networking, Linux passed type checking,
-150 Node tests with no skips, 26 Python workflow tests and the synthetic
-broker exercise. The run included the attended SSH and Git signing fixtures.
-All source hashes matched afterward.
-
-Physical version 7 confirmation, hosted checks for this commit, the
-released wallet contracts and live pilot approval remain separate.
