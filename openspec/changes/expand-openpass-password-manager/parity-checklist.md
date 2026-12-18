@@ -1839,6 +1839,30 @@ out waiting for its button. Clock steps occurred in both reruns, so the
 observations alone cannot establish the cause. Source hashes matched
 before and after the runs.
 
+**Keyboard save and fixture cleanup, December 17, 2026.** A separate
+diagnostic locked the disposable vault just before the keyboard save.
+The response listener timed out while the test was still looking for
+the button. Node reported an unhandled rejection and a second vault
+could not bind the same port. This reproduced the sequence from the
+combined run without establishing why the original save timed out.
+
+Test-only change `252cb5c8ddb429856ae566df0800a00fa12b2010` reaches
+the button by keyboard before waiting for the response. It observes
+the response and the Enter key together. With the same forced lock,
+the first test still failed at the missing Save item button and the
+second vault bound successfully. The forced lock and bind probe ran
+only in disposable test copies. The product, timeouts, encrypted write
+assertions and clock rollback protection stayed unchanged.
+
+The full Windows run passed 25 of 25. The full Linux run passed 23 of
+25, including the save and subsequent recovery and travel steps. The
+item test later timed out reopening an offline browser. The unsupported
+lookup version test rejected an invalid reference, then timed out
+entering the approved one. Both tests passed together on a focused Linux
+replay. The monitor recorded nine backward clock steps during the full
+run and two during the replay. All eight offline regressions passed.
+The replay cannot qualify the complete Linux run.
+
 Keep the Linux gate open until both complete suites pass together
 on a stable runner. Retain the independent clock rollback test and
 the five-minute lock.
