@@ -242,6 +242,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 
 - **WHEN** the browser cancels the request, the server rejects the return or the exchange fails
 - **THEN** openPass SHALL explain the failure, keep Personal closed and restore the sign-in action
+- **AND** when the browser provides a reason, the notice SHALL distinguish cancellation, failed link verification, a verification timeout and an invalid return without displaying a return URL or code
 - **AND** only an explicit retry SHALL start a fresh browser request
 
 #### Scenario: Qualify a phone without opening a vault

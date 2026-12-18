@@ -1913,6 +1913,37 @@ They do not qualify an APK update, a physical prompt or a real Keycloak
 return. The earlier service still has the removal limitation described
 in the [service comparison](#android-qa-9-service-compatibility).
 
+#### Android sign-in notices and explicit retry
+
+On December 18 the first browser regression reproduced a single
+cancellation or expiry message for different native outcomes. The
+local code at `71f4443d389f0f9d6e45c66462e52db73253fe88` distinguishes closing the
+browser, link verification failure, a verification timeout, a rejected
+return, browser launch failure and expiry. An earlier client without
+a reason code still receives the general retry notice.
+
+- All 47 Chromium trusted-device tests passed without skips. The new
+  test checked the notices, including a silent browser reaching the
+  five-minute deadline. The sign-in control became available again.
+  No failed return started a redemption or opened Personal.
+- The Android 14 probe initially stopped at the mismatched App Link
+  check. A diagnostic retry passed without a product change. Waiting
+  for document focus before the first tap then stalled at startup.
+  The final probe waits for a visible page and uses Android touch
+  events on **Sign in**. Two consecutive runs passed. The cause of
+  the first failure remains unconfirmed.
+- The probe exercised cancellation in both flows, failed and timed-out
+  link verification, an unknown result and rejected redirect targets.
+  It checked the notice, the available retry action and zero automatic
+  launches or redemptions after each failure. A valid Auth Tab return
+  still redeemed once after two taps. Both success paths ended locked.
+- TypeScript, Java 17 return checks, both Android release lint reports
+  and the unsigned isolated-host build passed. The package retained
+  the QA 7 permissions. Test apps and the disposable emulator were removed.
+
+These checks used a test activity and disposable browser profiles.
+Signed phone verification with the actual provider is still required.
+
 #### Motorola Android 12 compatibility mode
 
 **Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
