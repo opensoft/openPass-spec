@@ -1881,6 +1881,38 @@ required no schema or Keycloak changes. No phone update, deployment or
 hosted removal test was performed. The signed Samsung sign-in, cancel and
 unlock checks remain open.
 
+#### Returning to an enrolled phone after upgrading to Auth Tab
+
+On December 18 the simulated Android phone used the **Work** sign-in
+provider and the previous **Continue in openPass** flow to enroll.
+The local rehearsal started the QA 7 service at
+`f35e878b1a96b6234e66d151cb367d56a9dba61d`, stopped it and started
+the QA 9 service at `337cf334db6eb982b7b40cd6f9fda0447351c8d1` on
+the same disposable SQLite database. All 137 source files in each
+service matched Git. The phone retained its simulated keys. The origin,
+issuer and account binding stayed the same.
+
+The first rehearsal timed out because the test helper watched the primary
+callback. Selecting the configured provider's exact callback fixed the
+test. Both the upgrade and a separate rollback rehearsal passed with
+openWallet absent and with the enrolled lookup unreachable.
+
+| Step | Observed result in both modes |
+| --- | --- |
+| Restart on QA 9 | The original phone and web sessions returned HTTP 401. The vault row, encrypted revision 1 and single enrollment matched their previous values. |
+| Return through Auth Tab | One redemption returned the phone to locked Personal. The separate browser had no vault session. Device verification left the vault locked and all three rows unchanged. |
+| Cancel, then unlock | Cancelling sent no unlock completion and left the rows unchanged. A fresh unlock showed the original password and only revision 1. Only the device's last-use time advanced. Manual lock kept verification green. |
+| Restart the earlier service in the rollback rehearsal | The previous session ended. A fresh Auth Tab sign-in and device unlock still worked. The owner independently opened the same login with the original passphrase. The device remained enrolled. |
+
+The regression at `9c88360d2008cd952d90b031b6c0e2f134c793db` uses the same candidate
+service before and after restart. It runs in
+`node --test tests/browser/trusted-devices.mjs`. All 46 cases passed
+locally with Chromium on Windows and TypeScript passed. The cross-version
+rehearsals additionally compared stored rows in the disposable database.
+They do not qualify an APK update, a physical prompt or a real Keycloak
+return. The earlier service still has the removal limitation described
+in the [service comparison](#android-qa-9-service-compatibility).
+
 #### Motorola Android 12 compatibility mode
 
 **Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
