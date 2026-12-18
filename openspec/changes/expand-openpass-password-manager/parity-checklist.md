@@ -882,6 +882,8 @@ Scope membership comes from protected service configuration. Kit-independent del
 
 ## Standalone travel evidence
 
+See the [sign-in regression](#managed-travel-during-sign-in) for the first managed member lookup on a slow connection.
+
 The HTTPS fixture withheld the member's vault, item data, recovery, and offline access while restricted. It refused managed changes by the member, a different organization, and a different tenant. It verified the independent personal and managed flags, actor and target audit records, retired enrollments, and restoration of the original encrypted item. A cache test checked that a copy invalidated during a missed travel window is discarded only for the matching vault. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/26)
 
 Chromium verified that the initiating browser locks and clears its local copy using the acknowledged policy even when its next status request is unavailable. It also refused disconnected unlock after a travel denial whose policy metadata and follow-up were unavailable. The fixture also verified a disconnected profile's limited visibility, successful lock and removal of its encrypted copy and pending draft on reconnect, independent administrative and personal controls, online item restoration, and new explicit offline enrollment.
@@ -2405,10 +2407,48 @@ The timeout, offline and item-switch assertions remain in place.
 With the change, all 25 Windows Chromium checks passed. A focused Linux
 rerun passed three of the four cases, including the delayed reply.
 Recovery and travel timed out waiting for the managed travel button.
-The monitor recorded no backward steps during that retry. The cause
-remains open. Require a complete passing Linux run and hosted checks
-before closing this gate. Physical Samsung acceptance is tracked
+The monitor recorded no backward steps during that retry. See
+[managed travel during sign-in](#managed-travel-during-sign-in) for the
+reproduction and follow-up runs. Physical Samsung acceptance is tracked
 [separately](#a03-trusted-device-acceptance).
+
+### Managed travel during sign-in
+
+**December 17, 2026. Local S07 and task 5.2 checks.** Before this fix,
+an administrator could open Managed travel while the vault was loading.
+The first lock then discarded a valid response listing the member.
+A disposable browser reproduced the missing button by delaying the
+vault response and delivering the member list after the lock.
+
+Code `d5c318be139bd637ccfc66ba4320511e1eae3835` still applies travel
+restrictions before requesting vault data. It waits for the locked or
+restricted view and the session deadline before showing Travel settings.
+The regression holds the first vault request. It failed on the previous
+code. With the fix, the same diagnostic found the member on the first
+expansion. The full workflow exercised personal and managed restrictions,
+removal of offline copies and recovery of the original login.
+
+The source archive had SHA-256
+`a292e0c7e908d1e2bfb4c065aa94d0682487e33603e9c132108dc9ad5fb27822`.
+All 374 file hashes matched. Both platforms ran Chromium 159.0.8154.6
+with Node 24.21.0 and the original timeouts.
+
+| Local check | Result |
+| --- | --- |
+| Windows accessibility and QA renewal | All 25 passed. |
+| Linux accessibility and QA renewal | 24 of 25 passed initially, including managed travel. All 25 passed on the identical archive in a fresh container. |
+| Windows trusted-device and sign-out fixtures | All 62 passed, including manual lock, rollback during editing and sign-out with delayed responses. Android hardware was simulated. |
+| Linux typecheck, workflow tests and synthetic loopback broker | Typecheck, 26 workflow checks and the broker exercise passed. The Node suite passed 149 tests and skipped the opt-in SSH server test. |
+
+The first Linux run lost the Show password button during the malformed
+wallet capability test. A monitor saw one 376 ms backward clock step.
+A separate Chromium page reproduced the lock with that rollback. It hid
+the button and cleared protected fields. The workflow passed after a
+fresh unlock. This shows a possible cause of the first failure.
+The passing Linux run also saw a 432 ms backward step. The two runs
+used the same command, cases and clock protections. The result covers
+local Chromium. A stable hosted run, physical Samsung checks and release
+approvals remain outstanding.
 
 ### Standalone source candidate f56a493
 
