@@ -1851,6 +1851,36 @@ certificate. The hosted device controls still matched the earlier QA 7
 source. The busy state comes from the service. Test the updated page and
 signed QA 9 app together on the phone before accepting the Keycloak flow.
 
+#### Android QA 9 service compatibility
+
+On December 18 the unsigned QA 9 release build passed both lint checks
+and APK alignment. The package, permissions and HTTPS return route matched
+Samsung QA 7. The compiled app used the isolated host. Backup and cleartext
+traffic remained disabled. The association file matched the installed
+signing certificate. The phone still ran QA 7.
+
+The hosted HTML and three scripts matched `f35e878b1a96b6234e66d151cb367d56a9dba61d`
+byte for byte. Public page checks cannot identify the running server code.
+The following comparison used disposable local services and a simulated
+phone. Each run used the same seven tests from
+`337cf334db6eb982b7b40cd6f9fda0447351c8d1`.
+
+| Local fixture | Passed | Observation |
+| --- | --- | --- |
+| Earlier service and page with just the repeat-tap guard | 3/7 | A second tap started no extra sign-in. The registration indicator did not appear after approval. Removing the verified, locked phone left its session active. |
+| Earlier service with all four QA 9 page files | 5/7 | The registration indicator appeared. Both removal checks still failed. |
+| Matching QA 9 page and service | 7/7 | Removing a verified, locked phone retired its session. The next check returned HTTP 401. The Auth Tab return, idle verification, fresh unlock and renewal checks also passed. |
+
+The repeat-tap test ran once per fixture. The other three tests ran with
+openWallet absent and again with it unreachable. All 267 source, test and
+package files in the matched fixture were checked against the candidate.
+
+For isolated QA, use the matching service and page together. The two
+server files are already in the pinned code revision. This comparison
+required no schema or Keycloak changes. No phone update, deployment or
+hosted removal test was performed. The signed Samsung sign-in, cancel and
+unlock checks remain open.
+
 #### Motorola Android 12 compatibility mode
 
 **Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
