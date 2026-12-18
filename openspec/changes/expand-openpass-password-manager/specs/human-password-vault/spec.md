@@ -242,8 +242,17 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
 - **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
 - **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
-- **AND** cancellation, timeout, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
+- **AND** cancellation or timeout of the verification challenge, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
 - **AND** opening Personal with the padlock SHALL require separate fresh authentication and authorization
+
+#### Scenario: Keep a verified Android device verified across a vault lock
+
+- **GIVEN** a signed-in owner has opened Personal with an enrolled device and the server still authorizes it
+- **WHEN** the owner locks Personal or the five-minute idle timer locks it
+- **THEN** openPass SHALL immediately discard the vault key, hide the items, clear sensitive fields and invalidate pending operations
+- **AND** it SHALL keep **Device verified** green as it starts a fresh check of the same device and session, then resume the 15-second countdown on success without a biometric prompt
+- **AND** neither the lock nor its checks SHALL release a key, extend the session or change the last-unlock record. Opening Personal again SHALL require fresh local authentication and online authorization
+- **AND** a failed check, disconnect, changed scope, revocation, session expiry or sign-out SHALL clear verified status. A late reply SHALL NOT restore it
 
 #### Scenario: Unlock locally and lock again
 
