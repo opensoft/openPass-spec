@@ -227,3 +227,27 @@ no-provider check. Replacing each expected digest in turn caused rejection.
 [Browser checks](../expand-openpass-password-manager/parity-checklist.md#connected-browser-checks-on-the-locked-verification-candidate)
 used a draft provider. Task 1.1 remains open until the released assembly
 supplies the contract and conformance fixtures.
+
+### December 18 release inventory and development replay
+
+The [openPass assembly](https://github.com/opensoft/openPass/commit/4dfb164512ff910064b1e206b3c1bf5af9396123)
+selected [consumer 5b623b2](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d).
+Both assembly leg digests matched. The [wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+matched both wallet pins and all eight raw artifact digests. It still omits
+the lookup fixtures, reference schema and handoff fixtures.
+
+All eight consumer files in the local test matched the pinned code. With
+Node 24.21.0 the consumer passed 27 lookup vectors, the no-provider check,
+18 reference vectors and 10 handoff outcomes. The input bytes matched the
+Git blobs from the two development PRs below. The hosted
+[standalone browser test](https://github.com/opensoft/openPass-code/actions/runs/50347464764/job/155324119827)
+also preserved password access and legacy handoff with an unsupported lookup version.
+
+| Development input | Source | SHA-256 of the raw Git blob contents |
+| --- | --- | --- |
+| Lookup | [348f235](https://github.com/opensoft/openWallet-spec/blob/348f23509cc3864d20951ef9f11b42c7ffea4b4c/contracts/openwallet-passkey-lookup/passkey-lookup-v1.fixtures.json) | `72bd07fe3ea80e9d2bff02713fdf0c977b8e8fe5fdf687928ddfbabf95a7368f` |
+| Reference | [10954f0](https://github.com/opensoft/openWallet-spec/blob/10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90/contracts/openwallet-passkey-handoff/reference-preview-v1.schema.json) | `0782c2d6f4dbf63d1f843ee47abc3aaec913a07ddffb9c2aec24eba4647b16a2` |
+| Handoff | [10954f0](https://github.com/opensoft/openWallet-spec/blob/10954f0763ab5c5fce0cb9b23f0bf0d241fbbe90/contracts/openwallet-passkey-handoff/handoff-preview-v1.fixtures.json) | `88a5d2be861139397e1f009a873d4e6a8201772ec82a58e1a1d5b7e6ef056b31` |
+
+Keep task 1.1 open for the released artifacts. openWallet retains all
+passkey storage and operations.

@@ -1792,6 +1792,31 @@ probe now waits for document focus before the keyboard checks. The final
 run passed keyboard layout, rotation, manual and background locking, and
 sign-out. App and library release lint reported no findings.
 
+The local candidate `f18bd58b77d5228b49921bdaf23411907d6264c2` passed
+all 43 trusted-device browser cases on Windows using Node 24.21.0,
+Playwright 1.65.2 and Chromium 159.0.8154.6. All 383 tracked files in the
+test export matched the commit. TypeScript passed. The Node suite passed
+148 tests and skipped the Linux Git signing and SSH session checks.
+
+Two new cases used a loopback provider, the openPass callback and a
+simulated phone. One ran without openWallet and one with an unreachable
+wallet. The phone used the HTTPS finish redirect directly. A separate web
+profile approved enrollment and read the server inventory.
+
+- Advancing the browser clock by 301 seconds locked Personal and cleared
+  the item and protected fields. The next scheduled check succeeded while
+  Personal stayed locked and verification stayed green. The registration
+  and last-unlock time were unchanged.
+- An initial test incorrectly expected green after cancelling a new unlock.
+  Cancellation showed **Verification incomplete**. The corrected test
+  confirmed that the vault stayed locked, no completion was sent and the
+  last-unlock time did not advance. Retrying with fresh authentication
+  opened the original password at revision 1. Only the last-use time
+  changed in the inventory.
+- After a manual lock the web owner removed the simulated phone. Its next
+  check returned HTTP 401. After sign-in the phone had no registration or
+  device unlock action. The web owner kept access.
+
 The emulator supplied synthetic results. A signed phone still needs to
 confirm real domain association, one Keycloak sign-in without a browser
 chooser or manual continuation, cancellation and a separate device unlock.
@@ -2173,12 +2198,27 @@ replay. The monitor recorded nine backward clock steps during the full
 run and two during the replay. All eight offline regressions passed.
 The replay cannot qualify the complete Linux run.
 
-Keep the Linux gate open until both complete suites pass together
-on a stable runner. Retain the independent clock rollback test and
-the five-minute lock.
+This run left the combined Linux check open. See the
+[subsequent hosted result](#combined-linux-browser-checks-on-the-december-18-assembly)
+for the full rerun with the clock rollback test and five-minute lock retained.
 
 These local checks do not qualify a signed device, replace hosted
 checks or authorize a release.
+
+#### Combined Linux browser checks on the December 18 assembly
+
+The [Ubuntu 24.04 job](https://github.com/opensoft/openPass-code/actions/runs/50347464764/job/155324119827)
+tested [code 5b623b2](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d)
+pinned by [assembly 4dfb164](https://github.com/opensoft/openPass/commit/4dfb164512ff910064b1e206b3c1bf5af9396123).
+One serial run of `standalone-accessibility.mjs` and
+`standalone-qa-session.mjs` passed all 25 cases with zero skips. This
+includes the item workflow and the unsupported wallet lookup version
+that timed out locally. The separate backwards-clock and offline deadline
+test also passed. This satisfies the combined Linux check for this pin.
+
+The same job passed the native Chromium popup and Chrome 120 fallback,
+41 simulated Android device checks and 29 incident recovery and sign-out
+checks. These hosted results predate the Android Auth Tab changes.
 
 #### Session replacement across open vault tabs
 
