@@ -1752,7 +1752,50 @@ acceptance of this interface is pending.
 - The local server and Chromium suite passed 39 checks with simulated phone hardware, including both absent and unreachable openWallet. The next scheduled check after removal returned HTTP 401. The phone returned to sign-in with no visible items. After signing back in, it had no device unlock option. The other browser kept its session and could reopen the saved login. Verification alone could neither authorize a vault unlock nor update the last-unlock time.
 - All 28 local Chromium sign-out and session checks passed. The same source passed typechecking, 26 workflow checks and the synthetic loopback exercise. The Linux suite passed 149 tests and skipped the optional SSH test. This follow-up has no hosted or physical-device result.
 - On the version 7 source at `f35e878b1a96b6234e66d151cb367d56a9dba61d`, the Windows server test initially could not find OpenSSL. Both server checks passed with the installed OpenSSL 3.5.3 on the test process path. The checks covered enrollment, sign-in return, key access and removal. A verified Personal device gained no offline, operator or agent authority.
-- Physical version 7 acceptance is pending. With a verified Samsung, lock Personal manually and again after five minutes without interaction. Each time confirm the green indicator, the next server check, hidden vault contents and a fresh authentication prompt on reopening. Check that disconnect still clears verification and that reconnect alone cannot restore it.
+#### Samsung QA 7 manual and idle locks
+
+The installed signed QA 7 APK matched the local build byte for byte. The
+isolated service served the three lock and verification scripts from
+`f35e878b1a96b6234e66d151cb367d56a9dba61d`. These observations apply to
+that combination. The tester used the existing Personal vault.
+
+| Action | Physical observation | Result |
+| --- | --- | --- |
+| Tap the open padlock | The phone showed “Vault locked.”, Personal locked, Device verified and a separate unlock action. Two observations 16 seconds apart showed 9 and 8 seconds until the next check. The New item action was absent. | Manual lock and continued verification passed. |
+| Leave Personal visible and idle | The tester reported a green verification bar after five minutes. With the app still foregrounded and the screen awake, the phone showed “Vault locked after inactivity.”, Personal locked, Device verified, a separate unlock action and 2 seconds until the next check. | Idle lock and retained verification passed. |
+
+The tester supplied the five-minute interval. The phone's display timeout was ten
+minutes. The next read had no vault labels and the phone subsequently reported an idle display, so
+continued polling after this idle lock needs a separate observation. Neither
+read measured key erasure, checked the item revision or counted registrations.
+Task 3.11 stays open for the remaining checks, including fresh authentication
+on reopening, authorization loss and unchanged enrollment and item revision.
+
+The tester also reported choosing a browser twice during one sign-in.
+This run did not establish why the first return failed.
+
+#### Android QA 9 Auth Tab sign-in
+
+Local Android 14 instrumentation used the reserved `vault.invalid` build
+and a test-only browser activity. The probe checked the Auth Tab request,
+its HTTPS host and finish path. A successful browser result launched once,
+redeemed once with the original challenge and returned to locked Personal.
+The simulated App Link fallback also returned to locked Personal.
+Cancellation, failed or timed-out association checks, the wrong host and
+wrong paths submitted no redemption. Host tests rejected invalid fragments
+and a return at the five-minute deadline.
+
+An early run exposed a fallback cancellation arriving before the App Link.
+The corrected client passed the return tests. On two runs the keyboard
+did not appear during a subsequent field test. A retry passed and the
+probe now waits for document focus before the keyboard checks. The final
+run passed keyboard layout, rotation, manual and background locking, and
+sign-out. App and library release lint reported no findings.
+
+The emulator supplied synthetic results. A signed phone still needs to
+confirm real domain association, one Keycloak sign-in without a browser
+chooser or manual continuation, cancellation and a separate device unlock.
+The QA 7 lock observations above do not qualify this client.
 
 #### Motorola Android 12 compatibility mode
 
@@ -1881,7 +1924,7 @@ corresponding Git blobs before and after the runs.
 Both revisions used identical Android Vault and Key Check sources. The
 candidate changes the service and web client. These local results leave
 the [signed phone checks](#android-device-qualification-and-locked-verification)
-open for task 3.11. Test manual and idle lock with the existing login.
+open for task 3.11. See the later [Samsung lock results](#samsung-qa-7-manual-and-idle-locks).
 Use a separate disposable vault for removal and recovery drills.
 
 #### Removing a phone while it unlocks
