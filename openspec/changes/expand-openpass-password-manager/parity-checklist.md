@@ -3354,10 +3354,23 @@ and [spec](https://github.com/opensoft/openPass-spec/tree/7bfb4cba66fdf1cf0722db
 The manifest, both tree digests, the added Apache license and the contents
 and modes of all 529 tracked files matched Git.
 
-- With the extracted code on Windows and Node 24.21.0, the locked TypeScript
-  compiler passed when invoked directly after npm could not find its
-  launcher. The Node suite passed 148 checks and skipped Git signing and
-  attended SSH. All five strict OpenSpec checks passed.
+- On Windows build 26300 with Node 24.21.0, npm 11.19.0 and the locked
+  dependencies, `npm run typecheck` and 148 Node tests passed. Windows
+  skipped Git signing and attended SSH. Initially npm could not locate
+  TypeScript. A shortened search path omitted PowerShell and caused 30
+  launch errors. Including both tools fixed the harness without changing
+  the source. All five strict OpenSpec checks passed.
+- Chromium 159.0.8154.6 passed all 25 web accessibility and session checks.
+  The standalone owner could use help after failed sign-in, migrate items
+  and recover a login with openWallet absent or unavailable. The tests
+  also covered expired sessions in Personal and shared views, offline
+  access policy, approved SSO and primary sign-in fallback.
+- Both Pixel 7 emulations passed using the Android importer compiled
+  from the bundle. With openWallet absent and unreachable, the Java
+  importer checked the downloaded login at revisions 1 and 3. A stale
+  export was refused. A lock, permission withdrawal or a session change
+  blocked delivery. Recovery retired the prior session and the original
+  passphrase failed. Sign-out survived reload.
 - All 41 Chromium trusted-device checks passed with a simulated bridge.
   These covered removal while verified and locked, sign-in without trust,
   preservation of revision 1 and recovery with openWallet absent or
@@ -3369,8 +3382,12 @@ and modes of all 529 tracked files matched Git.
   also passed the Linux suite, attended SSH, native Chromium popup and
   Chrome 120 toolbar fallback steps.
 
-Released openWallet integration, operational qualification and independent
-assessment remain separate gates. The pilot stayed closed.
+All 529 tracked files still matched after the tests. Local review notes
+identify the outputs, UTC times and nine evidence hashes. These engineering
+results cover the published source and simulated clients. Signed physical
+qualification, a staffed support drill, independent assessment, operational
+credential retirement and released openWallet integration remain separate
+gates. The pilot stayed closed.
 
 ### December 12 packaged source verification
 
