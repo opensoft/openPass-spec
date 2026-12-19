@@ -3165,6 +3165,81 @@ This closes the earlier combined browser rerun for this candidate. It
 does not establish why the original timeouts occurred. Signed hardware,
 hosted qualification and release approval remain separate.
 
+#### Waiting for the shared vault list
+
+**December 19, 2026. Tasks 2.9 and 3.9, A03.4.** The locked page showed
+an enabled code field and Unlock button before it had a vault to select.
+Submitting the form at that point could leave the owner waiting for a
+response. Holding the initial list request reproduced the premature
+controls both without openWallet and with an unreachable adapter.
+
+Local code `baff2d7eee5494b0e922648f15e6632331c031ce` starts both controls
+disabled. The existing list handler enables them when a vault becomes
+available. The regression keeps the first request pending, returns HTTP
+503 and verifies that neither state permits code entry. The owner uses
+**Refresh vault list** and sees an empty code field after a vault appears.
+The personal passphrase fails and exposes no shared fields. The separate
+code opens the shared login. Returning to Personal requires a new unlock.
+Offline enrollment still requires its own opt-in.
+
+- Linux Chromium passed both focused cases and all 73 distinct device
+  cases across two runs. The device suite includes the focused cases.
+  All 27 sign-out checks passed, including delayed shared lists.
+- Windows Chromium passed six checks covering shared unlock, passphrase
+  changes and late responses during and after sign-out. Edge and Firefox
+  each passed all 29 incident recovery and sign-out checks.
+- Linux Chromium passed 24 of 25 accessibility and session checks in one
+  run. The offline wallet support test checked the URL immediately after
+  pressing Enter on **Contact support** and failed at the expected
+  `#contact` fragment. Both support cases passed on a focused rerun of
+  the same tree. The timing of this check remains a follow-up.
+- All 151 Node tests and 26 workflow checks passed. Type checking and the
+  synthetic broker exercise passed. The 391 tracked files in the Windows
+  test copy still matched the source tree after the runs.
+
+These fixtures use synthetic identities and a simulated Android bridge.
+They leave the [Samsung confirmation](#samsung-qa-9-approval-from-the-computer),
+physical hardware coverage, hosted checks, independent assessment and
+live pilot gates open.
+
+#### Linux standalone approval and provider recovery
+
+**December 19, 2026. Tasks 2.9, 3.8, 3.9 and 5.2.** The earlier
+[assessment archive](#local-standalone-assessment-bundle-for-a15944f)
+ran on an internal IPv4 network with no default route. Chromium reported
+online without any browser override. The local HTTPS services used only
+loopback. All 19 focused approval and session cases passed, including
+delayed registration, verification while locked and re-enrollment with a
+second phone. The earlier loopback-only result remains an offline check.
+
+The archive passed 23 of 25 accessibility and session checks. Both provider
+recovery cases timed out before the vault passphrase prompt. The disposable
+provider listened on IPv6 while the Node HTTPS client resolved only IPv4.
+A direct check reproduced the connection refusal. A separate run of the
+device suite passed 72 of 73 cases. One page reload timed out before the
+passphrase change test started its assertions. That case also passed in the
+46-case Android and Personal run against the same archive.
+
+Local code `dc5b42eaad524ed3f1ea94715fef2afe2f9d7199` changes only the
+test issuer and its regression test. Both ends of the interactive fixture
+use IPv4 loopback. The provider keeps its `localhost` WebAuthn origin and
+the vault client checks the certificate. The new test reproduced the
+refusal before the fix and reached the expected provider response afterward.
+
+- Linux Chromium 159 passed all 25 accessibility and QA session checks.
+  Recovery after provider sign-in worked with openWallet absent and
+  unreachable. Windows passed both recovery cases and all three TLS tests.
+- The device suite passed 72 of 73 cases. Both passphrase-change cases
+  passed. A different case timed out waiting for the shared-vault error
+  after submitting a personal passphrase. See [shared unlock readiness](#waiting-for-the-shared-vault-list).
+- Node 24.21.0 passed all 151 tests with the attended SSH fixture enabled
+  on a separate loopback-only runner. All 26 workflow checks, type checking
+  and the synthetic broker exercise passed. Both platforms used Playwright
+  1.65.2. The source files matched the tested tree after each run.
+
+The original archive remains unchanged. The follow-up covers the test
+provider. It does not add passkey storage to openPass.
+
 #### Standalone checks after the Android approval display change
 
 **December 19, 2026. Local candidate** `e338250c54b2b6836585570330aea578b4037645`.
