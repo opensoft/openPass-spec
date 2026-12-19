@@ -1556,6 +1556,48 @@ the owner explicitly enroll the phone again. Device unlock then opened the
 original password at revision 1. All 12 trusted-device browser cases
 passed locally. Hardware and hosted checks remain separate.
 
+#### Trusted devices during personal and managed travel
+
+**December 19, 2026. Local Chromium, task 3.9.** Code
+`b119a0bd5d4bf31c98049fe15f776e15439dabd5` uses the vault's existing travel
+handler for device checks and background inventory reads. Previously
+the service returned HTTP 423, but the phone showed a generic device
+error and did not show the travel restriction in the four managed
+travel checks.
+
+The ten cases in `tests/browser/trusted-devices.mjs` used separate
+signed-in clients, the loopback vault and simulated Android keys.
+Each row passed with openWallet absent and with an enrolled provider
+unreachable.
+
+| Policy and action | Observed result |
+| --- | --- |
+| Personal travel enabled before the signed unlock reached the service | The service refused completion with HTTP 423. Personal stayed closed. |
+| Personal travel enabled during the inventory read after passphrase unlock | The denial closed the open vault and cleared the login and revealed fields. |
+| Managed travel enabled before Reverify on locked Personal | The verification bar and unlock controls disappeared. The phone showed the travel restriction even when the policy refresh returned HTTP 503. |
+| Managed travel enabled before the scheduled check on an open vault | Advancing the browser clock by 15.1 seconds triggered the check. The denial cleared the visible login and removed the one-item encrypted offline copy despite the failed policy refresh. |
+| Personal travel enabled while the last successful access response was delayed | After the phone observed the restriction and its removal, the old response could neither restore verification nor open Personal. |
+
+After each restriction lifted, the phone showed **Device registered**
+with Personal locked. Choosing **Verify device** kept it locked.
+A separate unlock opened the original password with only revision 1.
+This verifies the simulated Android flow. Physical travel changes and
+hosted qualification remain separate.
+
+
+On Windows, all 61 trusted-device browser cases passed, including the
+ten travel cases. The first combined run also included a service test
+whose fixture could not start OpenSSL. The service and offline checks
+passed 21/21 in a complete fixture with OpenSSL available.
+
+On Linux the same code passed type checking, the synthetic pilot
+workflow, all 25 browser accessibility suite cases and all five native
+Chromium extension cases with Chrome for Testing 159.0.8154.6. The
+extension checks included the toolbar fallback and refusal to fill after
+navigation, a changed form, permission withdrawal or a stale revision.
+These runs used loopback networking. No live pilot or hosted checks
+were run for this change.
+
 #### Trusted-device unlock during directory suspension
 
 **December 16, 2026. A03.5, partial.** All six local Chromium cases passed at
@@ -2376,6 +2418,15 @@ identifier and its enrollment time matched the new approval. No device
 verification or unlock had followed that approval. The other phone
 remained enrolled. The only saved item still had a single revision at
 version 1. The Samsung display was asleep during this check.
+
+At 18:45 UTC on December 19, the isolated service still showed one
+Samsung enrollment under the replacement name. The original name
+was absent. The successful removal at 14:28 preceded the new approval
+at 14:48, and only the new record matched the device identifier. The
+other phone remained enrolled. The vault still held one item with one
+retained revision, version 1. No subsequent verification or unlock was
+recorded for the replacement. The connected Samsung was running QA 9
+with its display asleep, so the approval screen could not be confirmed.
 
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
