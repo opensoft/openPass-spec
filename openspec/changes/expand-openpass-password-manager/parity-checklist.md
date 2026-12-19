@@ -3238,6 +3238,39 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+### Local standalone assessment bundle for 7729325
+
+**December 19, 2026. Task 5.2 and A07.** Two local builds from the same
+inputs produced identical source archives. The untagged assembly
+`39745e5cf6f6fb2a99d7d93735f00874ddabebfe` was reconstructed in temporary
+Git storage from [the assembly base](https://github.com/opensoft/openPass/commit/4dfb164512ff910064b1e206b3c1bf5af9396123)
+with local code `7729325227dc68bca7f085ed7f89e0e827557951` and spec
+`7bf4d45ff8bd5d1c0956a0918ceea52f4dca8541`. The archive SHA-256 was
+`355f439baeb9f6e3bdc59913407260921c5465062364ba222d37dd3d150213f2`.
+The offline verifier checked both pins, 542 tracked files, the license
+and the manifest on Linux and Windows. It rejected changes to the
+assembly commit, manifest or archive in separate tests.
+
+- The packaged source passed strict OpenSpec validation (5/5), type
+  checking, the synthetic broker run and all 25 Chromium checks without
+  skips. Those checks included help before sign-in, after a provider
+  failure and while locked, plus recovery and unsupported wallet versions.
+- Two Pixel 7 emulation runs covered an absent and an unreachable
+  openWallet. The Java importer checked revisions 1 and 3 in each
+  run. The separate QA session renewal, idle lock and provider
+  revocation test passed. These runs used synthetic accounts.
+- Development fixtures passed 27 lookup, 18 reference and 10 handoff
+  cases. The published `wallet-v1.6` inventory still lacks all three
+  contract files. Integrated release qualification remains open.
+  Passkey storage stays in openWallet.
+
+The private review packet contains the source, verifier, engineering
+results and an unsigned assessment form. The rehearsal did not publish
+a release or change the assembly pins on main. A staffed private support
+drill and independent assessment of the proposed release are still due.
+The emulated checks cannot establish physical device or hosted installer
+acceptance.
+
 ### Standalone upgrade from v0.2.0-alpha
 
 On December 17, 2026 the [published alpha](https://github.com/opensoft/openPass/releases/tag/v0.2.0-alpha)
