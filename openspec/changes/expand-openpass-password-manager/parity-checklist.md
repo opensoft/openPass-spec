@@ -2085,6 +2085,28 @@ Remote removal of a verified device while Personal remains locked still
 needs a physical QA 9 check. The owner must retain access from the other
 client while the phone returns to sign-in on its next authorization check.
 
+#### QA 9 removal with a second phone enrolled
+
+**December 19, 2026. Task 3.11. Two local simulations passed.** An
+additional Chromium exercise used the [QA 9 service and test helpers](https://github.com/opensoft/openPass-code/blob/71f4443d389f0f9d6e45c66462e52db73253fe88/tests/browser/trusted-devices.mjs)
+with a disposable vault, an independent web owner and two simulated
+Android clients. It used the real server polling interval.
+
+1. Enroll both phones. Sign out on one, return through the simulated Auth
+   Tab and verify that phone while leaving Personal locked.
+2. From the web owner, remove only the verified phone. Its next online
+   check returned HTTP 401. From desktop removal confirmation to the
+   sign-in screen took 14.872 seconds with openWallet absent and 14.852
+   seconds with it unreachable. The phone hid verification, device
+   unlock and item details.
+3. Sign in again on the removed phone. Personal stayed locked and showed
+   **Device not registered** with passphrase access. Only the other
+   registration remained. The other phone and the owner kept their
+   sessions and both reopened the original password at revision 1.
+
+These timings are two observations. Physical revocation on the signed
+Samsung build remains pending.
+
 #### Motorola Android 12 compatibility mode
 
 **Physical QA 7, tasks 3.8 and 3.9.** The managed Moto G Pure ran the
