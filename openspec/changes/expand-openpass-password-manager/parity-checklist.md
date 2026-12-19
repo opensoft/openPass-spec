@@ -1817,10 +1817,9 @@ profile approved enrollment and read the server inventory.
   check returned HTTP 401. After sign-in the phone had no registration or
   device unlock action. The web owner kept access.
 
-The emulator supplied synthetic results. A signed phone still needs to
-confirm real domain association, one Keycloak sign-in without a browser
-chooser or manual continuation, cancellation and a separate device unlock.
-The QA 7 lock observations above do not qualify this client.
+The emulator supplied synthetic results. The [Samsung QA 9 sign-in](#samsung-qa-9-keycloak-return)
+covers the installed app and real provider. The QA 7 lock observations
+above do not qualify this client.
 
 #### One sign-in during Android browser return
 
@@ -1846,10 +1845,10 @@ Link fallback, keyboard, rotation, manual lock, background lock and
 sign-out also passed. The probe used a test activity and local responses.
 Both test packages and the disposable emulator were removed.
 
-The QA association file matched the installed Samsung QA 7 package and
-certificate. The hosted device controls still matched the earlier QA 7
-source. The busy state comes from the service. Test the updated page and
-signed QA 9 app together on the phone before accepting the Keycloak flow.
+At the time of this probe, the QA association file and hosted device
+controls matched QA 7. The busy state comes from the service. The
+[Samsung QA 9 sign-in](#samsung-qa-9-keycloak-return) used the updated
+page and signed app. The physical run did not test repeated taps.
 
 #### Android QA 9 service compatibility
 
@@ -1877,9 +1876,8 @@ package files in the matched fixture were checked against the candidate.
 
 For isolated QA, use the matching service and page together. The two
 server files are already in the pinned code revision. This comparison
-required no schema or Keycloak changes. No phone update, deployment or
-hosted removal test was performed. The signed Samsung sign-in, cancel and
-unlock checks remain open.
+required no schema or Keycloak changes. The [Samsung QA 9 sign-in](#samsung-qa-9-keycloak-return)
+followed this local comparison. Hosted removal remains open.
 
 #### Returning to an enrolled phone after upgrading to Auth Tab
 
@@ -1942,7 +1940,31 @@ a reason code still receives the general retry notice.
   the QA 7 permissions. Test apps and the disposable emulator were removed.
 
 These checks used a test activity and disposable browser profiles.
-Signed phone verification with the actual provider is still required.
+The signed phone still needs the cancellation and explicit retry checks.
+
+#### Samsung QA 9 Keycloak return
+
+**December 18, 2026 (Pacific). Task 3.11. Direct return passed.** The
+signed Samsung app was updated in place from QA 7 to QA 9. The installed
+APK matched the signed build. Android verified the HTTPS association.
+The isolated service and all four updated web files matched
+[the QA 9 code](https://github.com/opensoft/openPass-code/commit/71f4443d389f0f9d6e45c66462e52db73253fe88).
+
+- Chrome first-run setup offered a Google account before Keycloak. The
+  earlier browser attempt exceeded the five-minute sign-in window. Its
+  outcome and what started the later attempt were not established.
+- On the successful attempt, Android activity events showed one Chrome
+  tab followed by the vault activity. The tester reported a direct return
+  without another sign-in. The app showed **Personal** locked, with
+  **Verify device** and **Unlock with this device** available separately.
+- A read-only comparison with the deployment receipt found the same
+  database, one vault, two device records and one login at revision 1.
+  Aggregate counts do not establish individual registration identity.
+
+This result covers the return after authentication. A fresh sign-in
+without first-run setup, cancellation and retry, verification while
+locked, a separate authenticated unlock and loss of authorization still
+need physical QA 9 checks.
 
 #### Motorola Android 12 compatibility mode
 
