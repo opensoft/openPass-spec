@@ -1453,6 +1453,55 @@ keys and one temporary vault database across service restarts.
 These local checks used simulated device keys. The binding change affected
 only the disposable service. Physical and hosted results remain separate.
 
+#### Android re-enrollment after an authorization change
+
+**December 19, 2026. A03.5.** Local code
+`e9c7e46b381dde9b37aaf6b5167e71b74125c13f` extended the
+[directory suspension](#trusted-device-unlock-during-directory-suspension)
+and [SSO replacement](#trusted-device-unlock-after-replacing-an-sso-binding)
+cases through re-enrollment. The simulated Android bridge now keeps an
+identity per authorization scope, matching the client's key selection.
+
+Both cases passed with openWallet absent and with lookup unreachable.
+
+1. After directory reactivation or a change of SSO subject, the same
+   phone could sign in. Its old enrollment was ineligible. The owner
+   opened the original login by passphrase and explicitly approved
+   the phone again.
+2. The new scope received a different device identifier. The old
+   registration was unchanged. The new one was eligible and unused.
+3. Removing the old registration preserved the active session and
+   left only the replacement. Verification kept Personal locked.
+   A separate unlock reopened the same password at revision 1 and
+   updated the replacement's last-use time.
+
+All four focused cases passed. The combined local run of
+`tests/browser/trusted-devices.mjs`,
+`tests/acceptance/standalone-trusted-devices.test.ts` and
+`tests/acceptance/standalone-vault-backup.test.ts` passed 58 tests
+with zero skips on Windows using Node 24.21.0 and Chromium 159.
+These tests used disposable services. Physical device approval after
+a change of authorization remains unverified.
+
+#### Signed QA 9 vault package custody
+
+**December 19, 2026. A03.6.** The installed Samsung APK matched the
+signed QA 9 file by SHA-256. The offline package check at the code
+revision above verified its signature and alignment. Key Check was
+private with no intent filter or activity alias. The compiled manifest
+disabled backup, full backup and cleartext traffic. Debug and test modes
+were off. Both cloud backup and device transfer excluded the app root,
+shared preferences, databases and files. The check followed the
+manifest's resource ID to the packaged XML.
+
+Run `python3 tests/qualification/android-vault/check_package.py SIGNED_VAULT.apk`
+with the Android SDK and JDK configured. An unsigned APK failed verification.
+The local check also rejected 19 changes to decoded inputs in memory,
+covering five application flags, three Key Check exposure cases, eight
+missing exclusions and three invalid or ambiguous resource references.
+The test did not change the installed app or transfer device data.
+Physical transfer and per-use hardware enforcement remain separate checks.
+
 #### Android device trust after backup and restore
 
 **December 16, 2026. A03.4–A03.6, partial.** Local openPass code
