@@ -2423,7 +2423,7 @@ connected phone was running QA 9 with its display asleep at 19:24.
 The [packaged browser checks](#local-standalone-assessment-bundle-for-a15944f)
 exercise delayed confirmation separately with a simulated phone.
 
-Read-only checks at 21:13 and 21:44 UTC matched the isolated QA 9 workload,
+Read-only checks at 21:13, 21:44 and 22:16 UTC matched the isolated QA 9 workload,
 storage and database to the deployment record. The audit linked the
 successful retirement and removal to the same phone identifier as the
 later proof and approval. The replacement was the only current record
@@ -2431,8 +2431,8 @@ for that phone. The previous label was absent. The vault contained two
 device registrations and one item with one retained revision, version 1.
 The replacement still had no recorded use or successful verification.
 The connected Samsung matched the signed QA 9 APK byte for byte at
-21:13. The display was asleep at both checks, so neither adds a screen
-or unlock result.
+21:13. At 22:16 the installed version was still 0.1.0-qa.9. The display was
+asleep at all three checks. No screen or unlock result is inferred.
 
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
@@ -2636,6 +2636,42 @@ OPENPASS_TEST_APPROVAL_BROWSER=firefox node --test --test-name-pattern="Trusted 
 These 36 local cases cover the approving web browser. They do not prove
 a signed Android device can complete local verification or establish a
 hosted release result.
+
+#### Device approval when the reply is delayed or lost
+
+**December 19, 2026. Task 3.8. Local code `9c7630178953804e6ec276d49e9333c156fb7199`.**
+The computer can receive confirmation after the owner approved in time.
+The three-minute deadline still applies to submission and the service
+still checks the request. A successful reply now confirms approval even
+if refreshing Trusted devices fails. When no reply arrives, the owner
+is prompted to refresh before starting another request.
+
+The original code at `2bf9fe0` failed all four targeted cases in Chromium
+with openWallet absent. It showed expiry for late replies on the computer
+and on the phone, and reported failure when the list refresh failed or
+the reply was lost. The service had accepted each approval.
+
+| Local acceptance check | Result after the change |
+| --- | --- |
+| The owner page advanced 172 seconds before submission and 10 seconds after service approval | A reply crossing the deadline confirmed approval. The simulated delay was within the 15-second HTTP timeout. |
+| The first device list request after approval returned HTTP 503 | Approval stayed confirmed. Refresh devices showed the new phone. |
+| The client lost the successful approval reply | The owner saw an uncertain result. Refresh devices showed the phone without another submission. |
+| The owner locked Personal while the reply was in flight | Personal stayed locked. The old review stayed cleared. After explicit unlock the owner could see the new registration. |
+| The same phone submitted approval and received a late reply | The phone showed approval and one registration. Locking, verifying and separately unlocking preserved the login. |
+
+On Windows the first four cases passed with Chromium, Edge and Firefox
+as the approving browser. Each ran with openWallet absent and unreachable
+for 24 passes. Each submitted exactly once. The simulated Android phone
+verified while locked and separately unlocked the original login at
+revision 1. The two same-phone cases passed in Chromium. Seven local
+device and backup checks also passed.
+
+Run `tests/browser/trusted-devices.mjs` with the Node test name pattern
+`^Trusted device review with |^Android receives late approval`. Use only
+the first alternative for `OPENPASS_TEST_APPROVAL_BROWSER=msedge` or
+`firefox`. These tests used disposable vaults with simulated phone keys.
+They do not establish the cause of the earlier [Samsung display result](#samsung-qa-9-approval-from-the-computer)
+or qualify a deployed build.
 
 #### Reviewing an Android request on another device
 
