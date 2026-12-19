@@ -2423,15 +2423,16 @@ connected phone was running QA 9 with its display asleep at 19:24.
 The [packaged browser checks](#local-standalone-assessment-bundle-for-a15944f)
 exercise delayed confirmation separately with a simulated phone.
 
-At 21:13 UTC a read-only check matched the isolated QA 9 workload,
+Read-only checks at 21:13 and 21:44 UTC matched the isolated QA 9 workload,
 storage and database to the deployment record. The audit linked the
 successful retirement and removal to the same phone identifier as the
 later proof and approval. The replacement was the only current record
 for that phone. The previous label was absent. The vault contained two
 device registrations and one item with one retained revision, version 1.
 The replacement still had no recorded use or successful verification.
-The connected Samsung matched the signed QA 9 APK byte for byte. Its
-display was asleep, so this check adds no screen or unlock result.
+The connected Samsung matched the signed QA 9 APK byte for byte at
+21:13. The display was asleep at both checks, so neither adds a screen
+or unlock result.
 
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
@@ -2564,6 +2565,34 @@ The signed-package command rejected that unsigned build. It accepted
 the existing signed QA 9 APK that matched the Samsung installation.
 These checks inspect packaged rules. A physical transfer and restore
 still require separate evidence.
+
+#### Confirming enrollment after the three-minute deadline
+
+**December 19, 2026. Tasks 3.8 and 3.9, A03.2 and A03.5.** Six local
+Windows cases on the [packaged candidate](#local-standalone-assessment-bundle-for-2bf9fe0)
+used real service and browser clocks. These checks distinguish the time
+to approve a request from the time to confirm an existing enrollment.
+Each case used disposable accounts and a simulated Android bridge.
+
+| Action | Result |
+| --- | --- |
+| Leave the owner's review open in Edge 159 or Firefox 159 | All four cases passed. Expiry closed the review, cleared the form and returned focus to the code field. No approval was sent. A new request succeeded. The first phone stayed locked. |
+| Check the approved replacement in Chromium 159 after waiting 181.503 seconds with openWallet absent or 181.508 seconds with it unreachable | One tap on **Check approval** showed the new registration on the same page. The unrelated unanswered request showed an expiry notice, stayed locked and allowed a fresh start. |
+| Verify the replacement, then unlock | **Verify device** kept Personal locked and left last use empty. A separate unlock updated only the replacement. Both enrolled phones opened the original password and its single revision, version 1. |
+
+To reproduce the four owner cases, set `OPENPASS_TEST_APPROVAL_REALTIME=1`
+and run the [expiry test](#reviewing-an-android-request-on-another-device)
+with `OPENPASS_TEST_APPROVAL_BROWSER` set to `msedge` and then `firefox`.
+The two phone cases used a supplemental test module on the same
+packaged product files. The first rehearsal started the response wait
+before the deliberate delay and hit the 7.5-second timeout. Moving
+the delay before the response wait kept the original timeout and
+assertions. The supplemental module SHA-256 was
+`92178620785a71a005fcda4d7944e55b5d9e68cd9eab860e007897b3a9098617`.
+
+The [physical Samsung approval display](#samsung-qa-9-approval-from-the-computer)
+and first unlock still need observation. These local tests do not
+establish hardware verification or hosted acceptance.
 
 #### Device approval from Chromium, Edge and Firefox
 
