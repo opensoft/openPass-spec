@@ -1178,6 +1178,43 @@ The Windows .NET 8 release build and launcher argument and profile checks passed
 
 **Local Windows Sandbox run.** On December 15, 2026, an offline Windows Sandbox run used the same executable and desktop tests with code patch `58126ed169922a86f995410f3bb031b3e8e80b45dfcb377fc63f90709d68737f`. The first bundle lacked a runtime dependency. With the corrected bundle, the TLS launch check and both executable recovery cases failed before sign-in (0 passed, 3 failed, 0 skipped). Windows Application Control blocked the unsigned executable with error `4551`. Its SHA-256 matched the local build. Both disposable sessions were retired with protection unchanged. A hosted Windows runner subsequently passed all three cases. The Edge app-mode results above cover a separate entry point.
 
+#### Linux desktop recovery during phone unlock
+
+**December 19, 2026. A03.2, A03.3 and A03.5.** Both local cases passed
+on code `3599cdcb50a824535170fbc99687facf2e414326` and on a separate
+merge preview with the Android changes at
+`e9c7e46b381dde9b37aaf6b5167e71b74125c13f`. One case omitted openWallet.
+The other used an enrolled adapter that failed every lookup. The app
+kept working in both cases.
+
+1. The Linux desktop app approved a simulated Android phone from an
+   independently unlocked profile. The phone verified while locked, opened
+   the original login at revision 1 and stayed verified after manual lock.
+2. The test held the next successful unlock response before the phone could
+   use it. A second Linux desktop profile recovered the vault with the saved
+   emergency kit. The phone's final authorization check returned HTTP 401.
+   The phone showed sign-in and no items. Signing back in offered a new
+   enrollment and no device unlock or reusable emergency kit.
+3. The approving profile had a synthetic password open behind the vault
+   picker. Advancing its clock to the next session check produced HTTP 401.
+   The page closed the picker and cleared the login and identity without
+   a reload.
+4. The old passphrase failed. The new one opened the original password at
+   revision 1 with an empty device list. No wallet handoff took place.
+
+The Linux launcher step in `.github/workflows/test.yml` runs the two cases
+in `tests/browser/trusted-devices.mjs` with `OPENPASS_TEST_LINUX_APPROVAL=1`.
+The test used Chromium 159.0.8154.6 under Xvfb with a disposable OIDC issuer
+and vault. On this loopback-only runner Chromium initially reported offline
+and hid the approval option. The test simulated an online browser signal
+and used real local HTTP responses. A first attempt to launch three browser
+instances ran into container process limits. The passing runs used a larger
+process allowance. No production network or trust setting changed.
+
+The merge preview also passed type checking, both existing Linux launcher
+tests and seven server checks for trusted devices and encrypted backups.
+These results cover the Linux owner flow. Signed phone acceptance and hosted checks remain separate.
+
 #### Windows desktop and session checks on fe17541
 
 On December 17, 2026, local Windows tests used Node 24.21.0, disposable
