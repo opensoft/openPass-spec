@@ -2165,8 +2165,12 @@ reported approving the request on the computer and tapping
   was visible. The service does not log successful device list reads, so
   the audit cannot establish when the phone checked for approval.
 
-Keep the immediate registration display and first unlock on the replacement
-enrollment open. Check the phone before reloading or starting another request.
+A later read at 15:22 UTC found the phone asleep and the same two active
+enrollments. The old Samsung name was absent, the replacement remained
+unused and the sole login remained at revision 1. Opening the app again
+can confirm the current registration. It cannot establish what the
+original tap displayed. Keep the immediate display and the first unlock
+on the replacement enrollment open.
 
 #### Android approval after signing back in on a removed phone
 
@@ -2203,6 +2207,30 @@ node --test --test-name-pattern="Android removal after fresh sign-in" tests/brow
 The tests exercised the service and web UI with a simulated Android
 bridge. The [physical phone check](#samsung-qa-9-approval-from-the-computer)
 still needs a direct observation of the registration screen and first unlock.
+
+#### Check approval in Android WebView
+
+**December 19, 2026. Task 3.8. Local Android 14 emulator.** Code
+`aaf9a895bd10baa1bdaae1b2aade724b5df3f966` includes the test in
+`tests/qualification/android-vault`. The reserved `vault.invalid` build
+ran on WebView 113.0.5672.136 at 1080 × 2400 and 904 × 2316. The approval
+step used a separate offline WebView with the vault page, synthetic
+device and service responses, and Android touch events.
+
+- With only another phone enrolled, **Check approval** reported no
+  approval. Personal stayed locked and device unlock remained hidden.
+- After the fixture added the requested phone, one tap read the list
+  once, cleared the pairing code and displayed **Device registered**
+  and **Not verified**. The page offered **Verify device** and
+  **Unlock with this device** separately. No device verification,
+  unlock or item read followed the approval.
+- Two initial runs were interrupted by a system dialog and a Google
+  services process failure. After startup settled, the full lifecycle
+  suite passed at both sizes without changing the assertions. The
+  runner removed both packages and the disposable emulator was retired.
+
+This covers the WebView controls. The [signed Samsung observation](#samsung-qa-9-approval-from-the-computer)
+still requires the phone and a separate local verification and unlock.
 
 #### QA 9 removal with a second phone enrolled
 
