@@ -1993,9 +1993,23 @@ fingerprint prompt. The bar stayed green and Personal stayed locked.
   completion. Both registrations remained and neither last-unlock time
   advanced. The single login stayed at revision 1.
 
-Cancellation and retry, a separate authenticated unlock, loss of
-authorization and a fresh sign-in after browser setup remain open on
-physical QA 9.
+#### Samsung QA 9 unlock cancellation
+
+**December 18, 2026 (Pacific). Task 3.11. Cancellation passed.** The
+tester tapped **Cancel** on the Samsung authentication prompt and
+reported a red bar. A read-only check of the signed QA 9 app showed
+**Not verified**, **Verification incomplete** and **Locked**. Personal
+still offered an enabled **Unlock with this device** button. **New item**
+was absent.
+
+The isolated service recorded a successful device verification before
+the unlock attempt. It then issued one unlock challenge for the same
+registration and recorded no completed unlock. Neither registration's
+last-unlock time advanced. Both registrations remained and the single
+login stayed at revision 1.
+
+The fingerprint retry, loss of authorization and a fresh sign-in after
+browser setup remain open on physical QA 9.
 
 #### Motorola Android 12 compatibility mode
 
