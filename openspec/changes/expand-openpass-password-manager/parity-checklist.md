@@ -2024,8 +2024,25 @@ registrations remained, no new registration appeared and only the
 retrying device's last-unlock time advanced. The sole item still had
 exactly one revision, version 1.
 
-Physical QA 9 checks for lock behavior, loss of authorization and a
-fresh sign-in after browser setup remain open.
+#### Samsung QA 9 manual lock
+
+**December 18, 2026 (Pacific). Task 3.11. Manual lock passed.** After
+the fingerprint retry the tester locked Personal and watched for 30
+seconds. The tester reported a green verification bar, countdown resets
+and no new fingerprint prompt.
+
+- Eight read-only observations over a further 34 seconds showed
+  **Device verified**, **Locked** and **Unlock with this device** together.
+  The countdown reset twice. Neither the test item nor **New item**
+  appeared in the sampled labels.
+- The isolated service recorded no further verification or unlock
+  challenges or completions after the retry. The registration's last
+  unlock still matched that retry. Both registrations remained and the
+  only login still had exactly one revision, version 1.
+
+This checks the visible lock state and service metadata. The five-minute
+idle lock, loss of authorization and a fresh sign-in after browser setup
+remain open on physical QA 9.
 
 #### Motorola Android 12 compatibility mode
 
