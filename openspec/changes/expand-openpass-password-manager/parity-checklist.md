@@ -15,10 +15,11 @@ platform lists below describe the long-term parity target. Earlier Apple
 results and failures remain in the record. They do not qualify an Apple
 release or block the current non-Apple scope.
 
-For the standalone candidate, review [the hosted results](#sign-out-and-password-rotation-at-1f34719)
-for Windows, Linux, Android and the supported non-Apple browsers. See the
-[extracted assembly checks](#standalone-source-candidate-8174570) for task 5.2. Keep these
-checks separate from the remaining release decisions.
+For the published standalone beta, review [hosted client coverage](#hosted-client-coverage-for-the-beta-source)
+for Windows, Linux, Android and the supported non-Apple browsers. The
+[downloaded source checks](#published-standalone-beta-source-verification)
+cover the package and local regressions for task 5.2. The remaining
+release decisions have separate gates.
 
 - The [Motorola Home Screen run](#motorola-android-12-home-screen-acceptance)
   passed sign-in, save, background lock, unlock and recovery after a Chrome
@@ -3390,6 +3391,31 @@ results cover the published source and simulated clients. Signed physical
 qualification, a staffed support drill, independent assessment, operational
 credential retirement and released openWallet integration remain separate
 gates. The pilot stayed closed.
+
+#### Hosted client coverage for the beta source
+
+**Tasks 2.5 and 2.9.** The [expanded run](https://github.com/opensoft/openPass-code/actions/runs/50333714738)
+tested [02686c1](https://github.com/opensoft/openPass-code/commit/02686c11def5cd944f83abff95ee0e8bdd87d553).
+Its Git tree `fcf537734d849d4a0c6a12c76b823f86e16ff9cd` also belongs to
+[the code pinned by the beta](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d).
+The first run failed in [Firefox recovery and sign-out](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155267851472)
+and [Edge permission announcements](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155267852094).
+All eight non-Apple jobs passed on the second attempt at the same commit.
+The table describes that attempt. Both wallet conditions mean no adapter
+and an enrolled but unreachable adapter.
+
+| Entry point | Observed result |
+| --- | --- |
+| [Windows launcher and Edge app](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276521345) and [Linux launcher](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276593490) | Both wallet conditions passed standalone sign-in, saving and retrieving a login, locking, unlocking and emergency recovery. |
+| [Chromium](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276593490), [Brave](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276583505), [Edge](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276624655) and [Firefox](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276521345) web vaults | All four passed migration, onboarding, support routing and login recovery in both wallet conditions. Chromium and Brave each passed 25 web accessibility and session checks. |
+| Native browser popups in the same jobs | Chromium passed native popup and Chrome 120 fallback, save, update, fill and refusal of a stale fill after recovery. Brave passed keyboard and pointer confirmation. Edge passed updated-login fill and site permission removal. Firefox filled the updated password without submitting the form. |
+| Edge with NVDA | Isolated [permission choices](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276522002), [save and update](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276630551) and [autofill](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276619762) jobs each passed one keyboard and announcement scenario. |
+| [Android builds](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276525080) and [mobile browser](https://github.com/opensoft/openPass-code/actions/runs/50333714738/job/155276593490) | Key Check, the provider builds and the transfer input checks passed. Both simulated Home Screen scenarios passed. See the [local APK comparison](#android-autofill-from-the-published-beta) for the matching provider payloads. |
+
+This matrix covers source-equivalent hosted builds. It does not establish
+physical device support with an enrolled wallet offline or qualify a
+released openWallet integration. The later QA 9 Auth Tab results have a
+separate code revision.
 
 ### December 12 packaged source verification
 
