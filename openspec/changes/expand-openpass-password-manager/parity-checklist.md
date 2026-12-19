@@ -1769,10 +1769,10 @@ that combination. The tester used the existing Personal vault.
 
 The tester supplied the five-minute interval. The phone's display timeout was ten
 minutes. The next read had no vault labels and the phone subsequently reported an idle display, so
-continued polling after this idle lock needs a separate observation. Neither
-read measured key erasure, checked the item revision or counted registrations.
-Task 3.11 stays open for the remaining checks, including fresh authentication
-on reopening, authorization loss and unchanged enrollment and item revision.
+the QA 7 readings alone did not establish continued polling after idle lock.
+Neither read measured key erasure, checked the item revision or counted
+registrations. See the later QA 9 [idle lock](#samsung-qa-9-idle-lock)
+and [authorization loss](#samsung-qa-9-remote-removal-while-locked) checks.
 
 The tester also reported choosing a browser twice during one sign-in.
 This run did not establish why the first return failed.
@@ -2084,9 +2084,31 @@ prompt, a browser choice or a second sign-in.
   since the idle check. The last-unlock time was unchanged. Both device
   registrations remained and the single login was still at revision 1.
 
-Remote removal of a verified device while Personal remains locked still
-needs a physical QA 9 check. The owner must retain access from the other
-client while the phone returns to sign-in on its next authorization check.
+#### Samsung QA 9 remote removal while locked
+
+**December 19, 2026 (Pacific). Tasks 3.9 and 3.11. Remote removal passed.**
+The installed Samsung app matched the signed QA 9 package. Before removal,
+Personal was locked with **Device verified**, a running countdown and
+**Unlock with this device**. The isolated service had two registrations
+and one saved login at revision 1.
+
+- The owner removed the Samsung from the computer. The service recorded
+  one successful removal for the same registration that had completed
+  the verification challenge and the earlier device unlock.
+- The foreground phone showed **Open your vault** and **Sign in**. The
+  green verification status, countdown, device unlock action, saved login
+  and **New item** were absent. The owner reported continued access on
+  the computer.
+- A read-only check found only the pre-existing Motorola registration.
+  The vault still held one login with a single revision, version 1.
+  No device unlock completed between verification and the follow-up check.
+
+This completes task 3.11 across the signed Samsung builds. Verification
+and locking preserved the enrollment until the owner explicitly removed it.
+The phone observation establishes the return to sign-in. The response
+code and exact delay below come from the simulations. A fresh sign-in on
+the removed phone and passphrase fallback remain to be checked on QA 9
+under task 3.9.
 
 #### QA 9 removal with a second phone enrolled
 
@@ -2107,8 +2129,8 @@ Android clients. It used the real server polling interval.
    registration remained. The other phone and the owner kept their
    sessions and both reopened the original password at revision 1.
 
-Those timings were observed with two disposable vaults. Physical
-revocation on the signed Samsung build remains pending.
+The simulations used two disposable vaults. The [physical Samsung check](#samsung-qa-9-remote-removal-while-locked)
+used the isolated QA vault and left the other phone enrolled.
 
 **Repeatable regression for tasks 3.9 and 3.11.** The test in
 `tests/browser/trusted-devices.mjs` at code `a582552` first opens the
@@ -2256,9 +2278,10 @@ corresponding Git blobs before and after the runs.
    the original password at revision 1.
 
 Both revisions used identical Android Vault and Key Check sources. The
-candidate changes the service and web client. These local results leave
-the [signed phone checks](#android-device-qualification-and-locked-verification)
-open for task 3.11. See the later [Samsung lock results](#samsung-qa-7-manual-and-idle-locks).
+candidate changes the service and web client. For task 3.11, see the
+[signed phone checks](#android-device-qualification-and-locked-verification),
+[Samsung locks](#samsung-qa-7-manual-and-idle-locks) and
+[remote removal](#samsung-qa-9-remote-removal-while-locked).
 Use a separate disposable vault for removal and recovery drills.
 
 #### Removing a phone while it unlocks
