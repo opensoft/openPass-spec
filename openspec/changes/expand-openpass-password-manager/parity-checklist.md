@@ -3321,6 +3321,36 @@ From the extracted bundle on Windows build 26300, using Node 24.21.0 and npm 11.
 
 The extracted candidate also passed the Chromium lookup and handoff fixture using the disposable openWallet Python provider at `dc080049e2e87ec02704b7eb97403987ad049ffa`. The run covered exact-account linking, expired or retired wallet results, and continued password access. This is development-provider evidence. Task 5.2 remains open for the released integrated profile, remaining platform qualification, and independent assessment. [Pinned openWallet development assembly](https://github.com/opensoft/openWallet/tree/0d2ff4a04ed75deafb96b9f5d84aa132ace30211)
 
+### Published standalone beta source verification
+
+**December 19, 2026. Task 5.2.** The downloaded
+[openPass v0.2.0-beta source bundle](https://github.com/opensoft/openPass/releases/tag/v0.2.0-beta)
+matched the published checksum
+`81c3a4d368a140cc5a5fb7f37a0062d126d67de430c58a19becec66f26c7a492`.
+The [tagged assembly](https://github.com/opensoft/openPass/tree/a8cecd7ceb7c331475826693d6bdcdc03a8b7f39)
+pins [code](https://github.com/opensoft/openPass-code/tree/5b623b2697f8c5dccca409cc67e2a34dcb1d045d)
+and [spec](https://github.com/opensoft/openPass-spec/tree/7bfb4cba66fdf1cf0722db4f59a49be6fa7528a2).
+The manifest, both tree digests, the added Apache license and the contents
+and modes of all 529 tracked files matched Git.
+
+- With the extracted code on Windows and Node 24.21.0, the locked TypeScript
+  compiler passed when invoked directly after npm could not find its
+  launcher. The Node suite passed 148 checks and skipped Git signing and
+  attended SSH. All five strict OpenSpec checks passed.
+- All 41 Chromium trusted-device checks passed with a simulated bridge.
+  These covered removal while verified and locked, sign-in without trust,
+  preservation of revision 1 and recovery with openWallet absent or
+  unreachable. The beta predates the QA 9 Auth Tab changes.
+- All 26 workflow client and dispatch readback tests passed under Linux.
+  The synthetic loopback exercise verified grant loss, revocation, exact
+  request binding, no upstream calls on denial and redacted audit records.
+- The [hosted job at the pinned code](https://github.com/opensoft/openPass-code/actions/runs/50347464764/job/155324119827)
+  also passed the Linux suite, attended SSH, native Chromium popup and
+  Chrome 120 toolbar fallback steps.
+
+Released openWallet integration, operational qualification and independent
+assessment remain separate gates. The pilot stayed closed.
+
 ### December 12 packaged source verification
 
 Two local builds of the untagged [December 12 assembly](https://github.com/opensoft/openPass/tree/6619eeb282162eea731b1d5dc0ec025596c6ab50) produced identical source archives. The assembly pins [code](https://github.com/opensoft/openPass-code/tree/cc8f1f3c0bb9c4d6d65a45d36180b8a6f2c908f2) and [spec](https://github.com/opensoft/openPass-spec/tree/32da4d28e988b9ad3bf0ca3aa79155d2fc572cdd). The archive `openPass-review-6619eeb-source.tar.gz` had SHA-256 `e98ff9b4e19bd67927e53cd1a2011cda5eeb6c74545a2f72412799839284d74d`. All 445 tracked files matched Git by content and mode. The other two files were the source manifest and code license.
