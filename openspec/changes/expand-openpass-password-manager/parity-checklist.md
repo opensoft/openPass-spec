@@ -2168,6 +2168,42 @@ reported approving the request on the computer and tapping
 Keep the immediate registration display and first unlock on the replacement
 enrollment open. Check the phone before reloading or starting another request.
 
+#### Android approval after signing back in on a removed phone
+
+**December 19, 2026. Tasks 3.8 and 3.9. Local Chromium regression.**
+The two-phone scenario in `tests/browser/trusted-devices.mjs` at code
+`6f56a470980d26b96f00557b766f6585e3820bf8` used separate browser contexts for the web owner and
+both simulated phones. It passed with openWallet absent and with an
+enrolled adapter whose lookup was unreachable.
+
+1. Remove a verified, locked phone. The next authorization check
+   returned HTTP 401. Signing back in on the same client left the
+   other phone as the only registration.
+2. Unlock with the existing passphrase, check the original password at
+   revision 1 and lock again. Device unlock remained unavailable.
+3. Request approval from the computer with a different name. After
+   approval, a single **Check approval** tap at 360 × 800 showed
+   **Device registered** and **Verify device** in the same document.
+   The pairing code cleared. The login stayed hidden.
+4. Confirm the replacement used the same device identifier and a later
+   enrollment time. Verification kept Personal locked. The owner's
+   inventory showed the replacement had never unlocked the vault.
+5. Unlock separately. Only the replacement's last-use time changed.
+   Both phones opened the original password at revision 1.
+
+TypeScript passed. The full trusted-device browser suite and the
+standalone device and backup tests passed locally (56 tests, zero
+skipped). To repeat the two focused cases with the locked dependencies
+and Chromium installed, run the following from the code leg.
+
+```sh
+node --test --test-name-pattern="Android removal after fresh sign-in" tests/browser/trusted-devices.mjs
+```
+
+The tests exercised the service and web UI with a simulated Android
+bridge. The [physical phone check](#samsung-qa-9-approval-from-the-computer)
+still needs a direct observation of the registration screen and first unlock.
+
 #### QA 9 removal with a second phone enrolled
 
 **December 19, 2026. Task 3.11. Two local simulations passed.** An
