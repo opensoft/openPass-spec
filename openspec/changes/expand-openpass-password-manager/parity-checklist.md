@@ -2106,9 +2106,24 @@ and one saved login at revision 1.
 This completes task 3.11 across the signed Samsung builds. Verification
 and locking preserved the enrollment until the owner explicitly removed it.
 The phone observation establishes the return to sign-in. The response
-code and exact delay below come from the simulations. A fresh sign-in on
-the removed phone and passphrase fallback remain to be checked on QA 9
-under task 3.9.
+code and exact delay below come from the simulations.
+
+#### Samsung QA 9 sign-in after remote removal
+
+**December 19, 2026 (Pacific). Task 3.9. Fresh sign-in passed.** The
+owner signed back in on the removed Samsung. The installed package still
+matched the signed QA 9 build.
+
+- The phone showed **Locked**, **Device not registered** and **Not verified**.
+  The **Vault passphrase** field and **Unlock** button were available.
+  The device unlock action, countdown, login and **New item** were absent.
+- The isolated service still had only the Motorola registration. The
+  removed registration remained absent and the audit showed no new
+  device verification or device unlock after removal. The only saved
+  login remained at revision 1.
+
+Sign-in did not restore device trust. Opening Personal with the existing
+passphrase and checking the saved password are the next checks.
 
 #### QA 9 removal with a second phone enrolled
 
