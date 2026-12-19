@@ -1721,6 +1721,37 @@ extraction rules excluded the root, shared preferences, database and file
 domains from cloud backup and device transfer. This verifies the package
 configuration. Physical transfer and hardware enforcement remain open.
 
+#### Android Vault backup and device transfer on the emulator
+
+**December 19, 2026. Task 3.9, A03.6.** The Vault app used source
+`9c7630178953804e6ec276d49e9333c156fb7199`. This check is separate
+from the Android Autofill provider. The default `vault.invalid` release
+built offline with Gradle 8.13 and passed lint and all three packaging
+tests. The unsigned APK SHA-256 was
+`fb7cfd0cc2bf0108adc3cf9af51acf2e37e78676f018f465ed5dcc9bc9929d0a`.
+
+An account-free Android 14 Google APIs emulator (API 34, x86_64,
+image revision 14) ran the [Android backup and transfer tests](https://developer.android.com/identity/data/testingbackup)
+with disposable signing identities. Both Vault and a backup-enabled control
+held four synthetic markers. The probe read them from the app root, files,
+database directory and shared preferences before each backup. After removal
+and reinstall it checked the same locations and compared the marker values.
+
+| Transport | Per-package evidence | Control restored | Vault restored |
+| --- | --- | --- | --- |
+| Android local backup | Backup Manager explicitly refused Vault backup. | 4 of 4 | 0 of 4 |
+| Google device-transfer test mode | The job succeeded overall. Google rejected the Vault package and logged that it had no backup data. The service recorded transfer restore completion. | 4 of 4 | 0 of 4 |
+
+Both results repeated with a fresh test signature. The [repeatable probe](https://github.com/opensoft/openPass-code/blob/c21c9e95feccb011ca1a3cdcd3f48ab75bfbccca/tests/qualification/android-vault/test_backup_transport.py)
+ran both rounds. Separate
+target checks refused a shared server, a handset serial, an unrelated AVD
+and a list with multiple targets. Both apps were removed, the backup
+settings were restored and the dedicated emulator and ADB server were
+retired. No phone, live account, real device unlock or wallet was used.
+
+The test checks Android app data. Physical handset migration, cloud restore
+and hardware-backed verification remain separate.
+
 #### Samsung trusted-device unlock and display changes
 
 **December 16, 2026 - A03.2-A03.3 - partial.** The isolated Keycloak QA vault used a Galaxy Z Fold6 running Android 17 (API 37). The phone retained its enrollment across the signed openPass Vault update from version code 3 to 4. The installed APK matched the signed QA build from local code commit `2473be0faf393a7edc371480424374f529b3ed6f`. Android verified the HTTPS App Link and resolved the return path to the vault activity.
