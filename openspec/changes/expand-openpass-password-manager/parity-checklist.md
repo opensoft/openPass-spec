@@ -2165,12 +2165,19 @@ reported approving the request on the computer and tapping
   was visible. The service does not log successful device list reads, so
   the audit cannot establish when the phone checked for approval.
 
-A later read at 15:22 UTC found the phone asleep and the same two active
-enrollments. The old Samsung name was absent, the replacement remained
-unused and the sole login remained at revision 1. Opening the app again
-can confirm the current registration. It cannot establish what the
-original tap displayed. Keep the immediate display and the first unlock
-on the replacement enrollment open.
+Read-only checks at 15:22 and 15:57 UTC found the Samsung asleep.
+The removal at 14:28 UTC matched the previous successful unlock. The
+new request started at 14:47 UTC and the computer approved it at 14:48
+UTC. Only the replacement matched that device identifier. The previous
+registration was absent and the Motorola remained enrolled. A later
+cancel request returned HTTP 403 with no device reference. The approved
+record remained active with no unlock, and the sole login still had
+exactly one revision, version 1.
+
+On return, check for **Device registered**. Use **Verify device** with
+Personal locked before testing a separate unlock. Reopening the app
+cannot establish what the original tap displayed. Keep that immediate
+display check and the replacement's first unlock open.
 
 #### Android approval after signing back in on a removed phone
 
