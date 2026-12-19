@@ -1961,10 +1961,27 @@ The isolated service and all four updated web files matched
   database, one vault, two device records and one login at revision 1.
   Aggregate counts do not establish individual registration identity.
 
-This result covers the return after authentication. A fresh sign-in
-without first-run setup, cancellation and retry, verification while
-locked, a separate authenticated unlock and loss of authorization still
-need physical QA 9 checks.
+#### Samsung QA 9 verification while locked
+
+**December 18, 2026 (Pacific). Task 3.11. Verification passed.** The
+tester tapped **Verify device**, confirmed with a fingerprint and saw the
+green **Device verified** bar while Personal stayed locked.
+
+- The isolated service recorded one successful verification challenge
+  and one successful confirmation for the same existing registration.
+  Both returned HTTP 200. No device unlock request or completion was
+  recorded between sign-in and the final audit check.
+- On the signed QA 9 phone, **Device verified**, **Locked**, **Reverify**
+  and **Unlock with this device** appeared together. During two automatic
+  countdown resets the sampled values were 1s, 9s, 5s, 14s and 10s.
+  Personal was locked at every sample. Successful periodic checks do
+  not produce separate audit entries.
+- Read-only checks found two registrations. Neither had an enrollment or
+  last-unlock time since sign-in. The single login remained at revision 1.
+
+Manual **Reverify**, cancellation and retry, a separate authenticated
+unlock, loss of authorization and a fresh sign-in after browser setup
+remain open on physical QA 9.
 
 #### Motorola Android 12 compatibility mode
 
