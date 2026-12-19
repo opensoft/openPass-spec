@@ -710,6 +710,36 @@ An Android 14 emulator passed the five cases on retest. On Android 16, the consu
 
 These are development results. The released provider, physical native clients, holder verification and external provider interoperability still require acceptance.
 
+#### Linux desktop with the development wallet
+
+**December 19, 2026. Local rehearsal for task 4.3.** The Linux desktop
+launcher ran Chromium 159.0.8154.6 in a disposable app profile under Xvfb.
+See `docs/linux-desktop.md` in local openPass code
+`58d736f0a6c7aca528fe3ab631395c82cfa45b0c` for the test procedure.
+The container had only loopback networking. Five verified modules from
+openWallet `6543c62ab0bf87a9ebcea818008fdb7ff88147ac` used a 55-second
+lookup lifetime and simulated holder approval.
+
+Creation and use, eligible sync, sharing, encrypted transfer and recovery
+each passed with a disposable account. Each case checked the signature
+against the original registration and refused another handoff after
+retirement. Password export omitted the wallet binding and reference.
+The recipient received only the login fields. openWallet held the passkey.
+
+The first sharing run and a later recovery run each hit the eight-second
+navigation timeout. The second timeout occurred when the recipient opened
+the shared login link. Both cases passed again from the saved code commit
+with the same deadlines. These results span multiple runs. The cause of
+the intermittent navigation delay remains open.
+
+Both standalone Linux launcher tests and three default Chromium wallet
+checks passed. The broader Chromium run reached the seven-minute container
+limit with 23 passes and two cancellations. The wallet and QA renewal
+checks both passed in a separate run. Type checking passed.
+
+Task 4.3 remains open for released contracts, physical native clients,
+real holder verification and external provider interoperability.
+
 #### Connected browser checks on the locked verification candidate
 
 On December 17, 2026, local code `fe175418edb13c747db4c967b963f679cf048f81`
@@ -1150,6 +1180,91 @@ Two attempts at the extended Windows check timed out under the former 55-second 
 The Windows .NET 8 release build and launcher argument and profile checks passed. The Linux process ran with external networking disabled and verified 163 unchanged inputs. The initial Linux setup stopped at a Windows line ending in the Node version file. The version file and launcher used verified Git line endings for the passing run. These results cover session invalidation on reload. Physical device verification, system-wide Autofill and signed distribution remain separate.
 
 **Local Windows Sandbox run.** On December 15, 2026, an offline Windows Sandbox run used the same executable and desktop tests with code patch `58126ed169922a86f995410f3bb031b3e8e80b45dfcb377fc63f90709d68737f`. The first bundle lacked a runtime dependency. With the corrected bundle, the TLS launch check and both executable recovery cases failed before sign-in (0 passed, 3 failed, 0 skipped). Windows Application Control blocked the unsigned executable with error `4551`. Its SHA-256 matched the local build. Both disposable sessions were retired with protection unchanged. A hosted Windows runner subsequently passed all three cases. The Edge app-mode results above cover a separate entry point.
+
+#### Desktop approval while phone unlock is pending
+
+**December 19, 2026. Tasks 2.5, 2.9, 3.8, 3.9 and 5.2. Local checks.**
+Code `7729325227dc68bca7f085ed7f89e0e827557951` combines the Android
+WebView and Linux desktop changes with a shared Windows recovery test.
+Windows used Edge 159.0.4402.55 in headless app mode. Linux used the
+desktop launcher with Chrome for Testing 159.0.8154.6 under Xvfb.
+Each platform passed once without openWallet and once with an enrolled
+adapter whose lookup was unreachable.
+
+1. A desktop owner approved a simulated Android phone. It verified while
+   locked and then unlocked the original version 1 login.
+2. The test held a second successful response before the phone could
+   consume it. A separate desktop profile completed emergency recovery
+   while the first desktop still had Personal open behind the vault picker.
+3. The phone's final authorization check returned HTTP 401. It showed
+   no login, and fresh sign-in did not restore device access. The next
+   session check on the approving desktop also returned HTTP 401 and
+   cleared the picker, account name and protected fields without a reload.
+4. The previous passphrase failed. The replacement passphrase opened the
+   original password at revision 1. The trusted-device list was empty.
+
+The first Linux run failed to open the third browser in a container with
+a 512-task limit. The successful run had a limit of 1,200 and a peak of
+682. Both platforms also passed their two existing desktop recovery cases.
+
+The Windows executable uses one profile per origin. The Windows job opens
+the approving window through the published executable and uses a separate
+Edge profile for recovery. That job still needs to run on a disposable
+Windows runner. Local tests confirmed that an ordinary workstation refuses
+the executable path and that a missing executable fails the launcher case.
+See `docs/windows-desktop.md` and `docs/linux-desktop.md` in the code leg.
+
+##### Regression checks on the same code
+
+| Local check | Result |
+| --- | --- |
+| Node 24.21.0 and npm 11.19.0 | Windows and Linux type checks passed. On Linux all 150 Node tests passed, including SSH on loopback and Git signing. All 391 tracked files matched after the run. |
+| Broker and workflow clients | The synthetic broker exercise and 26 workflow tests passed. The live pilot remained closed. |
+| Chrome 159, unpacked extension 0.1.1 | All five native popup tests passed, including toolbar fallback, invalidation during fill and stale update and fill after recovery. |
+| Edge browser | Both incident restore and credential rotation cases passed against the disposable service. Four tests passed for offline sync with conflicting attachments, session expiry, shared-vault policy changes and the offline window with directory suspension. |
+| Windows server tests | Nine checks passed for trusted devices, managed recovery and backup after making OpenSSL available to the fixture. |
+
+These runs used disposable accounts. They do not qualify a physical phone,
+a signed desktop release, live credential rotation or a released wallet
+provider. Independent assessment and the staffed support drill still need
+the selected release candidate.
+
+#### Linux desktop recovery during phone unlock
+
+**December 19, 2026. A03.2, A03.3 and A03.5.** Both local cases passed
+on code `3599cdcb50a824535170fbc99687facf2e414326` and on a separate
+merge preview with the Android changes at
+`e9c7e46b381dde9b37aaf6b5167e71b74125c13f`. One case omitted openWallet.
+The other used an enrolled adapter that failed every lookup. The app
+kept working in both cases.
+
+1. The Linux desktop app approved a simulated Android phone from an
+   independently unlocked profile. The phone verified while locked, opened
+   the original login at revision 1 and stayed verified after manual lock.
+2. The test held the next successful unlock response before the phone could
+   use it. A second Linux desktop profile recovered the vault with the saved
+   emergency kit. The phone's final authorization check returned HTTP 401.
+   The phone showed sign-in and no items. Signing back in offered a new
+   enrollment and no device unlock or reusable emergency kit.
+3. The approving profile had a synthetic password open behind the vault
+   picker. Advancing its clock to the next session check produced HTTP 401.
+   The page closed the picker and cleared the login and identity without
+   a reload.
+4. The old passphrase failed. The new one opened the original password at
+   revision 1 with an empty device list. No wallet handoff took place.
+
+The Linux launcher step in `.github/workflows/test.yml` runs the two cases
+in `tests/browser/trusted-devices.mjs` with `OPENPASS_TEST_LINUX_APPROVAL=1`.
+The test used Chromium 159.0.8154.6 under Xvfb with a disposable OIDC issuer
+and vault. On this loopback-only runner Chromium initially reported offline
+and hid the approval option. The test simulated an online browser signal
+and used real local HTTP responses. A first attempt to launch three browser
+instances ran into container process limits. The passing runs used a larger
+process allowance. No production network or trust setting changed.
+
+The merge preview also passed type checking, both existing Linux launcher
+tests and seven server checks for trusted devices and encrypted backups.
+These results cover the Linux owner flow. Signed phone acceptance and hosted checks remain separate.
 
 #### Windows desktop and session checks on fe17541
 
