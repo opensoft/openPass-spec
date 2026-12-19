@@ -196,3 +196,19 @@ These results cover simulated inputs only. See the [target checks](#december-12-
 ### Offline regression on the A03 candidate
 
 On December 15, 2026, the [local A03 candidate](../expand-openpass-password-manager/parity-checklist.md#a03-trusted-device-acceptance) passed all 16 private dispatch readback fixtures, four pilot runner fixtures and six Phase 2 workflow fixtures. The Node suite verified audience isolation, expired fixture retirement, in-flight stop and replay, audit delivery gap recovery and delayed custody after restart. Only synthetic data and loopback services were used. The pilot remained closed. These results provide no deployed target evidence or live approval.
+
+### December 18 private workflow and local regression
+
+A read-only check confirmed a private repository with a protected main
+branch. The installed workflow matched the current template byte for byte
+with the previously selected [code pin](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581).
+GitHub reported zero manual runs. The check covered the workflow and run
+count only. No approval, runner, network or service settings changed.
+
+The [December 18 code](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d)
+passed 16 dispatch checks, four workflow client tests and ten local
+broker and audit tests. Synthetic QA and pilot identities stayed separate.
+The tests covered expiry, an in-flight stop, replay, a delivery gap and
+delayed custody after a simulated restart. The pilot remains closed.
+Task 1.1 still requires the real Actions identity. Deployment evidence,
+security signoff and window approval remain outstanding.
