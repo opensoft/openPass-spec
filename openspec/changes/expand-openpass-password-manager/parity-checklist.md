@@ -2040,9 +2040,28 @@ and no new fingerprint prompt.
   unlock still matched that retry. Both registrations remained and the
   only login still had exactly one revision, version 1.
 
-This checks the visible lock state and service metadata. The five-minute
-idle lock, loss of authorization and a fresh sign-in after browser setup
-remain open on physical QA 9.
+#### Samsung QA 9 idle lock
+
+**December 18, 2026 (Pacific). Task 3.11. Idle lock passed.** The tester
+reported a five-minute lock with the green verification bar still visible
+and confirmed reopening Personal afterward. The service recorded that
+unlock. The observer then followed the second session through its idle
+timeout without touching the screen.
+
+- With the signed app in the foreground, Personal changed from **Unlocked**
+  to **Locked** about five minutes after the recorded unlock. The phone
+  showed **Vault locked after inactivity.** The test login and **New item**
+  disappeared. **Unlock with this device** became available.
+- Nine locked readings over 37 seconds showed **Device verified** and a
+  running countdown. The countdown reset twice while Personal stayed locked.
+- Read-only checks before and after the timeout found the same last-unlock
+  time on the registration. No new verification challenge or unlock was
+  recorded during the observation. Both registrations remained and the only
+  login was still at revision 1.
+
+These phone checks cover the visible lock state and service metadata.
+They do not measure key erasure in memory. Loss of authorization and a
+fresh sign-in after browser setup remain open on physical QA 9.
 
 #### Motorola Android 12 compatibility mode
 
