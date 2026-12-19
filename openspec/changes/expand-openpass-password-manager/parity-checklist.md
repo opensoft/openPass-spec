@@ -2122,8 +2122,25 @@ matched the signed QA 9 build.
   device verification or device unlock after removal. The only saved
   login remained at revision 1.
 
-Sign-in did not restore device trust. Opening Personal with the existing
-passphrase and checking the saved password are the next checks.
+Sign-in did not restore device trust.
+
+#### Samsung QA 9 passphrase access after remote removal
+
+**December 19, 2026 (Pacific). Task 3.9. Passphrase fallback passed.**
+The owner unlocked Personal with the existing vault passphrase and
+confirmed that the synthetic login's password still matched.
+
+- The signed QA 9 app showed **Unlocked**, **Device not registered** and
+  **Not verified** together. The test login and **New item** were visible.
+- A read-only check of the isolated service matched the removal to the
+  Samsung's earlier verification and unlock. That registration remained
+  absent. Only the pre-existing Motorola registration remained.
+- The audit showed successful reads of collections and items after
+  removal, with no new device approval, verification or device unlock.
+  The vault still held one login with exactly one revision, version 1.
+
+Passphrase access preserved the revocation. Approval from another
+unlocked device remains a separate physical check.
 
 #### QA 9 removal with a second phone enrolled
 
