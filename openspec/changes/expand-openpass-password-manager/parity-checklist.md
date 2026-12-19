@@ -1209,10 +1209,42 @@ a 512-task limit. The successful run had a limit of 1,200 and a peak of
 
 The Windows executable uses one profile per origin. The Windows job opens
 the approving window through the published executable and uses a separate
-Edge profile for recovery. That job still needs to run on a disposable
-Windows runner. Local tests confirmed that an ordinary workstation refuses
+Edge profile for recovery. The [local executable check](#windows-executable-startup-and-recovery-checks)
+was blocked at startup. Local tests confirmed that an ordinary workstation refuses
 the executable path and that a missing executable fails the launcher case.
 See `docs/windows-desktop.md` and `docs/linux-desktop.md` in the code leg.
+
+##### Windows executable startup and recovery checks
+
+**December 19, 2026. Tasks 2.5, 2.9 and 3.9.** The launcher unit checks
+passed on .NET SDK 8.0.428. A local build from the [review bundle](#local-standalone-assessment-bundle-for-7729325)
+produced an unsigned executable with SHA-256
+`247cd4bed7cbb6d664eadf94c36354bcc8fe60c519fdedc1b1c4f46920133c41`.
+The application DLL had SHA-256
+`20759cd6d64a39b2f75c1f0096a935ac36a08589b2b27118ae93de8cb6efdebc`.
+An offline Windows Sandbox guest checked both digests and used Edge
+159.0.4402.55, Node 24.21.0 and .NET Desktop 8.0.34.
+
+- Both keyboard workflows in Edge app mode passed. The five tests that
+  needed the executable failed at startup. Windows Code Integrity event
+  3077 recorded the signing policy denial. This blocked the TLS startup
+  probe, both recovery cases and both approval cases before the app opened.
+- Closing Edge after a synchronous launch error also rejected an
+  unobserved window wait. Test-only code
+  `fd21b5af8cef7707e131e87e17d9d893053bb938` now observes both waits
+  together. A second offline guest passed the regression with an invalid
+  path and a late window close under strict unhandled rejection checks.
+  No application executable was present in this regression.
+- The final test files passed all four local Edge app-mode cases without
+  skips. With openWallet absent and unreachable, keyboard recovery
+  preserved the password and sign-out survived reload. In both approval
+  cases, recovery denied the pending simulated phone unlock, removed
+  trusted access and preserved the synthetic login at revision 1.
+
+Both guests were retired. The signing policy was unchanged. Run the
+Windows desktop job on a permitted disposable runner to qualify the
+five executable cases. Edge app mode and the startup error regression
+cannot establish successful execution of the launcher.
 
 ##### Regression checks on the same code
 
