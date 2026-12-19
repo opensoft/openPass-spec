@@ -3718,6 +3718,39 @@ drill and independent assessment of the proposed release are still due.
 The emulated checks cannot establish physical device or hosted installer
 acceptance.
 
+### Device approval across a beta upgrade and rollback
+
+**December 19, 2026. Tasks 2.9, 3.8, 3.9 and 5.2.** Six local cases
+passed on Windows with Node 24.21.0 and Chromium 159.0.8154.6. Each
+started from the [published beta](#published-standalone-beta-source-verification),
+switched to the [packaged candidate](#local-standalone-assessment-bundle-for-2bf9fe0)
+and returned to the beta on the same disposable database. The origin,
+account and provider stayed fixed. Separate browser profiles represented
+the owner and a simulated Android phone.
+
+The primary provider could not review the Work provider's request for
+the same account (HTTP 403). An owner signed in through Work approved it.
+The upgrade occurred **before the phone checked approval**. Both browser
+sessions and the phone session ended. Tapping **Check approval** returned
+the old page to sign-in. One Auth Tab redemption recovered the registration
+with Personal locked. Verification and cancelling unlock preserved the
+registration and its empty last-use time. A fresh unlock opened revision 1.
+
+| Action before returning to the beta | Result with openWallet absent and with an unreachable enrolled adapter |
+| --- | --- |
+| Keep the approved phone | The same registration and last-use time survived. Verification kept Personal locked. A fresh unlock updated last use. |
+| Remove the phone on the computer | The phone session ended. After rollback there were zero registrations. The original vault passphrase still worked. |
+| Recover with the beta emergency kit on a second phone | Recovery ended the original sessions. Rollback preserved the replacement key wrap and zero registrations. The old passphrase failed and the new one worked. |
+
+In every case the owner and phone opened the original password and saw
+only revision 1. The encrypted item row matched throughout. The local
+supplement compared the loaded device controls with the packaged files
+and checked the vault, device and item rows across both restarts. Its
+test module SHA-256 was
+`55c4122a3c8625f6558f9beb9060b3af1bc9b5827357bef4549924b22a535dc4`.
+The [Samsung screen check](#samsung-qa-9-approval-from-the-computer),
+signed app updates and hosted qualification remain separate.
+
 ### Standalone upgrade from v0.2.0-alpha
 
 On December 17, 2026 the [published alpha](https://github.com/opensoft/openPass/releases/tag/v0.2.0-alpha)
