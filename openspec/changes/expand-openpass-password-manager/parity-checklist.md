@@ -2223,10 +2223,48 @@ cancel request returned HTTP 403 with no device reference. The approved
 record remained active with no unlock, and the sole login still had
 exactly one revision, version 1.
 
+A read-only service check at 17:28 UTC confirmed that the earlier
+registration was still absent. Exactly one record matched the Samsung
+identifier and its enrollment time matched the new approval. No device
+verification or unlock had followed that approval. The other phone
+remained enrolled. The only saved item still had a single revision at
+version 1. The Samsung display was asleep during this check.
+
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
 cannot establish what the original tap displayed. Keep that immediate
 display check and the replacement's first unlock open.
+
+#### Android WebView re-enrollment against the standalone service
+
+**December 19, 2026. Tasks 3.8 and 3.9. Local integration passed.**
+Code `5712d80e6c7d3a5a87d357102f2373778126be27` exercised the vault page
+in Android 14 WebView 113.0.5672.136 against a disposable HTTPS vault.
+The owner used desktop Chromium. The phone keys, local user verification,
+Auth Tab callback and second phone were simulated.
+
+Both cases passed with openWallet absent and with lookup unreachable.
+
+- Approval registered the first phone. **Verify device** kept Personal
+  locked. The immediate authorization check succeeded without setting
+  last use. Only a separate unlock changed last use.
+- After sign-out and fresh sign-in, removing the verified phone while
+  locked caused HTTP 401 on the next authorization check. Signing in
+  again showed only the other phone. The passphrase still worked.
+- The owner approved a fresh request from the removed phone. One tap on
+  **Check approval** displayed **Device registered** and **Verify device**
+  on the existing page. The pairing code cleared and Personal stayed
+  locked. The device identifier matched the previous enrollment, with a
+  new enrollment time and no recorded use.
+- Verification kept the replacement locked and unused. A separate unlock
+  updated only its last-use time. Both clients opened the same synthetic
+  password and showed exactly one version, revision 1.
+
+Two WebView cases and eight focused Chromium cases passed with no skips.
+The runner removed the test package and port mapping after each WebView
+case. See `tests/qualification/android-vault/README.md` in the code leg to
+repeat the test. Physical Samsung feedback and biometric use of the new
+registration remain separate checks.
 
 #### Android approval after signing back in on a removed phone
 
