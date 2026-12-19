@@ -2139,8 +2139,34 @@ confirmed that the synthetic login's password still matched.
   removal, with no new device approval, verification or device unlock.
   The vault still held one login with exactly one revision, version 1.
 
-Passphrase access preserved the revocation. Approval from another
-unlocked device remains a separate physical check.
+Passphrase access preserved the revocation.
+
+#### Samsung QA 9 approval from the computer
+
+**December 19, 2026 (Pacific). Tasks 3.8 and 3.9. Service approval passed.**
+The signed Samsung app showed Personal locked and the replacement device
+name before the request. Only the Motorola was enrolled. The owner
+reported approving the request on the computer and tapping
+**Check approval** on the phone.
+
+- The isolated service recorded one enrollment request, proof, review
+  and approval for the Samsung. All four succeeded. The request began
+  after removal and the owner approved it within three minutes.
+- The phone reused its device identifier. The earlier enrollment had
+  been removed, as confirmed by the [check after removal](#samsung-qa-9-passphrase-access-after-remote-removal).
+  The replacement record had the new name and an enrollment time matching
+  the fresh approval. There was one current Samsung enrollment and the
+  pre-existing Motorola enrollment. This check did not exercise an old
+  session or establish that the phone rotated its keys.
+- The replacement had no recorded unlock. The only login still had
+  exactly one revision, version 1.
+- The phone still displayed **Check approval** with Personal locked on
+  repeated readings. Neither **Device registered** nor **Verify device**
+  was visible. The service does not log successful device list reads, so
+  the audit cannot establish when the phone checked for approval.
+
+Keep the immediate registration display and first unlock on the replacement
+enrollment open. Check the phone before reloading or starting another request.
 
 #### QA 9 removal with a second phone enrolled
 
@@ -2816,7 +2842,7 @@ The phone simulations ran with openWallet both absent and unreachable.
 These tests used simulated keys and disposable local services.
 Physical key protection and hosted qualification remain open.
 
-**Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Verify per-use hardware protection, second-device approval, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
+**Remaining physical qualification.** Test interrupted verification on the phone and qualify the new status and retry controls. Confirm that [approval from the computer](#samsung-qa-9-approval-from-the-computer) offers verification on the locked phone without a reload and that the replacement enrollment unlocks the original item. Verify per-use hardware protection, isolation, removal during a pending unlock and recovery. Complete the A03 matrix below with openWallet absent and unreachable, including the unsupported-device fallback and redacted custody checks. Apple qualification remains deferred. Tasks 3.8 and 3.9 remain open.
 
 | Case | Required evidence |
 |---|---|
