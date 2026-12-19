@@ -3572,6 +3572,55 @@ synthetic accounts. The Android run used browser emulation. The
 Windows executable sign-off, staffed support drill, independent release
 assessment and hosted checks for this commit remain open.
 
+### Local standalone assessment bundle for 2bf9fe0
+
+**December 19, 2026. Tasks 2.9 and 5.2.** Two local builds from
+[assembly base 4dfb164](https://github.com/opensoft/openPass/commit/4dfb164512ff910064b1e206b3c1bf5af9396123)
+produced identical source archives. This candidate includes the revised
+device help, shared vault readiness checks and Android package tests.
+The evidence below was collected after packaging.
+
+| Local input | Identifier |
+| --- | --- |
+| Untagged assembly object | `5d8e832fdc8112cc71355a707f59f4a09b134247` |
+| Code | `2bf9fe0e201544047c67b7620fed709109dccda9` |
+| Specification | `242cbc6ef70bf084adc4cd5d0d645f2a814de2f3` |
+| Source archive SHA-256 | `a7a2fdd8c222f007496bcb0440481dc47a4448efd0bba0a4d6545170d090116e` |
+| Eight-file checksum list SHA-256 | `abc9b8f6c0b3382fe6d88737a3e8c4ac54ad7188598bd11f12bdbf4ec37748e0` |
+
+Both platforms verified the assembly tree, the two gitlinks, leg digests,
+543 tracked files, license and manifest. The verifier rejected independent
+changes to the archive, assembly commit and manifest. The pin validator,
+13 assembly tests and five strict OpenSpec checks passed.
+
+The [earlier Linux run](#local-standalone-assessment-bundle-for-a15944f)
+left 18 simulated phone cases unresolved because Chromium reported
+offline with only loopback. A private interface with no IPv4 or IPv6
+default route let the browser report online without changing the vault's
+offline behavior. All 18 cases and the QA renewal case passed in both
+the Linux and Windows runs. The service tests used loopback only.
+
+| Test entry point | Result on this archive |
+| --- | --- |
+| Linux service and broker | Type checking, 151 Node tests, 26 workflow tests and the synthetic broker exercise passed. The attended SSH test used a disposable loopback server. |
+| Chromium 159 on Linux | 74 device and session cases passed, including delayed approval, expiry, owner lock, removal, second-phone continuity, travel, incident recovery and verification while locked. The Android bridge was simulated. |
+| Web vault and mobile emulation | 55 cases passed across recovery, credential rotation, Home Screen backgrounding, accessible workflows, shared vaults, migration, provider fallback and delayed responses after sign-out. |
+| Native toolbar | All five current Chromium cases passed. Chrome 120.0.6099.109 passed a separate toolbar shortcut check after simulated popup rejection. Navigation, form replacement, a stale revision and permission withdrawal prevented filling. |
+| Linux desktop | All four launcher and approval cases passed with openWallet absent or unreachable. |
+| Windows Chromium | Type checking and 23 focused tests passed, including the 19 common checks, two help cases and two emulated mobile cases. |
+
+The service and client runs used Node 24.21.0 and Playwright 1.65.2.
+The eight consumer files matched the archive. Replaying the
+[development fixtures](../show-openwallet-passkey-availability/tasks.md#december-18-release-inventory-and-development-replay)
+passed 27 lookup cases, the no-provider check, 18 reference cases and
+10 handoff outcomes. The [wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+still lacks all three artifacts. Passkey custody remains in openWallet.
+
+This local packet leaves the [physical Samsung confirmation](#samsung-qa-9-approval-from-the-computer),
+Windows executable, hosted checks, released wallet integration,
+independent assessment and staffed support drill open. It did not
+change the published assembly or authorize a pilot or release.
+
 ### Local standalone assessment bundle for a15944f
 
 **December 19, 2026. Task 5.2 and A07.** This local candidate includes
