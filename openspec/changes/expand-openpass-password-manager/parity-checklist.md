@@ -24,8 +24,10 @@ checks separate from the remaining release decisions.
   passed sign-in, save, background lock, unlock and recovery after a Chrome
   upgrade on Android 12.
 - The [physical Motorola Autofill check](#motorola-android-12-autofill) covered fill,
-  cancellation, expiry, removal, both themes and unsupported forms. Verify
-  the release artifact and repeat affected cases if the provider, signer or profile changes.
+  cancellation, expiry, removal, both themes and unsupported forms. The
+  [published beta rebuild](#android-autofill-from-the-published-beta)
+  reproduced the two unsigned provider packages. Repeat the affected
+  physical checks for a change to the provider, signer or profile.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
   on the selected release candidate, including incident recovery and
   credential rotation at the affected services. See the
@@ -4438,6 +4440,41 @@ The result covers a QA-signed standard build on an emulator. Production
 signing, distribution, a clean Home Screen install on current physical Chrome
 and the physical enrolled-wallet outage case remain separate. Tasks 2.5 and
 2.9 remain open. Passkey storage stays in openWallet.
+
+#### Android Autofill from the published beta
+
+**December 19, 2026. Tasks 2.5, 2.9 and 5.2.** The
+[downloaded beta](#published-standalone-beta-source-verification) used
+[the Android tree at 5b623b2](https://github.com/opensoft/openPass-code/tree/5b623b2697f8c5dccca409cc67e2a34dcb1d045d/clients/android).
+Only its README had changed since the [earlier Android build](#android-14-autofill-with-an-enrolled-wallet-offline).
+The separate Auth Tab change leaves the Autofill provider tree unchanged.
+
+Both Gradle 8.13 offline builds ran `lintRelease assembleRelease` with
+OpenJDK 21.0.7, Android SDK 36 and Build Tools 35.0.0. Both passed lint
+with no findings. Each complete unsigned APK matched its earlier unsigned
+build byte for byte.
+
+| Build | Minimum API | SHA-256 of unsigned APK |
+| --- | --- | --- |
+| Standard | 33 | `53af26d36594f8430c861b946750ce64874643499c06177d508d93b96f6232ca` |
+| `-Pandroid12Qa=true` | 31 | `1a8fa3207246e6b633bf2ac183f0e0643c8512511c970084909c9453fdce628b` |
+
+- The retained signed standard emulator APK passed signature verification.
+  All 12 payload entries matched the standard rebuild.
+- The [Motorola QA](#motorola-android-12-autofill) comparison used the
+  recorded entry hashes from the earlier signature checks. The QA rebuild
+  matched all 12 provider entries. Rebuilding the synthetic target matched
+  all three target entries. The earlier Android 12 signatures were not
+  rechecked in this run.
+- Both providers and the target passed alignment, package, launcher and
+  manifest checks. Each targets API 36 with backup and cleartext disabled,
+  no debugging and no Internet permission. Both providers declare the
+  system Autofill binding permission. The transfer input test passed three
+  chunked reads and four refusals.
+
+This verifies the Autofill build inputs and outputs. The standard minimum
+remains API 33. Production signing, distribution and a physical fill with
+an enrolled wallet offline still need separate qualification.
 
 #### Motorola Android 12 Autofill
 
