@@ -2008,8 +2008,24 @@ registration and recorded no completed unlock. Neither registration's
 last-unlock time advanced. Both registrations remained and the single
 login stayed at revision 1.
 
-The fingerprint retry, loss of authorization and a fresh sign-in after
-browser setup remain open on physical QA 9.
+#### Samsung QA 9 fingerprint retry
+
+**December 18, 2026 (Pacific). Task 3.11. Retry passed.** The tester
+reported using a fingerprint on the retry, seeing the green bar and
+confirming the saved test password still matched. The password was
+not collected. A read-only check of the signed Samsung app showed
+**Device verified**, **Unlocked**, **New item**, the synthetic login
+and an active server-check countdown.
+
+The isolated service recorded two unlock challenges for the same
+existing registration across cancellation and retry. Only the retry
+completed. The service then returned the item list successfully. Both
+registrations remained, no new registration appeared and only the
+retrying device's last-unlock time advanced. The sole item still had
+exactly one revision, version 1.
+
+Physical QA 9 checks for lock behavior, loss of authorization and a
+fresh sign-in after browser setup remain open.
 
 #### Motorola Android 12 compatibility mode
 
