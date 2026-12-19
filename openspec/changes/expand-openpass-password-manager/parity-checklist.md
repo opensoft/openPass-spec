@@ -1979,9 +1979,23 @@ green **Device verified** bar while Personal stayed locked.
 - Read-only checks found two registrations. Neither had an enrollment or
   last-unlock time since sign-in. The single login remained at revision 1.
 
-Manual **Reverify**, cancellation and retry, a separate authenticated
-unlock, loss of authorization and a fresh sign-in after browser setup
-remain open on physical QA 9.
+**Manual Reverify passed on the same Samsung.** The tester tapped
+**Reverify** and saw the countdown restart at 15 seconds without a new
+fingerprint prompt. The bar stayed green and Personal stayed locked.
+
+- Four subsequent phone readings showed **Device verified**, **Locked**
+  and **Unlock with this device** together. The countdown read 12s, 7s,
+  2s and 13s, spanning another automatic refresh.
+- Manual and scheduled refreshes use the same authorization check. A
+  successful check has no separate audit entry, so the tester supplied
+  the timing of the tap. The audit still showed only the original
+  verification challenge and confirmation, with no unlock request or
+  completion. Both registrations remained and neither last-unlock time
+  advanced. The single login stayed at revision 1.
+
+Cancellation and retry, a separate authenticated unlock, loss of
+authorization and a fresh sign-in after browser setup remain open on
+physical QA 9.
 
 #### Motorola Android 12 compatibility mode
 
