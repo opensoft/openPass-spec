@@ -2423,6 +2423,16 @@ connected phone was running QA 9 with its display asleep at 19:24.
 The [packaged browser checks](#local-standalone-assessment-bundle-for-a15944f)
 exercise delayed confirmation separately with a simulated phone.
 
+At 21:13 UTC a read-only check matched the isolated QA 9 workload,
+storage and database to the deployment record. The audit linked the
+successful retirement and removal to the same phone identifier as the
+later proof and approval. The replacement was the only current record
+for that phone. The previous label was absent. The vault contained two
+device registrations and one item with one retained revision, version 1.
+The replacement still had no recorded use or successful verification.
+The connected Samsung matched the signed QA 9 APK byte for byte. Its
+display was asleep, so this check adds no screen or unlock result.
+
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
 cannot establish what the original tap displayed. Keep that immediate
@@ -2518,6 +2528,42 @@ device and service responses, and Android touch events.
 
 This covers the WebView controls. The [signed Samsung observation](#samsung-qa-9-approval-from-the-computer)
 still requires the phone and a separate local verification and unlock.
+
+#### Browser approval and Android build checks
+
+**December 19, 2026. Tasks 2.9, 3.8 and 3.9.** Local code
+`2bf9fe0e201544047c67b7620fed709109dccda9` adds the Firefox and
+Edge approval cases to the existing Linux and Windows jobs and checks
+the compiled transfer rules after the unsigned Android build. The
+workflow triggers, job permissions and timeouts are unchanged. Hosted
+execution of these steps remains pending.
+
+| Local owner browser | openWallet absent | Enrolled adapter unreachable |
+| --- | --- | --- |
+| Windows Edge 159.0.4402.55 | 6/6 | 6/6 |
+| Windows Firefox 159.0 | 6/6 | 6/6 |
+| Linux Firefox 159.0 | 6/6 | 6/6 |
+
+All 36 cases passed without skips. The separate Chromium client
+simulated Android. Each owner browser covered locking during approval,
+two owner windows, a changed code, a pending lookup, expiry and phone
+cancellation. See the [approval scenarios](#device-approval-from-chromium-edge-and-firefox)
+for the expected results. The physical Samsung
+[approval check](#samsung-qa-9-approval-from-the-computer) remains separate.
+
+On Windows the unsigned vault release for `vault.invalid` built with
+Gradle 8.13 and passed lint. Its APK SHA-256 was
+`fb7cfd0cc2bf0108adc3cf9af51acf2e37e78676f018f465ed5dcc9bc9929d0a`.
+All three packaging tests passed. The checker verified alignment,
+release flags and private Key Check access, followed the manifest
+reference to the shortened XML filename and checked both cloud backup
+and device transfer. Each of the eight incomplete exclusion cases was
+rejected, along with a wrong resource reference and ambiguous variants.
+
+The signed-package command rejected that unsigned build. It accepted
+the existing signed QA 9 APK that matched the Samsung installation.
+These checks inspect packaged rules. A physical transfer and restore
+still require separate evidence.
 
 #### Device approval from Chromium, Edge and Firefox
 
