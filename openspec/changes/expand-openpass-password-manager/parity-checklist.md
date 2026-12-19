@@ -2104,8 +2104,29 @@ Android clients. It used the real server polling interval.
    registration remained. The other phone and the owner kept their
    sessions and both reopened the original password at revision 1.
 
-These timings are two observations. Physical revocation on the signed
-Samsung build remains pending.
+Those timings were observed with two disposable vaults. Physical
+revocation on the signed Samsung build remains pending.
+
+**Repeatable regression for tasks 3.9 and 3.11.** The test in
+`tests/browser/trusted-devices.mjs` at code `a582552` first opens the
+login on the target phone, locks Personal and signs out. After a fresh
+sign-in and verification, the owner removes that phone. The test advances
+the simulated clock through the next check and requires HTTP 401, a
+return to sign-in, no item details and no device unlock. A subsequent
+sign-in must expose the passphrase option and preserve exactly the
+second registration. Both the other phone and the web owner must still
+be able to open version 1 of the same login.
+
+Run from the code leg with the locked dependencies and Chromium installed.
+
+```sh
+node --test --test-name-pattern="Android removal|Android Auth Tab return|trusted devices in Chromium" tests/browser/trusted-devices.mjs
+node --test tests/acceptance/standalone-trusted-devices.test.ts tests/acceptance/standalone-vault-backup.test.ts
+```
+
+On Windows, all 12 selected browser cases passed across the two wallet
+conditions. All seven device and backup checks and type checking passed.
+This test-only update leaves the installed QA 9 client and service unchanged.
 
 #### Motorola Android 12 compatibility mode
 
