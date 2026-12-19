@@ -2412,21 +2412,16 @@ cancel request returned HTTP 403 with no device reference. The approved
 record remained active with no unlock, and the sole login still had
 exactly one revision, version 1.
 
-A read-only service check at 17:28 UTC confirmed that the earlier
-registration was still absent. Exactly one record matched the Samsung
-identifier and its enrollment time matched the new approval. No device
-verification or unlock had followed that approval. The other phone
-remained enrolled. The only saved item still had a single revision at
-version 1. The Samsung display was asleep during this check.
-
-At 18:45 UTC on December 19, the isolated service still showed one
-Samsung enrollment under the replacement name. The original name
-was absent. The successful removal at 14:28 preceded the new approval
-at 14:48, and only the new record matched the device identifier. The
-other phone remained enrolled. The vault still held one item with one
-retained revision, version 1. No subsequent verification or unlock was
-recorded for the replacement. The connected Samsung was running QA 9
-with its display asleep, so the approval screen could not be confirmed.
+Read-only checks at 17:28, 18:45, 19:24 and 19:30 UTC confirmed one
+current enrollment for the Samsung. The service retired and removed
+the old registration at 14:28:00. It approved the replacement at
+14:48:49. Both operations succeeded. Only the replacement matched the
+phone identifier, the old name was absent and the other phone remained
+enrolled. The vault still held one item with one retained revision,
+version 1. No verification or unlock followed the new approval. The
+connected phone was running QA 9 with its display asleep at 19:24.
+The [packaged browser checks](#local-standalone-assessment-bundle-for-a15944f)
+exercise delayed confirmation separately with a simulated phone.
 
 On return, check for **Device registered**. Use **Verify device** with
 Personal locked before testing a separate unlock. Reopening the app
@@ -3413,6 +3408,41 @@ On December 8, 2026, the standalone engineering candidate used assembly `3d9d81a
 On December 4, 2026, the Chromium fixture checked the same-origin help page before sign-in, during provider failure, and when the vault is locked. It verifies keyboard operation, accessibility and 320-pixel reflow, standalone creation and unlock, private escalation guidance, and an explicit public issue navigation without a referrer or payload. The guide loads no vault data and has no support submission form. The release assurance runbook records the exact candidate, artifact identity, profile, control results, protected evidence references, and reviewer signoff. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/41)
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
+
+### Local standalone assessment bundle for a15944f
+
+**December 19, 2026. Task 5.2 and A07.** This local candidate includes
+the travel and owner approval changes made after the previous bundle.
+Two builds from [the same assembly base](https://github.com/opensoft/openPass/commit/4dfb164512ff910064b1e206b3c1bf5af9396123)
+produced identical source archives. The local untagged assembly object
+`d1bd6f3c95340dd4f01c555c69bd08059ad78560` used code
+`a15944f3c474c928433c6a3b91651652529402ea` and spec
+`48159ecd1e1342c523c13844e6dbd99f2f65d90b`. The source archive SHA-256
+was `6a2bca08e2e441997fbb4ef574bbb09bcb4f01e82e34012954e09886f8b27c20`.
+The eight-file checksum list had SHA-256
+`cd34ce630959bfe66ac29c671c8a0989eea64f2069a6b6a43f68c7f8c0f59572`.
+
+- Both platforms reconstructed the assembly tree and checked both pins,
+  542 tracked files, the license, the manifest and all eight checksums.
+  The verifier rejected separate changes to the archive, assembly commit
+  and manifest. All 13 assembly unit tests and five strict OpenSpec checks
+  passed.
+- Windows Chromium 159 passed 19 focused checks. A simulated phone
+  approved before the deadline found its registration after the pairing
+  timer elapsed and stayed locked. An unapproved request expired.
+  Removing and re-enrolling one phone preserved the second phone in
+  both standalone profiles. Edge 159 and Firefox 159 each passed two
+  owner lock cases with openWallet absent and unreachable.
+- Linux passed type checking, 26 workflow tests and the synthetic broker
+  exercise. Of 150 Node tests, 149 passed and the optional attended SSH
+  case was skipped. In the loopback-only Chromium run, the QA session
+  check passed and 18 phone cases timed out before enrollment. The
+  browser reported offline, so the app hid the enrollment control.
+
+These are local engineering results. The [Samsung confirmation](#samsung-qa-9-approval-from-the-computer)
+still needs observation on the phone. Hosted qualification, independent
+assessment and a staffed private support drill remain open. This rehearsal
+changed no published pins and did not dispatch the pilot.
 
 ### Local standalone assessment bundle for 7729325
 
