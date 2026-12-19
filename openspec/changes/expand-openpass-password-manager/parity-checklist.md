@@ -2524,6 +2524,56 @@ device and service responses, and Android touch events.
 This covers the WebView controls. The [signed Samsung observation](#samsung-qa-9-approval-from-the-computer)
 still requires the phone and a separate local verification and unlock.
 
+#### Reviewing an Android request on another device
+
+**December 19, 2026. A03.2, task 3.8. Local code `2ad5e4f8f937f0209db2731306414de95916dce9`.**
+A signed-in owner used a separate unlocked browser to review requests
+from simulated Android phones. The tests used disposable accounts and
+the standalone HTTPS vault in Windows Chromium. Each of the five cases
+passed with openWallet absent and with its lookup service unreachable.
+
+| Owner action | Observed result |
+| --- | --- |
+| Edit the pairing code after entering the passphrase and ticking the confirmation | The old name, code, passphrase and confirmation cleared. The owner had to review the next phone. |
+| Switch codes while the first lookup was pending | The delayed first result did not restore that review. |
+| Leave the review open past the three-minute deadline | The review closed without an approval request. An expiry notice appeared beside the code field and focus returned there. |
+| Cancel on the requesting phone before the owner submits | The service refused approval with HTTP 403. The computer cleared the form and explained how to continue. |
+| Approve one request from two owner windows | One approval succeeded, the other received HTTP 403, both forms closed and the inventory contained one enrollment. |
+
+In the first four cases the owner confirmed an empty inventory before
+approving a fresh request. In every case the approved phone verified
+while Personal stayed locked. A separate device unlock opened the
+original password and its single revision, version 1.
+
+The original web UI left the first review visible after a code change
+and lacked the expiry and cancellation notices. Four new cases failed
+on that version while the existing delayed approval case passed.
+The initial loopback-only Linux browser reported itself offline, so
+the connected checks ran on Windows. The default expiry test advances
+the owner clock. Both wallet configurations also passed using real
+time on the same product files. To repeat the real-time cases with
+the local fixtures from the code leg, run
+
+```sh
+OPENPASS_TEST_APPROVAL_REALTIME=1 node --test --test-name-pattern="Trusted device review after expiry" tests/browser/trusted-devices.mjs
+```
+
+An extra travel run exposed an intermittent countdown in the browser
+test. Installing the simulated clock after verification left the initial
+timer on the real clock. With a delay before rechecking registration,
+both wallet modes reproduced the overwritten status. Installing the
+clock before verification fixed both delayed checks. The final test
+also advances past a countdown tick before checking registration.
+All 71 distinct trusted-device browser cases passed on the final tree.
+
+The same product files passed both Windows Edge app-mode cases,
+both Linux desktop approval and recovery cases and all five native
+Chromium extension cases. The final tree passed type checking, 26
+workflow checks and the synthetic broker exercise. Of 150 Node tests,
+149 passed and the optional attended SSH test was skipped. Physical
+verification of the replacement Samsung enrollment and hosted checks
+on this candidate remain open.
+
 #### Approval feedback on short Android screens
 
 **December 19, 2026. Task 3.8. Local code `e338250c54b2b6836585570330aea578b4037645`.**
