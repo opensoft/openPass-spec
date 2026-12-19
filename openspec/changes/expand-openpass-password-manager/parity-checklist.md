@@ -2232,6 +2232,43 @@ device and service responses, and Android touch events.
 This covers the WebView controls. The [signed Samsung observation](#samsung-qa-9-approval-from-the-computer)
 still requires the phone and a separate local verification and unlock.
 
+#### Approval feedback on short Android screens
+
+**December 19, 2026. Task 3.8. Local code `e338250c54b2b6836585570330aea578b4037645`.**
+The original page could pass a DOM visibility check while the result
+was outside the viewport. At 360 × 800 the pending message began 533 CSS
+pixels above the viewport. At 320 × 568, successful approval focused
+**Unlock with this device**, leaving **Verify device** above the screen.
+These measurements describe the reproduction. The cause of the earlier
+[Samsung observation](#samsung-qa-9-approval-from-the-computer) is unknown.
+
+- The page now announces progress and the result beside **Check approval**.
+  At 320 × 568 the pending message occupied vertical pixels 477–547.
+  A simulated HTTP 503 left the same code available for retry. A successful
+  check cleared the code, focused **Verify device** at pixels 57–101 and
+  left Personal locked. Neither verification nor unlock ran automatically.
+- Two phones requested approval for one disposable account. The owner
+  approved only one. In a separate timed run, both waited 183 seconds
+  after approval before checking. The unapproved phone offered expiry
+  guidance and cleared the request on cancellation. The approved phone
+  recognized the enrollment and stayed locked until explicit unlock.
+  It opened the original login at revision 1.
+- Type checking and all 64 local browser and service cases passed. The
+  additional expiry test also passed with client clocks advanced. To
+  repeat the focused tests, run the following from the code leg.
+
+```sh
+node --test --test-name-pattern="Android keeps approval feedback|Android checks a delayed approval|Android removal after fresh sign-in" tests/browser/trusted-devices.mjs
+```
+
+The Android 14 WebView probe used the reserved host and synthetic
+responses. A narrow run missed the enrollment button during a keyboard
+resize. The probe now waits for matching Android and WebView sizes
+before tapping. One retry timed out at the earlier App Link step. The
+unchanged retry and the regular run passed at 840 × 1638 and
+1080 × 2400, including focus and on-screen bounds before further scrolling.
+Signed Samsung acceptance and hosted checks remain open.
+
 #### QA 9 removal with a second phone enrolled
 
 **December 19, 2026. Task 3.11. Two local simulations passed.** An
