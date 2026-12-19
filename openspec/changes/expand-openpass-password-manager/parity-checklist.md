@@ -2377,15 +2377,44 @@ revision checks, recovery and sign-out passed in both wallet conditions.
 One concurrent run timed out on the first download. Both full mobile
 cases passed when run on their own.
 
-**Broader browser follow-up remains open.** In Windows Chromium the
+**Initial combined browser run.** In Windows Chromium the
 mobile and accessibility run passed 19 cases and timed out in seven.
 A separate blank page also started a download without completing it
 within the probe window. Linux Chromium passed the download cases
 across focused runs. On isolated Linux two keyboard and disconnect
 checks failed on both this build and its parent, at the passphrase
 field after travel and at the interrupted Shared unlock. Both passed
-in Windows Chromium. A clean full rerun remains open.
-These checks do not replace physical phone acceptance or hosted checks.
+in Windows Chromium. The full rerun follows.
+
+#### Mobile downloads and accessibility on the Auth Tab candidate
+
+On December 18, 2026 (Pacific time), the local candidate
+`71f4443d389f0f9d6e45c66462e52db73253fe88` passed the same 27 cases on Windows and
+Ubuntu 24.04. Both runs used Chromium 159.0.8154.6 and Playwright 1.65.2
+with disposable accounts. Each ran the entire group serially with the
+original timeouts and no skips or separate retries.
+
+| Browser fixture | Windows, Node 24.21.0 | Isolated Ubuntu, Node 24.24.0 |
+| --- | --- | --- |
+| `mobile-vault.mjs` with Pixel 7 emulation | 2/2 | 2/2 |
+| `standalone-accessibility.mjs` | 24/24 | 24/24 |
+| `standalone-qa-session.mjs` | 1/1 | 1/1 |
+
+- With openWallet absent and with an enrolled lookup unreachable,
+  both mobile runs rejected a stale selection and exported the current
+  password after reselection. Locking, withdrawing permission or changing
+  the session during the final check prevented the download. Recovery
+  retired the original session and sign-out persisted after reload.
+- Windows also ran the Android Java importer on downloads from revisions
+  1 and 3 in both wallet modes. Its separate transfer fixture passed two
+  round trips and eight refusal cases. Linux checked the web export only.
+- Keyboard input after travel and the interrupted Shared unlock passed
+  in the same run. Session renewal kept an idle vault locked, and revoking
+  the provider session ended active access.
+
+This closes the earlier combined browser rerun for this candidate. It
+does not establish why the original timeouts occurred. Signed hardware,
+hosted qualification and release approval remain separate.
 
 #### Personal menu and padlock in Android WebView
 
