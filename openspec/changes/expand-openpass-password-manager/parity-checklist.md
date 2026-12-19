@@ -2792,6 +2792,40 @@ This closes the earlier combined browser rerun for this candidate. It
 does not establish why the original timeouts occurred. Signed hardware,
 hosted qualification and release approval remain separate.
 
+#### Standalone checks after the Android approval display change
+
+**December 19, 2026. Local candidate** `e338250c54b2b6836585570330aea578b4037645`.
+These checks used disposable accounts and Node 24.21.0.
+
+- On Windows, both simulated Android Home Screen tests passed in Chromium with openWallet
+  absent and unreachable. The Java password provider importer opened the
+  downloaded logins at revisions 1 and 3. Stale data, locking, permission
+  withdrawal and a session change prevented export. Recovery retired the
+  old session and passphrase. Sign-out persisted after reload.
+- The Android sign-in return test passed. The separate Java transfer
+  fixture passed two round trips and eight refusal cases.
+- All 25 Chromium accessibility and QA session tests passed. They covered
+  password access, recovery, offline policy, migration and loss of the
+  provider session after renewal. On Windows the Node suite passed 148
+  tests, including the synthetic broker checks. Git signing and attended
+  SSH require Linux.
+- In a disposable Ubuntu container with only loopback networking, the
+  locked offline install and TypeScript check passed. All 150 Node
+  tests passed with zero skips, including Git signing and the attended
+  SSH fixture with OpenSSH 9.6. The fixture used its own temporary
+  agent and keys. All 384 tracked files matched after testing.
+
+**Hosted baseline.** Code `71f4443d389f0f9d6e45c66462e52db73253fe88`
+passed [Linux and Chromium](https://github.com/opensoft/openPass-code/actions/runs/50417031538/job/155557569988),
+[Windows](https://github.com/opensoft/openPass-code/actions/runs/50417031538/job/155557570038),
+[Edge](https://github.com/opensoft/openPass-code/actions/runs/50417031538/job/155557569802)
+and [Android](https://github.com/opensoft/openPass-code/actions/runs/50417031538/job/155557570054).
+[Spec validation](https://github.com/opensoft/openPass-spec/actions/runs/50417037154/job/155557589762)
+passed at `b58479cf2965aff162a47ac3f414414b258d779f`. SonarCloud passed on
+both published revisions. These results predate the approval display
+change. Hosted checks on the new candidate and physical verification on
+the Samsung remain open. Apple testing is deferred.
+
 #### Personal menu and padlock in Android WebView
 
 **December 17, 2026. Local Android 14 emulator.** Code
