@@ -2524,6 +2524,49 @@ device and service responses, and Android touch events.
 This covers the WebView controls. The [signed Samsung observation](#samsung-qa-9-approval-from-the-computer)
 still requires the phone and a separate local verification and unlock.
 
+#### Device approval from Chromium, Edge and Firefox
+
+**December 19, 2026. Tasks 2.9 and 3.8, A03.2.** Local code
+`a15944f3c474c928433c6a3b91651652529402ea` extends the browser tests only. Each
+owner signed in through the standalone web vault on Windows, created a
+personal vault, saved a synthetic login and unlocked after a reload.
+The requesting phone used a separate Chromium profile with a simulated
+Android bridge and Auth Tab return. A second owner window used another
+profile of the selected owner browser.
+
+| Approving browser | No openWallet adapter | Unreachable enrolled adapter |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 6/6 | 6/6 |
+| Microsoft Edge 159.0.4402.55 | 6/6 | 6/6 |
+| Playwright Firefox 159.0 | 6/6 | 6/6 |
+
+The new lock case used Enter on **Lock vault** after the owner entered
+the passphrase and ticked the confirmation. The form closed and cleared
+the code, passphrase and consent. No approval was submitted. The phone
+remained locked with no device unlock option. After reopening Personal,
+the owner saw an empty device inventory, reviewed the still-current
+request again and approved it once. The phone verified while locked.
+A separate unlock showed the same password and only version 1 on both
+clients.
+
+The other five cases covered competing owner approvals, a code edit,
+a second code entered before the first lookup returned, expiry and
+cancellation on the phone. Each browser repeated the
+[owner review checks](#reviewing-an-android-request-on-another-device)
+with the same inventory and revision assertions. The expiry case used
+the simulated browser clock in this matrix.
+
+Run the following from the code leg with the matching browsers installed.
+Replace `firefox` with `msedge` or `chromium` for the other owner profiles.
+
+```sh
+OPENPASS_TEST_APPROVAL_BROWSER=firefox node --test --test-name-pattern="Trusted device review " tests/browser/trusted-devices.mjs
+```
+
+These 36 local cases cover the approving web browser. They do not prove
+a signed Android device can complete local verification or establish a
+hosted release result.
+
 #### Reviewing an Android request on another device
 
 **December 19, 2026. A03.2, task 3.8. Local code `2ad5e4f8f937f0209db2731306414de95916dce9`.**
