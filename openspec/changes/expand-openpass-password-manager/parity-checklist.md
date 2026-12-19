@@ -707,6 +707,36 @@ An Android 14 emulator passed the five cases on retest. On Android 16, the consu
 
 These are development results. The released provider, physical native clients, holder verification and external provider interoperability still require acceptance.
 
+#### Linux desktop with the development wallet
+
+**December 19, 2026. Local rehearsal for task 4.3.** The Linux desktop
+launcher ran Chromium 159.0.8154.6 in a disposable app profile under Xvfb.
+See `docs/linux-desktop.md` in local openPass code
+`58d736f0a6c7aca528fe3ab631395c82cfa45b0c` for the test procedure.
+The container had only loopback networking. Five verified modules from
+openWallet `6543c62ab0bf87a9ebcea818008fdb7ff88147ac` used a 55-second
+lookup lifetime and simulated holder approval.
+
+Creation and use, eligible sync, sharing, encrypted transfer and recovery
+each passed with a disposable account. Each case checked the signature
+against the original registration and refused another handoff after
+retirement. Password export omitted the wallet binding and reference.
+The recipient received only the login fields. openWallet held the passkey.
+
+The first sharing run and a later recovery run each hit the eight-second
+navigation timeout. The second timeout occurred when the recipient opened
+the shared login link. Both cases passed again from the saved code commit
+with the same deadlines. These results span multiple runs. The cause of
+the intermittent navigation delay remains open.
+
+Both standalone Linux launcher tests and three default Chromium wallet
+checks passed. The broader Chromium run reached the seven-minute container
+limit with 23 passes and two cancellations. The wallet and QA renewal
+checks both passed in a separate run. Type checking passed.
+
+Task 4.3 remains open for released contracts, physical native clients,
+real holder verification and external provider interoperability.
+
 #### Connected browser checks on the locked verification candidate
 
 On December 17, 2026, local code `fe175418edb13c747db4c967b963f679cf048f81`

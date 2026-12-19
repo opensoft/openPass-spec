@@ -41,7 +41,7 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [development compatibility check](../show-openwallet-passkey-availability/tasks.md#lookup-and-handoff-compatibility-at-8174570) for the release dependency.
 - [x] 4.2 Add passkey linking and provider handoff to a login item. Test mismatched accounts and origins, unlinking, and provider outage. See [W03 preview evidence](parity-checklist.md#openwallet-passkey-reference-and-handoff-preview-evidence) for the local consumer profile.
-- [ ] 4.3 Run integrated acceptance for creation, use, eligible sync and sharing, migration, and recovery on each claimed platform. See [connected lifecycle rehearsals](parity-checklist.md#connected-lifecycle-rehearsals) for the Windows and Android emulator results.
+- [ ] 4.3 Run integrated acceptance for creation, use, eligible sync and sharing, migration, and recovery on each claimed platform. See [connected lifecycle rehearsals](parity-checklist.md#connected-lifecycle-rehearsals) for the Windows and Android emulator results. The [Linux desktop rehearsal](parity-checklist.md#linux-desktop-with-the-development-wallet) covered all five operations with a development provider across multiple runs.
 
 ## 5. Qualify parity
 
