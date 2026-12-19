@@ -3484,6 +3484,48 @@ On December 4, 2026, the Chromium fixture checked the same-origin help page befo
 
 A07 remains partial until project-wide private intake is established, a deployment exercises its staffed private support route, and a reviewer independent of delivery and release approval signs an assessment for the released controls. openPass works standalone, and openWallet retains passkey custody.
 
+### Device help while Personal is locked
+
+**December 19, 2026. Tasks 2.9, 3.8 and 5.2. A03.1 and A07.** Local code
+`00b167bca507f4b71025719e0dede5fefbb181e8` adds **Help → Device help**.
+The guide explains why Personal can lock while the phone stays verified,
+how to use the lock beside Personal and when to check the connection or
+account. Recovery still requires a previously activated kit and any
+configured approval. The guide has no account lookup or support form.
+
+- The [previous run](#waiting-for-the-shared-vault-list) checked the
+  address immediately after pressing Enter on **Contact support**.
+  The keyboard tests now wait for the exact local address and the
+  targeted heading for sign-in, contact, device and recovery help.
+  With the vault locked, they check that the saved item is absent,
+  return to the lock screen and unlock before reading the item again.
+- Before sign-in, after provider refusal and while locked, the fixture
+  allows only the guide and its local stylesheet. It checks that the
+  callback sends no referrer. An explicit keypress on the public issue
+  link opens a simulated project page. The fixture verifies a GET
+  without a referrer or request body.
+- Both wallet profiles failed to find **Device help** on the earlier
+  page. Two separate disposable copies of the new page failed as
+  expected. Removing the contact heading’s anchor failed the target
+  check, and adding a stylesheet request with a query failed the
+  traffic check. Neither modification is in the candidate.
+
+| Local check | Result |
+| --- | --- |
+| Windows Chromium 159, Edge 159 and Firefox 159 | All six onboarding cases passed with openWallet absent and unreachable. Chromium also passed the work SSO failure and primary sign-in fallback case. |
+| Linux Chromium 159 | All 25 accessibility and session tests passed together, including the earlier support failure. The guide reflowed at 320 CSS pixels. |
+| Android Home Screen in Pixel 7 emulation | Both cases passed. After a sign-in refusal, tapping Device help reached the correct heading. The retry, background lock and recovery checks passed. |
+| Linux desktop | Four cases passed across both wallet profiles. These covered the launcher, recovery and owner approval during a simulated phone unlock. |
+| Native Chromium 159 popup | Five cases passed. Navigation, a route change during a read, form replacement, withdrawn permission and a stale revision blocked fill. Save and Update required confirmation and explicit fill matched revision 2. |
+| Chrome 120.0.6099.109 | After a dependency download timed out before startup, a clean setup passed the separate Linux case. A simulated popup rejection led to the toolbar shortcut. Navigation, form replacement, stale revisions and permission withdrawal blocked fill. |
+| Local service and workflow tests | Type checking, all 151 Node tests including attended SSH on loopback, 26 workflow checks and the synthetic broker exercise passed. |
+
+The engineering runs used Node 24.21.0 and Playwright 1.65.2 with
+synthetic accounts. The Android run used browser emulation. The
+[Samsung approval display](#samsung-qa-9-approval-from-the-computer),
+Windows executable sign-off, staffed support drill, independent release
+assessment and hosted checks for this commit remain open.
+
 ### Local standalone assessment bundle for a15944f
 
 **December 19, 2026. Task 5.2 and A07.** This local candidate includes
