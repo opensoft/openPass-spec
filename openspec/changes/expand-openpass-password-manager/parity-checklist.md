@@ -2060,8 +2060,30 @@ timeout without touching the screen.
   login was still at revision 1.
 
 These phone checks cover the visible lock state and service metadata.
-They do not measure key erasure in memory. Loss of authorization and a
-fresh sign-in after browser setup remain open on physical QA 9.
+They do not measure key erasure in memory.
+
+#### Samsung QA 9 fresh sign-in after browser setup
+
+**December 18, 2026 (Pacific). Task 3.11. Fresh sign-in passed.** The
+tester signed out and signed in again after Chrome setup. The tester
+reported a direct return to locked Personal without a Google account
+prompt, a browser choice or a second sign-in.
+
+- Android activity events for this attempt showed one Chrome Custom Tab
+  creation followed by the openPass vault activity resuming. There was
+  no second tab launch, browser chooser or first-run activity in the
+  observed sequence.
+- The signed phone displayed **Locked**, **Device registered** and
+  **Not verified**. **Verify device** and **Unlock with this device**
+  were separate actions. The synthetic login and **New item** were absent
+  from the sampled labels.
+- The isolated service showed no new device challenge or completed unlock
+  since the idle check. The last-unlock time was unchanged. Both device
+  registrations remained and the single login was still at revision 1.
+
+Remote removal of a verified device while Personal remains locked still
+needs a physical QA 9 check. The owner must retain access from the other
+client while the phone returns to sign-in on its next authorization check.
 
 #### Motorola Android 12 compatibility mode
 
