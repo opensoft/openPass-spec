@@ -20,13 +20,16 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 
 
 
-### Personal organization and vault navigation
+### Personal vault and organization navigation
 
-A top-level entry in **Vaults** represents an organization. The MVP
-selects **Personal** for the signed-in owner. The existing encrypted
-personal vault stays in place. This is a navigation choice and requires
-no data migration, new key, invitation or extra identity provider.
-Keep shared vaults accessible through a separate link in the picker.
+The standalone MVP selects **Personal** for the signed-in owner.
+With organization selection enabled, the organization-vault-custody
+capability groups Personal under Family when applicable. Each Business
+has a separate company-owned Employee vault for each employee.
+Displaying an existing Personal vault under Family preserves its keys
+and contents. This navigation change requires no data migration or
+additional identity provider.
+Keep the separate shared vault link for the Personal-only MVP.
 Offline Mode opens the existing offline workflow for the personal
 vault. Entering the menu never enables offline access.
 
