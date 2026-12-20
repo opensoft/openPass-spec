@@ -1241,10 +1241,9 @@ An offline Windows Sandbox guest checked both digests and used Edge
   cases, recovery denied the pending simulated phone unlock, removed
   trusted access and preserved the synthetic login at revision 1.
 
-Both guests were retired. The signing policy was unchanged. Run the
-Windows desktop job on a permitted disposable runner to qualify the
-five executable cases. Edge app mode and the startup error regression
-cannot establish successful execution of the launcher.
+Both guests were retired. The signing policy was unchanged. The
+[hosted Windows run](#hosted-desktop-and-device-checks-on-3727109)
+subsequently passed all five executable cases on a disposable runner.
 
 ##### Regression checks on the same code
 
@@ -1260,6 +1259,50 @@ These runs used disposable accounts. They do not qualify a physical phone,
 a signed desktop release, live credential rotation or a released wallet
 provider. Independent assessment and the staffed support drill still need
 the selected release candidate.
+
+#### Hosted desktop and device checks on 3727109
+
+**December 20, 2026 UTC. Tasks 2.5, 2.9, 3.8 and 3.9.**
+[Assembly ac20595](https://github.com/opensoft/openPass/commit/ac205956a67fcc691d648f3054c805bf469e8561)
+pins [code 3727109](https://github.com/opensoft/openPass-code/commit/3727109dd4dfbe4b665a94ad8482e530aaa4c3d1).
+The [first main run](https://github.com/opensoft/openPass-code/actions/runs/50598314735)
+passed the following checks with disposable accounts and simulated phones.
+
+| Hosted job | Verified result |
+| --- | --- |
+| [Windows desktop](https://github.com/opensoft/openPass-code/actions/runs/50598314735/job/156127311229) | 8/8. Five exercised the published executable, covering TLS startup, two recovery and sign-out cases, and two desktop approvals followed by recovery during phone unlock. The other three covered Edge app mode and launcher failure handling. |
+| [Linux and browser tests](https://github.com/opensoft/openPass-code/actions/runs/50598314735/job/156127311286) | 4/4 Linux launcher cases. On both desktops, recovery denied the delayed phone unlock and preserved the login at revision 1. The Chromium trusted-device suite passed 83/83, including 20 approval cases. Firefox passed the same 20 approval cases. |
+| [Edge](https://github.com/opensoft/openPass-code/actions/runs/50598314735/job/156127311027) | 20/20 approval cases. Each owner browser ran ten with openWallet absent and ten with lookup unreachable, including delayed confirmation, lost replies and a failed inventory refresh. |
+| [Android build](https://github.com/opensoft/openPass-code/actions/runs/50598314735/job/156127311344) | Auth Tab and App Link checks passed. The unsigned vault built and passed lint. All three package checks passed, including the compiled backup and transfer rules. |
+
+These checks establish launcher behavior and packaged policy. Signed
+distribution, physical device transfer and hardware verification require
+separate evidence.
+
+#### Desktop removal of one phone during unlock
+
+**December 20, 2026. Task 3.9, A03.5. Local code `eab865084def99218db1557858880a4a2bd282e8`.**
+Windows Edge 159.0.4402.55 in app mode and the Linux launcher with Chrome
+for Testing 159.0.8154.6 each passed four cases on Node 24.21.0. Each ran
+recovery and targeted removal with openWallet absent and again with its
+lookup unreachable. Six related Chromium checks also passed on Windows.
+
+1. The desktop owner approved two simulated Android phones. The second
+   phone verified while locked and started an unlock. The test held the
+   successful reply before the app could use it.
+2. The owner removed only the second phone. While the reply was held,
+   that phone's session returned HTTP 200 before removal and 401 after
+   removal. Releasing the reply led to a second 401 on the final access
+   check. The phone returned to sign-in with no verified status or item
+   fields. Fresh sign-in offered no device unlock.
+3. The desktop still listed the first registration unchanged. The desktop
+   and that phone remained authorized and opened the original password
+   with only revision 1 in its history.
+
+The existing Windows and Linux desktop approval commands select the new
+cases in `tests/browser/trusted-devices.mjs`. Hosted execution of targeted
+removal through the Windows executable and Linux launcher is pending.
+Removal during a physical phone unlock remains open.
 
 #### Linux desktop recovery during phone unlock
 
@@ -2594,8 +2637,9 @@ still requires the phone and a separate local verification and unlock.
 `2bf9fe0e201544047c67b7620fed709109dccda9` adds the Firefox and
 Edge approval cases to the existing Linux and Windows jobs and checks
 the compiled transfer rules after the unsigned Android build. The
-workflow triggers, job permissions and timeouts are unchanged. Hosted
-execution of these steps remains pending.
+workflow triggers, job permissions and timeouts are unchanged. The
+[hosted follow-up](#hosted-desktop-and-device-checks-on-3727109) passed
+the browser approval and package checks.
 
 | Local owner browser | openWallet absent | Enrolled adapter unreachable |
 | --- | --- | --- |
