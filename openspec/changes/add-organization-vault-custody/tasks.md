@@ -1,12 +1,12 @@
 ## 1. Establish the scope and the test baseline
 
 - [ ] 1.1 Hand off to one Speckit feature. Map each scenario in [organization custody](specs/organization-vault-custody/spec.md) and [Chromium](specs/chromium-vault-interaction/spec.md) to an acceptance case and identify the responsible service or client.
-- [ ] 1.2 Set up two disposable stores for the same synthetic identity, a family and two companies. Record separate vault, key, revision and access baselines. Verify that neither existing QA vault is a test target.
+- [x] 1.2 Set up two disposable stores for the same synthetic identity, a family and two companies. Record separate vault, key, revision and access baselines. Verify that neither existing QA vault is a test target.
 - [ ] 1.3 Review the recovery authority and key lifecycle. Demonstrate on fixtures how to recover retained company revisions after losing an employee device while denying company recovery of Personal data.
 
 ## 2. Resolve memberships and ownership
 
-- [ ] 2.1 Implement the scoped directory. Test active, pending, suspended, provider-mismatched and same-email identities, including an exact domain match that grants no access.
+- [x] 2.1 Implement the scoped directory. Test active, pending, suspended, provider-mismatched and same-email identities, including an exact domain match that grants no access.
 - [ ] 2.2 Group Personal under Family for members. Verify organizer denial, explicit household sharing, owner-controlled recovery with any configured approvals, standalone continuity on departure and independence from employer sponsorship.
 - [ ] 2.3 Provision Employee for each employee in each Business. Save an unshared item and verify company ownership, initial custody, independent grants, storage isolation and rejection when recovery protection is unavailable.
 - [ ] 2.4 Enforce grants on the same encrypted item in multiple views. Verify one revision per edit, removal of a grant, remaining group limits, online-only work access and the existing Personal offline limit.
