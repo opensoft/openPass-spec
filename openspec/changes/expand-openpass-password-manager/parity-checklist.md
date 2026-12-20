@@ -1742,15 +1742,42 @@ and reinstall it checked the same locations and compared the marker values.
 | Android local backup | Backup Manager explicitly refused Vault backup. | 4 of 4 | 0 of 4 |
 | Google device-transfer test mode | The job succeeded overall. Google rejected the Vault package and logged that it had no backup data. The service recorded transfer restore completion. | 4 of 4 | 0 of 4 |
 
-Both results repeated with a fresh test signature. The [repeatable probe](https://github.com/opensoft/openPass-code/blob/c21c9e95feccb011ca1a3cdcd3f48ab75bfbccca/tests/qualification/android-vault/test_backup_transport.py)
-ran both rounds. Separate
-target checks refused a shared server, a handset serial, an unrelated AVD
-and a list with multiple targets. Both apps were removed, the backup
-settings were restored and the dedicated emulator and ADB server were
-retired. No phone, live account, real device unlock or wallet was used.
+Both results repeated with a fresh test signature. The [revised probe](https://github.com/opensoft/openPass-code/blob/b5ac71c42b6f100fbbb40192f3a09db935843d93/tests/qualification/android-vault/test_backup_transport.py)
+then restricted the control's backup and transfer rules to the four marker
+paths. Two more runs on a fresh emulator reproduced both rows with the
+same unsigned Vault APK. The Vault app and its exclusion rules were unchanged.
+Separate target checks refused a shared server, a handset serial, an unrelated
+AVD and a list with multiple targets. The test packages were removed, backup
+settings restored and the disposable emulator and dedicated ADB server retired.
+No phone, live account, real device unlock or wallet was used.
+
+On that emulator a system dialog took focus during the first keyboard
+check. After the dialog cleared, the full lifecycle rerun passed. The
+passphrase field and Unlock button stayed above the keyboard both at first
+unlock and after locking Personal with the padlock.
+One tap recognized the synthetic approval while Personal stayed locked and
+device verification remained pending.
 
 The test checks Android app data. Physical handset migration, cloud restore
 and hardware-backed verification remain separate.
+
+#### Hosted Android qualification and approval checks
+
+**December 20, 2026 UTC.** The [non-Apple workflow](https://github.com/opensoft/openPass-code/actions/runs/50557144342)
+passed all eight selected jobs on [`b5ac71c`](https://github.com/opensoft/openPass-code/commit/b5ac71c42b6f100fbbb40192f3a09db935843d93).
+Apple jobs were excluded. The [Android build](https://github.com/opensoft/openPass-code/actions/runs/50557144342/job/155999015229)
+checked the compiled backup and transfer policy of the unsigned Vault APK.
+The restore checks above ran locally on the emulator.
+
+The [Linux job](https://github.com/opensoft/openPass-code/actions/runs/50557144342/job/155999015093)
+passed all 83 Chromium tests with the simulated Android bridge, including the
+short-screen feedback and delayed-approval checks. The initial hosted run
+had failed the expired-request visibility assertion. The revised test puts
+the requesting page in front, waits for layout, checks all four bounds in
+device pixels and checks the center hit target without scrolling.
+Firefox and [Microsoft Edge](https://github.com/opensoft/openPass-code/actions/runs/50557144342/job/155999014979)
+each passed 20 owner approval cases with openWallet absent or unreachable.
+These fixtures use synthetic identities and simulated phone keys.
 
 #### Samsung trusted-device unlock and display changes
 
