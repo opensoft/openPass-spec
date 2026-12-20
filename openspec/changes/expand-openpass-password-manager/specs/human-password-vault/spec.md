@@ -229,6 +229,22 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **THEN** openPass SHALL return to the initiating client and offer device unlock for the bound account without prompting for the vault passphrase first
 - **AND** an expired or mismatched return, a different browser profile or a failed local check SHALL leave the vault locked. A fresh attempt SHALL require a new challenge
 
+#### Scenario: Android sign-in returns directly to locked Personal
+
+- **WHEN** a user taps **Sign in** with a supported Auth Tab browser
+- **THEN** openPass SHALL launch a single browser-owned authorization flow and accept its verified HTTPS result without a second browser selection or a manual continuation page
+- **AND** openPass SHALL show that sign-in is pending and ignore repeated activation through completion of the server exchange
+- **AND** the vault SHALL remain locked after sign-in. Opening Personal SHALL require separate local authentication
+- **AND** cancellation, failed domain verification, an expired attempt or a mismatched return SHALL NOT start a second attempt or open the vault
+- **AND** clients without Auth Tab support SHALL retain the verified HTTPS App Link fallback. Both paths SHALL require the one-use code and the original app verifier
+
+#### Scenario: Retry an incomplete Android sign-in
+
+- **WHEN** the browser cancels the request, the server rejects the return or the exchange fails
+- **THEN** openPass SHALL explain the failure, keep Personal closed and restore the sign-in action
+- **AND** when the browser provides a reason, the notice SHALL distinguish cancellation, failed link verification, a verification timeout and an invalid return without displaying a return URL or code
+- **AND** only an explicit retry SHALL start a fresh browser request
+
 #### Scenario: Qualify a phone without opening a vault
 
 - **WHEN** the owner selects **Qualify device** on the Android sign-in page, Personal screen or under **Account → Device security**

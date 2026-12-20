@@ -44,6 +44,37 @@ operational qualification and live approvals remain separate. No live pilot ran.
 
 ## Dispatch qualification evidence
 
+### December 19 source and dispatch readback
+
+**Tasks 1.1, 2.2 and 2.3 remain open.** On December 19, 2026 at 21:57 UTC,
+GitHub's private workflow matched the rendered template for
+[code 4605b33](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581).
+The configuration check passed for the immutable subject, protected main,
+manual review, disabled administrator bypass, four variable names and
+runner restrictions. There were no registered pilot runners or manual runs.
+The check did not establish the current binding values or credential lifetimes.
+
+At 22:00 UTC each service had one ready pod with a separate service account.
+The runner job was suspended with no active instance. Each service's completed
+installer mounted the same immutable source package. Its bytes matched the
+saved deployment archive. All 128 source files and both package manifests
+matched [code 97eccd6](https://github.com/opensoft/openPass-code/commit/97eccd68fc7bf282ec02c35db8afe734e3bef6db)
+after normalizing text line endings. This verifies the install input.
+It does not attest the executing processes or prove durable restart.
+
+The workload verifier matches both revisions. Two differences affect qualification.
+
+- **Operator form.** The installed source predates the Firefox same-origin
+  write fix in 4605b33. Qualify the corrected form on the approved private
+  build before relying on browser enrollment or rotation.
+- **Audit.** Use the separate reconciliation command from 4605b33 with
+  its matching module and the approved operating window. The older module
+  cannot prove a single admission across that window. The storage sources
+  match. Require a real delivery gap, recovery and independent custody evidence.
+
+No service, approval setting or runner changed. A real Actions identity,
+security signoff and an approved window are still required.
+
 ### December 14 configuration and trust checks
 
 A read-only GitHub check from 16:48:35 to 16:48:45 UTC verified
@@ -196,3 +227,19 @@ These results cover simulated inputs only. See the [target checks](#december-12-
 ### Offline regression on the A03 candidate
 
 On December 15, 2026, the [local A03 candidate](../expand-openpass-password-manager/parity-checklist.md#a03-trusted-device-acceptance) passed all 16 private dispatch readback fixtures, four pilot runner fixtures and six Phase 2 workflow fixtures. The Node suite verified audience isolation, expired fixture retirement, in-flight stop and replay, audit delivery gap recovery and delayed custody after restart. Only synthetic data and loopback services were used. The pilot remained closed. These results provide no deployed target evidence or live approval.
+
+### December 18 private workflow and local regression
+
+A read-only check confirmed a private repository with a protected main
+branch. The installed workflow matched the current template byte for byte
+with the previously selected [code pin](https://github.com/opensoft/openPass-code/commit/4605b339455ea1ea7ad230cea1208be9c4c5b581).
+GitHub reported zero manual runs. The check covered the workflow and run
+count only. No approval, runner, network or service settings changed.
+
+The [December 18 code](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d)
+passed 16 dispatch checks, four workflow client tests and ten local
+broker and audit tests. Synthetic QA and pilot identities stayed separate.
+The tests covered expiry, an in-flight stop, replay, a delivery gap and
+delayed custody after a simulated restart. The pilot remains closed.
+Task 1.1 still requires the real Actions identity. Deployment evidence,
+security signoff and window approval remain outstanding.
