@@ -15,11 +15,12 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 - **THEN** openPass SHALL allow the human to manage and use authorized vault items
 - **AND** openPass SHALL require only the configured sign-in and vault-unlock dependencies
 
-#### Scenario: Personal organization in the vault picker
+#### Scenario: Personal vault in the standalone MVP picker
 
 - **WHEN** the signed-in owner opens the personal vault account menu
 - **THEN** openPass SHALL show the signed-in user name in prominent bold text, followed by Vaults, Offline Mode, Account and Sign out in that order
-- **AND** the MVP Vaults screen SHALL list Personal as the only selectable organization, mark it selected and explain why Add vault is unavailable
+- **AND** in the Personal-only MVP, Vaults SHALL show Personal selected and explain why Add vault is unavailable
+- **AND** when organization selection is enabled, Vaults SHALL follow the organization-vault-custody requirements for Family, Business and standalone Personal access
 - **AND** entering the picker SHALL preserve the current vault, permissions and lock state
 - **AND** sign-out SHALL clear the displayed user name and hide the current vault
 
@@ -27,7 +28,7 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 
 - **GIVEN** a signed-in owner has a personal vault available
 - **WHEN** openPass shows the active vault
-- **THEN** it SHALL display Personal and the current lock state below device verification, with an accessible lock control
+- **THEN** it SHALL display the selected vault name (Personal in the standalone MVP) and the current lock state below device verification, with an accessible lock control
 - **AND** activating the open padlock SHALL lock the vault and clear protected content
 - **AND** activating the closed padlock SHALL start the existing device unlock when eligible or focus the vault passphrase input otherwise
 - **AND** selecting Personal or checking the device registration SHALL NOT unlock the vault
