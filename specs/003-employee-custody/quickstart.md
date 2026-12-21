@@ -13,7 +13,7 @@ Run npm ci, npm run typecheck, node --test tests/acceptance/employee-custody.tes
 | Organization 10–11 | US2 scoped recovery, proof and audit failure |
 | Organization 12–13 | US3 departure, queue and interrupted retries |
 | Organization 14–15 | Web picker and company save. Remaining clients require task 4.1 |
-| Organization 16–17 | Personal ownership boundary and disposable legacy-store checks. Rollback remains task 4.3 |
+| Organization 16–17 | Personal ownership boundary and [two-store rollback](#two-store-rollback) under task 4.3 |
 | Chromium 1–5 | Extension owner, task 4.2 before cross-company browser writes or fill |
 
 ## Local acceptance record
@@ -32,4 +32,24 @@ node --test --test-concurrency=1 \
   tests/browser/vault-sign-out.mjs tests/browser/standalone-accessibility.mjs
 ```
 
-The code leg's `docs/employee-custody.md` describes configuration and the trusted service boundary. This slice covers standalone web Employee logins and their attachments. Family qualification, cross-client and extension tests, full two-store rollback, hosted evidence and assembly pins remain open in [OpenSpec](../../openspec/changes/add-organization-vault-custody/tasks.md). No passkey custody moved from openWallet.
+## Two-store rollback
+
+Run `node --test --test-name-pattern="switching two services" tests/acceptance/employee-custody.test.ts` on [Employee commit 2e2fcf9](https://github.com/opensoft/openPass-code/commit/2e2fcf9a258a96459748ccd6a45bf3a95dd6d5f4). All seven Employee service cases passed locally. The rollback case uses one synthetic issuer, tenant and subject with two distinct loopback services, databases, Personal vaults and company keys. Each service has its own registered callback.
+
+1. Create two Personal revisions on each service before enabling Employee. Compare each vault, key binding and revision history with its own baseline after enablement, rollback and re-enablement. The original passphrase opened both revisions at every checkpoint. Database triggers observed zero inserts, updates or deletes on the Personal vault, revision and attachment tables after setup.
+2. Save two company revisions with attachments on each service. Remove the employee, preview a transfer and stop before confirmation. Disable support on both services, then enable them in reverse order. Each old administrator session was rejected. Each departed employee retained Personal access and could no longer unlock Employee.
+3. Verify the original unassigned queue and rotation flag on each service. The administrator signed in again on each service and recovered both revisions and attachments. The stored history and earlier audit events were unchanged. Neither preview completed a transfer.
+
+## Combined beta.2 checks
+
+The [combined candidate](https://github.com/opensoft/openPass-code/commit/26e5618bd901eaa30dd41835127ef4ddd949103c) includes the Personal toolbar and the Employee web vault. TypeScript, 34 targeted Node tests including subtests, and nine browser and simulated-device cases passed locally. To reproduce the browser run, add `Personal toolbar|` at the beginning of the test name pattern above.
+
+An additional local Chromium check used the same site in two Businesses and Personal. From the toolbar account menu, open Vaults, select Employee, unlock and confirm a unique login for each Business in turn. Return to Personal and unlock it separately. Neither company's title or username appeared in Personal search, inline suggestions or the fill picker. Selecting a Personal suggestion still required confirmation before filling the test form. This exercised isolation only. Employee autofill remains outside this web feature.
+
+The [Employee job](https://github.com/opensoft/openPass-code/actions/runs/50738600512/job/156568380345) and [combined job](https://github.com/opensoft/openPass-code/actions/runs/50738695157/job/156568683892) both passed rollback and the Chromium save, recovery and transfer scenario. The [combined PR run](https://github.com/opensoft/openPass-code/actions/runs/50738707848) passed all five standard jobs. Its Node suite passed 159 tests and skipped the SSH case, which passed separately against a disposable loopback server.
+
+The [full non-Apple workflow](https://github.com/opensoft/openPass-code/actions/runs/50738695157) passed all nine jobs on the same commit. Seven passed on the first attempt. After a browser launch timeout and a toolbar invocation failure, [Windows desktop](https://github.com/opensoft/openPass-code/actions/runs/50738695157/job/156576230442) and [Edge NVDA Autofill](https://github.com/opensoft/openPass-code/actions/runs/50738695157/job/156576231035) passed on rerun. Desktop recovery blocked a pending phone unlock and preserved revision 1 with openWallet absent and unreachable. Android coverage used builds, import checks and a simulated bridge. This run did not qualify physical devices.
+
+The [Employee SonarCloud gate](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=124) passed with no new issues. The [combined gate](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=125) passed with eight warnings already reported for the Chromium toolbar. They concern status markup and JavaScript readability. SonarCloud reported zero new security hotspots and zero duplication. The coverage metric was 0% on new code. Use the linked run logs for test outcomes.
+
+The code leg's `docs/employee-custody.md` describes configuration and the trusted service boundary. This slice covers standalone web Employee logins and their attachments. Family qualification, cross-client coverage, cross-company extension save and fill, and assembly closeout remain open in [OpenSpec](../../openspec/changes/add-organization-vault-custody/tasks.md). Passkeys remain in openWallet. The tests excluded existing QA vaults, Apple platforms, store distribution and the live pilot.

@@ -22,5 +22,5 @@
 
 - [ ] 4.1 Verify the hierarchy, independent locks, accessible controls and ownership notices on web, desktop and mobile. Check destination changes with openWallet unavailable and confirm no passkey material enters the vault.
 - [ ] 4.2 Test the native Chromium toolbar, inline picker and search with same-site logins in two companies. Confirm a single explicit save or update creates one revision and a switch or withdrawal prevents stale return, save and fill.
-- [ ] 4.3 Repeat enablement, service switching and rollback against both disposable stores. Compare each with its own baseline and verify no writes to legacy vaults, automatic transfers or lost recovery records.
+- [x] 4.3 Repeat enablement, service switching and rollback against both disposable stores. Compare each with its own baseline and verify no writes to legacy vaults, automatic transfers or lost recovery records. See the [two-store acceptance record](../../../specs/003-employee-custody/quickstart.md#two-store-rollback).
 - [ ] 4.4 Attach sanitized acceptance evidence for the supported non-Apple clients. Record deferred platforms separately. Run strict OpenSpec validation and verify the implementation and assembly pins before archival.
