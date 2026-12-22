@@ -40,7 +40,7 @@ is responsible for rerunning these cases on a release candidate.
 | 11. Authority lost | Company recovery | Deny missing, expired or withdrawn authority and stop on unavailable audit. |
 | 12. Review before deletion | Directory and custody services | Deny the departing account before transfer and queue work including a group losing its last member. |
 | 13. Interrupted reassignment | Custody service | Fail the second audit write, retry both items, retire the account and inspect ownership, history and receipts. |
-| 14. Choose a vault | Web, desktop and Android | Test lock state, grouping and selection in the [picker matrix](picker-acceptance.md#picker-coverage). Physical Android and Windows remain open. |
+| 14. Choose a vault | Web, desktop and Android | Test lock state, grouping and selection in the [picker matrix](picker-acceptance.md#picker-coverage). The [hosted Windows launcher](picker-acceptance.md#hosted-windows-launcher) passed. Physical Android remains open. |
 | 15. Destination review | Picker and toolbar | Show ownership and recipients. Cancel stale actions on a change and require fresh confirmation. |
 | 16. Personal transfer | Personal and Employee services | Deny company recovery and transfer previews against a Personal ID. |
 | 17. Independent services | Vault storage | Compare each store with its own snapshot after [two-store rollback](picker-acceptance.md#two-store-rollback). |
@@ -182,9 +182,8 @@ The Windows .NET 8 build and unit checks passed. The tested executable
 had SHA-256 `b57ec684862dd2e6195f8c70b728cd0f103d088ec84ba86191495d0c6d5349d5`.
 The sandbox had external networking disabled. Application Control and
 certificate trust were unchanged. The Edge rerun used the explicit
-`edge` mode. Repeat both `Windows launcher destination switch` cases on a
-disposable Windows runner that permits the published executable and check
-for a distinct app window in each case.
+`edge` mode. The [hosted Windows rerun](picker-acceptance.md#hosted-windows-launcher)
+checked for a distinct app window in each destination switch case.
 
 The local workflow now selects the two picker cases alongside the four
 existing desktop approval, recovery and removal cases on each desktop OS.
@@ -192,7 +191,7 @@ The Linux selection passed all six with external networking disabled and
 zero skips. The Windows selection excludes the browser-only pattern. The
 simulated Android job also enables the Employee picker. Workflow parsing,
 test filters, syntax checks and strict OpenSpec validation passed locally.
-These edits have not run on a hosted runner.
+The [hosted results](picker-acceptance.md#hosted-windows-launcher) cover a later combined commit.
 
 The [keyboard switching rerun](picker-acceptance.md#keyboard-switching-in-two-companies)
 also checked Cancel focus and blank fields in both companies with the
@@ -203,9 +202,9 @@ company switches.
 
 ## Remaining qualification
 
-The Windows launcher and physical Android checks on the combined build remain
-open under task 4.1. Apple testing is deferred. A candidate that includes
-these changes still needs review, supported-client qualification, repository
-checks and assembly pin verification under 4.4. Bulk vault search latency,
+The [combined Windows build](picker-acceptance.md#hosted-windows-launcher)
+passed the launcher checks. Task 4.1 still needs signed Android and TalkBack
+acceptance. Apple testing is deferred. Task 4.4 still needs review, remaining
+client evidence and assembly pin verification. Bulk vault search latency,
 store submission, production key management and a live pilot were outside
 these local checks.

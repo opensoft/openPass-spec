@@ -2418,8 +2418,8 @@ check requires both results. Workflow triggers and permissions stay the same.
 - Actionlint 1.7.9 passed. A local check exercised all 16 pairs of success,
   failure, cancellation and skip outcomes. Only two successes passed the gate.
 
-The new split still needs a hosted run to verify job duration and the
-required check. The signed Samsung prompts remain separate in task 3.13.
+The [hosted rerun](#hosted-checks-on-90a9a5e) measured job duration and
+checked the required gate. Task 3.13 still needs signed Samsung prompts.
 
 #### Device test groups and pinned rollback checks
 
@@ -2443,12 +2443,68 @@ Local timings exclude runner setup. Actionlint passed. The required
 check accepted only two successes across 16 combinations of core and
 device results. The rollback step refused an absent count, fewer than
 14 passes and a failing test process with an otherwise passing count.
-Hosted job results and timings remain open.
+See [hosted checks on 90a9a5e](#hosted-checks-on-90a9a5e) for the runner timings.
 
 | Local file | SHA-256 |
 | --- | --- |
 | `tests/browser/trusted-devices.mjs` | `e60d5bed0af2a1a3eba19be34e00977d193a62d27393680b23b4aca08ab4cb6a` |
 | `.github/workflows/test.yml` | `db12c8ffdfb49108a1efb8c4bdd6043e739adde8b9c472ee184bf2d5b9f823ed` |
+
+#### Hosted checks on 90a9a5e
+
+**December 22, 2026 UTC. Task 5.2.** The
+[expanded non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/51127615557)
+passed all 12 active jobs. The [required check](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157900378277)
+reported success for both the core and trusted device suites.
+The [PR run](https://github.com/opensoft/openPass-code/actions/runs/51127586887)
+passed all eight active jobs, including the
+[PR gate](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157904253686).
+The [PR core job](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382006)
+took 19 min 27 s of its 20 min limit, including 7 min 25 s to install
+the browsers. The job passed with 33 s to spare.
+The [SonarCloud quality gate](https://github.com/opensoft/openPass-code/runs/157890695927)
+passed for [code `90a9a5e`](https://github.com/opensoft/openPass-code/commit/90a9a5e9c2c62cc89f667312d5f30408a988d358).
+
+On `a01df24`, [Chromium](https://github.com/opensoft/openPass-code/actions/runs/51124617652/job/157878975888)
+and [Brave](https://github.com/opensoft/openPass-code/actions/runs/51124711400/job/157879310620)
+timed out waiting for Lock. Closing the approval tab left the original
+vault open without selecting it for the extension. The test now visits the
+original tab, waits for the unlocked toolbar state, locks from the popup
+and checks that the original vault hides protected content and writes no
+login. The change touched only the test. Both local reproductions passed
+after the fix.
+
+The [Brave job](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499460)
+passed four native popup cases and 26 standalone cases. The
+[Chromium job](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499749)
+passed seven native cases, the Chrome 120 fallback case and 26 standalone
+cases, including the lock check. The expanded run also passed [Firefox](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499724),
+[Edge](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499025)
+and all three Edge NVDA jobs covering
+[permission choices](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499501),
+[save and update](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499651)
+and [autofill](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499387).
+The [Android job](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382086)
+passed the build, lint and package checks for the unsigned vault.
+
+The [first expanded run](https://github.com/opensoft/openPass-code/actions/runs/51124711400)
+also hit time limits on Edge and simulated Android. Browser setup took
+15 min 40 s of that Android job. The table reports the corrected commit
+only. Times include setup and use each job's start and finish times.
+
+| Check | PR | Expanded run |
+| --- | --- | --- |
+| Simulated Android, 113 passed | [9 min 39 s](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382049) | [8 min 33 s](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499565) |
+| Accounts, 36 passed plus 14 rollback checks | [7 min 13 s](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889381312) | [6 min 46 s](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499568) |
+
+Both runs used a simulated Android bridge and disposable vaults. The 113
+Android cases included 18 emergency kit cases. The accounts job also
+checked account and kit rollback against code `ef0159c` from assembly
+`6fa55df` with openWallet absent and unreachable. The
+[hosted Windows launcher](../add-organization-vault-custody/picker-acceptance.md#hosted-windows-launcher)
+ran the company switch in both conditions. Signed Android confirmation
+remains open under [task 3.13](#phone-emergency-kit-setup). Apple tests
+were deferred. These checks do not qualify a live pilot or a release.
 
 #### Local broker and recovery regression
 
@@ -2468,8 +2524,8 @@ the exact callback origin before login. A regression occupies the first
 port and checks the redirect and return on the second. No login,
 authorization decision or assertion is retried. The workstation required
 interactive elevation for the optional SSH fixture, so the full run used
-the disposable runner. No host permissions changed. These local checks
-leave hosted CI and release qualification open.
+the disposable runner. No host permissions changed. The [hosted checks](#hosted-checks-on-90a9a5e)
+cover the combined draft. Release qualification remains open.
 
 #### Local acceptance for the account and Personal changes
 

@@ -85,8 +85,8 @@ The [desktop rerun](employee-acceptance.md#desktop-picker-follow-up)
 passed in Linux and Windows Edge. Application Control blocked the
 Windows executable before it could open the picker.
 
-Task 4.1 remains open for the Windows launcher, physical Android and the
-remaining supported-client checks on a combined candidate. The Android
+The [hosted Windows launcher](#hosted-windows-launcher) later passed on
+the combined candidate. Task 4.1 still needs physical Android checks. The Android
 bridge and touch viewport did not use a handset or a system prompt.
 A [later local build](employee-acceptance.md#native-chromium-toolbar)
 exercised the native toolbar in both companies for task 4.2.
@@ -157,8 +157,8 @@ emulator package and reverse mapping were removed after each case.
 After adapting the test for WebView, the four browser picker cases passed
 again on each of Chromium, Firefox and Edge. Both Linux launcher cases
 passed again in a network-isolated container. These are local results.
-The signed Android client, TalkBack, Windows launcher, hosted checks and
-assembly pins remain separate qualification steps.
+See the [hosted Windows launcher](#hosted-windows-launcher) for the later
+desktop run. Signed Android, TalkBack and assembly pins remain open.
 
 ### Home Screen switching and background lock
 
@@ -197,8 +197,25 @@ four existing Family and Employee picker cases. Actionlint passed.
 | `.github/workflows/test.yml` | `c609b655bd78b23c81dac4f2aacb653cdfe0181090723658a01fc37fbdec347d` |
 
 The run did not install a shortcut, invoke Android authentication or
-test TalkBack. Signed Android, the Windows launcher, hosted checks and
-assembly pins remain open. See the physical handoff below.
+test TalkBack. See the [physical Android handoff](#physical-android-handoff)
+for the remaining handset steps.
+
+### Hosted Windows launcher
+
+**December 22, 2026 UTC. Tasks 4.1 and 4.4.** On
+[code `90a9a5e`](https://github.com/opensoft/openPass-code/commit/90a9a5e9c2c62cc89f667312d5f30408a988d358),
+the [Windows PR job](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889381975)
+and [expanded run](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499745)
+each passed six launcher and standalone checks and six approval and picker
+checks. The latter group ran recovery, targeted removal and switching
+companies with openWallet absent and again with it unreachable. Each case
+opened a separate Edge app window from the published executable at the
+pinned loopback origin. The phone bridge was simulated.
+
+This completes the Windows rerun that local Application Control blocked.
+The [hosted browser and device results](../expand-openpass-password-manager/parity-checklist.md#hosted-checks-on-90a9a5e)
+cover the same commit. Signed Android, TalkBack and assembly verification
+remain separate.
 
 ### Physical Android handoff
 
