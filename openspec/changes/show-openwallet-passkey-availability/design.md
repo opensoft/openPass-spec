@@ -31,6 +31,16 @@ For an ambiguous account, **Check in openWallet** opens the wallet's account con
 
 Keep live results in memory. Bind each request to the current signed-in account, wallet connection, item revision, exact site origin and correlation ID. Discard late responses when any context changes or the user locks the vault or leaves the item. Refresh on detail entry, explicit retry, or a relevant wallet reconnection or link action. Expired responses stop displaying current availability. Where the existing profile supports a saved encrypted link during a wallet outage, keep local unlink available.
 
+### When the wallet changes during handoff
+
+Treat a failed handoff of a lookup-confirmed link as loss of the current
+match. Keep the saved reference encrypted. Clear its timer and return
+keyboard focus to **Refresh passkey link** if the disappearing Continue
+button had focus. A supported refresh can confirm the same reference
+again. Cancellation leaves the original expiry in force. A later refresh,
+item switch or lock supersedes an outstanding handoff. Legacy references
+use their existing explicit handoff without a discovery requirement.
+
 ## Risks / Trade-offs
 
 Multiple accounts at one site can look identical from a saved login. A wallet chooser avoids assigning availability on the basis of a username or hostname alone. Timeout and failure states show availability as unknown. Local records remain readable and editable under the vault's existing authorization checks.
