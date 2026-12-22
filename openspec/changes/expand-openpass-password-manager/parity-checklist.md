@@ -2434,8 +2434,20 @@ passed. Both the [Firefox](https://github.com/opensoft/openPass-code/actions/run
 and [Edge](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934818747)
 PR jobs passed. The [first expanded attempt](https://github.com/opensoft/openPass-code/actions/runs/51140575393/attempts/1)
 recorded Firefox approval focus, Edge capture and NVDA toolbar failures
-outside the kit tests. These job results cover simulated prompts.
-Signed Samsung confirmation remains open under task 3.13.
+outside the kit tests. A slow dependency install consumed 15 minutes
+38 seconds of the 20-minute core job, which timed out.
+
+The [regular workflow](https://github.com/opensoft/openPass-code/actions/runs/51140554829)
+passed all eight jobs on its first attempt. The [expanded non-Apple workflow](https://github.com/opensoft/openPass-code/actions/runs/51140575393)
+passed all twelve jobs across four attempts on the same commit. Firefox
+passed on the second attempt. A Chrome 120 window lookup failed on that
+attempt. The [core tests](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157956211111)
+and [NVDA capture](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157956211595)
+passed on the third. The Edge popup connection closed while tabbing
+to Autofill. The [isolated Edge retry](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157964759337)
+passed on the fourth. Browser automation remains intermittent. Both
+Android jobs passed on the first attempt. Signed Samsung confirmation
+remains open under task 3.13.
 
 #### Chromium device test job
 
