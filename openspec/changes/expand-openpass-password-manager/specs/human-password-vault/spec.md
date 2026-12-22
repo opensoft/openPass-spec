@@ -506,6 +506,17 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **AND** cancellation, failed verification, an expired or replayed request, loss of authorization or a failed replacement write SHALL NOT activate the proposed kit or restore a removed permission
 - **AND** an ambiguous network result SHALL direct the owner to check kit status before trying again
 
+#### Scenario: Identify the usable copy after interrupted replacement
+
+- **GIVEN** a Personal vault owner generates a replacement using a fresh phone proof or the passphrase
+- **WHEN** the owner views or downloads the proposed kit
+- **THEN** the saved file and setup screen SHALL identify it with the same non-secret kit ID, distinct from the current active kit ID
+- **AND** the ID alone SHALL confer no recovery authority and SHALL reveal neither the recovery code nor a managed capsule
+- **WHEN** activation is interrupted before or after the service commits
+- **THEN** the client SHALL discard the pending confirmation, lock Personal, ask the owner to keep both copies and direct them to compare the IDs after unlocking
+- **AND** the reopened vault SHALL show the service-confirmed active ID without showing the code or replaying activation. If no ID is available, the client SHALL avoid claiming that a particular copy is valid
+- **AND** the copy identified as active SHALL recover the original items at their existing revisions
+
 #### Scenario: Roll back during or after phone kit replacement
 
 - **GIVEN** the owner has an active emergency kit and starts replacing it from a phone authorized for Personal
@@ -519,6 +530,7 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **GIVEN** an authorized phone begins emergency kit setup
 - **WHEN** the first proof arrives 90 seconds or more after issue, or the activation proof arrives ten minutes or more after its own challenge was issued
 - **THEN** the service SHALL reject the late proof and preserve the current kit, vault and phone permissions
+- **AND** the phone SHALL count delivery time against the ten-minute window, bound it by the service expiry and discard expired confirmations on receipt, resume and completion of the system prompt without submitting activation
 
 #### Scenario: Resume an unfinished phone activation after the idle lock
 

@@ -2399,6 +2399,44 @@ matched the deployment record. A separate anonymous HTTPS check
 matched the page and the three updated scripts. Neither result counts
 as a signed handset run. Task 3.13 remains open.
 
+#### Identifying the active kit after an interruption
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** Local Chromium 159 passed
+all 24 phone kit cases in disposable vaults. The six additional cases
+covered four interrupted replacements and two late confirmations.
+
+| Operation | Observed outcome |
+| --- | --- |
+| Phone and passphrase replacement interrupted before commit | After a fresh unlock, the active ID matched the previous copy. That copy recovered the revision 1 login. |
+| Phone and passphrase replacement interrupted after commit | The active ID matched the newly saved copy. It recovered the same revision 1 login. |
+| Setup reply delayed by 12 seconds, then 590 seconds elapsed | After idle lock and unlock, the expired request was absent. The client sent no activation. |
+| System confirmation completed after the deadline | The client discarded the request without sending it. Fresh setup succeeded in both expiry cases. |
+
+Both interruption paths cleared the displayed code and the sealed
+confirmation, locked Personal and directed the owner to compare IDs.
+All eight local service tests and three Chromium recovery and
+accessibility scenarios passed. Downloaded IDs matched the setup and
+active IDs, including for managed recovery. The managed service kept
+the recovery capsule private. Two more local mobile browser cases passed
+with openWallet absent or unreachable. A separate local check removed
+the ID field from a simulated older response. The screen asked the owner
+to retain both copies. A request that expired before a new prompt sent
+no activation and opened no prompt.
+
+On [code 454acdb](https://github.com/opensoft/openPass-code/commit/454acdb7c75848f8d55038d5ef3e8d3fdcc60c99)
+the [PR Android job](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934840335)
+and [expanded Android job](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157934908730)
+each passed the same 119 simulated Android cases, including all 24
+phone kit checks. The [account job](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934818010)
+passed 36 other device cases and 14 service rollback cases. The
+[code quality gate](https://github.com/opensoft/openPass-code/runs/157936248105)
+passed. Both the [Firefox](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934819302)
+and [Edge](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934818747)
+PR jobs passed. The [first expanded attempt](https://github.com/opensoft/openPass-code/actions/runs/51140575393/attempts/1)
+recorded Firefox approval focus, Edge capture and NVDA toolbar failures
+outside the kit tests. These job results cover simulated prompts.
+Signed Samsung confirmation remains open under task 3.13.
+
 #### Chromium device test job
 
 **December 22, 2026 UTC. Task 5.2.** The [earlier hosted code job](https://github.com/opensoft/openPass-code/actions/runs/50738707848/job/156568719258)
