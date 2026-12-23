@@ -532,6 +532,14 @@ The standalone personal vault SHALL allow an authenticated owner to activate and
 - **THEN** the service SHALL reject the late proof and preserve the current kit, vault and phone permissions
 - **AND** the phone SHALL count delivery time against the ten-minute window, bound it by the service expiry and discard expired confirmations on receipt, resume and completion of the system prompt without submitting activation
 
+#### Scenario: The owner keeps Personal open past the kit deadline
+
+- **GIVEN** the owner prepares an emergency kit with a phone or passphrase and keeps Personal open
+- **WHEN** the ten-minute setup window ends
+- **THEN** openPass SHALL clear the proposed ID, code and pending confirmation, explain the expiry and offer fresh setup
+- **AND** openPass SHALL refuse late attempts to view, copy, download or confirm the expired proposal even if the expiry timer was delayed
+- **AND** expiry SHALL leave the active kit, Personal items and phone permission unchanged, including when the owner resumed a replacement after the idle lock
+
 #### Scenario: Resume an unfinished phone activation after the idle lock
 
 - **GIVEN** the owner has accessed the generated code and Personal locks before activation

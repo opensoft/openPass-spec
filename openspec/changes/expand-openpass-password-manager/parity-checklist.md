@@ -2449,6 +2449,57 @@ passed on the fourth. Browser automation remains intermittent. Both
 Android jobs passed on the first attempt. Signed Samsung confirmation
 remains open under task 3.13.
 
+#### Keeping Personal open past the kit deadline
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** In local Chromium 159,
+activity kept Personal open for 601 seconds on disposable vaults. Both
+phone and passphrase setup cleared the code and saved confirmation,
+removed Download and Activate, and returned keyboard focus to Emergency
+kit. Starting again produced a different ID. A delayed timer could not
+allow a late download. All three cases failed on code `454acdb` before
+the fix.
+
+A fourth case resumed a replacement after the five-minute idle lock.
+Reopening Personal with the original passphrase preserved the earlier
+deadline. The expiry notice remained visible, fresh setup was available,
+and the active kit ID, item and phone permission were unchanged.
+
+All 28 phone kit tests, three recovery and accessibility cases and two
+mobile browser cases passed locally. Four additional checks delayed
+the timer and tried View, Copy, saved-copy confirmation and Activate
+in separate sessions. All four refused the expired operation without
+an activation request or a change to the login or phone permission.
+
+The four new cases and four idle-lock cases also passed against a local
+copy of the isolated QA service with the five updated files. The live
+QA service was unchanged. These tests use simulated phone prompts.
+Signed Samsung acceptance under task 3.13 remains open.
+
+#### Expiry on an Android screen kept open
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** Android 14 WebView
+113.0.5672.136 passed two local touch tests on the pending expiry fix.
+One ran without a wallet adapter. The other observed an unavailable
+openWallet lookup after each of the two unlocks.
+
+- Activity kept Personal open while the isolated browser and service clocks
+  advanced 601 seconds. The expiry notice fit on screen without scrolling or
+  horizontal overflow. The old code, proposed ID, confirmation and sealed
+  request were gone. The service received no activation. The encrypted login
+  and phone permission matched their original values.
+- Fresh setup generated a different ID and submitted one activation. One
+  renewed, linked phone permission showed use. Both phone unlock and the
+  original passphrase reopened the same revision 1 login with the expected
+  synthetic password.
+
+The test used the local web module with SHA-256
+`e9ca9426699abb7a9a3affcad0ae6ec45c345d243e816240c74ba0de087976cb`
+and Node 24.21.0. The Android WebView used the loopback service and simulated
+account and device keys, Auth Tab and system prompts. The test package and
+port mapping were removed. The disposable emulator and its dedicated ADB
+server were retired. Hardware-backed confirmation on the signed Samsung
+client is still required.
+
 #### Chromium device test job
 
 **December 22, 2026 UTC. Task 5.2.** The [earlier hosted code job](https://github.com/opensoft/openPass-code/actions/runs/50738707848/job/156568719258)
