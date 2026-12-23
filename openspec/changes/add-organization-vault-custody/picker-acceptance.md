@@ -86,7 +86,7 @@ passed in Linux and Windows Edge. Application Control blocked the
 Windows executable before it could open the picker.
 
 The [hosted Windows launcher](#hosted-windows-launcher) later passed on
-the combined candidate. Task 4.1 still needs physical Android checks. The Android
+the combined candidate. See [Samsung results](#samsung-employee-switching-and-cancellation) for task 4.1. The Android
 bridge and touch viewport did not use a handset or a system prompt.
 A [later local build](employee-acceptance.md#native-chromium-toolbar)
 exercised the native toolbar in both companies for task 4.2.
@@ -159,7 +159,7 @@ again on each of Chromium, Firefox and Edge. Both Linux launcher cases
 passed again in a network-isolated container. These are local results.
 See the [hosted Windows launcher](#hosted-windows-launcher) for the later
 desktop run. The [December 23 assembly results](employee-acceptance.md#non-apple-evidence-for-the-pinned-assembly)
-cover the merged implementation. Signed Android and TalkBack remain open.
+cover the merged implementation. See the [Samsung outage test](#samsung-cancellation-with-openwallet-unreachable) and [deferred TalkBack checks](#employee-talkback-at-final-release).
 
 ### Home Screen switching and background lock
 
@@ -216,8 +216,8 @@ pinned loopback origin. The phone bridge was simulated.
 This completes the Windows rerun that local Application Control blocked.
 The [hosted browser and device results](../expand-openpass-password-manager/parity-checklist.md#hosted-checks-on-90a9a5e)
 cover the same commit. The [merged Windows and Linux results](employee-acceptance.md#hosted-results-on-the-merged-code)
-include both destination switches. Signed Android and TalkBack still need
-the physical checks below.
+include both destination switches. The physical checks and their results
+appear below.
 
 ### Physical Android handoff
 
@@ -226,9 +226,9 @@ Confirm the intended primary Android profile before sign-in and after the
 browser returns. Leave any cloned copy and existing vault data untouched.
 Repeat with openWallet absent and with its lookup unreachable.
 
-1. Open My vaults. Check the Personal, Family and company groupings. With
-   TalkBack, check the selected name and lock status, including the empty
-   organization. Confirm that opening the list alone preserves Personal.
+1. Open My vaults. Check Personal, Family, both companies and the empty
+   organization. Verify the selected vault and lock state. Confirm that
+   opening the list alone preserves Personal.
 2. Switch to Family, verify the previous view is cleared and use the
    separate Family unlock. Reopen the test login without editing it.
 3. Select the first Employee vault, verify it starts locked and unlock it.
@@ -242,3 +242,140 @@ Repeat with openWallet absent and with its lookup unreachable.
 
 Record device results separately from the browser and simulated bridge.
 Exclude credentials, private identifiers and vault content from evidence.
+
+### Samsung Employee switching and cancellation
+
+**December 23, 2026 UTC. Tasks 4.1 and 4.4.** The signed Android QA app
+used a disposable account and a synthetic issuer with openWallet absent.
+The tester reported that Lab opened locked after leaving Studio and was
+empty after unlock. The service showed one Studio login at revision 1
+and no Lab records at that point.
+
+The tester confirmed the first Lab save, then canceled a second new login.
+The phone showed Lab unlocked with its ownership notice and no confirmation
+dialog. The service showed one Lab login and one Studio login, each at
+revision 1. No second Lab record or additional revision appeared. This
+checks the combined outcome. There was no separate snapshot between taps.
+
+**Return from Lab to Studio passed after sign-in.** The tester reported
+that Studio started locked and showed only the Studio login after unlock.
+The handset showed Studio unlocked with its ownership notice. The new
+work login form had empty title, website, username and password fields.
+No Lab label or pending confirmation was visible. The service still showed
+one login per company at revision 1. Employee had locked before
+this return check, so it does not establish when the Lab draft cleared.
+
+**Cancel in Studio and switch to Lab passed.** The tester canceled a new
+Studio login, switched directly to Lab and saw only the existing Lab login.
+The handset showed Lab unlocked with its ownership notice. The title,
+website, username and password fields were empty. No Studio label, draft
+title or pending confirmation was visible. Before the attempt and on two
+subsequent service checks, Studio and Lab each had exactly one login at
+revision 1. Neither company gained a login or a revision.
+
+**Lab to locked Family passed.** After the tester selected Family, the
+handset showed Family selected, a blank protected unlock-code field and
+an enabled **Unlock shared vault** button. No company label, work login
+or Employee editor was visible. The service still showed one login each
+in Studio and Lab, both at revision 1.
+
+**Separate Family unlock and read passed.** The tester unlocked Family
+with its separate shared vault code, saw only the Family test login and
+opened its details without editing. The service showed exactly one Family
+login at revision 1 before and after the read. Studio and Lab each kept
+one login at revision 1. The handset had returned to the locked Family
+screen by the follow-up check. The tester observed the open detail view.
+
+Personal matched its baseline, Family stayed at revision 1 and the service
+recorded zero passkey references and zero wallet requests. Both companies
+already had records for this check.
+
+### Samsung cancellation with openWallet unreachable
+
+**December 23, 2026 UTC. Tasks 4.1 and 4.4.** On a fresh disposable
+store, the browser preflight displayed the unavailable wallet notice
+after one simulated failed lookup. Studio and Lab both started empty.
+
+**Cancel passed.** With the Studio confirmation open on the handset,
+the service showed zero Employee revisions. The tester tapped Cancel.
+Repeated checks showed no records or revisions in either company.
+Personal matched its baseline and Family remained at revision 1.
+There were zero passkey references and no further wallet requests.
+
+**Destination check.** The tester reported switching to Lab. Repeated handset
+checks showed four blank fields and no confirmation dialog, but both
+the ownership notice and the new login form named Studio. No save was
+confirmed on that screen. The cause of the initial selection mismatch
+remains undetermined. A later review named Lab and identified the
+audience and recovery authority. Employee locked before confirmation.
+Both companies still had zero revisions after the reset.
+
+**Confirm in Lab passed after sign-in.** The tester signed in again and
+confirmed the Lab login. The Samsung showed Lab as owner and reported a
+successful save at revision 1. Read-only checks of the disposable store
+matched the sole current item to its only history entry.
+
+| Destination | Current logins | History entries | Revision |
+| --- | ---: | ---: | --- |
+| Studio | 0 | 0 | None |
+| Lab | 1 | 1 | 1 |
+
+Personal matched its baseline and Family stayed at revision 1. Passkey
+references remained at zero. The only wallet request was the simulated
+failed lookup during preflight. No additional request occurred during
+cancellation, the reset or the successful save.
+
+### Employee picker and time limits
+
+The [verified assembly](employee-acceptance.md#samsung-test-baseline) supplied
+the code for these local checks. They used synthetic data and a touch
+browser. The original Samsung tap sequence was not recorded.
+
+**Destination.** Both Employee picker tests passed in Chromium with
+openWallet absent and unreachable. A separate touch replay canceled a
+review before each switch. Studio to Lab at 360 and 320 CSS pixels and
+Lab to Studio at 768 and 412 all required an independent unlock. Each
+form named the intended company, had four empty fields and showed no
+pending review. The replay left both companies empty.
+
+Tapping the business heading left the picker open. Selecting the current
+Studio entry closed it without changing companies. Tapping **New work
+login** then showed a blank Studio form. This reproduces the observed
+screen, but does not establish which control the tester tapped. Selecting
+**Employee · lab** did not reproduce a wrong destination. On the next
+handset check, observe the selected button, the locked company name and
+the review owner in sequence. Stop before confirmation if they differ.
+
+**Time limits.** All nine Employee service tests passed. In a separate
+clock-controlled service check, the client requested a list every 20
+seconds. Listing and reopening Employee succeeded at second 299 without
+extending the deadline. At second 300 both requests returned HTTP 403.
+The account session and directory still returned HTTP 200. A new sign-in
+restored access. A Chromium clock check advanced an active Lab review
+to its deadline. The dialog closed, the vault locked, all four fields
+cleared and no Employee revision appeared.
+
+Employee access ends at the earlier of session expiry and five minutes
+after the provider's verified authentication time. Interaction restarts
+the separate idle timer. It cannot extend Employee authorization. See
+[sign-in](https://github.com/opensoft/openPass-code/blob/56ac67104369e657c86ffb06694b81e1e9fdab86/src/human-vault/sign-in.ts#L153),
+[Employee access](https://github.com/opensoft/openPass-code/blob/56ac67104369e657c86ffb06694b81e1e9fdab86/src/human-vault/server.ts#L1021)
+and [the lock timer](https://github.com/opensoft/openPass-code/blob/56ac67104369e657c86ffb06694b81e1e9fdab86/src/human-vault/web/vault-lock.mjs).
+The QA reset was consistent with this deadline.
+
+**Suggested follow-up.** Make the destination explicit on selection.
+Show the remaining Employee access time and offer fresh sign-in before
+a new review when little time remains. After expiry, require a new
+review and keep the expired draft cleared. These are recommendations.
+The sign-in policy and application behavior are unchanged.
+
+### Employee TalkBack at final release
+
+On December 23, 2026, the sponsor deferred the remaining manual Employee
+TalkBack checks to final release testing. Keep functional switching and
+save isolation in the current signed Android run. Record speech separately.
+
+On a physical handset, use TalkBack to check the selected vault name,
+company, lock state and empty organization. Check that the save review
+announces ownership, audience and recovery authority. After switching
+companies, verify that focus and announcements identify the new destination.
