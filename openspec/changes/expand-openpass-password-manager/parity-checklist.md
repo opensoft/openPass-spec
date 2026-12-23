@@ -29,6 +29,9 @@ release decisions have separate gates.
   [published beta rebuild](#android-autofill-from-the-published-beta)
   reproduced the two unsigned provider packages. Repeat the affected
   physical checks for a change to the provider, signer or profile.
+- The release owner deferred the [remaining signed Android kit checks](#samsung-kit-cancellation-activation-and-recovery)
+  in task 3.13 to final release testing. Continue other non-Apple checks
+  now. Keep 3.13 open until the physical results are recorded.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
   on the selected release candidate, including incident recovery and
   credential rotation at the affected services. See the
@@ -2317,13 +2320,53 @@ The isolated Android QA rollout used the existing signed QA 11 client. The insta
 **Signed client handoff, December 22, 2026 UTC.** A second HTTPS read
 returned 200 and matching SHA-256 digests for the QA 11 index and the
 three updated scripts (`vault.mjs`, `device-controls.mjs`, `crypto.mjs`).
-This check used the anonymous web assets only. Follow the signed phone
-steps in `clients/android-vault/README.md`. Cancel the first prompt before
-generating a code. After saving a copy, cancel the activation prompt and
-check that saved-copy confirmation resets. Only the deliberate retry
-should activate the kit and lock Personal. Reverify this phone and check
-both unlock routes. Keep recovery codes out of the evidence. Task 3.13
-still requires the physical result.
+This check used the anonymous web assets only. For the signed phone
+procedure see `clients/android-vault/README.md`. The [Samsung results and
+final release steps](#samsung-kit-cancellation-activation-and-recovery)
+below cover what to resume. Keep recovery codes out of the evidence.
+
+#### Samsung kit cancellation, activation and recovery
+
+**December 23, 2026 UTC. Task 3.13, partial physical acceptance.**
+The isolated Test 3.9 service used the five changed application files
+from [code 6fb939a](https://github.com/opensoft/openPass-code/commit/6fb939adee738c67f4f4d5d80960da6dc682429b)
+on the signed QA 11 client. Both [regular](https://github.com/opensoft/openPass-code/actions/runs/51220273280)
+and [expanded non-Apple](https://github.com/opensoft/openPass-code/actions/runs/51220329850)
+workflows passed on their first attempt. The two simulated Android jobs
+each passed all 123 tests, including the four foreground expiry cases.
+
+- The Samsung operator reported cancelling the first system prompt.
+  The screen showed **Phone confirmation incomplete**, kept Personal
+  unlocked and displayed no recovery code. The operator then continued
+  through activation and recovery before the service was checked. The
+  audit contains one successful setup sequence and no separate record
+  proving the earlier cancellation. There was no intermediate snapshot.
+- The service recorded one kit activation. It retired the original
+  Personal permission and issued one replacement in the same operation.
+  Recovery consumed the kit and retired that exact replacement. No phone
+  unlock completed with the renewed permission before recovery.
+- The read-only comparison with the deployment baseline matched the
+  encrypted login at revision 1, attachments and account registration.
+  One account device remained, with zero Personal permissions and no
+  active kit. Database integrity and foreign-key checks passed.
+
+**Deferred to final release testing on December 23, 2026 UTC.** The release
+owner deferred the remaining physical checks for task 3.13. Keep the
+results above and resume on the signed Android release candidate using
+the disposable test vault. No repeat of the completed recovery is needed.
+
+1. Open Personal with the post-recovery passphrase and confirm the saved
+   test login at revision 1. Verify the registered phone and enable its
+   Personal permission again.
+2. Prepare and privately save a fresh kit. Confirm the saved copy, then
+   cancel the second system prompt for activation. Check that the saved-copy
+   box clears, the active kit state stays unchanged and the existing
+   Personal permission still works.
+3. Confirm the saved copy again and approve activation. Compare the saved
+   kit ID with the active ID. Keep the kit unused.
+4. Lock and reopen Personal separately with the renewed phone permission
+   and the passphrase in use immediately before activation. Confirm the
+   same login and revision 1 after each unlock.
 
 #### Phone recovery with two devices
 
@@ -4842,6 +4885,44 @@ The encrypted login stayed byte-identical at revision 1. After both
 recoveries, upgrading again brought back neither the consumed kit nor
 a retired Personal permission. The test used simulated device keys and
 system prompts. It does not complete signed-phone task 3.13.
+
+### Lost kit activation reply across rollback
+
+**December 23, 2026 UTC. Task 5.2, standalone local regression.** The
+candidate used [code 6fb939a](https://github.com/opensoft/openPass-code/commit/6fb939adee738c67f4f4d5d80960da6dc682429b)
+with local changes to the browser tests and the workflow test count.
+Each run used one disposable database across the earlier service, the
+candidate, the earlier service again and finally the candidate. Each
+version served its own client and used its own locked dependencies.
+
+| Earlier version | Exported source, extension and package files matched to Git | Passed |
+| --- | ---: | ---: |
+| [Published beta](https://github.com/opensoft/openPass/releases/tag/v0.2.0-beta) at [5b623b2](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d) | 150 | 18/18 |
+| [Assembly 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f) at [ef0159c](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc) | 151 | 18/18 |
+
+All 161 corresponding candidate files matched. Each suite covered four
+account decisions and five kit cases with openWallet absent and again
+with its lookup unreachable. The four new cases in each suite interrupted
+a phone replacement on either side of the activation commit.
+
+- Before commit, the previous kit and both permissions survived. After
+  commit, only the renewed Personal permission remained.
+- Both earlier versions accepted the original passphrase and left the
+  account-linked permission unavailable for phone unlock. After the
+  upgrade, sign-in, verification and a separate phone unlock succeeded.
+- The visible active ID matched the original copy before commit and the
+  replacement after commit. Activation was no longer offered. The
+  identified copy recovered the same encrypted login at revision 1.
+  The old passphrase failed after recovery and the new passphrase worked.
+
+Node 24.21.0 and Chromium 159 ran `tests/browser/trusted-devices.mjs`
+with `OPENPASS_TEST_ROLLBACK_ROOT` set to each earlier version and the
+filter `^Android (account|kit) rollback `. The four same-version
+interruption tests, 20 service tests for device trust, assurance and
+backup, and TypeScript checks also passed. The local workflow now
+requires at least 18 passing rollback tests against the assembly pin.
+This evidence uses simulated Android prompts. The [physical checks](#samsung-kit-cancellation-activation-and-recovery)
+remain deferred to final release testing.
 
 ### Device approval across a beta upgrade and rollback
 
