@@ -252,10 +252,22 @@ OPENPASS_TEST_EMPLOYEE_BROWSER=chromium node --test tests/browser/employee-custo
 OPENPASS_TEST_EMPLOYEE_BROWSER=firefox node --test tests/browser/employee-custody.mjs
 ```
 
+### Hosted Employee browser checks
+
+On December 23, 2026 UTC, both Chromium and Firefox passed the Employee
+transfer and recovery scenario at [code 27934ff](https://github.com/opensoft/openPass-code/commit/27934ff6975db48f8e8fd9a9a92bf3d710e5f3c6).
+Each of the following jobs ran both browsers in step 14.
+
+- [Pull request run](https://github.com/opensoft/openPass-code/actions/runs/51252253670/job/158314196154#step:14:1)
+- [Expanded non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/51252255502/job/158314211072#step:14:1)
+
+All 12 non-Apple jobs passed in the expanded run. The links above identify
+the Employee step for [code PR #127](https://github.com/opensoft/openPass-code/pull/127).
+The pinned assembly above predates the new workflow step.
+
 ### Remaining qualification
 
 Keep tasks 4.1 and 4.4 open. The [signed Android and TalkBack checks](picker-acceptance.md#physical-android-handoff)
-still require a handset. The new browser step has local results only.
-Before archival, attach its hosted result and verify the final pins.
+still require a handset. Verify the final assembly pins before archival.
 Apple clients remain deferred to a future release. No existing QA vault
 or live pilot was used.
