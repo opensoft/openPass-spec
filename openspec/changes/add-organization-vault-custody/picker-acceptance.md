@@ -158,7 +158,8 @@ After adapting the test for WebView, the four browser picker cases passed
 again on each of Chromium, Firefox and Edge. Both Linux launcher cases
 passed again in a network-isolated container. These are local results.
 See the [hosted Windows launcher](#hosted-windows-launcher) for the later
-desktop run. Signed Android, TalkBack and assembly pins remain open.
+desktop run. The [December 23 assembly results](employee-acceptance.md#non-apple-evidence-for-the-pinned-assembly)
+cover the merged implementation. Signed Android and TalkBack remain open.
 
 ### Home Screen switching and background lock
 
@@ -214,8 +215,9 @@ pinned loopback origin. The phone bridge was simulated.
 
 This completes the Windows rerun that local Application Control blocked.
 The [hosted browser and device results](../expand-openpass-password-manager/parity-checklist.md#hosted-checks-on-90a9a5e)
-cover the same commit. Signed Android, TalkBack and assembly verification
-remain separate.
+cover the same commit. The [merged Windows and Linux results](employee-acceptance.md#hosted-results-on-the-merged-code)
+include both destination switches. Signed Android and TalkBack still need
+the physical checks below.
 
 ### Physical Android handoff
 

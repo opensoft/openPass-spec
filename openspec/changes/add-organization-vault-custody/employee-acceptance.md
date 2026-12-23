@@ -200,11 +200,74 @@ rerun](picker-acceptance.md#android-webview-and-desktop-rerun) covers
 the additional Edge keyboard assertions and both simulated mobile
 company switches.
 
-## Remaining qualification
+## Non-Apple evidence for the pinned assembly
 
-The [combined Windows build](picker-acceptance.md#hosted-windows-launcher)
-passed the launcher checks. Task 4.1 still needs signed Android and TalkBack
-acceptance. Apple testing is deferred. Task 4.4 still needs review, remaining
-client evidence and assembly pin verification. Bulk vault search latency,
-store submission, production key management and a live pilot were outside
-these local checks.
+**December 23, 2026 UTC · Tasks 4.1 and 4.4.** [Assembly 665b6ab](https://github.com/opensoft/openPass/commit/665b6ab2d716dd76786cad3b29c8101f39fd073b)
+pins [code b00e88f](https://github.com/opensoft/openPass-code/commit/b00e88f8944bc9d5964555586609f8f945b2f1b6)
+and [spec 26f7c39](https://github.com/opensoft/openPass-spec/commit/26f7c398bbe184e87643fc0a318e3c40a070dad3).
+Both gitlinks and the recomputed tree digests matched the pin manifests.
+[Hosted assembly validation](https://github.com/opensoft/openPass/actions/runs/51239360222)
+passed. Strict OpenSpec validation passed all six items at the pin.
+
+### Hosted results on the merged code
+
+The [main workflow](https://github.com/opensoft/openPass-code/actions/runs/51238956007)
+passed. The picker and desktop switching cases ran with openWallet absent
+and again with the lookup service unreachable.
+
+| Client | Verified behavior |
+| --- | --- |
+| [Chromium](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423843) | The Family picker hid unconfigured Employee destinations. The Employee picker kept Family and two companies separate. All four cases passed. |
+| [Chromium toolbar and Home Screen](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423500) | The native toolbar blocked stale Employee saves and fills. Both simulated Home Screen cases cleared the pending save when backgrounded. |
+| [Firefox](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423500) and [Edge](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423777) | Each owner browser passed the four Family and Employee picker cases with a simulated Android client. |
+| [Linux](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423500) and [Windows](https://github.com/opensoft/openPass-code/actions/runs/51238956007/job/158270423176) | Both launchers passed both company switches. The service tests also passed the [two-store rollback](picker-acceptance.md#two-store-rollback). |
+
+### Local Employee browser checks
+
+The hosted run above did not invoke `tests/browser/employee-custody.mjs`.
+A local test and workflow change ran that file in Chromium 159 and
+Firefox 159 against the pinned implementation. Both browsers used
+disposable services, synthetic logins and separate employee, recipient
+and Super Admin browser contexts.
+
+- Both transfer and recovery dialogs focused Cancel, described the action
+  and passed automated accessibility checks. Escape dismissed each
+  dialog without revealing a password or changing custody.
+- After one item changed during a two-item review, the recipient received
+  the unchanged item at revision 1. The edited item stayed with the original
+  employee at revision 2. The audit recorded one transfer and one denial.
+- Cancelling recovery added no recovery outcome. Explicit confirmation
+  recorded one release for the selected reason. The recovered login and
+  attachment matched the synthetic originals. Going offline locked the
+  recipient's view. The passkey reference table remained empty.
+
+The two browser cases, 14 Employee and Family service tests, eight picker
+cases across the two owner browsers and two simulated Home Screen cases
+passed locally without skips. TypeScript checks passed. Reproduce the
+new workflow step from the code leg with its locked dependencies and
+Playwright browsers installed.
+
+```sh
+OPENPASS_TEST_EMPLOYEE_BROWSER=chromium node --test tests/browser/employee-custody.mjs
+OPENPASS_TEST_EMPLOYEE_BROWSER=firefox node --test tests/browser/employee-custody.mjs
+```
+
+### Hosted Employee browser checks
+
+On December 23, 2026 UTC, both Chromium and Firefox passed the Employee
+transfer and recovery scenario at [code 27934ff](https://github.com/opensoft/openPass-code/commit/27934ff6975db48f8e8fd9a9a92bf3d710e5f3c6).
+Each of the following jobs ran both browsers in step 14.
+
+- [Pull request run](https://github.com/opensoft/openPass-code/actions/runs/51252253670/job/158314196154#step:14:1)
+- [Expanded non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/51252255502/job/158314211072#step:14:1)
+
+All 12 non-Apple jobs passed in the expanded run. The links above identify
+the Employee step for [code PR #127](https://github.com/opensoft/openPass-code/pull/127).
+The pinned assembly above predates the new workflow step.
+
+### Remaining qualification
+
+Keep tasks 4.1 and 4.4 open. The [signed Android and TalkBack checks](picker-acceptance.md#physical-android-handoff)
+still require a handset. Verify the final assembly pins before archival.
+Apple clients remain deferred to a future release. No existing QA vault
+or live pilot was used.
