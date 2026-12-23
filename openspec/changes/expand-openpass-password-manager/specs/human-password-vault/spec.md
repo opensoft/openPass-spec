@@ -19,10 +19,55 @@ openPass SHALL authenticate human users through its configured sign-in provider,
 
 - **WHEN** the signed-in owner opens the personal vault account menu
 - **THEN** openPass SHALL show the signed-in user name in prominent bold text, followed by Vaults, Offline Mode, Account and Sign out in that order
-- **AND** in the Personal-only MVP, Vaults SHALL show Personal selected and explain why Add vault is unavailable
+- **AND** Vaults SHALL offer Add vault and show Personal selected only when it exists
 - **AND** when organization selection is enabled, Vaults SHALL follow the organization-vault-custody requirements for Family, Business and standalone Personal access
 - **AND** entering the picker SHALL preserve the current vault, permissions and lock state
 - **AND** sign-out SHALL clear the displayed user name and hide the current vault
+
+#### Scenario: Start on My vaults after sign-in
+
+- **WHEN** a signed-in user opens the personal vault service
+- **THEN** My vaults SHALL show the current user's available vaults and Add vault without opening protected items
+- **AND** on the Android account-device client the signed-in home SHALL hide unlock and recovery controls until the owner selects a vault. Verification SHALL remain available on the home screen
+- **AND** selecting a locked Personal vault SHALL use the existing authorized unlock flow independently of device verification
+- **AND** returning to My vaults or locking Personal SHALL clear any passphrase and recovery inputs and close the unlock view
+- **AND** switching to a shared vault SHALL clear the prior vault context and recheck authorization at the destination
+- **AND** sign-out, session loss and travel restrictions SHALL clear the home list and dismiss pending setup
+- **AND** late membership responses SHALL NOT repopulate a retired view
+
+#### Scenario: Group vaults without inventing access
+
+- **WHEN** My vaults displays the Android account directory
+- **THEN** it SHALL display at most one Personal and one Family entry and group companies separately from organizations
+- **AND** an explicitly enabled QA preview MAY show clearly labeled, non-interactive Family, Company A and Organization B samples. A real family SHALL replace the sample
+- **AND** samples SHALL have no vault identifiers, unlock actions, membership requests or persisted data. Failed membership lookups SHALL offer retry without substituting samples for actual access
+
+#### Scenario: Keep Personal private under an active Family
+
+- **GIVEN** the owner has an existing Personal vault and a pending Family invitation
+- **WHEN** the owner accepts the invitation and returns to My vaults
+- **THEN** the client SHALL group the same Personal controls under the active Family heading and state that Personal stays private
+- **AND** a late membership update SHALL preserve focus and lock state. An unrelated shared vault SHALL remain outside the Family group
+- **AND** before acceptance or after removal the client SHALL show Personal independently, preserving its owner, device permissions, keys and item revisions
+- **AND** a failed lookup or sign-out SHALL clear the Family label. A failed lookup SHALL still allow the owner to select Personal
+
+#### Scenario: Add the first Personal vault once
+
+- **GIVEN** the service has confirmed the signed-in user has no Personal vault
+- **WHEN** the user chooses Create personal vault from the empty state or Add vault
+- **THEN** the same setup form SHALL require explicit confirmation with matching passphrases before creation
+- **AND** cancellation SHALL discard the inputs without a vault write
+- **AND** a repeat visit SHALL identify the existing Personal vault as Already added and offer no second creation action
+- **AND** failed lookups and stale setup attempts SHALL NOT create or replace a vault
+- **AND** Family, Business, Join organization and Accept invitation SHALL be labeled Coming soon and perform no registration or membership operations
+
+#### Scenario: Correct a passphrase as it is typed
+
+- **WHEN** a user repeats a passphrase for Personal creation, change or recovery
+- **THEN** the first differing or excess character SHALL immediately mark the repeat field invalid with a red outline and an accessible text warning
+- **AND** editing either field back to a matching prefix SHALL clear the warning while submission still requires an exact match
+- **AND** each passphrase field SHALL start masked and have its own accessible show or hide control that preserves typing focus
+- **AND** submitting, resetting or hiding the page SHALL mask revealed fields again
 
 #### Scenario: Lock the selected vault independently of device verification
 
@@ -204,6 +249,101 @@ openPass SHALL provide supported browser, desktop, and mobile workflows for gene
 - **THEN** openPass SHALL provide accessible control names and state, visible focus where applicable, and predictable focus after view changes
 - **AND** the client SHALL expose task feedback to assistive technology without announcing protected credential values as status messages
 
+### Requirement: Register and verify devices before opening a vault
+
+After sign-in, openPass SHALL offer account registration and verification independently of vault creation, selection, approval and unlock. Account verification SHALL NOT release any vault material.
+
+#### Scenario: Register a phone before opening Personal
+
+- **GIVEN** a signed-in owner on a supported Android profile with Personal absent or locked
+- **WHEN** the owner chooses **Register device**, accepts or edits the suggested phone name and completes local authentication
+- **THEN** the client SHALL prove possession of a separate hardware-backed account signing key and show **Device verified** without asking for a vault passphrase
+- **AND** signing back in SHALL require fresh device verification. A qualification result or stored registration alone SHALL NOT count as verification
+
+#### Scenario: Verify a phone before Personal exists
+
+- **WHEN** the owner verifies the phone, starts creating Personal and cancels
+- **THEN** openPass SHALL clear the passphrase fields and leave the account verified without creating a vault
+- **AND** completing creation later SHALL create one vault and no device grant until the owner separately approves Personal
+
+#### Scenario: Sign in on a phone without the required secure hardware
+
+- **WHEN** Android reports that the required hardware is unavailable
+- **THEN** openPass SHALL explain the hardware limitation and offer passphrase access without an ineffective registration retry
+- **AND** it SHALL keep registration and device unlock unavailable and preserve the owner's existing items
+
+#### Scenario: Open the same app in another Android profile
+
+- **GIVEN** an account has a registered device and the current Android profile has no matching device key
+- **WHEN** the owner signs in to another copy of openPass
+- **THEN** the client SHALL explain that this copy is unregistered and how to return to the original app
+- **AND** if the platform prompt succeeds but signing fails, the client SHALL keep the vault locked and allow an inventory refresh without replacing the existing registration or requesting vault approval
+
+#### Scenario: Reuse the phone name across vaults
+
+- **WHEN** an owner opens account registration on Android
+- **THEN** the client SHALL suggest the Android device name when available, fall back to the model or an editable generic name and allow correction before submission
+- **AND** returning owners SHALL retain the registered name. Each new linked approval SHALL use that name and reject a different vault-specific label
+- **AND** identical labels SHALL NOT imply identical registrations or permit another profile to use a grant
+
+#### Scenario: Change device unlock in the open vault
+
+- **GIVEN** the phone is verified for the signed-in account and the owner has opened Personal
+- **WHEN** the owner opens vault settings
+- **THEN** the client SHALL show the registered phone name and an accessible **Allow this phone to unlock Personal** switch that reflects confirmed access
+- **AND** turning it on SHALL request explicit local platform approval for that phone and vault without a second device name, sign-in, pairing code or passphrase
+- **AND** cancellation, an expired request, loss of verification or a lock before approval SHALL prevent a pending proof from enabling the grant
+- **AND** turning it off SHALL retire the grant and end its bound sessions while preserving account registration, other permissions, vault keys and item revisions
+- **AND** the switch SHALL remain unavailable when the vault is locked or verification is missing. Remote approval SHALL still require a separate reviewed request
+
+#### Scenario: Authorize one vault independently
+
+- **WHEN** a verified phone requests access to Personal
+- **THEN** the client SHALL require separate vault-specific proof and explicit owner approval before allowing device unlock
+- **AND** opening or locking Personal SHALL NOT confer or remove account verification. Other vaults SHALL inherit no access
+- **AND** removing a single vault grant SHALL leave the account registration available for fresh verification
+
+#### Scenario: Roll back a service with account-linked device approvals
+
+- **WHEN** an operator returns to a supported vault-only service on the same database
+- **THEN** the service SHALL keep account-linked approvals ineligible for unlock while preserving eligible vault-only approvals within their original scope
+- **AND** after upgrading again, a retained linked grant SHALL require a fresh sign-in and account device verification before vault unlock
+- **AND** the upgrade SHALL NOT revive a revoked account registration, a removed Personal approval or a grant retired by recovery
+
+#### Scenario: Sign in after an SSO binding changes
+
+- **WHEN** a new provider subject replaces the previous subject for the same account
+- **THEN** the new subject SHALL NOT inherit the previous phone registration or unlock eligibility
+- **AND** registering the same phone under the new subject SHALL NOT reactivate the previous Personal grant
+
+#### Scenario: Review phones registered during an existing session
+
+- **GIVEN** a second phone registered after the owner signed in
+- **WHEN** the owner opens Account on the first phone
+- **THEN** openPass SHALL refresh the device list without opening a vault or renewing device verification
+- **AND** the client SHALL withhold stale removal controls on failure and discard results from earlier requests after a later refresh
+
+#### Scenario: Recover Personal while another registered phone is unlocking
+
+- **WHEN** the owner recovers Personal with the active emergency kit
+- **THEN** openPass SHALL end the other session, discard a late unlock result and retire the previous Personal grants
+- **AND** the Android client SHALL return focus to Personal in My vaults with the vault locked and the kit consumed
+- **AND** existing account devices SHALL require fresh verification and separate Personal approval to use device unlock again
+
+#### Scenario: Withdraw Personal access after a fresh sign-in
+
+- **GIVEN** a phone with a linked Personal grant signs in again, verifies its account registration and keeps Personal locked
+- **WHEN** another authorized client removes that Personal grant
+- **THEN** openPass SHALL end sessions verified by that registration, and the next account check SHALL return the affected phone to sign-in and clear its verification display
+- **AND** the registration SHALL remain available for verification after sign-in without restoring the removed grant
+- **AND** sessions using another registration or an independent browser SHALL remain active
+
+#### Scenario: Remove an account device
+
+- **WHEN** the owner confirms account removal on a verified phone and completes fresh authentication
+- **THEN** the service SHALL reject outstanding and future operations for that registration, revoke its linked grants and end its bound sessions
+- **AND** other phones, passphrase access, encrypted vault keys and item revisions SHALL remain unchanged
+
 ### Requirement: Personal vault unlock on a trusted device
 
 After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, vault-specific signing key, protected agreement material, platform user verification and current online authorization. Passphrase unlock, device unlock and recovery SHALL work with openWallet absent or unreachable. First-party passkey storage and ceremonies SHALL remain in openWallet.
@@ -221,7 +361,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** the owner explicitly approves the named target and verifies its fresh pairing request
 - **THEN** openPass SHALL verify target key possession and bind the one-use approval to the account, provider binding, origin, vault generation and target key
 - **AND** the authorized client SHALL wrap the existing data key for that target without disclosing plaintext keys to the service or changing the passphrase or item revisions
-- **AND** when a locked Android phone with verification support checks a successful approval from another client, it SHALL immediately show **Device registered** and offer **Verify device** without requiring a reload or opening Personal
+- **AND** when a locked phone confirms approval from another client, it SHALL offer a separate unlock for Personal without opening it. A legacy vault-only client MAY offer vault verification first
 - **AND** denied, expired, replayed or redirected approvals SHALL leave trust and vault data unchanged
 
 #### Scenario: Return from SSO to the requesting client
@@ -275,7 +415,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 
 #### Scenario: Verify while Personal stays locked
 
-- **GIVEN** a signed-in owner has an enrolled Android phone and a locked Personal vault
+- **GIVEN** a signed-in owner has an account-registered phone and a locked Personal vault
 - **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
 - **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
 - **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
@@ -290,6 +430,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **AND** it SHALL keep **Device verified** green as it starts a fresh check of the same device and session, then resume the 15-second countdown on success without a biometric prompt
 - **AND** neither the lock nor its checks SHALL release a key, extend the session or change the last-unlock record. Opening Personal again SHALL require fresh local authentication and online authorization
 - **AND** a failed check, disconnect, changed scope, revocation, session expiry or sign-out SHALL clear verified status. A late reply SHALL NOT restore it
+- **AND** if the account or Personal check fails while locking, a late success from the other check SHALL NOT restore device unlock or restart polling. The client SHALL keep the failure visible until the owner retries or connectivity changes
 
 #### Scenario: Unlock locally and lock again
 
@@ -305,6 +446,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **WHEN** a manual or scheduled check cannot contact openPass
 - **THEN** openPass SHALL lock the vault, clear protected content and replace the verified state with a visible connection explanation and a retry action
 - **AND** the explanation SHALL offer troubleshooting and a control to close it
+- **AND** a failed account or Personal check SHALL retain the connection notice through automatic locking until an explicit retry or connectivity change
 - **AND** a successful registration retry SHALL leave the vault locked until a fresh authorized unlock
 - **AND** if the service reports an expired or revoked session, openPass SHALL return to sign-in and clear the account and verification display
 
@@ -346,6 +488,64 @@ The standalone browser vault SHALL require explicit enrollment for offline acces
 ### Requirement: Standalone personal emergency recovery
 
 The standalone personal vault SHALL allow an authenticated owner to activate and retire an emergency kit using existing vault-key authority. A replacement client SHALL require both the owner's configured sign-in and the current kit to recover a forgotten vault passphrase. It SHALL prepare and use the kit locally and omit the recovery code, passphrase, and plaintext data key from service requests and storage.
+
+#### Scenario: Set up recovery from a phone authorized for Personal
+
+- **GIVEN** the owner has Personal open online and the verified account phone has a current unlock permission for Personal
+- **WHEN** the owner chooses fingerprint or device PIN and succeeds at a fresh system prompt for kit setup
+- **THEN** the client SHALL generate the kit locally without requesting the vault passphrase and require the owner to access and confirm saving the code outside openPass
+- **AND** account verification, an open vault, a previous unlock or a permission for another vault alone SHALL NOT authorize this path
+- **AND** the owner SHALL retain the standalone passphrase setup option without openWallet
+
+#### Scenario: Preserve access when activating a saved kit by phone
+
+- **GIVEN** the owner confirms saving the kit and the original phone and vault permission are still authorized
+- **WHEN** a second fresh system confirmation successfully opens the proposed next-generation permission locally
+- **THEN** the service SHALL bind activation to this one-use setup, session, registration, vault generation and permission, and atomically retire old grants and issue only the tested replacement for the initiating phone
+- **AND** the existing passphrase, encrypted items and revisions SHALL remain intact
+- **AND** cancellation, failed verification, an expired or replayed request, loss of authorization or a failed replacement write SHALL NOT activate the proposed kit or restore a removed permission
+- **AND** an ambiguous network result SHALL direct the owner to check kit status before trying again
+
+#### Scenario: Identify the usable copy after interrupted replacement
+
+- **GIVEN** a Personal vault owner generates a replacement using a fresh phone proof or the passphrase
+- **WHEN** the owner views or downloads the proposed kit
+- **THEN** the saved file and setup screen SHALL identify it with the same non-secret kit ID, distinct from the current active kit ID
+- **AND** the ID alone SHALL confer no recovery authority and SHALL reveal neither the recovery code nor a managed capsule
+- **WHEN** activation is interrupted before or after the service commits
+- **THEN** the client SHALL discard the pending confirmation, lock Personal, ask the owner to keep both copies and direct them to compare the IDs after unlocking
+- **AND** the reopened vault SHALL show the service-confirmed active ID without showing the code or replaying activation. If no ID is available, the client SHALL avoid claiming that a particular copy is valid
+- **AND** the copy identified as active SHALL recover the original items at their existing revisions
+
+#### Scenario: Roll back during or after phone kit replacement
+
+- **GIVEN** the owner has an active emergency kit and starts replacing it from a phone authorized for Personal
+- **WHEN** the service returns to a supported vault-only version using the same database
+- **THEN** the original passphrase SHALL still unlock the original encrypted items until the owner recovers or changes it
+- **AND** only the last activated kit SHALL recover the vault. Generating or viewing a proposed code SHALL NOT replace the active kit
+- **AND** recovery on the earlier service SHALL consume the kit and retire the Personal permissions. Upgrading again SHALL NOT revive them
+
+#### Scenario: A phone confirmation expires during kit setup
+
+- **GIVEN** an authorized phone begins emergency kit setup
+- **WHEN** the first proof arrives 90 seconds or more after issue, or the activation proof arrives ten minutes or more after its own challenge was issued
+- **THEN** the service SHALL reject the late proof and preserve the current kit, vault and phone permissions
+- **AND** the phone SHALL count delivery time against the ten-minute window, bound it by the service expiry and discard expired confirmations on receipt, resume and completion of the system prompt without submitting activation
+
+#### Scenario: The owner keeps Personal open past the kit deadline
+
+- **GIVEN** the owner prepares an emergency kit with a phone or passphrase and keeps Personal open
+- **WHEN** the ten-minute setup window ends
+- **THEN** openPass SHALL clear the proposed ID, code and pending confirmation, explain the expiry and offer fresh setup
+- **AND** openPass SHALL refuse late attempts to view, copy, download or confirm the expired proposal even if the expiry timer was delayed
+- **AND** expiry SHALL leave the active kit, Personal items and phone permission unchanged, including when the owner resumed a replacement after the idle lock
+
+#### Scenario: Resume an unfinished phone activation after the idle lock
+
+- **GIVEN** the owner has accessed the generated code and Personal locks before activation
+- **WHEN** the owner reopens Personal in the same session
+- **THEN** the client SHALL keep the code hidden and require a new saved-copy confirmation and fresh phone prompt before submitting a still-valid request
+- **AND** the client SHALL discard expired requests and offer fresh setup without activating the old code
 
 #### Scenario: Recover a vault on a replacement browser
 
@@ -451,6 +651,12 @@ openPass SHALL provide operators a consistent standalone vault snapshot encrypte
 - **THEN** openPass SHALL verify SQLite integrity and hold the restored database until the operator releases it using its receipt
 - **AND** it SHALL retire restored offline enrollments, shared and family memberships, family invitations, family benefit links, organization group memberships, item links, emergency kits, and recovery requests and invalidate pre-restore signed key updates before access can resume
 - **AND** it SHALL retain organization group definitions and required vault policies, and require fresh directory reconciliation at a newer revision
+
+#### Scenario: Restore without account or vault device authority
+
+- **WHEN** a backup includes the vault of an owner with a registered phone and an approved Personal grant
+- **THEN** the snapshot and restored database SHALL omit the account registration and device envelope, while the source retains both
+- **AND** even the original phone SHALL require a fresh registration and separate Personal approval before device unlock can resume
 
 #### Scenario: An eligible owner unlocks after recovery
 

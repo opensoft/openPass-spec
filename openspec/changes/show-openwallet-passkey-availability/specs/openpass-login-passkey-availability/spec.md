@@ -37,6 +37,15 @@ openPass SHALL keep lookup opt-in and independent of ordinary vault access. It S
 - **THEN** openPass SHALL continue its normal authorized vault actions and show the applicable wallet state without reporting an unverified match or absence
 - **AND** if a link exists, the holder SHALL be able to unlink the local reference regardless of wallet reachability
 
+#### Scenario: The wallet stops supporting a linked login's lookup version
+
+- **GIVEN** a lookup confirmed a passkey for the current linked login
+- **WHEN** the wallet withdraws that capability during a lookup, or the handoff becomes unavailable or is denied
+- **THEN** openPass SHALL clear the current match, announce that the saved link remains unconfirmed and hide Continue in openWallet until a fresh match
+- **AND** the saved link, local unlink action and password access SHALL remain available
+- **AND** cancelling a handoff SHALL preserve a still-current match, and an older response SHALL NOT replace a newer lookup
+- **AND** a separate legacy handoff SHALL remain usable with an unsupported lookup version
+
 #### Scenario: Another viewer opens a shared login
 
 - **WHEN** a different user opens a shared login or receives an exported item

@@ -110,7 +110,7 @@ The standalone vault SHALL allow an account to use approved external identity pr
 
 ### Requirement: SSO authorization for trusted-device unlock
 
-openPass SHALL support opt-in online personal vault unlock on qualified devices after configured sign-in. It SHALL require a current, policy-compliant account session and independent vault-key authority. An identity assertion, browser session, administrator action or managed app installation alone SHALL NOT authorize enrollment or decryption.
+openPass SHALL support opt-in online personal vault unlock on qualified devices after configured sign-in. It SHALL require a current, policy-compliant account session and independent vault-key authority. An identity assertion, browser session, administrator action or managed app installation alone SHALL NOT authorize a vault grant or decryption.
 
 #### Scenario: Enforce account and provider boundaries
 
@@ -129,10 +129,17 @@ openPass SHALL support opt-in online personal vault unlock on qualified devices 
 #### Scenario: Separate device verification from key release
 
 - **WHEN** the owner verifies a registered phone
-- **THEN** the client SHALL sign a purpose-specific message without key agreement. The service SHALL bind the one-time challenge to the session, enrollment, provider, vault generation and current policy
+- **THEN** the client SHALL sign a purpose-specific message without key agreement. The service SHALL bind the one-time challenge to the session, account registration, provider, origin and current policy independently of any vault generation
 - **AND** the service SHALL reject expired, replayed, substituted or cross-purpose proofs and recheck enrollment at confirmation and subsequent observations
 - **AND** confirmation SHALL return only the matching scope. It SHALL NOT release an envelope, confer unlock authority or change the last-unlock record
 - **AND** the client SHALL ignore results from superseded operations
+
+#### Scenario: Keep account and vault proofs separate
+
+- **WHEN** a client uses an account device for a new vault authorization
+- **THEN** the service SHALL check the same current registration at request, approval, challenge, completion and continued use
+- **AND** account proofs SHALL NOT satisfy vault challenges. Grant removal, key replacement and recovery SHALL prevent reuse of old vault envelopes
+- **AND** an existing vault-only grant SHALL NOT implicitly register a device at account level
 
 #### Scenario: Account for device operations
 
