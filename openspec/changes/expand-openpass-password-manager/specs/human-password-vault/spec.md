@@ -701,3 +701,12 @@ openPass SHALL provide authorization and format checks for importing and exporti
 - **WHEN** an unlocked owner verifies the current vault passphrase and requests a portable export
 - **THEN** openPass SHALL generate a local file for supported current non-passkey records and report omitted records
 - **AND** openPass SHALL keep plaintext export contents and passkey material outside the service
+
+#### Scenario: Personal changes while the owner prepares a plaintext export
+
+- **GIVEN** an unlocked owner has verified the vault passphrase and the browser is preparing a local export
+- **WHEN** another tab edits or archives an item before the final snapshot check, or the browser cannot confirm the snapshot
+- **THEN** openPass SHALL discard the prepared export without downloading a file or reporting successful rows
+- **AND** it SHALL explain how to retry while the vault is open
+- **AND** a fresh, authorized retry SHALL export only eligible current records
+- **AND** locking the vault before the final response SHALL prevent that response from starting a download
