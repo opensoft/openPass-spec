@@ -138,6 +138,25 @@ Web, browser extension, desktop and mobile clients SHALL present the same author
 - **AND** the client SHALL let the user change to an eligible destination and review the revised audience before saving
 - **AND** a lost grant or changed selection SHALL invalidate the previous confirmation without redirecting the write
 
+#### Scenario: Select the company by tapping its name
+
+- **GIVEN** the account has Employee access at two companies
+- **WHEN** the user selects a company name or its Employee row on My vaults or in the vault picker
+- **THEN** the heading and lock state SHALL be part of one keyboard and touch target with the company name
+- **AND** selecting another company SHALL clear the previous editor and confirmation and present the named destination locked
+- **AND** the work login editor SHALL name the selected company and Employee vault before the first input
+- **AND** group vaults SHALL remain separate actions, and membership without Employee access SHALL NOT create an Employee action
+
+#### Scenario: Employee authorization expires during a review
+
+- **WHEN** the user unlocks Employee
+- **THEN** the client SHALL show remaining access time from the server deadline on the open Employee screen, in the editor and during confirmation
+- **AND** the last minute SHALL show a warning before saving and inside confirmation without announcing each second
+- **AND** the user SHALL be able to start sign-in again after a warning that unsaved work will be cleared, or cancel that choice and keep working until the original deadline
+- **AND** activity, switching companies and unlocking again SHALL NOT extend the original authorization
+- **AND** at expiry the client SHALL lock Employee, dismiss pending actions, clear protected fields and explain how to sign in again
+- **AND** a pending review SHALL NOT save or resume after sign-in
+
 ### Requirement: Preserve existing vault boundaries
 
 Enabling or disabling organization support SHALL preserve existing vault identities, ownership, bindings, encryption, history and permissions. A change of ownership from Personal to a Business SHALL require a separate informed action by the unlocked Personal owner naming the company and the consequences of company recovery. Administrative reassignment SHALL never cross that boundary.

@@ -363,17 +363,57 @@ the separate idle timer. It cannot extend Employee authorization. See
 and [the lock timer](https://github.com/opensoft/openPass-code/blob/56ac67104369e657c86ffb06694b81e1e9fdab86/src/human-vault/web/vault-lock.mjs).
 The QA reset was consistent with this deadline.
 
-**Suggested follow-up.** Make the destination explicit on selection.
-Show the remaining Employee access time and offer fresh sign-in before
-a new review when little time remains. After expiry, require a new
-review and keep the expired draft cleared. These are recommendations.
-The sign-in policy and application behavior are unchanged.
+### Employee selection and expiry update
+
+**December 23, 2026. Candidate for tasks 4.1 and 4.4.** The checks
+below used disposable stores with the [tested code](https://github.com/opensoft/openPass-code/commit/949a24d0c9afadb2e0de71b68ed531ef98290049)
+in [openPass-code #128](https://github.com/opensoft/openPass-code/pull/128).
+The earlier handset observations describe the previous UI.
+
+- On My vaults and in Vaults, the company name and lock state now form
+  one Employee button. The selected row says Selected and shows its lock
+  state. The editor names the destination above Title.
+- All seven Chromium picker checks passed, including switching by tapping
+  the company name, keyboard selection, Family isolation and Home Screen
+  switching with openWallet absent and unreachable. The Employee custody
+  flows also passed in Chromium and Firefox. Type checking passed.
+- All ten service tests passed. At 299 seconds, reopening Employee kept
+  the original deadline. At 300 seconds, Employee refused access even
+  though the account session and directory were available. A new verified
+  authentication restored access.
+- The simulated phone used the server deadline and an accelerated browser
+  clock. The last minute showed a warning at Save and in the review.
+  Choosing **Keep working** retained the draft. Expiry closed the review,
+  cleared all four fields and returned to locked Employee. Neither company
+  received a revision. Personal matched the baseline, Family stayed at
+  revision 1 and the passkey table stayed empty.
+- A separate 360-pixel touch check followed **Sign in again** and
+  **Continue to sign in** to the Android sign-in screen. No automatic
+  submission or vault unlock was requested.
+
+**Samsung delivery check.** The existing signed Employee QA app uses
+the web UI from a dedicated disposable service. The package matched
+the installed QA build. Test sign-in and the directory check passed.
+Both companies started empty with openWallet unreachable. From the
+Samsung, TLS verification passed for both test endpoints. The Employee
+page, Employee controller, picker, home controller and stylesheet all
+matched the tested files byte for byte. No APK replacement was needed.
+
+**User testing deferred to RC1.** Run the remaining hands-on checks
+together on the first release candidate. On the Samsung, tap the Studio name, unlock
+and check the owner and countdown above Title. Switch by tapping the Lab
+name. Verify locked Lab, then open a blank Lab editor and check the owner.
+Check the final-minute warning and cancel the sign-in choice. Leave an
+unconfirmed save open until expiry. Verify cleared fields and no write
+before signing in again. Repeat the authorized sign-in flow and check
+that the discarded review does not return.
 
 ### Employee TalkBack at final release
 
 On December 23, 2026, the sponsor deferred the remaining manual Employee
-TalkBack checks to final release testing. Keep functional switching and
-save isolation in the current signed Android run. Record speech separately.
+TalkBack checks to release testing. Include them in the RC1 user test
+alongside the picker and timeout retest. Keep the previous functional
+evidence and record actual speech separately.
 
 On a physical handset, use TalkBack to check the selected vault name,
 company, lock state and empty organization. Check that the save review
