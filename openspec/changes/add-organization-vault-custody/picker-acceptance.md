@@ -408,6 +408,43 @@ unconfirmed save open until expiry. Verify cleared fields and no write
 before signing in again. Repeat the authorized sign-in flow and check
 that the discarded review does not return.
 
+### Employee sign-in restart
+
+**December 24, 2026 (UTC). Local automation for tasks 4.1 and 4.4.**
+The [pinned build](employee-acceptance.md#employee-expiry-baseline)
+ran with an expanded `tests/browser/trusted-devices.mjs`, a local sign-in
+provider and disposable stores. The simulated Android client ran in
+Chromium. The service and browser clocks advanced together.
+
+| Starting point | Action | Result after fresh sign-in |
+| --- | --- | --- |
+| Lab editor with all four fields filled and 25 seconds left | Choose **Continue to sign in** using the simulated Auth Tab return | My vaults showed Personal and Lab locked. Opening Lab required another explicit unlock. |
+| Unconfirmed Lab save | Choose **Keep working**, open the review, let it expire, then use **Sign in again** and the browser fallback | Expiry closed the review and cleared the fields. Choosing Lab again showed a locked vault. The old review never returned. |
+
+Both paths ran with openWallet absent and with it unreachable. In each
+case the account session was still valid when Employee requested a new
+sign-in. The service based the new five-minute deadline on the fresh
+authentication. The two Employee unlock requests each followed a tap.
+The next editor was blank. There were no save or confirmation requests
+and neither company acquired a revision. The Personal key and encrypted
+revision matched the baseline, Family remained at revision 1 and no
+passkey rows appeared.
+
+To repeat the four restart cases from the code root, run
+
+```sh
+OPENPASS_TEST_EMPLOYEE_PICKER=1 node --test \
+  --test-name-pattern='^(Android Employee restarts|Employee picker warns)' \
+  tests/browser/trusted-devices.mjs
+```
+
+All 13 Chromium checks passed, including the four restart cases, six
+other picker checks and three account registration and permission checks.
+The four restart cases also passed with Firefox and Edge as the owner
+browser (four each). All ten Employee service tests, JavaScript syntax
+and TypeScript checks passed. These are local results. The physical
+Samsung retest and TalkBack checks remain scheduled for RC1.
+
 ### Employee TalkBack at final release
 
 On December 23, 2026, the sponsor deferred the remaining manual Employee
