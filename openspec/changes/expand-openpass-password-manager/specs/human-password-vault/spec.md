@@ -629,6 +629,14 @@ The standalone vault SHALL let an unlocked owner share one active personal login
 - **AND** revealing a replacement SHALL require a complete link, a new explicit action and successful authorization for that link
 - **AND** an incomplete link SHALL leave the prior login hidden and give instructions to reopen the complete link
 
+#### Scenario: A shared login expires while the recipient's browser is asleep
+
+- **GIVEN** the recipient has revealed a shared login or is waiting for an authorized delivery
+- **WHEN** the browser resumes at or after the earlier of link expiry and recipient session expiry
+- **THEN** the receiving page SHALL clear the title, username, website and password on resume before accepting input, without waiting for the next server check
+- **AND** a delivery received after that deadline SHALL NOT reveal the login
+- **AND** an installed mobile view that entered the background SHALL keep those fields empty until a new explicit reveal succeeds
+
 #### Scenario: An owner inspects or ends a share
 
 - **WHEN** the owner views the selected item's links, revokes one, or archives or trashes the source item
