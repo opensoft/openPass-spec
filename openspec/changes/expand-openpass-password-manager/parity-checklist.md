@@ -71,7 +71,7 @@ release decisions have separate gates.
 | [S07](#standalone-travel-evidence) | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Partial. Chromium can remove and restore its single personal vault. A separately configured same-organization administrator can apply managed travel to a member. |
 | [S08](#standalone-credential-health-evidence) | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
 | [S09](#standalone-shared-vault-evidence) | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
-| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium shares an encrypted personal login copy with one configured recipient and supports expiry, revocation, and owner-visible history. |
+| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox and Edge cover same-tenant login sharing, expiry, revocation and [restoration](#item-links-after-archive-and-trash). |
 | [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium imports password CSV and openPass mixed JSON, reports each row, and exports eligible personal items after verifying the vault passphrase. |
 | [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
 
@@ -1144,9 +1144,45 @@ The [pull request run](https://github.com/opensoft/openPass-code/actions/runs/48
 
 Chromium created an encrypted snapshot and opened it as the selected recipient after signing in. A later edit preserved the original shared revision. The service denied other subjects, cross-tenant requests, and revocation through a different item's history. Owner revocation cleared a live receiving view on its next access check. Archiving the source withdrew active links, and the service rejected delivery at the expiry boundary. Owner history retained the recipient, revision, expiry, withdrawal and delivery count. The tests checked that request data and storage excluded the plaintext password and fragment key. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/29)
 
-This slice covers one standalone personal login and one configured recipient in Chromium. External and anonymous recipients, other items and attachments, shared-vault links, and additional clients remain open. Passkey storage remains in openWallet.
+The initial Chromium check covered one standalone personal login and one configured recipient. External and anonymous recipients, other items and attachments, shared-vault links, and additional clients remain open. Passkey storage remains in openWallet.
 
 The hosted Chromium fixture reran both sharing scenarios. It confirmed guest removal clears a revealed shared login and produces an attributed audit event. The recipient link resolved immediately before expiry, denied delivery at expiry, and showed as expired in owner history. Revoked links denied delivery and the open recipient view cleared the value. Protected audit entries covered successful creation, delivery and revocation, and denied delivery. [Chromium acceptance fixture](https://github.com/opensoft/openPass-code/blob/e9f6e47a862b5a360b9b31b2dec0a2a7055ceb30/tests/browser/standalone-accessibility.mjs) · [Hosted run](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230)
+
+### Item links after archive and trash
+
+**December 24, 2026 UTC. Task 2.9, S10.** Local browser tests used
+disposable owner and recipient accounts on the
+[assembly baseline](https://github.com/opensoft/openPass/commit/ac3d0adf715de93e5e483048c93fb28c9669437f)
+with the recipient page and test changes under review. Chromium, Firefox
+and Microsoft Edge each passed with openWallet absent and with an
+enrolled adapter reporting that the provider was unavailable.
+
+Following another share in the same tab can change only the URL fragment.
+Before the fix, Chromium retained the second fragment for the full
+eight-second check. The new handler clears the old details, removes the
+fragment from the address bar and waits for **Reveal shared login**.
+
+| Check | Observed result |
+| --- | --- |
+| Archive and restore | The recipient opened a revision 2 share. Archiving cleared the recipient view on the next access check. The same link still returned HTTP 403 after restoration. |
+| Trash and restore | A separate link worked before deletion. Restoring the login left that link revoked. After each restoration the service denied the old link without returning an encrypted copy. |
+| Owner history | Both retired links retained one delivery each. A fresh link for the restored revision 4 worked. The owner could still see both revoked shares. |
+| Replace a link in the same tab | An incomplete link cleared all four fields and hid the reveal action. The skip link preserved the current login. A delayed successful delivery for a previous share could not replace a newer denial. |
+| Expiry and isolation | The service accepted the status check one millisecond before expiry and denied delivery at expiry. The open view cleared on recheck. No retired encrypted copy remained in link storage. Recipient requests, link records and the sampled audit rows excluded the tested link keys and login values. |
+
+To repeat the two wallet cases per browser from the code root, run
+
+```sh
+for browser in chromium firefox msedge; do
+  OPENPASS_TEST_OFFLINE_BROWSER="$browser" node --test \
+    --test-name-pattern='keeps retired item links' \
+    tests/browser/standalone-accessibility.mjs || exit 1
+done
+```
+
+These are local web results for one configured recipient per link.
+Desktop launchers, mobile and extension qualification remain separate.
+Hands-on testing stays deferred to RC1.
 
 ## Standalone vault migration evidence
 

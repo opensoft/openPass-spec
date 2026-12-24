@@ -621,6 +621,14 @@ The standalone vault SHALL let an unlocked owner share one active personal login
 - **WHEN** a different account opens the link or the receiving account requests it at or after the expiry time
 - **THEN** openPass SHALL deny delivery without revealing the item or its encrypted copy
 
+#### Scenario: A recipient opens a second share in the same tab
+
+- **WHEN** the recipient follows another item link in a tab displaying a shared login or waiting for a delivery
+- **THEN** the page SHALL remove the new fragment from the address bar and clear the previous login and its reveal authority
+- **AND** a late reply for the previous link SHALL NOT display its fields or change the new link's status
+- **AND** revealing a replacement SHALL require a complete link, a new explicit action and successful authorization for that link
+- **AND** an incomplete link SHALL leave the prior login hidden and give instructions to reopen the complete link
+
 #### Scenario: An owner inspects or ends a share
 
 - **WHEN** the owner views the selected item's links, revokes one, or archives or trashes the source item
