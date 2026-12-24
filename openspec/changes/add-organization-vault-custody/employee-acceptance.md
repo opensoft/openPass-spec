@@ -40,7 +40,7 @@ is responsible for rerunning these cases on a release candidate.
 | 11. Authority lost | Company recovery | Deny missing, expired or withdrawn authority and stop on unavailable audit. |
 | 12. Review before deletion | Directory and custody services | Deny the departing account before transfer and queue work including a group losing its last member. |
 | 13. Interrupted reassignment | Custody service | Fail the second audit write, retry both items, retire the account and inspect ownership, history and receipts. |
-| 14. Choose a vault | Web, desktop and Android | Test lock state, grouping and selection in the [picker matrix](picker-acceptance.md#picker-coverage). The [hosted Windows launcher](picker-acceptance.md#hosted-windows-launcher) passed. Physical Android remains open. |
+| 14. Choose a vault | Web, desktop and Android | Test lock state, grouping and selection in the [picker matrix](picker-acceptance.md#picker-coverage). The [hosted Windows launcher](picker-acceptance.md#hosted-windows-launcher) passed. See [signed Android results](picker-acceptance.md#samsung-employee-switching-and-cancellation) and [outage results](picker-acceptance.md#samsung-cancellation-with-openwallet-unreachable). |
 | 15. Destination review | Picker and toolbar | Show ownership and recipients. Cancel stale actions on a change and require fresh confirmation. |
 | 16. Personal transfer | Personal and Employee services | Deny company recovery and transfer previews against a Personal ID. |
 | 17. Independent services | Vault storage | Compare each store with its own snapshot after [two-store rollback](picker-acceptance.md#two-store-rollback). |
@@ -265,9 +265,23 @@ All 12 non-Apple jobs passed in the expanded run. The links above identify
 the Employee step for [code PR #127](https://github.com/opensoft/openPass-code/pull/127).
 The pinned assembly above predates the new workflow step.
 
+### Samsung test baseline
+
+[Assembly 4ce14ad](https://github.com/opensoft/openPass/commit/4ce14ad3bf3092a07eb431f2110e431dbcfb01c0)
+pins [code 56ac671](https://github.com/opensoft/openPass-code/commit/56ac67104369e657c86ffb06694b81e1e9fdab86)
+and [spec 1f6b35b](https://github.com/opensoft/openPass-spec/commit/1f6b35baf5491447eadb3c13da29aed6fb0da756).
+Each gitlink matched its component's main revision at verification.
+The local naming, manifest and pin checks passed, including both tree
+digests. The tested code tree matched the code pin. All six pinned
+OpenSpec items passed strict validation. The [assembly PR validation](https://github.com/opensoft/openPass/actions/runs/51258434849)
+ran the lockstep pin check successfully. These pins precede this evidence.
+
 ### Remaining qualification
 
-Keep tasks 4.1 and 4.4 open. The [signed Android and TalkBack checks](picker-acceptance.md#physical-android-handoff)
-still require a handset. Verify the final assembly pins before archival.
+Keep tasks 4.1 and 4.4 open. The [Samsung save isolation check](picker-acceptance.md#samsung-cancellation-with-openwallet-unreachable)
+passed. The [picker and timeout investigation](picker-acceptance.md#employee-picker-and-time-limits)
+left the original handset tap sequence unresolved. The sponsor
+deferred [manual TalkBack checks](picker-acceptance.md#employee-talkback-at-final-release)
+to final release testing. Verify the final assembly pins before archival.
 Apple clients remain deferred to a future release. No existing QA vault
 or live pilot was used.
