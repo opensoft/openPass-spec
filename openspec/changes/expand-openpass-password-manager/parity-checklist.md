@@ -71,7 +71,7 @@ release decisions have separate gates.
 | [S07](#standalone-travel-evidence) | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Partial. Chromium can remove and restore its single personal vault. A separately configured same-organization administrator can apply managed travel to a member. |
 | [S08](#standalone-credential-health-evidence) | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
 | [S09](#standalone-shared-vault-evidence) | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
-| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox and Edge cover same-tenant login sharing, expiry, revocation and [restoration](#item-links-after-archive-and-trash). |
+| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox, Edge and Brave cover same-tenant login sharing, revocation, [restoration](#item-links-after-archive-and-trash) and [expiry after sleep](#shared-login-expiry-after-sleep). |
 | [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium imports password CSV and openPass mixed JSON, reports each row, and exports eligible personal items after verifying the vault passphrase. |
 | [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
 
@@ -1183,6 +1183,207 @@ done
 These are local web results for one configured recipient per link.
 Desktop launchers, mobile and extension qualification remain separate.
 Hands-on testing stays deferred to RC1.
+
+### Shared login expiry after sleep
+
+**December 24, 2026 UTC. Task 2.9, S10.** The local candidate builds on
+[assembly c7679bb](https://github.com/opensoft/openPass/commit/c7679bbee3826a2259017c79f225271ac9857f3a).
+The tests used disposable accounts, loopback HTTPS and synthetic logins.
+They exercised each browser with no wallet configured and with an enrolled
+openWallet adapter that could not reach its provider.
+
+On the pinned recipient page, Chromium kept an expired login visible on
+focus. A second tab displayed a successful delivery that arrived after the
+link expired. The fixture advanced the wall clock without running pending
+timers to simulate sleep.
+
+| Browser | No wallet | Wallet unreachable | Runner |
+| --- | --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed | Windows, Node 24.21.0 |
+| Firefox 159.0 | Passed | Passed | Windows, Node 24.21.0 |
+| Edge 159.0.4402.78 | Passed | Passed | Windows, Node 24.21.0 |
+| Brave 1.100.62 | 3/3 passed | 3/3 passed | Ubuntu 24.04 container, Node 24.22.3 |
+
+The 17 focused service checks for the standalone vault, backup, directory
+and item lifecycle also passed on Linux with Node 24.24.0.
+
+- With 30 seconds left on the link, focus preserved the displayed login.
+  The service still accepted a status check one millisecond before expiry.
+  At expiry, focus immediately hid the login and the late response did
+  not reveal it. The title, username, website and password were empty in
+  both tabs. The service refused a new delivery with HTTP 403.
+- Chromium with an emulated Pixel 7 and installed display mode cleared
+  the login on backgrounding and discarded a delivery in progress.
+  Returning to the foreground kept the fields empty until the recipient
+  tapped **Reveal shared login** again. Advancing the browser clock to
+  the recipient session deadline cleared the view on focus while the
+  service still reported an active link.
+
+Brave was intermittent on the workstation. The first pair hit a failed
+fetch and a timeout waiting for the page to remove the fragment. A fresh
+pair passed, then one repeat timed out loading owner history. The cause
+is unconfirmed. In a disposable container with only loopback networking,
+the same package and tests passed three consecutive pairs on fresh
+profiles. Both changed files matched the digests below. No timeout or
+assertion changed.
+
+To repeat, use the [item link browser command](#item-links-after-archive-and-trash).
+For Brave, use the Chromium selection with `OPENPASS_TEST_BRAVE_PATH`
+set to the executable verified by the Brave job in `.github/workflows/test.yml`.
+Only the regular Chromium cases run the Android simulation. Physical
+testing is deferred to RC1.
+
+#### Chromium expiry and connection checks
+
+On December 24, 2026 UTC, eleven additional local checks passed with
+Chromium 159.0.8154.6 and Node 24.24.0 on Linux. They used the candidate
+recipient page, synthetic encrypted logins, simulated time and intercepted
+service replies. These checks ran separately from the repository browser suite.
+
+- On expiry, a keystroke, pointer press or visibility change cleared the
+  four fields even when no timer had fired. The first keystroke and pointer
+  press did not reach subsequent event handlers.
+- The page refused a reply after session expiry, after the clock moved
+  behind the request start or when the link lifetime was missing. Moving
+  the clock back five seconds after reveal did not extend the 30-second
+  timer. A longer share still locked after five minutes of inactivity.
+- A failed status check cleared the fields and explained that access
+  could not be confirmed. Going offline hid a visible login and prevented
+  a pending reply from revealing it.
+
+The workstation passed both link cases in isolation but passed only 7/8
+and 6/8 in two broader Chromium runs. Failures included a fetch after
+restoration and a timeout creating a link. A diagnostic rerun captured
+`net::ERR_NETWORK_CHANGED` on a link status request while the test
+waited for the revocation message. This explains that timeout. The other
+workstation failures have no confirmed cause.
+
+With the same tracked files in an Ubuntu 24.04 container with only
+loopback networking, Node 24.22.3 and Chromium 159.0.8154.6 passed all
+eight cases. These covered offline policy, attachment conflicts, link
+restoration and expiry, session loss, company policy changes and directory
+suspension. Both link cases passed again in a fresh container that verified
+the source digests before and after testing.
+
+The operator lifecycle check also passed in the container. The separate
+Employee custody test reached its final offline step and timed out
+waiting for the lock. In a separate browser probe, Chromium started
+offline in that environment and emitted zero offline events when
+Playwright set it offline. The workstation browser started online and
+emitted one event. The unmodified Employee test passed there, including
+the lock and cleared password assertions.
+
+#### Linux desktop shared login expiry
+
+**December 24, 2026 UTC. Task 2.9, S10.** A local check passed in both
+wallet modes on the [same code](#broker-regression-on-the-shared-login-expiry-candidate).
+It ran the Linux launcher under a virtual display in disposable Ubuntu
+24.04 with only loopback networking, Chromium 159.0.8154.6 and Node
+24.22.3. The runner verified the 416 tracked file digests before and
+after the check.
+
+The check used the repository's `linuxLauncher` and `desktopSession`
+helpers with a temporary test driver. It opened separate private app
+profiles for two synthetic accounts in the same tenant. The owner saved
+a login and checked wallet availability, first without an adapter and
+then in a separate run with an enrolled adapter that could not connect.
+
+1. The owner created two five-minute links to revision 1 for the other
+   account. The service denied the owner a recipient delivery for both.
+   The driver navigated the recipient app window to each link. The page
+   removed its fragment and kept the four fields empty until explicit
+   reveal. The recipient saw the exact login.
+2. The owner revoked the first link. The next 15-second check cleared
+   the title, username, website and password from the recipient window.
+3. The recipient revealed the second link with 30 seconds left. The
+   driver advanced the service clock to expiry and moved the recipient
+   wall clock forward 30 seconds without running timers. The first
+   keyboard event cleared the four fields.
+4. In both cases, another reveal returned HTTP 403. A separate direct
+   request confirmed that the denial contained no sealed payload. Owner
+   history showed one delivery for each link and the respective revoked
+   and expired states.
+
+This exercises an in-app receiving page. Opening a link from an external
+program, real system sleep and other desktop platforms remain separate.
+
+The same candidate passed all eight Linux desktop checks from the core
+workflow with zero skips. Two covered launcher safety, independent lock,
+recovery and sign-out. Four exercised recovery or targeted removal
+during a simulated phone unlock. Two exercised vault switching. Each
+pair used both wallet modes. The rerun used memory-backed storage after
+a temporary disk shortage interrupted the initial run. It kept the test
+timeouts and assertions unchanged and rechecked all source digests.
+
+#### Broker regression on the shared login expiry candidate
+
+**December 24, 2026 UTC. Task 5.2.** The [sleep and resume tests](#shared-login-expiry-after-sleep)
+and this regression used the same local code changes over
+[code 86eca4b](https://github.com/opensoft/openPass-code/commit/86eca4b536c6f3b96d3309dbf8873568c024c9cd).
+The two changed code files had the following SHA-256 digests.
+
+| File | SHA-256 |
+| --- | --- |
+| `src/human-vault/web/item-link-page.mjs` | `20a7276546e9bd46c215a6c64fce53fcb8629a3f4f0e15f4971abdb2e3ed62c2` |
+| `tests/browser/standalone-accessibility.mjs` | `bc02732d6ad8d896024a57e5d553780acf77fea8f92d47856cd14db588898388` |
+
+The workstation passed TypeScript checking and 168 of 169 tests.
+Its SSH fixture could not start a local server without interactive
+elevation. A disposable Ubuntu 24.04 runner with only loopback networking,
+Node 24.22.3 and OpenSSH 9.6 then passed all 169 tests with zero skips.
+The runner checked all 416 tracked files before and after testing.
+From the code root, `git ls-files -z | xargs -0 sha256sum | sha256sum`
+returned `3f73780f977d4b29019928a2a809964840af4b4141e08c0450554ed08fc8842d`
+for the tested working files.
+
+- The suite included broker authorization, credential custody, lifecycle,
+  SSH and Git signing. The synthetic broker exercise verified exact-version
+  selection, request-bound proof, grant loss and revocation, denied attempts
+  without upstream contact and correlated audit records.
+- All 26 Python checks for the acceptance client, pilot client and private
+  dispatch readback passed with fixtures. No live workflow ran.
+- All 13 assembly tests for release packaging and wallet contract checks
+  passed. The [wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+  verified eight entries. The checker returned status 3 because the lookup
+  fixtures, reference schema and handoff fixtures were missing. No release
+  conformance replay ran. Integrated qualification and independent review
+  remain open.
+
+#### Development wallet compatibility and toolbar regression
+
+**December 24, 2026 UTC. Tasks 2.9, 4.1 and 5.2.** The eight files used
+by the assembly's wallet consumer matched the [candidate](#broker-regression-on-the-shared-login-expiry-candidate)
+and its pinned code byte for byte. The two open proposals still selected
+[lookup 348f235](https://github.com/opensoft/openWallet-spec/pull/24)
+and [handoff 10954f0](https://github.com/opensoft/openWallet-spec/pull/25).
+All three files matched their Git blob IDs and the
+[recorded input digests](../show-openwallet-passkey-availability/tasks.md#december-18-release-inventory-and-development-replay).
+With Node 24.24.0 the local consumer passed 27 lookup cases, the
+no-provider check, 18 reference cases and 10 handoff outcomes. These
+development inputs do not satisfy the release gate. Passkey storage
+remains in openWallet.
+
+The native toolbar tests used unpacked extension 0.1.1 on disposable
+Ubuntu 24.04 displays with only loopback networking. The local runners
+used Node 24.22.3 and Playwright 1.65.2.
+
+| Browser | Native toolbar result |
+| --- | --- |
+| Chromium 159.0.8154.6 | All seven tests passed. Save and update needed one confirmation each. Autofill used revision 2 without submitting. Recovery blocked pending updates and fills. Company withdrawal blocked the pending Employee save and fill. |
+| Chrome for Testing 120.0.6099.109 | The legacy test passed. When the fixture simulated a popup rejection the toolbar shortcut opened the picker and let the user confirm a fill. |
+
+Both versions filled the current revision. Navigation, a same-document
+route change during the final read, a replaced form, an outdated revision
+and withdrawal of site permission each prevented autofill. The runs used
+the native popup and Chrome 120 steps from `.github/workflows/test.yml`.
+The full Chromium accessibility and session suite then passed all 28
+tests with zero skips on the same files. This included shared login expiry
+in both wallet modes, the emulated Android background checks, recovery
+with another profile open, password access with an unsupported lookup
+version or malformed capability, and simulated provider renewal and
+revocation. Renewal kept the idle vault locked. Revocation ended the
+active session. Both runners rechecked all 416 tracked file digests.
+No store submission or hosted deployment was involved.
 
 ## Standalone vault migration evidence
 
