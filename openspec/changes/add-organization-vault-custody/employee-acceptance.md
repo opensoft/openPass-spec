@@ -276,12 +276,26 @@ digests. The tested code tree matched the code pin. All six pinned
 OpenSpec items passed strict validation. The [assembly PR validation](https://github.com/opensoft/openPass/actions/runs/51258434849)
 ran the lockstep pin check successfully. These pins precede this evidence.
 
+### Employee expiry baseline
+
+On December 24, 2026 (UTC), the local checks used assembly [680eed1](https://github.com/opensoft/openPass/commit/680eed17fd4ab6dbbbffd577140d492f1c5a91e3)
+from [openPass #110](https://github.com/opensoft/openPass/pull/110).
+Its code pin [7df1e86](https://github.com/opensoft/openPass-code/commit/7df1e86ada7ef7e79da1b321b96728c4f67394b2)
+and spec pin [39fde55](https://github.com/opensoft/openPass-spec/commit/39fde55c33da72cbbf0c578384eb1694de3c6976)
+matched both gitlinks and the respective main revisions at verification.
+Repository naming, manifest, both tree digests and the shape file checks
+passed. Strict validation passed for all six pinned OpenSpec items.
+These pins include the picker and timeout fix. The
+[sign-in restart tests](picker-acceptance.md#employee-sign-in-restart)
+and this evidence are follow-up work.
+
 ### Remaining qualification
 
 Keep tasks 4.1 and 4.4 open. The [Samsung save isolation check](picker-acceptance.md#samsung-cancellation-with-openwallet-unreachable)
 passed. The [picker and timeout investigation](picker-acceptance.md#employee-picker-and-time-limits)
-left the original handset tap sequence unresolved. The sponsor
-deferred [manual TalkBack checks](picker-acceptance.md#employee-talkback-at-final-release)
-to final release testing. Verify the final assembly pins before archival.
+left the original handset tap sequence unresolved. Retest the
+[updated picker and timeout](picker-acceptance.md#employee-selection-and-expiry-update)
+alongside the [manual TalkBack checks](picker-acceptance.md#employee-talkback-at-final-release)
+on RC1. Verify the final assembly pins before archival.
 Apple clients remain deferred to a future release. No existing QA vault
 or live pilot was used.
