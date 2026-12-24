@@ -271,7 +271,9 @@ The owner creates an encrypted snapshot of the current active login. The service
 
 The service checks both accounts' eligibility and travel policy at delivery and applies its own clock to expiry. It commits delivery counts and audit entries together. The owner sees scoped link history, including recipient, shared revision, expiry, revocation and ciphertext deliveries. The owner can withdraw a link, and archive or trash retires the affected links in the same transaction. Expired and revoked links refuse new requests. An open receiving page clears upon expiry, when it observes loss of access, or when it locks. Recipients can retain data they previously saved.
 
-This slice covers Chromium and one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery, and other clients remain open.
+When a recipient follows a second link in the same tab, the browser may reuse the receiving page. The page reads the new fragment, removes it from the address bar, clears the old fields and stops the previous timers. Only a new **Reveal shared login** action can request the replacement. A pending request for the previous link cannot block the replacement. Its response cannot change the new view. The page's **Skip to main content** link leaves the current share in place.
+
+This slice covers one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery and additional clients remain open.
 
 ### Standalone personal vault migration
 
