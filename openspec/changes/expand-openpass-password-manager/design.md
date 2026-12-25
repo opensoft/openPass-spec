@@ -309,6 +309,10 @@ The protected identity mapping can make one family per account eligible and desi
 
 The service checks the current actor and target scope for each operation and commits changes and their audit records together. Removal denies later family-management requests, including from a still-signed-in former organizer. Restore retires dynamic family roles and invitations, leaving past audit events intact. Family membership is separate from personal-vault ownership, shared-vault grants and managed recovery approval. The browser uses the existing standalone OIDC session. Passkey storage remains with openWallet.
 
+The Family tab binds each roster read and action to the session established on load. It checks the roster every 15 seconds while signed in. When organizer authority ends, it clears the invitation field and roster, hides the controls and announces the change. The server checks authority at submission even between refreshes.
+
+A same-origin sign-out notice or session expiry clears the view and cancels outstanding work. The tab also checks expiry on focus and visibility changes. A session-opened notice triggers a server check using the tab's original session proof. A matching session preserves an unfinished invitation. A mismatch or failed check clears only the old view. If a notice is missed, the next bound roster read detects the changed account. The tab keeps its proof and roster out of cross-tab messages.
+
 This slice covers the development web client with in-app invitations. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open.
 
 ### Standalone organization access controls

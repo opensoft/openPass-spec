@@ -79,7 +79,7 @@ release decisions have separate gates.
 
 | Evidence | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
+| [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped invitations, removal and delegated roles. See [Family access in an open tab](#family-access-in-an-open-tab) for session and role changes. |
 | [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
 | [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
 | [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
@@ -1545,6 +1545,59 @@ independent assessment remain open.
 On December 3, 2026, the standalone Chromium development profile exercised in-app invitations, acceptance, delegation, and removal through the Family page. The separate browser profiles communicated only with openPass and the configured disposable identity provider. The HTTPS acceptance suite also checked cross-family and cross-tenant denials, invitation expiry, cancellation, stale invitation refusal, scoped audit, and continued personal-vault access after household removal. The backup drill verified that restore retires memberships and pending invitations while retaining audit events. [Implementation](https://github.com/opensoft/openPass-code/pull/33).
 
 The slice requires preconfigured identities and a bootstrap organizer. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
+
+### Family access in an open tab
+
+**December 25, 2026 UTC · A01 · task 2.9.** The local candidate builds on
+[assembly 5efd63e](https://github.com/opensoft/openPass/commit/5efd63e1984e7373d355ebdafde75115002c1641)
+and [code e81e6ec](https://github.com/opensoft/openPass-code/commit/e81e6ecabe2644cd22df91f53c384644603e6c79).
+Automated checks used disposable accounts, a loopback identity provider
+and in-memory databases.
+
+An organizer invited a member and delegated organizer access after the
+member accepted. The test held a second invitation in transit until the
+original organizer removed the sender. The server returned 403 and created no
+invitation. The original organizer could not read the member's Personal
+items before or after removal. The owner reopened the same login with
+the original password and unchanged revision 1 ciphertext. The flow
+passed both without openWallet and with an enrolled wallet unreachable.
+
+Five further Family checks covered sign-out during a delayed roster
+refresh, a replacement account with and without a tab notification,
+demotion on the next 15-second refresh and simulated resume at expiry.
+Opening a second view of the same session preserved an unsent invitation.
+An old view cleared its data without ending the replacement session.
+Two existing checks covered Family context on the vault home screen
+and session replacement during Personal and Shared polling.
+
+| Windows browser | Family checks | Related vault checks |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 7/7 passed | 2/2 passed |
+| Firefox 159.0 | 7/7 passed | 2/2 passed |
+| Edge 159.0.4402.78 | 7/7 passed | 2/2 passed |
+
+Run the following from the code root with `OPENPASS_TEST_WALLET_BROWSER`
+set to `chromium`, `firefox` and `msedge` in turn. These runs used
+Node 24.21.0 and Playwright 1.65.2.
+
+```sh
+node --test --test-concurrency=1 \
+  --test-name-pattern='family invitations|Family roster|vault home preserves Personal focus|detects a replaced session on both vault polls without a tab notice' \
+  tests/browser/standalone-accessibility.mjs tests/browser/vault-sign-out.mjs
+```
+
+Linux with Node 24.24.0 passed type checking and 178 tests, including
+all five Family membership and sponsorship checks. The opt-in SSH
+loopback test was skipped. The 416 tracked code files yielded
+`2f3260ca75214d128a38e4fed69132030b020822165037868eb96d8339ac7d3c`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+Firefox initially interrupted a reload during navigation. The fixture now
+waits for the Family view before reloading. The affected case passed in
+isolation and in the complete nine-check rerun above.
+
+Task 2.9 remains open for broader standalone qualification. These are
+local browser results. User testing stays deferred to RC1.
 
 ## Standalone organization access evidence
 
