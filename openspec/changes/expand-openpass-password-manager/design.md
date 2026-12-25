@@ -297,6 +297,10 @@ The snapshot excludes account device registrations and vault unlock grants. Remo
 
 Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, family memberships and invitations, organization group memberships, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It preserves organization groups and their vault policies. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
 
+The restore transaction marks each new copy with the SQLite application ID `OPRS` and records one pending receipt. Startup and release check that receipt whenever the marker or receipt table exists. They require a single row, a lowercase SHA-256 digest and a positive staging timestamp. Startup also requires a release time at or after staging. Release compares the operator's protected digest and records the first release time in a single write transaction.
+
+Earlier restores have only the receipt table. They still require release when the table exists. If an older database loses the whole table, it is indistinguishable from a database that has never been restored. Stage a fresh copy from the verified archive in that case. The marker detects accidental loss and depends on protected database storage and a separate trusted backup inventory.
+
 The development procedure covers a single standalone database and a loopback recovery drill. Scheduled backup storage, managed key-service integration, retention automation and operational recovery qualification remain open.
 
 ### Standalone family membership

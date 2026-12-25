@@ -73,7 +73,7 @@ release decisions have separate gates.
 | [S09](#standalone-shared-vault-evidence) | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
 | [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox, Edge and Brave cover same-tenant login sharing, revocation, [restoration](#item-links-after-archive-and-trash) and [expiry after sleep](#shared-login-expiry-after-sleep). |
 | [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium, Firefox, Edge and Brave import password CSV and mixed openPass JSON, report each row and [recheck Personal before plaintext export](#rechecking-personal-before-plaintext-export). |
-| [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
+| [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow verifies encrypted backups, retires snapshot access and [checks the restore receipt](#restore-receipt-validation) before startup and release. |
 
 ## Organization administration and operations
 
@@ -1468,6 +1468,49 @@ The snapshot check applies before download. It cannot revoke downloaded files.
 The operator fixture backed up a database with committed data in its write-ahead log. It verified the archive digest, refused the wrong key, tampered data, mismatched receipt, and existing targets, and restored to a fresh database. The service refused startup before release. The restore retired offline enrollment, shared membership, an item link, and managed recovery material. A signed key change from the live history was refused after restore. An eligible owner signed in over HTTPS and recovered the original item, attachment, and saved collection using the snapshot-era passphrase. The owner also reopened the restored shared login using its separate unlock code. A former member was denied, and the previous offline proof remained invalid. Backup and restored storage checks found no plaintext vault fields or unlock secrets. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/31)
 
 This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. Scheduling, off-site copies, retention, managed recovery key storage and production cutover remain open. Passkey storage remains in openWallet.
+
+### Restore receipt validation
+
+**December 25, 2026 UTC · S12 · tasks 2.9 and 5.2.** Local engineering
+checks used synthetic records, disposable recovery keys and separate
+databases based on [assembly 193e41b](https://github.com/opensoft/openPass/commit/193e41b0c0d2e918e96b0e6c202a2bfceef6ee75).
+
+On [code 2957c46](https://github.com/opensoft/openPass-code/commit/2957c46ee2e72c977804a3eae39049ab304772b1),
+SQLite reported intact databases for five damaged receipt cases. Startup
+accepted a missing row, a lost table, a malformed digest with a release
+time, and a release time before staging. Release accepted a zero staging
+time. The candidate refused all five cases and duplicate receipts. A
+clock behind staging left the restore held. Repeating a valid release
+preserved its original time.
+
+| Local check | Result |
+| --- | --- |
+| Linux, Node 24.24.0 | 16 backup tests passed. The complete suite passed 178 with one opt-in SSH skip. Both SSH tests passed separately on disposable Ubuntu loopback. Type checking passed. |
+| Windows, Node 24.21.0 | 16 backup tests passed with no skips. |
+| Upgrade and rollback on Linux | Staged on 2957c46 and released on the candidate, then staged on the candidate and released on 2957c46. Both versions refused startup before release and after a wrong digest. Each reopened the same revision 1 login and verified the synthetic password after release. |
+
+The Windows incident restore ran once per wallet condition in each browser.
+Each run checked both archive digests, the holds and release, recovery
+after restart, replacement of relying-service credentials, and retirement
+and renewal of offline access.
+
+| Browser | No wallet configured | Enrolled wallet unreachable |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed |
+| Firefox 159.0 | Passed | Passed |
+| Edge 159.0.4402.78 | Passed | Passed |
+
+Run `node --test tests/acceptance/standalone-vault-backup.test.ts` for the
+operator checks. Run `node --test tests/browser/incident-restore.mjs` with
+the default Chromium selection, then with `OPENPASS_TEST_WALLET_BROWSER`
+set to `firefox` and `msedge` in turn. The 416 tracked code files yielded
+`ecf6b083de4362c19faf718286b623c0be36c6379f0a100f2ba094ffc5c0764f`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum` from the code root.
+
+The file identifier covers newly staged restores. Older restores that
+lost the entire receipt table require a fresh restore from a verified
+archive. Operational cutover, independent assessment and release
+qualification remain open. Hands-on testing stays deferred to RC1.
 
 ### Shared writes after backup restoration
 

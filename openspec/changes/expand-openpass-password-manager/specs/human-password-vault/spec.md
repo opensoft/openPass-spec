@@ -668,6 +668,15 @@ openPass SHALL provide operators a consistent standalone vault snapshot encrypte
 - **AND** it SHALL retire restored offline enrollments, shared and family memberships, family invitations, family benefit links, organization group memberships, item links, emergency kits, and recovery requests and invalidate pre-restore signed key updates before access can resume
 - **AND** it SHALL retain organization group definitions and required vault policies, and require fresh directory reconciliation at a newer revision
 
+#### Scenario: A restore receipt is incomplete
+
+- **GIVEN** a staged standalone database passes SQLite integrity checks
+- **WHEN** its restore receipt is missing, ambiguous or invalid
+- **THEN** openPass SHALL refuse both service startup and release, even if the operator supplies the original digest
+- **AND** a newly restored database SHALL remain identifiable if its receipt table is lost
+- **AND** a valid pending receipt SHALL allow release only with the matching protected digest and a release time at or after staging
+- **AND** repeating a successful release with the matching digest SHALL preserve the first release time
+
 #### Scenario: Restore without account or vault device authority
 
 - **WHEN** a backup includes the vault of an owner with a registered phone and an approved Personal grant
