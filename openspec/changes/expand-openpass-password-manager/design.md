@@ -285,6 +285,10 @@ The service returns encrypted items and import receipts with a marker covering t
 
 The owner re-enters the vault passphrase to export and the browser verifies it against the current key wrap. The browser produces a local plaintext JSON download of supported current items and reports omitted records. The flow excludes passkeys, documents, attachments, archived and trashed items, older revisions, and shared vaults. There is no openWallet dependency for ordinary migration. Provider-specific archives, passkey handoff and broader client qualification remain open.
 
+The export reads the encrypted current rows and the existing migration marker together after passphrase verification. The owner-only `GET /v1/vault/{id}/migration/export` response omits import receipts. Before downloading, the client checks the key wrap again and requests only the current marker from `GET /v1/vault/{id}/migration/marker`. Both reads require the same session, ownership and travel checks as a migration read. The marker covers the stored vault key, item IDs, revisions, archive flags and receipt IDs. An archive can change eligibility without creating a revision.
+
+A change detected at the final read, an invalid or missing marker, a failed read or a closed export panel cancels the download. The owner can review the current vault and retry with the current passphrase. The final read establishes which snapshot can be exported. Later edits cannot recall an existing file.
+
 ### Standalone encrypted backup and recovery
 
 The backup operator runs the SQLite online backup API against the standalone database. The tool validates the snapshot and streams an authenticated AES-256-GCM archive whose key is wrapped using the recovery public key. It records the archive SHA-256. The recovery operator verifies the protected inventory receipt and opens the archive with the separate RSA private key. The receipt also binds the restore to the selected artifact since another public-key holder can create a valid encrypted archive. Protected vault fields and wrapped data keys remain encrypted within the recovered database.

@@ -72,7 +72,7 @@ release decisions have separate gates.
 | [S08](#standalone-credential-health-evidence) | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
 | [S09](#standalone-shared-vault-evidence) | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
 | [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox, Edge and Brave cover same-tenant login sharing, revocation, [restoration](#item-links-after-archive-and-trash) and [expiry after sleep](#shared-login-expiry-after-sleep). |
-| [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium imports password CSV and openPass mixed JSON, reports each row, and exports eligible personal items after verifying the vault passphrase. |
+| [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium, Firefox, Edge and Brave import password CSV and mixed openPass JSON, report each row and [recheck Personal before plaintext export](#rechecking-personal-before-plaintext-export). |
 | [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
 
 ## Organization administration and operations
@@ -1410,6 +1410,58 @@ On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.c
 - The test checked the six source and five destination receipts, encrypted revisions and migration requests for the fixture secrets and passkey markers. Both browser contexts stayed on the vault and sign-in origins. Lock cleared the report and verification field.
 
 Firefox initially crashed during the accessibility scan and later at the passphrase field when the test used label selectors. The passing test checks the two native label associations directly and runs the same axe rules. In Edge, the test initially read the wallet status before it settled. It now waits for the visible result. These are local browser results for task 2.9. The [hosted checks at assembly 3dd02f5](#hosted-standalone-checks-at-assembly-3dd02f5) subsequently passed all eight browser migration cases. Other client entry points require separate evidence.
+
+### Rechecking Personal before plaintext export
+
+**December 24, 2026 UTC. Task 2.9, S11.** Local tests used disposable accounts,
+loopback HTTPS and synthetic records on a candidate based on
+[assembly fc9ae2a](https://github.com/opensoft/openPass/commit/fc9ae2a33a2bc762fb98bbe31d83573ed5fb2b87).
+On the pinned code, a second tab edited an item after the browser fetched
+the export rows. The first tab still reported six of six records exported.
+This reproduced in Chromium with openWallet absent and with an enrolled
+adapter that could not reach its provider.
+
+| Browser | No wallet configured | Enrolled wallet unreachable |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 on Linux | Passed | Passed |
+| Brave 1.100.62 on Linux | Passed | Passed |
+| Firefox 159.0 on Windows | Passed | Passed |
+| Edge 159.0.4402.78 on Windows | Passed | Passed |
+
+The browser tests held a real export response while another tab saved a
+new login title and password, then repeated the check while the other tab
+archived a note. Neither attempt downloaded a file or reported exported
+rows. The passphrase field cleared. The same protection held when the
+final request failed, when its reply lacked the marker and when the owner
+locked Personal before a successful reply arrived. Unlocking did not
+resume that download.
+
+A fresh export downloaded one file with five eligible records, including
+the updated password. It excluded the archived note and passkey fixtures.
+A second account imported and exported the same five records exactly.
+The separate Chromium wallet reference check confirmed that an ordinary
+export kept the login password and excluded the wallet binding and reference.
+
+All 50 tests in `tests/acceptance/*vault*.test.ts` passed with no skips. The two read-only
+endpoints refused unauthenticated requests (401), another owner (403) and
+restricted travel access (423). They disabled caching. The export response
+omitted receipts and the final check returned only the marker. Rotating
+the vault key changed the marker. TypeScript checking passed.
+
+The candidate's 416 tracked code files produced
+`d041eb489f2aa95659a1f4473e8f67abe0b5b0fb832bf01b401043bddca2cf86`
+with `git ls-files -z | xargs -0 sha256sum | sha256sum` from the code root.
+
+To repeat the browser checks, use Node 24 and the repository's locked
+dependencies. Run `node --test --test-name-pattern="migrates standalone records" tests/browser/standalone-accessibility.mjs`
+once per browser. Use `OPENPASS_TEST_WALLET_BROWSER=firefox` or `msedge`
+for those engines. For Brave use the default Chromium selection with
+`OPENPASS_TEST_BRAVE_PATH` pointing at the verified workflow package.
+Expect two passes per browser. Linux ran in disposable containers with
+only loopback networking and Node 24.24.0. Windows used Node 24.21.0.
+
+These are local browser results. Hands-on testing stays deferred to RC1.
+The snapshot check applies before download. It cannot revoke downloaded files.
 
 ## Standalone encrypted backup and recovery evidence
 
