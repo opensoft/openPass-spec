@@ -182,6 +182,18 @@ The standalone service SHALL allow explicitly configured organizers to invite ac
 - **THEN** openPass SHALL refuse the operation and preserve personal-vault access for its authorized owner
 - **AND** expired, cancelled and replaced invitations SHALL be ineligible for acceptance
 
+#### Scenario: Clear stale Family access in an open tab
+
+- **WHEN** an open Family tab observes loss of organizer authority
+- **THEN** openPass SHALL remove the organizer controls, roster and unfinished invitation, and announce the change or denied action
+- **AND** an invitation submitted after removal SHALL be refused without changing the family or the former organizer's Personal items
+
+#### Scenario: Keep a Family view bound to its original sign-in
+
+- **WHEN** the session expires, another tab signs out or the Family tab detects that its session has been replaced
+- **THEN** openPass SHALL clear the previous membership, roster and draft and discard late replies without signing out a replacement session
+- **AND** opening another view of the same confirmed session SHALL preserve an unfinished invitation
+
 ### Requirement: Managed travel authority
 
 A standalone deployment SHALL permit an explicitly configured business administrator to set managed travel for a selected member of the same issuer, tenant, and organization. It SHALL deny a regular member or an administrator from another scope. Effective restriction SHALL apply while either personal or managed travel is enabled. Management authority SHALL confer no access to the target's vault.
