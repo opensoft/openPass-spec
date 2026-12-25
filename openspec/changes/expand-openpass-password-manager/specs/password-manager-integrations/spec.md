@@ -165,6 +165,28 @@ openPass SHALL use explicitly configured organization administrator and member r
 - **THEN** openPass SHALL deny the request and SHALL preserve the existing vault key custody and owner-scoped personal vault
 - **AND** successful group, membership, and policy changes SHALL commit with scoped audit records
 
+#### Scenario: Keep the organization page bound to the administrator who opened it
+
+- **GIVEN** a signed-in administrator has opened the organization page
+- **WHEN** another tab opens the same session
+- **THEN** openPass SHALL preserve unfinished input after verifying that session
+- **AND** it SHALL bind subsequent reads and changes to the original session, including the refresh after a change
+
+#### Scenario: Close an organization page that loses authorization
+
+- **WHEN** sign-out starts, the administrator session expires or a recheck cannot confirm the original session and role
+- **THEN** openPass SHALL clear organization details, group membership, policy controls and unfinished input
+- **AND** it SHALL ignore late responses and leave any replacement session intact
+- **AND** the page SHALL recheck periodically if it misses a tab notification and enforce expiry on resume
+
+#### Scenario: Apply the latest effective role to an unfinished edit
+
+- **GIVEN** an editor has an open draft in a managed shared vault
+- **WHEN** the client observes a reduction to viewer before saving
+- **THEN** openPass SHALL clear the draft without submitting it, explain the change and move focus to the updated vault heading
+- **AND** an older access reply SHALL NOT restore edit controls
+- **AND** when the service denies further vault access, the client SHALL lock the vault, clear revealed data and remove the denied choice without selecting another vault
+
 ### Requirement: Standalone family membership
 
 The standalone service SHALL allow explicitly configured organizers to invite accounts eligible for a family in the same issuer and tenant. Invitations SHALL expire and require acceptance by the assigned account using its configured sign-in. Current organizers SHALL be able to cancel invitations, grant or withdraw a delegated organizer role, and remove family members. Family roles SHALL grant family administration only and SHALL confer no access to another person's vault, shared vault or recovery authority.

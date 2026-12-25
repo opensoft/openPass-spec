@@ -80,7 +80,7 @@ release decisions have separate gates.
 | Evidence | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped invitations, removal and delegated roles. See [Family access in an open tab](#family-access-in-an-open-tab) for session and role changes. |
-| [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
+| [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. See [Organization access in an open tab](#organization-access-in-an-open-tab) for session and role changes. |
 | [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
 | [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | [A05](#standalone-organization-reporting-evidence) | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed with a durable SQLite collector. |
@@ -1606,6 +1606,64 @@ On December 3, 2026, the standalone Chromium development profile created an orga
 The HTTPS acceptance suite verified same-tenant cross-organization denials, cross-tenant denials, restricted administrator authority, preservation of direct vault grants, and scoped audit. The backup drill verified retirement of group membership with retention of the policy. Personal vaults continue to use regular standalone access and openWallet retains passkey storage. [Implementation](https://github.com/opensoft/openPass-code/pull/34).
 
 A02 remains partial for group-only grants, multi-group and granular business policy, directory integration, and additional client platforms.
+
+### Organization access in an open tab
+
+On December 25, 2026, local Windows browser tests exercised the standalone
+web client with disposable accounts, an in-memory vault service and a
+loopback identity provider. The candidate started from
+[assembly 99dfd80](https://github.com/opensoft/openPass/commit/99dfd80caeaa8a5ba4a7ffbe10fed6487e364aca)
+and [code c0e9018](https://github.com/opensoft/openPass-code/commit/c0e90187d41503acf478ac20cd2c43c5060152a3).
+
+- Two tenants used the same organization ID. Opening a second tab in the
+  same session preserved the draft. Switching administrators cleared the
+  old view. The replacement saw no groups and could not read the first
+  owner's Personal login. Its owner reopened the same revision 1 login
+  with openWallet absent and with an enrolled wallet unreachable.
+- A missed account change was caught at the next 15-second check. A member
+  received no administration access. Simulated expiry on resume cleared the
+  membership form and returned focus to sign-in. A delayed group list
+  could not restore the view after sign-out.
+- Adding an account from another tenant was denied and the form
+  retained the input for correction. A stale group creation was denied and the tab
+  closed its administration view. A membership change that finished under
+  the original identity could not refresh the page under a replacement
+  session.
+- An editor tried to save after the administrator lowered the role cap to
+  viewer. The browser sent no item write, cleared the fields, explained
+  the change and focused the updated heading. A deliberately delayed editor reply
+  had previously restored the wrong label. The rerun retained viewer
+  access. Removing the member from the required group then locked the
+  vault, cleared its revealed password and left an unrelated vault
+  unselected.
+
+| Windows browser | A02 | Session and picker regressions |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 8/8 passed | 4/4 passed |
+| Firefox 159.0 | 8/8 passed | 4/4 passed |
+| Edge 159.0.4402.78 | 8/8 passed | 4/4 passed |
+
+Run this command from the code root with both
+`OPENPASS_TEST_OFFLINE_BROWSER` and `OPENPASS_TEST_WALLET_BROWSER` set
+to the same engine, using `chromium`, `firefox` and `msedge` in turn.
+These runs used Node 24.21.0 and Playwright 1.65.2.
+
+```sh
+node --test --test-concurrency=1 \
+  --test-name-pattern='applies organization policy changes|Organization admin|clears personal and shared views on expired session resume|vault picker rejects a lost destination|vault picker groups memberships|detects a replaced session on both vault polls' \
+  tests/browser/standalone-accessibility.mjs tests/browser/vault-sign-out.mjs
+```
+
+On Linux, Node 24.24.0 passed type checking and 178 tests, including
+five checks for organization access, directory reconciliation and reports.
+The opt-in SSH loopback test was skipped. The 416 tracked files in the
+code worktree yielded
+`0aa6aef7001657bca50af642f1f42f69020bad7ce26f8ac95c27496853833557`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+This evidence covers local automation. A02 remains partial for the
+broader policy and platform scope above. Task 2.9 stays open. User
+testing is deferred to RC1.
 
 ## Standalone configured-provider sign-in evidence
 

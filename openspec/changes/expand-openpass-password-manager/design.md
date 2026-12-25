@@ -321,6 +321,10 @@ Protected account mappings assign an organization administrator or member role w
 
 The service intersects a non-owner's direct vault role with current group membership and applies the stricter role. The owner provides the direct grant and exchanges the unlock code separately. Administrator status alone confers no vault access. Managed shared vaults exclude guests and foreign organization accounts. Authorization is checked when listing vaults, retrieving wrapped keys and ciphertext, and committing writes. The open web client refreshes roles and locks when it observes removal. Offline copies, cached unlock codes and data copied before revocation remain subject to the existing shared-vault limits. Restore preserves policies while retiring group memberships.
 
+The Organization tab sends its original session proof on reads and writes. A notice that a session opened triggers a session check. A 15-second check also covers missed notices without redrawing the forms. Sign-out, expiry or failure to confirm the administrator closes the view and aborts pending requests. Focus and visibility changes check the local deadline. The tab never sends group details or session proofs in notifications.
+
+The shared vault checks access before saving and while open. A newer check supersedes an outstanding poll for that view and key generation. If the member becomes a viewer during an edit, the client clears the draft, updates both role labels and focuses the heading with a read-only notice. An explicit access denial removes the vault from the selector and requires a fresh choice.
+
 This development slice covers one configured organization per account and one required group per managed vault. Directory provisioning, multi-group grants, finer business policy controls, and additional clients remain open. Passkey storage stays with openWallet.
 
 ### Standalone configured-provider sign-in
