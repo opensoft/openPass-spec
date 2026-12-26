@@ -385,6 +385,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **THEN** openPass SHALL explain the failure, keep Personal closed and restore the sign-in action
 - **AND** when the browser provides a reason, the notice SHALL distinguish cancellation, failed link verification, a verification timeout and an invalid return without displaying a return URL or code
 - **AND** only an explicit retry SHALL start a fresh browser request
+- **AND** after a provider error in the browser, the page SHALL direct the user to close the tab and tap **Sign in** in openPass. A successful retry SHALL leave Personal locked and the external browser without a new vault session
 
 #### Scenario: Qualify a phone without opening a vault
 

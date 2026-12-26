@@ -81,7 +81,7 @@ release decisions have separate gates.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped invitations, removal and delegated roles. See [Family access in an open tab](#family-access-in-an-open-tab) for session and role changes. |
 | [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. See [Organization access in an open tab](#organization-access-in-an-open-tab) for session and role changes. |
-| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
+| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. See [Retrying configured sign-in](#retrying-configured-sign-in) for local web and simulated Android coverage. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
 | [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
 | [A05](#standalone-organization-reporting-evidence) | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed with a durable SQLite collector. |
 | [A06](#standalone-family-sponsorship-evidence) | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Preconfigured work and personal accounts can link and unlink sponsorship in the standalone web vault. |
@@ -1672,6 +1672,68 @@ On December 4, 2026, a Chromium user signed in through a disposable work provide
 HTTPS acceptance exercised a pinned RS256 confidential client alongside the ES256 primary provider, and rejected cross-provider callbacks, replay, unknown subjects, mismatched assertions, and forbidden fallback. Removing the account and restarting ended its prior online session and refused fresh sign-in through either provider. openWallet remains the passkey store. [Implementation](https://github.com/opensoft/openPass-code/pull/35).
 
 A03 remains partial for live enterprise and social providers, additional clients, and directory-driven lifecycle. Directory provisioning stays under A04.
+
+### Retrying configured sign-in
+
+On December 25, 2026 (Pacific), local checks used disposable HTTPS issuers,
+synthetic accounts and local vaults. The starting points were
+[assembly ca5b07e](https://github.com/opensoft/openPass/commit/ca5b07ec9de5887a741a06484363a2bd68964aed)
+and [code 36806eb](https://github.com/opensoft/openPass-code/commit/36806ebb58ee7587d4854056e1605e9144e054f1).
+
+- A failed Android provider exchange originally offered a link that started
+  a browser sign-in. After the fix, denial and outage leave the app and the
+  separate browser without a new session. The failure page directs the
+  user to tap **Sign in** in the app. A fresh challenge and an approved
+  primary provider returned the simulated phone to locked Personal.
+- In the web client, a work sign-in created a login. When that provider
+  became unavailable, another profile opened local Help without sending
+  callback data. Reloading the consumed callback led back to the web vault
+  with no automatic sign-in. The approved primary identity reached locked
+  Personal and the original passphrase opened the unchanged revision 1
+  login. An SSO-only account was denied on the primary route, could use
+  its bound work identity and could not read the first account's items.
+- On the same simulated phone, primary fallback could not use the work
+  registration or its Personal grant. The owner could still open revision 1
+  with the passphrase. After a binding replacement the old subject lost
+  access and the new subject did not inherit device trust.
+
+| Windows client | Checks | Result |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Configured SSO and sign-in help | 4/4 passed |
+| Edge 159.0.4402.78 | Configured SSO and sign-in help | 4/4 passed |
+| Firefox 159.0 | Configured SSO and sign-in help | 4/4 passed |
+| Simulated Android bridge in Chromium 159.0.8154.6 | Retry, pending requests, Auth Tab, restart, device and grant isolation | 14/14 passed |
+
+The browser runs used Node 24.21.0 and Playwright 1.65.2. Each web
+scenario and six phone scenarios ran both without openWallet and with
+an enrolled wallet unreachable. Two additional phone checks covered
+failure notices and repeated sign-in. For the first command, set both
+`OPENPASS_TEST_OFFLINE_BROWSER` and `OPENPASS_TEST_WALLET_BROWSER` to
+`chromium`, `msedge` and `firefox` in turn. Run the second command once
+with Chromium.
+
+```sh
+node --test --test-concurrency=1 --test-name-pattern='approved SSO|gets onboarding' \
+  tests/browser/standalone-accessibility.mjs
+node --test --test-concurrency=1 \
+  --test-name-pattern='Android retries configured SSO|Android explains browser sign-in|Android keeps one sign-in|Android keeps the enrolled phone across|Android Auth Tab return|Android primary fallback|Android device trust after replacing an SSO|Android account registration stays bound' \
+  tests/browser/trusted-devices.mjs
+```
+
+On Linux, Node 24.24.0 passed type checking and 178 tests. The opt-in
+SSH loopback case was skipped. A separate selection of 38 passing checks
+covered OIDC, configured providers, directory access, trusted devices
+and the QA profile. These overlap with the full suite. The 416 tracked
+code files yielded
+`002455e209d4e9d272901648d4ab2188eec23f92f0b0fd9e26bae0dcd9c55e3d`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+A03 and task 2.9 remain open for wider qualification. Live enterprise
+and social providers still need acceptance. At RC1, repeat the failure
+and explicit retry on a physical Android phone with a disposable vault.
+Check that the external browser stays signed out, Personal remains
+locked and a different provider cannot use the work device grant.
+Passkey storage stays in openWallet.
 
 ### A03 standalone desktop recovery
 
