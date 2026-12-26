@@ -5,6 +5,7 @@ People should be able to use openPass as a standalone password manager while tea
 ## What Changes
 
 - Add end-to-end encrypted personal and shared vaults, interactive credential use, autofill, and the account, device, recovery, and migration workflows needed for standalone use.
+- Extend S08 with opt-in breach alerts, a guided response checklist and incident history. Match trusted notices to saved sites privately. Keep a site report distinct from confirmed credential exposure and from progress on protective actions.
 - Add household and organization administration, security alerts, and developer and workload workflows. Track functional parity against published 1Password Personal, Families, Teams, Business, and Developer workflows by supported platform and plan.
 - Make openWallet optional for human sign-in and every non-wallet vault workflow. A person can authenticate to openPass using a passkey registered with their configured identity provider.
 - Integrate openWallet for first-party passkey creation, storage, use, sharing, and transfer. OpenPass displays an opaque passkey reference and hands off through a versioned openWallet contract.

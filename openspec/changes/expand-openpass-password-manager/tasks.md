@@ -25,8 +25,11 @@
 - [x] 3.5 Implement policy-controlled browser sign-in for agents. Test refusal for unknown origins, missing authority, and requests outside an approved scope. See [D07 attended browser handoff evidence](parity-checklist.md#attended-standalone-browser-handoff-evidence) for the owner-reviewed slice.
 - [x] 3.6 Run the existing exact-version, wallet proof, revocation, and audit checks in both profiles. Verify invalid authority causes zero credential reads and zero upstream calls. See [D05 workload federation evidence](parity-checklist.md#workload-federation-and-time-limited-access-evidence) for the synthetic broker and standalone fixtures.
 
-- [ ] 3.7 Implement [saved login breach monitoring and audits](specs/password-manager-integrations/spec.md#requirement-saved-login-breach-monitoring-and-audits). Verify automatic catalog updates, private domain matching, deduplicated alerts, on-demand and daily or weekly full audits, and catch-up after an interruption.
-- [ ] 3.8 Implement [automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades). Verify batch approval, site-specific password limits, same-account and origin checks, MFA continuation with a linked or user-supplied code, guided handoff, and interrupted-change recovery.
+- [ ] 3.14 Implement [saved login breach monitoring and audits](specs/password-manager-integrations/spec.md#requirement-saved-login-breach-monitoring-and-audits). Verify automatic catalog updates, private domain matching, deduplicated alerts, on-demand and daily or weekly full audits, and catch-up after an interruption.
+- [ ] 3.15 Implement [automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades). Verify batch approval, site-specific password limits, same-account and origin checks, MFA continuation with a linked or user-supplied code, guided handoff, and interrupted-change recovery.
+- [ ] 3.16 Qualify [breach alerts](specs/password-manager-integrations/spec.md#requirement-breach-monitoring-and-alerts) with trusted, rejected, stale and duplicate notices. Check local matching, private delivery, scoped opt-in and catch-up after unlock.
+- [ ] 3.17 Qualify [guided mitigation](specs/password-manager-integrations/spec.md#requirement-guided-breach-mitigation) with service-specific advice, explicit changes, external actions, interrupted saves and unrelated findings.
+- [ ] 3.18 Qualify [incident history](specs/password-manager-integrations/spec.md#requirement-security-incident-history) with reminders, dismissal, corrections, material updates, scope loss and selective reopening.
 
 ## 4. Integrate openWallet passkeys
 

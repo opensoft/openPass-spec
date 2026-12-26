@@ -143,6 +143,24 @@ The scan makes one normal encrypted item-list request to the vault. The browser 
 
 This slice covers active personal logins in the Chromium online vault. Catalog maintenance and automatic updates, password exposure feeds, background alerting, organization and shared-vault reporting, and native and extension qualification remain open.
 
+### Proposed breach response on mobile
+
+Extend the on-demand review above with three linked screens. Monitoring starts off. A manual site catalog remains useful without automatic updates. Never authorize a change or a batch by opening an alert.
+
+| Screen | Entry and decision | Return |
+| --- | --- | --- |
+| 24B · [Breach monitoring and alerts](specs/password-manager-integrations/spec.md#requirement-breach-monitoring-and-alerts) | Security dashboard or a generic notification. Unlock to see a dated report, affected service, source, scope, possible data types and matching accounts. | Review the source, set a reminder or choose **Secure my accounts**. |
+| 24C · [Guided breach mitigation](specs/password-manager-integrations/spec.md#requirement-guided-breach-mitigation) | Review a tailored checklist. Use one-account changes with explicit decisions on the service and in the vault. | Return to the incident with pending, owner-confirmed and independently verified steps distinguished. |
+| 24D · [Security incident history](specs/password-manager-integrations/spec.md#requirement-security-incident-history) | Review active and past cases, including dismissed reports and corrections. | Reopen the same case and continue only applicable work. |
+
+**Keep three facts separate.** A trusted public notice establishes a reported incident. A domain match indicates possible exposure for a saved account. Confirmed exposure requires evidence for that specific account or credential. The mitigation status records what the owner has done. It does not change the evidence or imply that a system is secure.
+
+**Source review.** Government advisories, vendor disclosures and trusted intelligence sources can inform a validated catalog. An unverified public post cannot trigger an actionable finding. Prefer a dated source summary inside openPass. Treat links as untrusted and never use an advisory link for login or autofill. No provider is selected by this proposal. Source selection, validation, retention and notification delivery need separate review.
+
+**Example.** A fictional Northstar Notes disclosure covers one saved host. A second login at Pine Market shares a password. The alert shows one potentially affected login and one related login to review. It does not report an incident at Pine Market. If a later disclosure adds session exposure, keep prior password changes and reopen the session review. A repeated catalog refresh causes no duplicate alert.
+
+**Decisions and scope.** A wizard follows the individual account flow even when several actions are recommended. The separately approved automatic password upgrades proposal has its own entry, consent and eligibility checks. Any AI navigation aid stays optional and has no authority over credentials or security challenges. Passkeys remain in openWallet. The designs do not enable a feed, send alerts or perform changes.
+
 ### Standalone shared login vaults
 
 The service maintains shared vaults separately from personal vaults. Only the owner manages membership. A configured identity from the same issuer and tenant can be an editor or viewer in a specific vault. An account marked as a shared guest can be read-only in one shared vault at a time. Its personal vault and management endpoints are unavailable. The service checks current membership at every key, item or roster request, and checks roles and expected revisions inside write transactions. The existing per-account travel restriction applies to shared access.

@@ -80,6 +80,7 @@ These features are tracked alongside the parity checklist.
 
 | Feature | Acceptance test | Status |
 | --- | --- | --- |
+| [Breach response](design.md#proposed-breach-response-on-mobile) | Review the evidence behind a private alert, mitigate affected accounts individually and resume history after a material update. Verify that a reported service breach alone never counts as confirmed credential exposure. | Proposed · S08 · Screens 24B–24D |
 | [Automatic password upgrades](specs/password-manager-integrations/spec.md#requirement-automatic-password-upgrades) | Review all active saved logins, approve a bulk upgrade, and verify each supported site accepts its unique, randomly generated password at the maximum known compatible length. Continue through MFA when a valid code is available or the site confirms user verification. Guide the user through accounts that need a manual step. | Planned. |
 
 ## First standalone slice evidence
