@@ -102,6 +102,15 @@ The standalone vault SHALL allow an account to use approved external identity pr
 - **THEN** openPass SHALL refuse that attempt and SHALL allow a fresh attempt only through a provider that the account policy permits
 - **AND** an SSO-required account SHALL be denied on the primary sign-in route if its policy excludes that route
 
+#### Scenario: Retry sign-in from the initiating client
+
+- **GIVEN** a standalone deployment supports browser and Android sign-in
+- **WHEN** a configured provider denies access or its token service is unavailable
+- **THEN** openPass SHALL issue neither a new session nor an app return code for that attempt
+- **AND** a matched web request SHALL offer a fresh browser sign-in subject to the same account policy
+- **AND** a matched Android request SHALL direct the user back to the app without offering a web sign-in action
+- **AND** if the original request cannot be matched, openPass SHALL explain how to restart in either client without automatically starting sign-in or reusing the callback
+
 #### Scenario: Remove a provider binding
 
 - **WHEN** an operator removes a binding or account from protected configuration and restarts the service
