@@ -85,6 +85,18 @@ openPass SHALL allow a configured directory connector to activate or suspend exp
 - **AND** the client SHALL retain only its previously approved disconnected window and suspend local unlock upon observing an online authentication denial
 - **AND** reactivation SHALL require a newer revision and fresh sign-in while retaining the owner's encrypted vault
 
+#### Scenario: Finish a pending sign-in across a directory change
+
+- **WHEN** a managed user starts sign-in before first activation, while suspended, or before a suspension followed by reactivation
+- **THEN** the original provider callback and any pending Android return SHALL be unable to create a session
+- **AND** a callback for a suspended account SHALL issue no Android return code
+- **AND** a fresh sign-in after activation SHALL leave the original vault locked until the user unlocks it separately
+
+#### Scenario: Continue sign-in without an activation change
+
+- **WHEN** a connector changes only groups, retries an accepted revision or suspends another account during sign-in
+- **THEN** openPass SHALL preserve the pending sign-in if it remains authorized and apply current permissions to subsequent requests
+
 ### Requirement: Standalone configured-provider sign-in
 
 The standalone vault SHALL allow an account to use approved external identity providers through explicit issuer and subject bindings in protected configuration. Each bound identity SHALL map to a single existing openPass account. openPass SHALL keep the existing account namespace, vault encryption, and owner privileges when a configured provider verifies that identity.
