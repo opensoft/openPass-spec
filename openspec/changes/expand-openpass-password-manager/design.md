@@ -381,6 +381,10 @@ Protected configuration binds an external directory identity to an existing orga
 
 Directory-managed accounts start suspended. Current activation permits the account's already configured OIDC sign-in. Suspension invalidates prior sessions, retires offline device proofs and delegated grants, and preserves encrypted personal-vault ownership. A higher revision can resume sign-in and restore approved directory groups. Shared-vault owners regrant direct access separately. The Chromium offline profile retains its latest successful 24-hour window until it observes denial or reaches expiry. Snapshot restore preserves the revision watermark and retires active directory admission. Passkeys remain in openWallet.
 
+A provider redirect starts before openPass knows the user. At the start of the redirect, the service records which directory activations are current. Each activation has a random identifier. Group updates retain it, suspension retires it and reactivation creates a new one. Sign-ins share the same in-memory snapshot until a local activation changes or SQLite reports a commit from another connection. The activation identifiers stay on the server.
+
+After validating the provider response, the service resolves the configured account and checks that its current activation was present at the start. It checks the same activation again when issuing the session, including when Android redeems a one-time return. An interrupted sign-in must start again in the initiating client. This leaves unrelated accounts and group-only changes independent of the interrupted request. Current permissions still govern every vault operation.
+
 This slice covers a standalone desired-state connector for prebound accounts. Standard SCIM client interoperability, automated discovery and live directory integration remain open.
 
 ### Standalone reports and SIEM feed
