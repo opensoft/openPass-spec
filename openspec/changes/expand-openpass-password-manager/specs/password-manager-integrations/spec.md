@@ -179,6 +179,13 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **AND** openPass SHALL resume a paused MFA step once the approved site confirms the user completed the challenge
 - **AND** after an uncertain submission or interruption, openPass SHALL preserve the encrypted recovery state and require verification before retrying the change or replacing the active vault password
 
+#### Scenario: Review a pending change after unlocking
+
+- **WHEN** an owner unlocks Personal while an encrypted password change is pending
+- **THEN** openPass SHALL show a password-free recovery notice and compare the pending target with the current saved login revision, account and origin
+- **AND** a changed login or uncertain site outcome SHALL direct the owner to check the site before continuing; a failed status read SHALL warn the owner to restore the status check before changing the saved login
+- **AND** locking or signing out SHALL clear the in-memory review without submitting a site change or promoting the candidate password
+
 ### Requirement: Standalone organization reports and event access
 
 openPass SHALL provide organization administrators with usage and access-health metrics scoped to their current issuer, tenant, and organization. openPass SHALL provide an authenticated read-only event feed to each explicitly configured organization subscriber. Each emitted event SHALL contain only an opaque ID, timestamp, approved action and category, and outcome. Credential-health scans that need decrypted vault items SHALL remain in the unlocked client.
