@@ -90,6 +90,22 @@ openPass SHALL allow an active, directory-bound organization member to offer spo
 - **THEN** openPass SHALL end that sponsorship without changing the personal sign-in, household membership, encrypted vault, or key ownership
 - **AND** reactivation of the work account SHALL require a new offer and new personal acceptance before sponsorship resumes
 
+#### Scenario: Pair work and personal accounts without an administrator mapping
+
+- **WHEN** an active directory-bound work member requests a pairing code from a session established through its configured work provider
+- **THEN** openPass SHALL issue one high-entropy, single-use code valid for ten minutes and invalidate the member's previous unused code
+- **AND** only a separately signed-in personal bootstrap organizer in a different tenant SHALL be able to redeem it
+- **AND** redemption SHALL create at most one active pairing for either account without granting vault, key, household or recovery authority
+- **AND** the code SHALL be stored only as a digest and SHALL NOT appear in audit events or later status reads
+- **AND** an expired, replayed or wrong-role code SHALL create no pairing
+
+#### Scenario: Unpair without changing either vault
+
+- **WHEN** either participant removes a self-service pairing
+- **THEN** openPass SHALL retire the pairing and any pending or active benefit in one transaction
+- **AND** a later pairing SHALL require a new code, work offer and personal acceptance
+- **AND** the personal account, household and encrypted vault SHALL retain their existing access and data
+
 ### Requirement: Standalone directory lifecycle
 
 openPass SHALL allow a configured directory connector to activate or suspend explicitly bound non-admin accounts and reconcile their membership in allowed organization groups. Each connector SHALL be scoped to its own credential, issuer, tenant, organization, and external identities. The lifecycle SHALL keep account bindings and administrator roles under protected configuration.
