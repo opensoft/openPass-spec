@@ -5288,6 +5288,21 @@ a configured collector host, live SIEM provider qualification and
 RC1 user testing remain open. No QA vault, live pilot or store
 publication was involved.
 
+### Linux daily report host template
+
+On December 27, 2026, the isolated code candidate added a systemd
+service and UTC timer template for one redacted subscriber feed per
+instance. The service runs under a dedicated non-login account with a
+private state directory and receives its token through systemd's
+protected credential file. It does not put the token in the environment
+or command line. The existing exporter retains its refusal to publish
+an incomplete or conflicting daily report. `systemd-analyze verify`
+accepted the service and timer, and `systemd-analyze calendar` resolved
+the next 01:15 UTC trigger. This validates the template syntax only;
+no host, token, live feed or SIEM was configured. Task 2.9 and A05
+remain open for host installation, a completed scheduled run, backfill
+and live SIEM qualification.
+
 ## Standalone family sponsorship evidence
 
 On December 4, 2026, scoped HTTPS tests use independent issuers and tenant namespaces. They exercise directory activation, a work offer, required personal acceptance, wrong-role and CSRF denial, cancellation, expired and stale offers, and replay-safe directory suspension. The personal organizer keeps the same session, encrypted record, and household roster after work admission ends. An encrypted snapshot restore clears sponsorship links and keeps the protected audit. Chromium verified offer and acceptance in separate profiles with keyboard operation and narrow reflow. The organizer unlocked the same vault after work offboarding. Signing out in a second tab then cleared the benefit page. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/40)
