@@ -1,6 +1,6 @@
 ## 1. Establish the scope and the test baseline
 
-- [x] 1.1 Hand off to [Spec Kit 003](https://github.com/opensoft/openPass-spec/tree/5900a6db99910ae534994143b3c63cd13ecddda4/specs/003-employee-custody). Map each scenario in [organization custody](specs/organization-vault-custody/spec.md) and [Chromium](specs/chromium-vault-interaction/spec.md) to an acceptance case and identify the responsible service or client. See [scenario ownership](employee-acceptance.md#scenario-ownership).
+- [x] 1.1 Hand off to [Spec Kit 003](../../../specs/003-employee-custody/spec.md) and [its acceptance map](../../../specs/003-employee-custody/quickstart.md). Map each scenario in [organization custody](specs/organization-vault-custody/spec.md) and [Chromium](specs/chromium-vault-interaction/spec.md) to an acceptance case and identify the responsible service or client. See [scenario ownership](employee-acceptance.md#scenario-ownership).
 - [x] 1.2 Set up two disposable stores for the same synthetic identity, a family and two companies. Record separate vault, key, revision and access baselines. Verify that neither existing QA vault is a test target.
 - [x] 1.3 Review the recovery authority and key lifecycle. Demonstrate on fixtures how to recover retained company revisions after losing an employee device while denying company recovery of Personal data. See [service and recovery evidence for tasks 1.3, 2.3–2.4 and 3.1–3.4](employee-acceptance.md#service-and-recovery).
 
