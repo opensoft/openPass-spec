@@ -20,6 +20,60 @@ Phase 3 qualifies a private credential broker for one pinned GitHub Actions work
 
 
 
+### Personal vault and organization navigation
+
+After sign-in, **My vaults** lists the owner's locked Personal vault and
+current shared memberships. The service must confirm that the owner has
+no Personal vault before setup is available. **Create personal vault**
+and **Add vault** lead to the same passphrase form. Cancel clears both
+fields. An existing Personal vault is marked **Already added**. Family,
+Business, Join organization and Accept invitation are previews only.
+Selecting Personal uses the existing device or passphrase unlock path.
+The Android account-device client starts with the directory. Selecting
+Personal reveals its unlock options, while the padlock retains the authorized
+device shortcut. Back to My vaults clears the form. Locking returns to the
+directory. Neither displaying the list nor checking a device opens a vault.
+Use the signed-in directory response to label the existing Personal
+controls under an active Family. Keep one set of controls so delayed
+membership data preserves focus and lock state. Explain that only the
+owner controls Personal. A pending invitation or a removed membership
+cannot supply the label. Clear it on lookup failure, sign-out and when
+leaving the home view. Keep unrelated shared vaults outside Family.
+Group businesses under Companies and organization entries under
+Organizations. The isolated QA preview may show inert sample rows after
+a successful directory lookup. Samples never enter the membership
+model or the vault picker.
+Entering either chooser does not change the active vault or grant access.
+The list displays no item contents or counts derived from encrypted data.
+
+With organization selection enabled, the organization-vault-custody
+capability groups Personal under Family when applicable. Each Business
+has a separate company-owned Employee vault for each employee.
+Displaying an existing Personal vault under Family preserves its keys
+and contents. This navigation change requires no data migration or
+additional identity provider.
+Keep the separate shared vault link for the Personal-only MVP.
+Offline Mode opens the existing offline workflow for the personal
+vault. Entering the menu never enables offline access.
+
+The account menu displays the verified sign-in's preferred user name,
+then its display name if needed, and finally the configured account
+subject. These are presentation choices. Use the existing issuer,
+tenant, subject and provider binding for authorization. Clear the
+displayed identity when the session ends. Keep the current vault and
+its lock state separate from the device verification result.
+
+**Later organization registration.** Add vault will let an owner create
+an organization or request membership in one. Associate each organization
+with its own stable identifier and groups. Verify control of the
+organization domain before enabling discovery. A verified email with an
+exact matching domain can suggest a join request under the organization's
+registration policy. Completing registration still requires the
+organization's membership decision. Apply group and role grants
+separately. A matching address alone grants no membership, vault keys
+or access to Personal. An organization switch must clear the prior
+vault context and require authorization for the destination.
+
 ### Deployment profiles, rollback, and acceptance
 
 **Standalone.** Deploy the vault with the configured identity provider and no openWallet adapter or enrolled wallet connection. The human vault handles passwords, versioned items, offline access, sharing, migration, and recovery independently. A provider-held passkey used for sign-in follows that provider's policy. Keep workload credential admission closed when the broker lacks its configured grant or proof provider.
@@ -37,22 +91,40 @@ If the integration must roll back, disable the adapter and holder connection, wi
 
 ### Standalone vault threat model
 
-The trusted client processes plaintext only after unlock. A configured identity provider authenticates the user to the service. The vault passphrase independently unwraps the personal vault data key on the client. The service and storage operators hold ciphertext, wrapped keys, and the operational metadata needed for authorization, synchronization, and audit. OpenWallet retains passkey private material. A linked passkey does not grant access to the vault key.
+The trusted client processes plaintext only after unlock. A configured identity provider authenticates the user to the service. The client unwraps the personal vault data key using the independent vault passphrase or the approved device flow below. The service and storage operators hold ciphertext, wrapped keys, and the operational metadata needed for authorization, synchronization, and audit. OpenWallet retains passkey private material. A linked passkey does not grant access to the vault key.
 
 | Threat | Control and verification | Remaining exposure |
 | --- | --- | --- |
 | A storage operator or a database, journal, or backup compromise | The client encrypts private fields and summaries. Authenticated encryption binds ciphertext to its vault, item, revision, and field group. The storage tests cover personal items, attachments, collections, and current shared logins. [Storage evidence](parity-checklist.md#standalone-storage-isolation-evidence) | Storage exposes required operational metadata. An offline attacker can attempt to guess a weak vault passphrase. A compromised deployment that serves malicious client code can capture future unlocks. |
-| A stolen provider session or access from another tenant | The service checks the issuer, tenant, subject, and applicable role before returning ciphertext or allowing writes. An owner or member needs the separate vault passphrase or shared vault code to decrypt it. [Provider assurance](parity-checklist.md#standalone-provider-assurance-and-lock-evidence) · [Shared roles](parity-checklist.md#standalone-shared-vault-evidence) | A compromised unlocked client can expose plaintext. Removing a shared role stops subsequent online access, while previously copied shared material can survive removal. |
+| A stolen provider session or access from another tenant | The service checks the issuer, tenant, subject, and applicable role before returning ciphertext or allowing writes. Personal vault decryption also requires the vault passphrase or a verified, enrolled device. Shared vaults retain their separate key requirements. [Provider assurance](parity-checklist.md#standalone-provider-assurance-and-lock-evidence) · [Shared roles](parity-checklist.md#standalone-shared-vault-evidence) | A compromised unlocked client can expose plaintext. Removing a shared role stops subsequent online access, while previously copied shared material can survive removal. |
 | Loss of a browser that has enrolled for offline access | An explicit enrollment scopes refresh and sync to the owner's vault. Local storage retains a wrapped key and encrypted data. A current session and enrollment proof authorize synchronization, and the expected revision protects concurrent writes. The browser clears usable state after it observes denial or removal. [Trusted browser evidence](parity-checklist.md#standalone-trusted-browser-evidence) · [Offline synchronization](parity-checklist.md#standalone-offline-login-evidence) | A disconnected Chromium profile can use its last successful snapshot within its 24-hour window. A person who controls the local profile or extracted ciphertext can circumvent the browser timer. Enrollment does not establish hardware-backed trust. |
 | Lost vault passphrase, or abuse of recovery by an approver | The owner signs in through the configured provider and supplies the active emergency kit to open the recovery capsule locally. Where managed recovery applies, a separate in-scope approver grants access to the recovery flow and receives no kit or key. Recovery replaces the wrap, consumes the kit, and retires prior openPass sessions and offline enrollments. [Emergency kit evidence](parity-checklist.md#standalone-emergency-kit-evidence) · [Managed recovery](parity-checklist.md#standalone-household-and-organization-recovery-evidence) | Recovery preserves the data key. Earlier copied wraps and ciphertext can outlive recovery. The identity provider owns recovery of the sign-in account. |
 
-These are the acceptance boundaries for the standalone development profile. Foundation signoff should record the owner decision on the offline window, shared-key rotation after removal, and recovery after suspected data-key exposure. Production client qualification and independent assurance stay in the parity register.
+These are the acceptance boundaries for the standalone development profile. Production client qualification and independent assurance stay in the parity register.
+
+#### Approved standalone release policies
+
+The project owner approved the three policies below on December 9, 2026 for the first standalone release. The development column describes the earlier assembly pin. The [integrated candidate](parity-checklist.md#phase-5-integration-checks) adds separate verification of the policy controls.
+
+| Decision | Verified development behavior | Approved release policy and acceptance |
+| --- | --- | --- |
+| Personal offline access | An owner explicitly enrolls a browser. The 24-hour window starts at the last successful authorized snapshot refresh. A disconnected browser can still use its encrypted copy until the deadline. The server refuses refresh and sync after it observes removal. The browser treats a backwards clock or observed revocation as unavailable for offline unlock. | Retain the opt-in 24-hour maximum for personal vaults. Keep shared vaults online. Where policy requires immediate revocation, use an online-only deployment until that policy can disable offline enrollment and use. Verify that denied enrollment cannot create a snapshot and that a removed browser cannot refresh or sync. |
+| Removal from a shared vault | Revocation takes effect on the next authorized request, including in an already signed-in session. The client locks the affected view when it next checks access. Removal leaves the existing shared data key and previously distributed copies in place. | Perform immediate online revocation. Require a fresh shared data key before resuming writes after a member with key access is removed. At rotation, distribute the new key only to currently authorized members and re-encrypt the retained current items. Require evidence that an old key cannot decrypt a post-rotation item. Account for retained history and backups under the old key, and treat copied plaintext or ciphertext as potentially exposed. |
+| Recovery after suspected data-key exposure | Emergency-kit recovery replaces the passphrase wrap for the existing data key. It consumes the kit and retires old openPass sessions and offline enrollments. The same data key still opens the retained encrypted items. | Use ordinary emergency-kit recovery for a lost passphrase. For suspected data-key exposure, qualify a separate incident procedure that retires access, transitions retained vault contents to a new data key, replaces the emergency kit, and rotates affected credentials at their relying services. Verify a new-key restore and denial with the retired key. Keep prior copies within the incident and retention scope. |
+
+The review used the code pinned by assembly `d17469544c9609ff1aebc7d01fd26c1c13f3d1c5`. Seventeen local acceptance tests passed for standalone storage, offline sync and expiry, organization policy, and recovery. Two Chromium tests passed for organization policy changes in an already-open shared vault and the offline deadline with directory suspension. These results support the development behavior column. Release acceptance still requires implementing and verifying the remaining controls in the approved policy column. [Pinned acceptance tests](https://github.com/opensoft/openPass-code/tree/97eccd68fc7bf282ec02c35db8afe734e3bef6db/tests/acceptance) · [Pinned Chromium fixtures](https://github.com/opensoft/openPass-code/blob/97eccd68fc7bf282ec02c35db8afe734e3bef6db/tests/browser/standalone-accessibility.mjs)
 
 ### Standalone passphrase rotation
 
 Enrollment creates a P-256 signing key for a new personal vault. The trusted browser stores the private signer under the encrypted vault data key and the service stores its public coordinates with the wrapped key. The service requires a signed update for the exact vault, current generation, and new wrapping bytes, in addition to an owner session and same-origin request validation. One transaction advances the key generation and records the audit event. Without a registered verifier, older vaults keep their existing unlock and the rotation endpoint refuses them.
 
 A passphrase change rewraps the original data key with a fresh salt and nonce. It preserves item ciphertext, encrypted drafts, and the rotation signer. A browser that sees a changed wrap must unlock with the current passphrase before resuming offline use or sync. Its offline cache need only retain the current wrapped data key. Earlier backups and disconnected copies can still contain the old wrap. Data-key replacement, a reviewed device-bound factor, and recovery require separate lifecycle decisions.
+
+### macOS desktop development slice
+
+The macOS development build produces a local `.app` bundle. Its launcher passes the canonical HTTPS loopback address and a private origin-specific profile to the installed browser as separate process arguments. Browser certificate validation and the vault's existing sign-in, idle lock, and emergency-kit recovery apply. The launcher handles only navigation and profile selection. openWallet retains passkey storage.
+
+The hosted test runs the executable inside the bundle and verifies the standalone vault in the browser app window it opened. It uses synthetic data, a disposable identity provider, and a separate profile for the recovery check. Developer ID distribution, native autofill, and OS-backed unlock have separate acceptance requirements.
 
 ### Windows desktop development slice
 
@@ -68,6 +140,12 @@ retains passkey storage.
 The app uses the existing vault UI for save, unlock, and recovery. Native
 autofill, OS-backed unlock, signed distribution, and platform accessibility
 qualification remain open. Mobile has its own platform slice.
+
+### Linux desktop development slice
+
+The Linux launcher starts Chromium in app mode for the configured HTTPS vault on `127.0.0.1`. It uses a private profile under the user's XDG state directory, keyed by the exact origin so that different vault ports do not share browser state. It calls Chromium with an argument list and preserves the installed browser's certificate validation. The browser runs the same standalone vault UI and identity-provider flow. openWallet retains passkey storage.
+
+The Linux desktop test invokes the executable launcher under a hosted Linux display. It checks that unsafe inputs stop before browser launch and that the normal entry point supports save, search, lock, unlock, emergency-kit recovery in a fresh profile, and sign-out. Linux system-wide autofill, OS-backed unlock, and signed distribution have separate acceptance requirements.
 
 ### Mobile development slice
 
@@ -87,8 +165,10 @@ storage.
 ### iPhone password AutoFill
 
 The iPhone development client uses a native AutoFill extension for passwords.
-With the development export enabled, the standalone web vault checks the
-current session and item version before exporting one active personal login.
+Both mobile export formats check the current session, platform permission and
+active item revision before encryption and again before download. If a second
+device saves a new password during export, the owner must refresh and select
+the current login. A session change clears the unlocked view and requires sign-in.
 Organization and managed travel accounts are excluded from this slice. The
 copy contains the approved HTTPS origin, username and password. The app
 accepts the copy for one hour, imports it with a separate transfer passphrase, and keeps only ciphertext in
@@ -98,6 +178,26 @@ system identifier, using the HTTPS origin for URL requests or the exact host
 with the default HTTPS port for domain-only requests. There is no openWallet
 dependency. Already exported copies expire locally and can be removed by the
 user. Changes to a vault item do not remotely change a saved copy.
+
+### Android password Autofill
+
+The Android development client imports an encrypted copy of one active
+personal login revision from the standalone vault. The opt-in web export
+checks account policy and the selected revision before and after encrypting.
+The copy binds the Android package and current signing certificate to the
+authenticated ciphertext and expires after one hour. The app validates the
+target and passphrase at import, then keeps the encrypted copy and its target
+in app-private storage excluded from backup. The user can remove the local
+copy. A vault edit does not recall an already exported copy.
+
+The Android Autofill service uses the system's requesting activity and
+Package Manager signing identity. The development client accepts an approved
+launchable app with one current signing certificate and an unambiguous native
+username and password form. Browser and WebView forms are separate platform
+slices. The user enters the transfer passphrase and confirms the specific
+request before the service releases a one-time dataset for those fields.
+Password transfers work without openWallet. Passkey storage stays in
+openWallet.
 
 ### Standalone offline development profile
 
@@ -113,11 +213,23 @@ The owner can review and remove enrolled profiles from the standalone offline pa
 
 ### Standalone personal emergency kit
 
-A rotation-enrolled vault owner unlocks and prepares an emergency kit with their current vault passphrase. Chromium generates a random 256-bit code and a P-256 kit signer. The code wraps the existing vault data key and the kit signer's private key in an AES-GCM capsule bound to the vault ID and the kit public key. The owner downloads the code and instructions before explicitly activating the kit. The service stores the capsule and public verifier and requires the existing vault signer to approve the exact enrollment or retirement. The client retains a pending code only until activation, cancellation, or lock, apart from the file the owner downloads. The cryptographic operations use [Web Crypto](https://www.w3.org/TR/webcrypto/).
+An owner with key rotation enabled can prepare an emergency kit with their current vault passphrase or an authorized Android phone. The client generates a random 256-bit code and a P-256 kit signer. The code wraps the existing vault data key and the kit signer's private key in an AES-GCM capsule bound to the vault ID and the kit public key. The owner views or downloads the code and confirms saving it outside openPass before activating the kit. The service stores the capsule and public verifier and requires the existing vault signer to approve the exact enrollment or retirement. The client retains a pending code only until activation, cancellation, or lock, apart from the file the owner downloads. The cryptographic operations use [Web Crypto](https://www.w3.org/TR/webcrypto/).
 
 A replacement browser signs in through the configured provider, opens the current capsule locally with the code, and signs the exact replacement key wrap with both the kit signer and the existing vault signer. A vault-generation check serializes kit activation, retirement, ordinary passphrase rotation, and recovery. Ordinary passphrase rotation preserves the active kit. Successful recovery preserves the original data key and versioned ciphertext. It commits the replacement wrap, consumes the kit, revokes all offline enrollments, and records the audit event together. The running standalone service then invalidates the owner's other openPass sessions. Provider accounts and their sign-in methods follow the provider's recovery policy.
 
 This development profile covers Chromium and rotation-enrolled personal vaults. A disconnected or previously copied vault can retain older encrypted copies, and recovery does not replace the underlying data key. Native clients, recovery of the identity-provider account, stronger key replacement, legacy vault enrollment, and household or organization recovery need separate qualification. Passkey storage remains with openWallet.
+
+### Phone emergency kit setup
+
+A verified account device and a separate current Personal grant are both required. The first Android system prompt proves possession for a one-use kit operation. The client opens the signed Personal envelope, prepares the recovery capsule and signs a new envelope for the next vault generation. Only the owner sees the code. A saved copy needs explicit confirmation before activation. A second system prompt tests the proposed envelope against the vault signing key before submission. The server binds the signed kit to the one-use renewal ticket, rechecks both authorizations and commits the kit and renewed grant together. If the write fails, the database rolls both back. No other phone inherits a permission. Ordinary passphrase enrollment and actual recovery retain their existing retirement rules.
+
+The initial one-use challenge lasts 90 seconds. The saved activation can resume in the same signed-in context for up to ten minutes. Its locally sealed request contains no recovery code. Phone setup signs the new capsule with a distinct renewal ticket so the passphrase endpoint cannot accept it. The phone starts its ten-minute limit before requesting the activation challenge. The earlier of the local deadline and the service expiry controls whether the phone can submit. Recheck after delivery, after the five-minute idle lock and after the final system prompt. The service still enforces its own deadline.
+
+Ordinary activity keeps Personal open but cannot renew a pending kit. The setup screen clears the proposed ID, code and saved confirmation at the deadline. The client also checks the deadline before showing, copying, downloading or confirming a kit in case the browser delayed its timer. On resuming a replacement after the idle lock, retain the original deadline and identify the existing active kit separately. Expiry leaves the original kit and device permission in place.
+
+Each kit has a comparison ID. The client and service independently take the first eight bytes of SHA-256 over the UTF-8 string `openpass-kit-id-v1:<x>:<y>` using the kit’s public verification coordinates in base64url. Display the ID in four groups of four uppercase hexadecimal characters. The ID has no authority to recover the vault. It requires no database migration or change to the signed request. Managed vault responses continue to withhold the verifier and capsule.
+
+Show the proposed ID with the code and in the saved file. Show the service-confirmed ID separately in the unlocked vault. If the phone or passphrase activation reply is lost, discard the pending confirmation, lock Personal and ask the owner to keep both copies. Read current metadata on reentry. The previous ID means the previous copy still works. The proposed ID means the replacement took effect. If neither matches or a previous service cannot report the ID, keep the copies and avoid guessing from the active badge alone.
 
 ### Standalone household and organization recovery approval
 
@@ -130,6 +242,8 @@ This development profile adds an approval requirement to owner-held emergency ki
 ### Standalone travel restrictions
 
 The development Chromium client has one personal vault. Its owner can exclude that vault through signed-in Travel settings. A separately configured administrator can set managed travel for a selected account in the same issuer, tenant, and organization. Either flag restricts the vault. The active policy withholds vault and key material, item reads and writes, offline enrollment, and recovery while allowing signed-in travel settings and sign-out. Administration grants no access to the member's vault.
+
+During sign-in, apply the travel policy before requesting vault data. Show Travel settings only after the initial locked or travel-restricted view and the session deadline are in place. This keeps the initial lock from invalidating a member list requested from an already visible control. Hide Travel settings and clear the list on sign-out.
 
 Turning on a restriction increments a per-account generation and retires offline enrollments in the same transaction as the policy and audit record. A connected client polling or reconnecting locks and discards the matching offline snapshot, including unsynced drafts. The browser confirms activation with an explanation of this effect. The initiating browser applies the policy from the acknowledged write even if a subsequent status request is unavailable. Travel denials identify the affected vault and generation. A browser can then remove its copy without a second request. When a denial arrives without that metadata, the client suspends offline unlock before attempting to refresh the policy. A stale snapshot is invalidated by the new generation even if the browser missed the active travel window. Encrypted server revisions remain available to the owner after releasing all restrictions. Returning to offline use requires explicit enrollment again.
 
@@ -175,7 +289,11 @@ The owner creates an encrypted snapshot of the current active login. The service
 
 The service checks both accounts' eligibility and travel policy at delivery and applies its own clock to expiry. It commits delivery counts and audit entries together. The owner sees scoped link history, including recipient, shared revision, expiry, revocation and ciphertext deliveries. The owner can withdraw a link, and archive or trash retires the affected links in the same transaction. Expired and revoked links refuse new requests. An open receiving page clears upon expiry, when it observes loss of access, or when it locks. Recipients can retain data they previously saved.
 
-This slice covers Chromium and one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery, and other clients remain open.
+The recipient page counts delivery and decryption time against the lifetime returned by the service. It uses the greater of the elapsed time and the wall clock advance, since the elapsed clock can pause during sleep. A wall clock that moves behind the request start invalidates the delivery. The earlier of the resulting link deadline and the recipient session deadline applies on focus, visibility changes and input. A separate timer still limits the visible copy if the wall clock moves back. Backgrounding the installed mobile view clears the fields and discards any pending reply. Returning to the foreground does not reveal the login.
+
+When a recipient follows a second link in the same tab, the browser may reuse the receiving page. The page reads the new fragment, removes it from the address bar, clears the old fields and stops the previous timers. Only a new **Reveal shared login** action can request the replacement. A pending request for the previous link cannot block the replacement. Its response cannot change the new view. The page's **Skip to main content** link leaves the current share in place.
+
+This slice covers one same-tenant account per link. External and anonymous recipients, sharing from shared vaults, other types and attachments, optional one-time delivery and additional clients remain open.
 
 ### Standalone personal vault migration
 
@@ -185,11 +303,21 @@ The service returns encrypted items and import receipts with a marker covering t
 
 The owner re-enters the vault passphrase to export and the browser verifies it against the current key wrap. The browser produces a local plaintext JSON download of supported current items and reports omitted records. The flow excludes passkeys, documents, attachments, archived and trashed items, older revisions, and shared vaults. There is no openWallet dependency for ordinary migration. Provider-specific archives, passkey handoff and broader client qualification remain open.
 
+The export reads the encrypted current rows and the existing migration marker together after passphrase verification. The owner-only `GET /v1/vault/{id}/migration/export` response omits import receipts. Before downloading, the client checks the key wrap again and requests only the current marker from `GET /v1/vault/{id}/migration/marker`. Both reads require the same session, ownership and travel checks as a migration read. The marker covers the stored vault key, item IDs, revisions, archive flags and receipt IDs. An archive can change eligibility without creating a revision.
+
+A change detected at the final read, an invalid or missing marker, a failed read or a closed export panel cancels the download. The owner can review the current vault and retry with the current passphrase. The final read establishes which snapshot can be exported. Later edits cannot recall an existing file.
+
 ### Standalone encrypted backup and recovery
 
 The backup operator runs the SQLite online backup API against the standalone database. The tool validates the snapshot and streams an authenticated AES-256-GCM archive whose key is wrapped using the recovery public key. It records the archive SHA-256. The recovery operator verifies the protected inventory receipt and opens the archive with the separate RSA private key. The receipt also binds the restore to the selected artifact since another public-key holder can create a valid encrypted archive. Protected vault fields and wrapped data keys remain encrypted within the recovered database.
 
+The snapshot excludes account device registrations and vault unlock grants. Removing them from the copy leaves the live phone usable. Restore also clears both kinds of device records before release. The original phone can register again after sign-in, but Personal requires a new approval. In contrast, a passphrase change or emergency kit recovery on the live service retains the account registration and requires fresh verification and a new vault grant.
+
 Restore validates SQLite integrity, stages a fresh database, and records a startup hold. It retires prior offline enrollments, shared memberships, family memberships and invitations, organization group memberships, item links and emergency recovery grants, and assigns fresh rotation generations to refuse earlier signed key changes. It preserves organization groups and their vault policies. It sets personal travel restrictions for restored vault owners while preserving existing managed travel policy. An operator releases the hold using the selected receipt after reconciling active access. Eligible users sign in through the configured identity provider and unlock with snapshot-era credentials. Current members, offline browsers and other delegated access are re-established explicitly. Passkey storage stays in openWallet.
+
+The restore transaction marks each new copy with the SQLite application ID `OPRS` and records one pending receipt. Startup and release check that receipt whenever the marker or receipt table exists. They require a single row, a lowercase SHA-256 digest and a positive staging timestamp. Startup also requires a release time at or after staging. Release compares the operator's protected digest and records the first release time in a single write transaction.
+
+Earlier restores have only the receipt table. They still require release when the table exists. If an older database loses the whole table, it is indistinguishable from a database that has never been restored. Stage a fresh copy from the verified archive in that case. The marker detects accidental loss and depends on protected database storage and a separate trusted backup inventory.
 
 The development procedure covers a single standalone database and a loopback recovery drill. Scheduled backup storage, managed key-service integration, retention automation and operational recovery qualification remain open.
 
@@ -199,6 +327,10 @@ The protected identity mapping can make one family per account eligible and desi
 
 The service checks the current actor and target scope for each operation and commits changes and their audit records together. Removal denies later family-management requests, including from a still-signed-in former organizer. Restore retires dynamic family roles and invitations, leaving past audit events intact. Family membership is separate from personal-vault ownership, shared-vault grants and managed recovery approval. The browser uses the existing standalone OIDC session. Passkey storage remains with openWallet.
 
+The Family tab binds each roster read and action to the session established on load. It checks the roster every 15 seconds while signed in. When organizer authority ends, it clears the invitation field and roster, hides the controls and announces the change. The server checks authority at submission even between refreshes.
+
+A same-origin sign-out notice or session expiry clears the view and cancels outstanding work. The tab also checks expiry on focus and visibility changes. A session-opened notice triggers a server check using the tab's original session proof. A matching session preserves an unfinished invitation. A mismatch or failed check clears only the old view. If a notice is missed, the next bound roster read detects the changed account. The tab keeps its proof and roster out of cross-tab messages.
+
 This slice covers the development web client with in-app invitations. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open.
 
 ### Standalone organization access controls
@@ -207,21 +339,69 @@ Protected account mappings assign an organization administrator or member role w
 
 The service intersects a non-owner's direct vault role with current group membership and applies the stricter role. The owner provides the direct grant and exchanges the unlock code separately. Administrator status alone confers no vault access. Managed shared vaults exclude guests and foreign organization accounts. Authorization is checked when listing vaults, retrieving wrapped keys and ciphertext, and committing writes. The open web client refreshes roles and locks when it observes removal. Offline copies, cached unlock codes and data copied before revocation remain subject to the existing shared-vault limits. Restore preserves policies while retiring group memberships.
 
+The Organization tab sends its original session proof on reads and writes. A notice that a session opened triggers a session check. A 15-second check also covers missed notices without redrawing the forms. Sign-out, expiry or failure to confirm the administrator closes the view and aborts pending requests. Focus and visibility changes check the local deadline. The tab never sends group details or session proofs in notifications.
+
+The shared vault checks access before saving and while open. A newer check supersedes an outstanding poll for that view and key generation. If the member becomes a viewer during an edit, the client clears the draft, updates both role labels and focuses the heading with a read-only notice. An explicit access denial removes the vault from the selector and requires a fresh choice.
+
 This development slice covers one configured organization per account and one required group per managed vault. Directory provisioning, multi-group grants, finer business policy controls, and additional clients remain open. Passkey storage stays with openWallet.
 
 ### Standalone configured-provider sign-in
 
 The protected launcher accepts a primary OIDC provider and optional additional providers. Each additional provider has its own authorization and token endpoints, exact callback route, pinned signing algorithm and public keys, and optional authentication context. Its callback uses authorization code with PKCE S256 and the selected issuer's browser-correlated state and nonce. The token endpoint supports public clients and can receive a secret from a protected file when the issuer requires client secret POST.
 
-A protected account binding uses the exact issuer and immutable subject. A matching token opens the existing internal account in its original issuer, tenant, and subject namespace. The client still requires the existing vault passphrase. Account policy can permit primary sign-in as a fallback or require a bound provider. The browser offers a fresh provider choice after an unsuccessful callback. Changing an issuer requires explicit updates to its identity bindings.
+A protected account binding uses the exact issuer and immutable subject. A matching token opens the existing internal account in its original issuer, tenant, and subject namespace. The vault stays locked until the user provides a passphrase or completes an authorized device unlock. Account policy can permit primary sign-in as a fallback or require a bound provider. Changing an issuer requires explicit updates to its identity bindings.
+
+Retry guidance comes from the server transaction after the browser cookie and state match and the transaction is consumed. The presence of an app challenge identifies Android. An app retry starts inside openPass with a fresh challenge. A web retry can offer the provider menu. Neither path changes the account's provider policy or carries device authority across bindings.
+
+Returning from Help can reload an already consumed callback. On a deployment that accepts both clients, an unmatched callback explains how to return to the app and offers the web vault home page. The page never chooses a provider based on callback parameters. Help receives no sign-in parameters or referrer.
 
 This development profile uses static provider settings and protected configuration for deprovisioning. Restart closes online sessions and applies deletions to subsequent sign-ins. Disconnected clients retain the existing offline enrollment limit. Live enterprise and social providers, directory-driven deprovisioning, automatic key refresh, and additional clients remain open. Standalone sign-in runs without openWallet and first-party passkey storage stays in openWallet.
+
+### A03 account devices and independent vault grants
+
+An Android profile registers a dedicated hardware-backed signing key after configured sign-in. Bind the record to origin, issuer, tenant, subject, approved provider binding and current account epoch. A one-use signed challenge confirms registration or verifies a returning phone. The server retains a verification receipt for the current session and policy state only. This operation has no vault dependency, agreement key, wrapped data key or item access. The green bar describes account verification. A local hardware test is informational.
+
+Use a single editable display name per account registration. The Android bridge suggests the system name on request, with the model as a fallback. A WebView without native support can use a model hint or a generic label. Source the visible grant label from the verified inventory and check it against the registration at authorization. The signed registration and target key identify the phone. A matching name grants no authority. Preserve existing signed records.
+
+In the open Personal settings, the same-phone switch supplies explicit consent. Use the existing one-use challenge and native proof. When opening or creating Personal on an account-capable client, prepare a memory-only envelope sealed with a fresh non-exportable session key. Associate it with the exact open vault key. Clear it on lock, sign-out or failed opening. Never retain the passphrase. Clear transient raw buffers after use. Limit this path to a fresh local proof for the current verified phone and generation. Recheck scope, expiry, verification and lock state before submission. Refresh authoritative state after success or uncertain delivery. The switch does not approve requests from other clients.
+
+Associate each new vault grant with the verified registration instance and the existing vault-specific key pair. Require separate target proof and explicit owner approval. A user can approve on an unlocked client or ask another unlocked client. The only supported target in this slice is Personal. Every release still requires current authorization, fresh local authentication and a grant matching the selected vault and key generation. Keep existing vault-only enrollments scoped to that vault. Never convert them to account authority automatically.
+
+Keep the signed vault scope unchanged. Store an `account-v1:` prefix on
+the lookup scope of every linked approval so a service that understands
+only vault-level approvals cannot use it. At startup, tag an unmarked
+preview row only when its account reference is present and its stored
+scope matches the original signed scope. Reopening leaves already tagged
+rows and vault-only grants unchanged. After any restart, require sign-in
+and fresh account verification before a retained linked approval can be
+used. Never recreate a removed registration or approval from local keys.
+
+A vault lock clears decrypted data without dropping a current account check. Revoking a linked Personal grant ends sessions that proved possession of that grant or its exact account registration, including sessions verified before opening Personal. The registration remains available for a new sign-in and verification. Other registrations and independent browser sessions stay active. Removing the account device invalidates all its linked grants, pending operations and bound sessions. Require a new signed, confirmed request from a verified account device for account removal. Exclude both forms of trust from restore. Sign-out and policy loss discard active verification. Recovery never restores old vault access from account registration.
+
+### A03 trusted-device unlock after SSO
+
+**Proposed.** The owner can choose **Trust this device** on a qualified client. After configured sign-in, the owner can then unlock with a fingerprint or device PIN where supported. The platform verifies the person. The identity provider verifies the account. The vault client alone receives the unwrapped data key. The existing passphrase route remains available under account policy without openWallet.
+
+- **Set up.** Distinguish a new vault, an existing locked vault and a failed lookup. For a new vault, explain the separate passphrase and recovery options before offering enrollment. For an existing vault, show the signed-in account, the reason for the prompt, how to switch accounts and the available approval or recovery paths. Never offer to overwrite an existing vault when a lookup, unwrap or approval fails.
+- **Authorize enrollment.** The target creates a non-exportable device key under platform access controls. An owner with current key authority approves the specific device and verifies a short-lived pairing challenge. On a new device this can happen on an already trusted, unlocked client. The target proves possession of its key. Bind approval to the service origin, tenant, canonical account, authorized issuer and subject, vault, key generation, device public key and single-use request. Consume the approval atomically. A recovery flow must restore owner authority before fresh enrollment.
+- **Protect the key.** The authorized client wraps the existing vault data key for the approved device using an authenticated, reviewed encryption scheme. The service stores the protected envelope and enrollment metadata. Keep the signing key and either the native agreement key or a dedicated wrapping key in the platform keystore. Require local verification at each use. No reusable vault passphrase, biometric sample, PIN or passkey enters the enrollment record. Exclude device credentials from backups, sync, migration and exports. Never derive a wrapping key from an OIDC token, a cookie or an account identifier. Enabling trust preserves the current vault, items and passphrase wrap.
+- **Unlock online.** Check the current session, provider assurance and account policy, then require a fresh, single-use proof bound to this session, device and vault generation. Recheck enrollment and authorization before releasing the envelope. The client verifies the binding and unwraps locally. Discard late responses on lock, account switch, session replacement or revocation. A live session avoids another provider prompt only while policy permits. A renewed session never unlocks the vault silently.
+- **Retire trust.** List devices by recognizable label with enrollment and last-use times. On removal, deny outstanding requests and future unlocks for that device and end its sessions. Include sessions that proved possession after a fresh sign-in even if Personal never opened. Bind a successful verification to that session for removal and reject a switch to another device within the session. Clear that binding when recovery or key replacement retires trust. Clear active keys on observed invalidation. Recovery, key replacement or an incident restore invalidates obsolete approvals and device wraps. Require fresh enrollment after recovery. Remote removal cannot erase previously copied material. Suspected exposure still requires the separate data-key rotation procedure.
+- **Qualify locally.** Require a user gesture on the configured top-level Android Vault page to launch private Key Check. Test protected P-256 agreement, biometric AES-GCM including cancellation and refusal without a prompt, and biometric P-256 signing including altered-data rejection. After cleanup, persist only a versioned local success marker for the tested protection method in Android’s no-backup directory. Restore the label across app restarts and reboots. The return animation stays in memory. Clear the marker before a retest. Treat missing, corrupt or incompatible data as untested. Never use this result to authorize anything.
+- **Android compatibility mode (proposed for review).** For new enrollment, prefer native hardware agreement at Keystore feature version 100 or above. Versions 40–99 can instead request explicit consent for a separate, AES-GCM-sealed P-256 agreement key. A failed native operation never selects compatibility mode. Bind ciphertext to scope, registration ID and both public keys. Require non-exportable TEE or StrongBox AES and signing keys with hardware-enforced per-operation strong biometrics and enrollment invalidation. Verification signs only the dedicated challenge. Unlock signs the server challenge, then asks again to open the agreement key. Withhold the proof until both operations succeed. Keep the current server protocol, session checks, removal and passphrase fallback.
+- **Review boundary.** The compatibility agreement private key exists briefly in the app process during creation and use. A compromised process could expose it. Do not claim equivalent isolation to native ECDH, remote attestation or a PIN fallback. The encrypted key stays local and excluded from transfer. Require security review before release.
+- **Verify while locked.** Registration lookup alone leaves Personal unverified. After approval from another client, offer **Verify device** as soon as the locked phone confirms its registration. Issue a 90-second challenge for an authenticated signature over the verification-only prefix and nonce. Keep the resulting status separate from unlock authority. Recheck on demand and every 15 seconds while verified. Invalidate stale replies on lock, disconnect, navigation or session change. When an already verified, device-unlocked Personal vault locks manually or after five idle minutes, immediately discard the key, decrypted content and pending operations. Keep the verification indicator green while starting a fresh authorization check for that same device and session. Continue the 15-second checks while locked. No secret, unlock proof or access deadline carries over from an unlock. Clear the indicator on loss of authority, connectivity or session. A registration lookup or passphrase alone cannot restore it. Only the separate unlock operation performs key agreement and releases an envelope.
+- **Qualify each client.** A web app installation, Intune assignment, browser profile or offline proof supplies no device-key authority. Where protected storage and per-use verification are unavailable, explain the limitation and offer the authorized passphrase path. Keep S04 offline enrollment separate, including its explicit opt-in, passphrase requirement and 24-hour limit. Shared vault access stays online and independently authorized. No change to agent grants or wallet custody.
 
 ### Standalone directory lifecycle
 
 Protected configuration binds an external directory identity to an existing organization member and scopes a unique connector credential to an issuer, tenant, organization, and group allowlist. The connector submits desired activation and group membership with a monotonic revision. The service scopes each update, commits its membership and state with audit, accepts equivalent retries, and refuses stale or conflicting revisions.
 
 Directory-managed accounts start suspended. Current activation permits the account's already configured OIDC sign-in. Suspension invalidates prior sessions, retires offline device proofs and delegated grants, and preserves encrypted personal-vault ownership. A higher revision can resume sign-in and restore approved directory groups. Shared-vault owners regrant direct access separately. The Chromium offline profile retains its latest successful 24-hour window until it observes denial or reaches expiry. Snapshot restore preserves the revision watermark and retires active directory admission. Passkeys remain in openWallet.
+
+A provider redirect starts before openPass knows the user. At the start of the redirect, the service records which directory activations are current. Each activation has a random identifier. Group updates retain it, suspension retires it and reactivation creates a new one. Sign-ins share the same in-memory snapshot until a local activation changes or SQLite reports a commit from another connection. The activation identifiers stay on the server.
+
+After validating the provider response, the service resolves the configured account and checks that its current activation was present at the start. It checks the same activation again when issuing the session, including when Android redeems a one-time return. An interrupted sign-in must start again in the initiating client. This leaves unrelated accounts and group-only changes independent of the interrupted request. Current permissions still govern every vault operation.
 
 This slice covers a standalone desired-state connector for prebound accounts. Standard SCIM client interoperability, automated discovery and live directory integration remain open.
 
@@ -253,11 +433,17 @@ workflows remain open. Passkey storage remains in openWallet.
 
 ### Standalone organization-linked family benefit
 
-A protected account binding pairs one directory-managed, SSO-required work member with one personal bootstrap organizer. The organizer uses the independent primary provider in a separate account tenant. The work member offers the benefit while directory admission is current. An authenticated personal organizer accepts it within 48 hours. Either side can cancel or unlink. Participant responses carry the state and only the metadata needed to accept or unlink. The scoped state and protected lifecycle audit commit together.
+A protected account binding or self-service pairing links one directory-managed, SSO-required work member with one personal bootstrap organizer. The organizer uses the independent primary provider in a separate account tenant. An active work member signed in through the configured work provider can request a 256-bit one-use pairing code with a ten-minute lifetime. Issuance replaces that member's unused code. Only a separately signed-in eligible personal organizer may redeem it, and neither account can be paired twice. The server stores the code digest, not the code, and removes it at redemption or directory suspension. Pairing changes no vault, key, household, or recovery authority. A self-service participant may remove the pair, which ends any pending or active benefit in the same transaction. A new pair still needs a new work offer and separate personal acceptance.
 
-Directory suspension ends any pending or active sponsorship in the work lifecycle transaction. Reprovisioning starts a new admission generation; old offers cannot be used. Restore discards the current sponsorship state and preserves its protected audit. Work enrollment, household roles, offline enrollment, recovery permissions, and vault ownership continue through their existing independent paths. No openWallet connection is required. openWallet retains passkey custody.
+The work member offers the benefit while directory admission is current. An authenticated personal organizer accepts it within 48 hours. Either side can cancel or unlink. Participant responses carry the state and only the metadata needed to accept or unlink. The scoped state and protected lifecycle audit commit together. The pairing page presents the issue and redeem controls only to the appropriate signed-in participant; codes are never put in URLs, later status responses, or audit rows.
 
-This slice covers configured identities, web onboarding, and sponsorship state. Self-service registration and pairing, billing and paid-plan conversion, and live provider qualification remain open.
+Directory suspension ends any pending or active sponsorship and retires an unused pairing code in the work lifecycle transaction. Reprovisioning starts a new admission generation; old offers cannot be used. Restore discards current sponsorship, pairings, and unused codes while preserving the protected audit. Work enrollment, household roles, offline enrollment, recovery permissions, and vault ownership continue through their existing independent paths. No openWallet connection is required. openWallet retains passkey custody.
+
+Personal account registration is a separate, deployment-opt-in admission path on the primary provider. A user deliberately starts registration and completes the same OIDC issuer, audience, nonce, PKCE, expiry and assurance checks as sign-in. The verified immutable provider subject, never an email address or domain, binds to a randomly allocated Personal tenant and family bootstrap scope. The binding is durable and unique; retrying registration for that identity returns the same account. A subject already reserved by protected configuration cannot acquire a second account through registration. Other providers and ordinary sign-in cannot create accounts. Registration creates no encrypted vault, device enrollment, organization role, pairing or sponsorship. The user creates and unlocks Personal separately, then may redeem a work pairing code and accept a later offer. Existing protected accounts and disabled registrations retain their prior admission behavior. The protected account binding survives encrypted backup and restore; access grants and pairing state still follow their own retirement rules.
+
+The Personal registration link opens a confirmation page. The user must submit a same-origin form before the OIDC redirect; a cross-origin POST cannot start registration. This prevents an ordinary sign-in or an external link from silently registering a Personal account.
+
+This slice covers configured identities, self-service pairing, web onboarding, and sponsorship state. Self-service Personal registration, billing and paid-plan conversion, and live provider qualification remain open until their separate evidence is recorded.
 
 ### Standalone support and independent assurance
 

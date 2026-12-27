@@ -1,0 +1,3 @@
+# Managed data
+
+Scope is issuer, tenant and company. Employee is an authenticated member's view within that scope. A login has a stable ID, immutable creator, current user or group custodian, content revision, authorization generation and rotation flag. A null custodian denotes queued work. Grants add viewer or editor capabilities independent of custody. Every revision carries its own authenticated envelope and key identifier. A protected audit journal carries actor, reason code, operation, previous and new custodian, target and outcome. A departure denies a company identity before any reassignment. No foreign key points to Personal or to a departing account.
