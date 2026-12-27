@@ -29,6 +29,9 @@ release decisions have separate gates.
   [published beta rebuild](#android-autofill-from-the-published-beta)
   reproduced the two unsigned provider packages. Repeat the affected
   physical checks for a change to the provider, signer or profile.
+- The release owner deferred the [remaining signed Android kit checks](#samsung-kit-cancellation-activation-and-recovery)
+  in task 3.13 to final release testing. Continue other non-Apple checks
+  now. Keep 3.13 open until the physical results are recorded.
 - Verify the [approved vault policies](design.md#approved-standalone-release-policies)
   on the selected release candidate, including incident recovery and
   credential rotation at the affected services. See the
@@ -38,6 +41,55 @@ release decisions have separate gates.
 - Qualify the integrated profile separately against released openWallet
   contracts. Standalone access remains independent of openWallet. Passkey
   storage stays in openWallet.
+
+## RC1 pinned source rehearsal
+
+On December 27, 2026, [draft assembly PR #124](https://github.com/opensoft/openPass/pull/124)
+recorded the `v0.2.0-rc.1` descriptor and notes. Its source-release,
+assembly validation and SonarCloud checks passed. The descriptor points to
+assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`, whose verified
+gitlinks and digests pin code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`
+and spec `590d7db77e4b6803ac850e29c46ddb53f597514a`. Each pinned squash
+commit has the same source tree as its passing PR head.
+
+The local source builder produced the named bundle without a release tag.
+`sha256sum -c SHA256SUMS` passed; the bundle SHA-256 was
+`7020c27c0e79e3f9ca02dff009a8a66036ae946e1856a559d30baf3b07af9805`.
+`SOURCE-MANIFEST.json` names the three exact commits and records the added
+Apache-2.0 license. Four source-builder unit tests and the assembly naming,
+manifest, pin and shape validators passed. The bundle is a local rehearsal;
+no RC1 tag or release was published.
+
+A disposable extraction of that exact bundle installed locked dependencies
+with `npm ci --ignore-scripts`, passed `npm run typecheck`, and passed
+`npm test`: 190 passed, one existing skip and zero failures. The test
+output includes broker acceptance, security and standalone vault cases.
+Node.js 24.24.0 and npm 11.21.3 were within the declared engine ranges.
+This is package-level automated evidence, not physical-client acceptance.
+
+The same extracted bundle passed 51 standalone Chromium browser cases
+and seven native toolbar cases with zero failures. A cached Playwright
+container (`mcr.microsoft.com/playwright` at SHA-256
+`02bbb2155cd7109e3e9c741941097ed1608cf8b6fa44ee2595896da2bdc1f471`)
+ran Chromium 159.0.8154.6 with Node.js 24.24.0. It had no external
+network, and the source bundle and browser cache were mounted read-only.
+Disposable loopback fixtures covered standalone sign-in, lock, recovery,
+offline access, migration, session renewal, Family pairing and wallet
+outage. The native extension run covered save and update to revision 2,
+exact autofill, cancellation, navigation, form replacement, permission
+withdrawal and stale revision refusal, including Employee isolation.
+The direct WSL attempt ran no browser assertions because the host lacked
+`libnspr4.so`; the isolated container supplied browser dependencies.
+These automated package checks do not close physical or independent
+acceptance.
+
+Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
+Employee vault switching and timeout behavior, the supported client matrix,
+independent security assessment and the staffed support drill. The integrated
+profile still needs a released openWallet contract and separate acceptance.
+Apple testing remains deferred to a future release. The Chrome Web Store
+listing is draft, the live broker pilot is closed, and the existing QA vault
+was not used in this rehearsal.
 
 ## Vaults and everyday use
 
@@ -68,20 +120,20 @@ release decisions have separate gates.
 | [S07](#standalone-travel-evidence) | Travel restrictions and managed travel | All for personal controls, B for managed controls | Web, desktop, mobile, extension | openPass | Verify client removal and restoration of excluded vaults, then check that only authorized business administrators can manage the policy. | [Travel Mode][travel] | Partial. Chromium can remove and restore its single personal vault. A separately configured same-organization administrator can apply managed travel to a member. |
 | [S08](#standalone-credential-health-evidence) | Credential health alerts | All | Web, desktop, mobile, extension | openPass | Detect breached sites, weak, reused or expiring passwords, and eligible MFA or passkeys without leaking raw credentials. | [Watchtower][watchtower] | Partial. Chromium scans personal logins for local password findings and uses an optional local catalog for reported site breaches and MFA or passkey support. |
 | [S09](#standalone-shared-vault-evidence) | Shared vaults, roles and guests | F, T, B | Web, desktop, mobile, extension | openPass | Assign view and edit roles, limit a guest to a specific vault, remove access, and verify denial and audit. | [Shared vaults][shared-vaults], [Guest access][shared-guests] | Partial. The Chromium development vault supports owner, editor, viewer and one-vault guest roles for encrypted shared logins. |
-| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium shares an encrypted personal login copy with one configured recipient and supports expiry, revocation, and owner-visible history. |
-| [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium imports password CSV and openPass mixed JSON, reports each row, and exports eligible personal items after verifying the vault passphrase. |
-| [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow backs up a live SQLite vault, verifies an encrypted restore, and retires access from the snapshot. |
+| [S10](#standalone-item-link-evidence) | Item links, expiry, revocation and history | All | Web, desktop, mobile, extension where supported | openPass | Share one item with an intended recipient, verify expiry and revocation, and inspect scoped share history. | [Item sharing][item-sharing] | Partial. Chromium, Firefox, Edge and Brave cover same-tenant login sharing, revocation, [restoration](#item-links-after-archive-and-trash) and [expiry after sleep](#shared-login-expiry-after-sleep). |
+| [S11](#standalone-vault-migration-evidence) | Password and non-passkey migration | All | Desktop, eligible mobile and web workflows | openPass | Import a mixed export, report every item outcome, retry without duplicates and verify an authorized non-passkey export. | [Export][export], [Features][features] | Partial. Chromium, Firefox, Edge and Brave import password CSV and mixed openPass JSON, report each row and [recheck Personal before plaintext export](#rechecking-personal-before-plaintext-export). |
+| [S12](#standalone-encrypted-backup-and-recovery-evidence) | Encrypted backups and recovery operations | All | Service, web or client recovery UI | openPass | Restore a consistent backup, verify access for eligible clients and confirm that backup operators cannot decrypt vault data. | [Account security][security], [SQLite Online Backup API][sqlite-backup] | Partial. The standalone operator workflow verifies encrypted backups, retires snapshot access and [checks the restore receipt](#restore-receipt-validation) before startup and release. |
 
 ## Organization administration and operations
 
 | Evidence | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped in-app invitations, member removal, and delegated organizer roles. |
-| [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. |
-| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. Configured sign-in and simulated unlock passed local checks. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
-| [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. |
+| [A01](#standalone-family-membership-evidence) | Family invitations, member access and organizers | F | Web admin, desktop, mobile | openPass | Invite and remove members, grant organizer controls, and deny member access to another member's personal vault. | [Family organizers][family-organizers], [Family membership][family-membership] | Partial. The standalone web vault supports scoped invitations, removal and delegated roles. See [Family access in an open tab](#family-access-in-an-open-tab) for session and role changes. |
+| [A02](#standalone-organization-access-evidence) | Organization access policies, groups and roles | T, B; advanced controls B | Web admin, clients | openPass | Scope groups and vault policy to the right tenant, deny an unauthorized admin and verify policy changes reach clients. | [Manage vault access][organization-vault-permissions], [Custom groups][organization-groups] | Partial. Standalone administrators can scope shared-vault access using a required group and role cap. See [Organization access in an open tab](#organization-access-in-an-open-tab) for session and role changes. |
+| [A03](#standalone-configured-provider-sign-in-evidence) | SSO, configured providers and trusted-device unlock | B for enterprise SSO, All for supported social sign-in | Web admin, desktop, mobile, extension | openPass | Verify provider binding, fallback, deprovisioning and [trusted-device unlock](#a03-trusted-device-acceptance) with independent local key protection. | [Configured SSO][configured-sso], [Unlock with SSO security][sso-security], [OAuth security BCP][oauth-bcp] | Partial. See [Retrying configured sign-in](#retrying-configured-sign-in) for local web and simulated Android coverage. [Samsung QA](#samsung-trusted-device-unlock-and-display-changes) covered fingerprint and PIN unlock, prompt cancellation and locking on return to Home. A timed retry verified the five-minute foreground idle lock. [Independent verification](#android-device-qualification-and-locked-verification) and the [first check after locking](#first-authorization-check-after-locking-personal) have separate hardware and browser results. |
+| [A04](#standalone-directory-lifecycle-evidence) | Directory provisioning and deprovisioning | B | Web admin, directory/SCIM | openPass | Provision a user and group membership, reconcile a retry and remove access on deprovisioning including offline limits. | [Automated provisioning][automated-provisioning], [SCIM protocol][scim-protocol] | Partial. A scoped standalone connector provisions prebound users, reconciles group membership and suspends access. See [Sign-in after directory changes](#sign-in-after-directory-changes) for web and simulated Android results. |
 | [A05](#standalone-organization-reporting-evidence) | Reports, health dashboards and SIEM | B | Web admin, event API, SIEM | openPass | Produce scoped usage and health reports, stream events to test subscribers, and verify retry and redaction. | [Business reports][business-reports], [Events Reporting][events-reporting] | Partial. The standalone web vault provides scoped access metrics and a resumable redacted SIEM feed with a durable SQLite collector. |
-| [A06](#standalone-family-sponsorship-evidence) | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Preconfigured work and personal accounts can link and unlink sponsorship in the standalone web vault. |
+| [A06](#standalone-family-sponsorship-evidence) | Organization-linked family entitlement and onboarding | B where offered | Web account and admin | openPass | Activate eligible household access, onboard and offboard a user, and preserve personal ownership when employment ends. | [Link a family account][family-entitlement], [Unlink a family account][family-offboarding] | Partial. Fixed and self-service pairing, sponsorship, and Personal registration passed hosted synthetic checks. Billing, RC1 user testing and live provider qualification remain open. |
 | [A07](#standalone-support-and-assurance-evidence) | Support, onboarding and independent assurance | All for standard support; B for applicable programs | Help center, support channels, audit process | openPass product operations | Publish support and onboarding paths, test escalation, and retain independently verified assurance evidence for released controls. | [Get started][get-started], [Contact support][contact-support], [Independent audits][independent-audits] | Partial. Standalone web guidance and escalation routing verified. Private intake, staffed-channel, and independent release evidence pending. |
 
 ## Developer and agent workflows
@@ -225,7 +277,70 @@ and failing runs. In a disposable copy, stepping the vault page clock back
 That check and a three-second rollback both locked the vault with zero
 field inputs, submissions or writes. A fresh unlock and selection filled
 revision 2. The first run had no clock trace, so its cause remains unconfirmed.
-Hosted qualification of this revision is still pending.
+The clock rollback diagnostic remains local to `fe17541`. Hosted
+qualification of that exact revision remains unconfirmed. The following
+run exercised the newer assembly pin.
+
+#### Native toolbar on the phone kit candidate
+
+**December 22, 2026 UTC. Tasks 2.9 and 5.2.** All eight native cases
+passed on Linux with unpacked extension 0.1.1 in disposable headed
+profiles. Each used Node 24.21.0, Xvfb and a container limited to loopback.
+All 135 files in the test manifest matched the local source bytes inside
+both containers. This rechecks the archived Chromium capture task 4.3.
+
+| Browser | Result |
+| --- | --- |
+| Chrome for Testing 159.0.8154.6 | Seven passed, including explicit save, update, recovery and both Employee toolbar cases. |
+| Chrome for Testing 120.0.6099.109 | One passed. After a simulated popup rejection the native keyboard shortcut opened the picker. The first run stopped before browser launch because the extracted directory was owner-only. The retry made the unprivileged container user the directory owner. |
+
+Both browsers opened the action popup from the field and required
+confirmation before filling revision 2. The toolbar stayed usable after
+popup rejection. Same-origin navigation, a route change during the final
+read, a replaced form and an obsolete revision 1 choice prevented fill.
+Withdrawing the site's approval disabled Autofill even after reopening.
+
+On 159, closing and cancelling made no writes. Save and Update produced
+revisions 1 and 2 of the same item. Fill matched the second version and
+did not submit. Recovery in another profile stopped stale update and
+fill with no extra revision. With openWallet unreachable, the fixture
+observed only origin lookups. It saw no requests for unlock or fill.
+
+The [Employee tests](../add-organization-vault-custody/employee-acceptance.md#native-chromium-toolbar)
+used Personal and two companies on one site. Search and fill used the
+selected company. Switching companies discarded a pending return and
+picker. Withdrawal cleared open search results and blocked pending save
+and fill without changing either company's history.
+
+| Local file | SHA-256 |
+| --- | --- |
+| `tests/browser/standalone-native-autofill.mjs` | `70ca7988e9767c37ba983b4c32f36bba3e492830bb6d3d1d6f36286d30b86a4f` |
+| `tests/fixtures/employee-toolbar.mjs` | `f1a0b0a95c2815443194858b09d30b34d3a59dc9fabe44406d1eac23a9b0e28c` |
+
+#### Hosted native toolbar on ef0159c
+
+**December 20, 2026 UTC. Tasks 2.9 and 5.2.** The
+[hosted Linux job](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270727081)
+ran [the native fixture](https://github.com/opensoft/openPass-code/blob/ef0159c71f70205274c3b10a43e5b90304580bdc/tests/browser/standalone-native-autofill.mjs#L989-L1142)
+with unpacked extension 0.1.1. Chrome for Testing 159.0.8154.6 and
+120.0.6099.109 both opened the popup from the field control and filled
+revision 2 after confirmation. Both retained a toolbar fallback when
+the browser refused the programmatic popup. Chrome 120 used the
+toolbar keyboard shortcut.
+
+Both versions refused to fill after navigation, a same-document route
+change during the final read, form replacement, a stale selection at
+revision 1 or withdrawal of the site's exact-origin approval. Withdrawal
+kept Autofill unavailable after reopening. This tests the extension's
+site approval. The Chrome Web Store listing remains in draft.
+
+**Local regression on the Android account candidate.** Five native popup
+tests passed on Chromium 159.0.8154.6 with unpacked extension 0.1.1. The
+field control and toolbar fallback filled revision 2. Navigation, a
+same-document route change, form replacement, a stale selection and
+withdrawal of site approval blocked filling. Recovery on another client
+invalidated pending actions with openWallet absent or unreachable.
+Chrome 120 evidence above applies to the hosted assembly pin.
 
 #### Native toolbar after recovery in another profile
 
@@ -1078,9 +1193,246 @@ The [pull request run](https://github.com/opensoft/openPass-code/actions/runs/48
 
 Chromium created an encrypted snapshot and opened it as the selected recipient after signing in. A later edit preserved the original shared revision. The service denied other subjects, cross-tenant requests, and revocation through a different item's history. Owner revocation cleared a live receiving view on its next access check. Archiving the source withdrew active links, and the service rejected delivery at the expiry boundary. Owner history retained the recipient, revision, expiry, withdrawal and delivery count. The tests checked that request data and storage excluded the plaintext password and fragment key. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/29)
 
-This slice covers one standalone personal login and one configured recipient in Chromium. External and anonymous recipients, other items and attachments, shared-vault links, and additional clients remain open. Passkey storage remains in openWallet.
+The initial Chromium check covered one standalone personal login and one configured recipient. External and anonymous recipients, other items and attachments, shared-vault links, and additional clients remain open. Passkey storage remains in openWallet.
 
 The hosted Chromium fixture reran both sharing scenarios. It confirmed guest removal clears a revealed shared login and produces an attributed audit event. The recipient link resolved immediately before expiry, denied delivery at expiry, and showed as expired in owner history. Revoked links denied delivery and the open recipient view cleared the value. Protected audit entries covered successful creation, delivery and revocation, and denied delivery. [Chromium acceptance fixture](https://github.com/opensoft/openPass-code/blob/e9f6e47a862b5a360b9b31b2dec0a2a7055ceb30/tests/browser/standalone-accessibility.mjs) · [Hosted run](https://github.com/opensoft/openPass-code/actions/runs/48081161094/job/147529282230)
+
+### Item links after archive and trash
+
+**December 24, 2026 UTC. Task 2.9, S10.** Local browser tests used
+disposable owner and recipient accounts on the
+[assembly baseline](https://github.com/opensoft/openPass/commit/ac3d0adf715de93e5e483048c93fb28c9669437f)
+with the recipient page and test changes under review. Chromium, Firefox
+and Microsoft Edge each passed with openWallet absent and with an
+enrolled adapter reporting that the provider was unavailable.
+
+Following another share in the same tab can change only the URL fragment.
+Before the fix, Chromium retained the second fragment for the full
+eight-second check. The new handler clears the old details, removes the
+fragment from the address bar and waits for **Reveal shared login**.
+
+| Check | Observed result |
+| --- | --- |
+| Archive and restore | The recipient opened a revision 2 share. Archiving cleared the recipient view on the next access check. The same link still returned HTTP 403 after restoration. |
+| Trash and restore | A separate link worked before deletion. Restoring the login left that link revoked. After each restoration the service denied the old link without returning an encrypted copy. |
+| Owner history | Both retired links retained one delivery each. A fresh link for the restored revision 4 worked. The owner could still see both revoked shares. |
+| Replace a link in the same tab | An incomplete link cleared all four fields and hid the reveal action. The skip link preserved the current login. A delayed successful delivery for a previous share could not replace a newer denial. |
+| Expiry and isolation | The service accepted the status check one millisecond before expiry and denied delivery at expiry. The open view cleared on recheck. No retired encrypted copy remained in link storage. Recipient requests, link records and the sampled audit rows excluded the tested link keys and login values. |
+
+To repeat the two wallet cases per browser from the code root, run
+
+```sh
+for browser in chromium firefox msedge; do
+  OPENPASS_TEST_OFFLINE_BROWSER="$browser" node --test \
+    --test-name-pattern='keeps retired item links' \
+    tests/browser/standalone-accessibility.mjs || exit 1
+done
+```
+
+These are local web results for one configured recipient per link.
+Desktop launchers, mobile and extension qualification remain separate.
+Hands-on testing stays deferred to RC1.
+
+### Shared login expiry after sleep
+
+**December 24, 2026 UTC. Task 2.9, S10.** The local candidate builds on
+[assembly c7679bb](https://github.com/opensoft/openPass/commit/c7679bbee3826a2259017c79f225271ac9857f3a).
+The tests used disposable accounts, loopback HTTPS and synthetic logins.
+They exercised each browser with no wallet configured and with an enrolled
+openWallet adapter that could not reach its provider.
+
+On the pinned recipient page, Chromium kept an expired login visible on
+focus. A second tab displayed a successful delivery that arrived after the
+link expired. The fixture advanced the wall clock without running pending
+timers to simulate sleep.
+
+| Browser | No wallet | Wallet unreachable | Runner |
+| --- | --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed | Windows, Node 24.21.0 |
+| Firefox 159.0 | Passed | Passed | Windows, Node 24.21.0 |
+| Edge 159.0.4402.78 | Passed | Passed | Windows, Node 24.21.0 |
+| Brave 1.100.62 | 3/3 passed | 3/3 passed | Ubuntu 24.04 container, Node 24.22.3 |
+
+The 17 focused service checks for the standalone vault, backup, directory
+and item lifecycle also passed on Linux with Node 24.24.0.
+
+- With 30 seconds left on the link, focus preserved the displayed login.
+  The service still accepted a status check one millisecond before expiry.
+  At expiry, focus immediately hid the login and the late response did
+  not reveal it. The title, username, website and password were empty in
+  both tabs. The service refused a new delivery with HTTP 403.
+- Chromium with an emulated Pixel 7 and installed display mode cleared
+  the login on backgrounding and discarded a delivery in progress.
+  Returning to the foreground kept the fields empty until the recipient
+  tapped **Reveal shared login** again. Advancing the browser clock to
+  the recipient session deadline cleared the view on focus while the
+  service still reported an active link.
+
+Brave was intermittent on the workstation. The first pair hit a failed
+fetch and a timeout waiting for the page to remove the fragment. A fresh
+pair passed, then one repeat timed out loading owner history. The cause
+is unconfirmed. In a disposable container with only loopback networking,
+the same package and tests passed three consecutive pairs on fresh
+profiles. Both changed files matched the digests below. No timeout or
+assertion changed.
+
+To repeat, use the [item link browser command](#item-links-after-archive-and-trash).
+For Brave, use the Chromium selection with `OPENPASS_TEST_BRAVE_PATH`
+set to the executable verified by the Brave job in `.github/workflows/test.yml`.
+Only the regular Chromium cases run the Android simulation. Physical
+testing is deferred to RC1.
+
+#### Chromium expiry and connection checks
+
+On December 24, 2026 UTC, eleven additional local checks passed with
+Chromium 159.0.8154.6 and Node 24.24.0 on Linux. They used the candidate
+recipient page, synthetic encrypted logins, simulated time and intercepted
+service replies. These checks ran separately from the repository browser suite.
+
+- On expiry, a keystroke, pointer press or visibility change cleared the
+  four fields even when no timer had fired. The first keystroke and pointer
+  press did not reach subsequent event handlers.
+- The page refused a reply after session expiry, after the clock moved
+  behind the request start or when the link lifetime was missing. Moving
+  the clock back five seconds after reveal did not extend the 30-second
+  timer. A longer share still locked after five minutes of inactivity.
+- A failed status check cleared the fields and explained that access
+  could not be confirmed. Going offline hid a visible login and prevented
+  a pending reply from revealing it.
+
+The workstation passed both link cases in isolation but passed only 7/8
+and 6/8 in two broader Chromium runs. Failures included a fetch after
+restoration and a timeout creating a link. A diagnostic rerun captured
+`net::ERR_NETWORK_CHANGED` on a link status request while the test
+waited for the revocation message. This explains that timeout. The other
+workstation failures have no confirmed cause.
+
+With the same tracked files in an Ubuntu 24.04 container with only
+loopback networking, Node 24.22.3 and Chromium 159.0.8154.6 passed all
+eight cases. These covered offline policy, attachment conflicts, link
+restoration and expiry, session loss, company policy changes and directory
+suspension. Both link cases passed again in a fresh container that verified
+the source digests before and after testing.
+
+The operator lifecycle check also passed in the container. The separate
+Employee custody test reached its final offline step and timed out
+waiting for the lock. In a separate browser probe, Chromium started
+offline in that environment and emitted zero offline events when
+Playwright set it offline. The workstation browser started online and
+emitted one event. The unmodified Employee test passed there, including
+the lock and cleared password assertions.
+
+#### Linux desktop shared login expiry
+
+**December 24, 2026 UTC. Task 2.9, S10.** A local check passed in both
+wallet modes on the [same code](#broker-regression-on-the-shared-login-expiry-candidate).
+It ran the Linux launcher under a virtual display in disposable Ubuntu
+24.04 with only loopback networking, Chromium 159.0.8154.6 and Node
+24.22.3. The runner verified the 416 tracked file digests before and
+after the check.
+
+The check used the repository's `linuxLauncher` and `desktopSession`
+helpers with a temporary test driver. It opened separate private app
+profiles for two synthetic accounts in the same tenant. The owner saved
+a login and checked wallet availability, first without an adapter and
+then in a separate run with an enrolled adapter that could not connect.
+
+1. The owner created two five-minute links to revision 1 for the other
+   account. The service denied the owner a recipient delivery for both.
+   The driver navigated the recipient app window to each link. The page
+   removed its fragment and kept the four fields empty until explicit
+   reveal. The recipient saw the exact login.
+2. The owner revoked the first link. The next 15-second check cleared
+   the title, username, website and password from the recipient window.
+3. The recipient revealed the second link with 30 seconds left. The
+   driver advanced the service clock to expiry and moved the recipient
+   wall clock forward 30 seconds without running timers. The first
+   keyboard event cleared the four fields.
+4. In both cases, another reveal returned HTTP 403. A separate direct
+   request confirmed that the denial contained no sealed payload. Owner
+   history showed one delivery for each link and the respective revoked
+   and expired states.
+
+This exercises an in-app receiving page. Opening a link from an external
+program, real system sleep and other desktop platforms remain separate.
+
+The same candidate passed all eight Linux desktop checks from the core
+workflow with zero skips. Two covered launcher safety, independent lock,
+recovery and sign-out. Four exercised recovery or targeted removal
+during a simulated phone unlock. Two exercised vault switching. Each
+pair used both wallet modes. The rerun used memory-backed storage after
+a temporary disk shortage interrupted the initial run. It kept the test
+timeouts and assertions unchanged and rechecked all source digests.
+
+#### Broker regression on the shared login expiry candidate
+
+**December 24, 2026 UTC. Task 5.2.** The [sleep and resume tests](#shared-login-expiry-after-sleep)
+and this regression used the same local code changes over
+[code 86eca4b](https://github.com/opensoft/openPass-code/commit/86eca4b536c6f3b96d3309dbf8873568c024c9cd).
+The two changed code files had the following SHA-256 digests.
+
+| File | SHA-256 |
+| --- | --- |
+| `src/human-vault/web/item-link-page.mjs` | `20a7276546e9bd46c215a6c64fce53fcb8629a3f4f0e15f4971abdb2e3ed62c2` |
+| `tests/browser/standalone-accessibility.mjs` | `bc02732d6ad8d896024a57e5d553780acf77fea8f92d47856cd14db588898388` |
+
+The workstation passed TypeScript checking and 168 of 169 tests.
+Its SSH fixture could not start a local server without interactive
+elevation. A disposable Ubuntu 24.04 runner with only loopback networking,
+Node 24.22.3 and OpenSSH 9.6 then passed all 169 tests with zero skips.
+The runner checked all 416 tracked files before and after testing.
+From the code root, `git ls-files -z | xargs -0 sha256sum | sha256sum`
+returned `3f73780f977d4b29019928a2a809964840af4b4141e08c0450554ed08fc8842d`
+for the tested working files.
+
+- The suite included broker authorization, credential custody, lifecycle,
+  SSH and Git signing. The synthetic broker exercise verified exact-version
+  selection, request-bound proof, grant loss and revocation, denied attempts
+  without upstream contact and correlated audit records.
+- All 26 Python checks for the acceptance client, pilot client and private
+  dispatch readback passed with fixtures. No live workflow ran.
+- All 13 assembly tests for release packaging and wallet contract checks
+  passed. The [wallet-v1.6 inventory](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml)
+  verified eight entries. The checker returned status 3 because the lookup
+  fixtures, reference schema and handoff fixtures were missing. No release
+  conformance replay ran. Integrated qualification and independent review
+  remain open.
+
+#### Development wallet compatibility and toolbar regression
+
+**December 24, 2026 UTC. Tasks 2.9, 4.1 and 5.2.** The eight files used
+by the assembly's wallet consumer matched the [candidate](#broker-regression-on-the-shared-login-expiry-candidate)
+and its pinned code byte for byte. The two open proposals still selected
+[lookup 348f235](https://github.com/opensoft/openWallet-spec/pull/24)
+and [handoff 10954f0](https://github.com/opensoft/openWallet-spec/pull/25).
+All three files matched their Git blob IDs and the
+[recorded input digests](../show-openwallet-passkey-availability/tasks.md#december-18-release-inventory-and-development-replay).
+With Node 24.24.0 the local consumer passed 27 lookup cases, the
+no-provider check, 18 reference cases and 10 handoff outcomes. These
+development inputs do not satisfy the release gate. Passkey storage
+remains in openWallet.
+
+The native toolbar tests used unpacked extension 0.1.1 on disposable
+Ubuntu 24.04 displays with only loopback networking. The local runners
+used Node 24.22.3 and Playwright 1.65.2.
+
+| Browser | Native toolbar result |
+| --- | --- |
+| Chromium 159.0.8154.6 | All seven tests passed. Save and update needed one confirmation each. Autofill used revision 2 without submitting. Recovery blocked pending updates and fills. Company withdrawal blocked the pending Employee save and fill. |
+| Chrome for Testing 120.0.6099.109 | The legacy test passed. When the fixture simulated a popup rejection the toolbar shortcut opened the picker and let the user confirm a fill. |
+
+Both versions filled the current revision. Navigation, a same-document
+route change during the final read, a replaced form, an outdated revision
+and withdrawal of site permission each prevented autofill. The runs used
+the native popup and Chrome 120 steps from `.github/workflows/test.yml`.
+The full Chromium accessibility and session suite then passed all 28
+tests with zero skips on the same files. This included shared login expiry
+in both wallet modes, the emulated Android background checks, recovery
+with another profile open, password access with an unsupported lookup
+version or malformed capability, and simulated provider renewal and
+revocation. Renewal kept the idle vault locked. Revocation ended the
+active session. Both runners rechecked all 416 tracked file digests.
+No store submission or hosted deployment was involved.
 
 ## Standalone vault migration evidence
 
@@ -1108,11 +1460,106 @@ On December 12, 2026, a local candidate based on [code cc8f1f3](https://github.c
 
 Firefox initially crashed during the accessibility scan and later at the passphrase field when the test used label selectors. The passing test checks the two native label associations directly and runs the same axe rules. In Edge, the test initially read the wallet status before it settled. It now waits for the visible result. These are local browser results for task 2.9. The [hosted checks at assembly 3dd02f5](#hosted-standalone-checks-at-assembly-3dd02f5) subsequently passed all eight browser migration cases. Other client entry points require separate evidence.
 
+### Rechecking Personal before plaintext export
+
+**December 24, 2026 UTC. Task 2.9, S11.** Local tests used disposable accounts,
+loopback HTTPS and synthetic records on a candidate based on
+[assembly fc9ae2a](https://github.com/opensoft/openPass/commit/fc9ae2a33a2bc762fb98bbe31d83573ed5fb2b87).
+On the pinned code, a second tab edited an item after the browser fetched
+the export rows. The first tab still reported six of six records exported.
+This reproduced in Chromium with openWallet absent and with an enrolled
+adapter that could not reach its provider.
+
+| Browser | No wallet configured | Enrolled wallet unreachable |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 on Linux | Passed | Passed |
+| Brave 1.100.62 on Linux | Passed | Passed |
+| Firefox 159.0 on Windows | Passed | Passed |
+| Edge 159.0.4402.78 on Windows | Passed | Passed |
+
+The browser tests held a real export response while another tab saved a
+new login title and password, then repeated the check while the other tab
+archived a note. Neither attempt downloaded a file or reported exported
+rows. The passphrase field cleared. The same protection held when the
+final request failed, when its reply lacked the marker and when the owner
+locked Personal before a successful reply arrived. Unlocking did not
+resume that download.
+
+A fresh export downloaded one file with five eligible records, including
+the updated password. It excluded the archived note and passkey fixtures.
+A second account imported and exported the same five records exactly.
+The separate Chromium wallet reference check confirmed that an ordinary
+export kept the login password and excluded the wallet binding and reference.
+
+All 50 tests in `tests/acceptance/*vault*.test.ts` passed with no skips. The two read-only
+endpoints refused unauthenticated requests (401), another owner (403) and
+restricted travel access (423). They disabled caching. The export response
+omitted receipts and the final check returned only the marker. Rotating
+the vault key changed the marker. TypeScript checking passed.
+
+The candidate's 416 tracked code files produced
+`d041eb489f2aa95659a1f4473e8f67abe0b5b0fb832bf01b401043bddca2cf86`
+with `git ls-files -z | xargs -0 sha256sum | sha256sum` from the code root.
+
+To repeat the browser checks, use Node 24 and the repository's locked
+dependencies. Run `node --test --test-name-pattern="migrates standalone records" tests/browser/standalone-accessibility.mjs`
+once per browser. Use `OPENPASS_TEST_WALLET_BROWSER=firefox` or `msedge`
+for those engines. For Brave use the default Chromium selection with
+`OPENPASS_TEST_BRAVE_PATH` pointing at the verified workflow package.
+Expect two passes per browser. Linux ran in disposable containers with
+only loopback networking and Node 24.24.0. Windows used Node 24.21.0.
+
+These are local browser results. Hands-on testing stays deferred to RC1.
+The snapshot check applies before download. It cannot revoke downloaded files.
+
 ## Standalone encrypted backup and recovery evidence
 
 The operator fixture backed up a database with committed data in its write-ahead log. It verified the archive digest, refused the wrong key, tampered data, mismatched receipt, and existing targets, and restored to a fresh database. The service refused startup before release. The restore retired offline enrollment, shared membership, an item link, and managed recovery material. A signed key change from the live history was refused after restore. An eligible owner signed in over HTTPS and recovered the original item, attachment, and saved collection using the snapshot-era passphrase. The owner also reopened the restored shared login using its separate unlock code. A former member was denied, and the previous offline proof remained invalid. Backup and restored storage checks found no plaintext vault fields or unlock secrets. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/31)
 
 This slice covers the standalone operator CLI and an isolated HTTPS rehearsal. Scheduling, off-site copies, retention, managed recovery key storage and production cutover remain open. Passkey storage remains in openWallet.
+
+### Restore receipt validation
+
+**December 25, 2026 UTC · S12 · tasks 2.9 and 5.2.** Local engineering
+checks used synthetic records, disposable recovery keys and separate
+databases based on [assembly 193e41b](https://github.com/opensoft/openPass/commit/193e41b0c0d2e918e96b0e6c202a2bfceef6ee75).
+
+On [code 2957c46](https://github.com/opensoft/openPass-code/commit/2957c46ee2e72c977804a3eae39049ab304772b1),
+SQLite reported intact databases for five damaged receipt cases. Startup
+accepted a missing row, a lost table, a malformed digest with a release
+time, and a release time before staging. Release accepted a zero staging
+time. The candidate refused all five cases and duplicate receipts. A
+clock behind staging left the restore held. Repeating a valid release
+preserved its original time.
+
+| Local check | Result |
+| --- | --- |
+| Linux, Node 24.24.0 | 16 backup tests passed. The complete suite passed 178 with one opt-in SSH skip. Both SSH tests passed separately on disposable Ubuntu loopback. Type checking passed. |
+| Windows, Node 24.21.0 | 16 backup tests passed with no skips. |
+| Upgrade and rollback on Linux | Staged on 2957c46 and released on the candidate, then staged on the candidate and released on 2957c46. Both versions refused startup before release and after a wrong digest. Each reopened the same revision 1 login and verified the synthetic password after release. |
+
+The Windows incident restore ran once per wallet condition in each browser.
+Each run checked both archive digests, the holds and release, recovery
+after restart, replacement of relying-service credentials, and retirement
+and renewal of offline access.
+
+| Browser | No wallet configured | Enrolled wallet unreachable |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Passed | Passed |
+| Firefox 159.0 | Passed | Passed |
+| Edge 159.0.4402.78 | Passed | Passed |
+
+Run `node --test tests/acceptance/standalone-vault-backup.test.ts` for the
+operator checks. Run `node --test tests/browser/incident-restore.mjs` with
+the default Chromium selection, then with `OPENPASS_TEST_WALLET_BROWSER`
+set to `firefox` and `msedge` in turn. The 416 tracked code files yielded
+`ecf6b083de4362c19faf718286b623c0be36c6379f0a100f2ba094ffc5c0764f`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum` from the code root.
+
+The file identifier covers newly staged restores. Older restores that
+lost the entire receipt table require a fresh restore from a verified
+archive. Operational cutover, independent assessment and release
+qualification remain open. Hands-on testing stays deferred to RC1.
 
 ### Shared writes after backup restoration
 
@@ -1148,6 +1595,59 @@ On December 3, 2026, the standalone Chromium development profile exercised in-ap
 
 The slice requires preconfigured identities and a bootstrap organizer. Family shared-vault entitlement, email delivery, billing and native-client qualification remain open. openWallet owns passkey storage.
 
+### Family access in an open tab
+
+**December 25, 2026 UTC · A01 · task 2.9.** The local candidate builds on
+[assembly 5efd63e](https://github.com/opensoft/openPass/commit/5efd63e1984e7373d355ebdafde75115002c1641)
+and [code e81e6ec](https://github.com/opensoft/openPass-code/commit/e81e6ecabe2644cd22df91f53c384644603e6c79).
+Automated checks used disposable accounts, a loopback identity provider
+and in-memory databases.
+
+An organizer invited a member and delegated organizer access after the
+member accepted. The test held a second invitation in transit until the
+original organizer removed the sender. The server returned 403 and created no
+invitation. The original organizer could not read the member's Personal
+items before or after removal. The owner reopened the same login with
+the original password and unchanged revision 1 ciphertext. The flow
+passed both without openWallet and with an enrolled wallet unreachable.
+
+Five further Family checks covered sign-out during a delayed roster
+refresh, a replacement account with and without a tab notification,
+demotion on the next 15-second refresh and simulated resume at expiry.
+Opening a second view of the same session preserved an unsent invitation.
+An old view cleared its data without ending the replacement session.
+Two existing checks covered Family context on the vault home screen
+and session replacement during Personal and Shared polling.
+
+| Windows browser | Family checks | Related vault checks |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 7/7 passed | 2/2 passed |
+| Firefox 159.0 | 7/7 passed | 2/2 passed |
+| Edge 159.0.4402.78 | 7/7 passed | 2/2 passed |
+
+Run the following from the code root with `OPENPASS_TEST_WALLET_BROWSER`
+set to `chromium`, `firefox` and `msedge` in turn. These runs used
+Node 24.21.0 and Playwright 1.65.2.
+
+```sh
+node --test --test-concurrency=1 \
+  --test-name-pattern='family invitations|Family roster|vault home preserves Personal focus|detects a replaced session on both vault polls without a tab notice' \
+  tests/browser/standalone-accessibility.mjs tests/browser/vault-sign-out.mjs
+```
+
+Linux with Node 24.24.0 passed type checking and 178 tests, including
+all five Family membership and sponsorship checks. The opt-in SSH
+loopback test was skipped. The 416 tracked code files yielded
+`2f3260ca75214d128a38e4fed69132030b020822165037868eb96d8339ac7d3c`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+Firefox initially interrupted a reload during navigation. The fixture now
+waits for the Family view before reloading. The affected case passed in
+isolation and in the complete nine-check rerun above.
+
+Task 2.9 remains open for broader standalone qualification. These are
+local browser results. User testing stays deferred to RC1.
+
 ## Standalone organization access evidence
 
 On December 3, 2026, the standalone Chromium development profile created an organization group, enrolled a member, and applied a policy to a shared vault. A signed-in editor's controls changed to viewer after the policy update. Removing group membership locked the open vault and cleared its displayed password. The disposable browser profiles contacted only openPass and the configured identity provider.
@@ -1156,6 +1656,64 @@ The HTTPS acceptance suite verified same-tenant cross-organization denials, cros
 
 A02 remains partial for group-only grants, multi-group and granular business policy, directory integration, and additional client platforms.
 
+### Organization access in an open tab
+
+On December 25, 2026, local Windows browser tests exercised the standalone
+web client with disposable accounts, an in-memory vault service and a
+loopback identity provider. The candidate started from
+[assembly 99dfd80](https://github.com/opensoft/openPass/commit/99dfd80caeaa8a5ba4a7ffbe10fed6487e364aca)
+and [code c0e9018](https://github.com/opensoft/openPass-code/commit/c0e90187d41503acf478ac20cd2c43c5060152a3).
+
+- Two tenants used the same organization ID. Opening a second tab in the
+  same session preserved the draft. Switching administrators cleared the
+  old view. The replacement saw no groups and could not read the first
+  owner's Personal login. Its owner reopened the same revision 1 login
+  with openWallet absent and with an enrolled wallet unreachable.
+- A missed account change was caught at the next 15-second check. A member
+  received no administration access. Simulated expiry on resume cleared the
+  membership form and returned focus to sign-in. A delayed group list
+  could not restore the view after sign-out.
+- Adding an account from another tenant was denied and the form
+  retained the input for correction. A stale group creation was denied and the tab
+  closed its administration view. A membership change that finished under
+  the original identity could not refresh the page under a replacement
+  session.
+- An editor tried to save after the administrator lowered the role cap to
+  viewer. The browser sent no item write, cleared the fields, explained
+  the change and focused the updated heading. A deliberately delayed editor reply
+  had previously restored the wrong label. The rerun retained viewer
+  access. Removing the member from the required group then locked the
+  vault, cleared its revealed password and left an unrelated vault
+  unselected.
+
+| Windows browser | A02 | Session and picker regressions |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | 8/8 passed | 4/4 passed |
+| Firefox 159.0 | 8/8 passed | 4/4 passed |
+| Edge 159.0.4402.78 | 8/8 passed | 4/4 passed |
+
+Run this command from the code root with both
+`OPENPASS_TEST_OFFLINE_BROWSER` and `OPENPASS_TEST_WALLET_BROWSER` set
+to the same engine, using `chromium`, `firefox` and `msedge` in turn.
+These runs used Node 24.21.0 and Playwright 1.65.2.
+
+```sh
+node --test --test-concurrency=1 \
+  --test-name-pattern='applies organization policy changes|Organization admin|clears personal and shared views on expired session resume|vault picker rejects a lost destination|vault picker groups memberships|detects a replaced session on both vault polls' \
+  tests/browser/standalone-accessibility.mjs tests/browser/vault-sign-out.mjs
+```
+
+On Linux, Node 24.24.0 passed type checking and 178 tests, including
+five checks for organization access, directory reconciliation and reports.
+The opt-in SSH loopback test was skipped. The 416 tracked files in the
+code worktree yielded
+`0aa6aef7001657bca50af642f1f42f69020bad7ce26f8ac95c27496853833557`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+This evidence covers local automation. A02 remains partial for the
+broader policy and platform scope above. Task 2.9 stays open. User
+testing is deferred to RC1.
+
 ## Standalone configured-provider sign-in evidence
 
 On December 4, 2026, a Chromium user signed in through a disposable work provider and saved an encrypted personal login. After that provider stopped issuing tokens, a second browser used its approved primary fallback and unlocked the same login with the original vault passphrase. The browser contacted only the standalone vault and the two disposable providers.
@@ -1163,6 +1721,68 @@ On December 4, 2026, a Chromium user signed in through a disposable work provide
 HTTPS acceptance exercised a pinned RS256 confidential client alongside the ES256 primary provider, and rejected cross-provider callbacks, replay, unknown subjects, mismatched assertions, and forbidden fallback. Removing the account and restarting ended its prior online session and refused fresh sign-in through either provider. openWallet remains the passkey store. [Implementation](https://github.com/opensoft/openPass-code/pull/35).
 
 A03 remains partial for live enterprise and social providers, additional clients, and directory-driven lifecycle. Directory provisioning stays under A04.
+
+### Retrying configured sign-in
+
+On December 25, 2026 (Pacific), local checks used disposable HTTPS issuers,
+synthetic accounts and local vaults. The starting points were
+[assembly ca5b07e](https://github.com/opensoft/openPass/commit/ca5b07ec9de5887a741a06484363a2bd68964aed)
+and [code 36806eb](https://github.com/opensoft/openPass-code/commit/36806ebb58ee7587d4854056e1605e9144e054f1).
+
+- A failed Android provider exchange originally offered a link that started
+  a browser sign-in. After the fix, denial and outage leave the app and the
+  separate browser without a new session. The failure page directs the
+  user to tap **Sign in** in the app. A fresh challenge and an approved
+  primary provider returned the simulated phone to locked Personal.
+- In the web client, a work sign-in created a login. When that provider
+  became unavailable, another profile opened local Help without sending
+  callback data. Reloading the consumed callback led back to the web vault
+  with no automatic sign-in. The approved primary identity reached locked
+  Personal and the original passphrase opened the unchanged revision 1
+  login. An SSO-only account was denied on the primary route, could use
+  its bound work identity and could not read the first account's items.
+- On the same simulated phone, primary fallback could not use the work
+  registration or its Personal grant. The owner could still open revision 1
+  with the passphrase. After a binding replacement the old subject lost
+  access and the new subject did not inherit device trust.
+
+| Windows client | Checks | Result |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Configured SSO and sign-in help | 4/4 passed |
+| Edge 159.0.4402.78 | Configured SSO and sign-in help | 4/4 passed |
+| Firefox 159.0 | Configured SSO and sign-in help | 4/4 passed |
+| Simulated Android bridge in Chromium 159.0.8154.6 | Retry, pending requests, Auth Tab, restart, device and grant isolation | 14/14 passed |
+
+The browser runs used Node 24.21.0 and Playwright 1.65.2. Each web
+scenario and six phone scenarios ran both without openWallet and with
+an enrolled wallet unreachable. Two additional phone checks covered
+failure notices and repeated sign-in. For the first command, set both
+`OPENPASS_TEST_OFFLINE_BROWSER` and `OPENPASS_TEST_WALLET_BROWSER` to
+`chromium`, `msedge` and `firefox` in turn. Run the second command once
+with Chromium.
+
+```sh
+node --test --test-concurrency=1 --test-name-pattern='approved SSO|gets onboarding' \
+  tests/browser/standalone-accessibility.mjs
+node --test --test-concurrency=1 \
+  --test-name-pattern='Android retries configured SSO|Android explains browser sign-in|Android keeps one sign-in|Android keeps the enrolled phone across|Android Auth Tab return|Android primary fallback|Android device trust after replacing an SSO|Android account registration stays bound' \
+  tests/browser/trusted-devices.mjs
+```
+
+On Linux, Node 24.24.0 passed type checking and 178 tests. The opt-in
+SSH loopback case was skipped. A separate selection of 38 passing checks
+covered OIDC, configured providers, directory access, trusted devices
+and the QA profile. These overlap with the full suite. The 416 tracked
+code files yielded
+`002455e209d4e9d272901648d4ab2188eec23f92f0b0fd9e26bae0dcd9c55e3d`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+A03 and task 2.9 remain open for wider qualification. Live enterprise
+and social providers still need acceptance. At RC1, repeat the failure
+and explicit retry on a physical Android phone with a disposable vault.
+Check that the external browser stays signed out, Personal remains
+locked and a different provider cannot use the work device grant.
+Passkey storage stays in openWallet.
 
 ### A03 standalone desktop recovery
 
@@ -1299,10 +1919,28 @@ lookup unreachable. Six related Chromium checks also passed on Windows.
    and that phone remained authorized and opened the original password
    with only revision 1 in its history.
 
-The existing Windows and Linux desktop approval commands select the new
-cases in `tests/browser/trusted-devices.mjs`. Hosted execution of targeted
-removal through the Windows executable and Linux launcher is pending.
-Removal during a physical phone unlock remains open.
+#### Hosted desktop revocation and recovery on ef0159c
+
+**December 20, 2026 UTC. Tasks 2.5, 2.9 and 3.9, A03.5.**
+[Assembly 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f)
+pins [code ef0159c](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc).
+The [Windows executable](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270727074)
+and [Linux launcher](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270727081)
+each passed four cases. Both exercised targeted removal and emergency
+recovery with openWallet absent and with lookup unreachable.
+
+- The [fixture](https://github.com/opensoft/openPass-code/blob/ef0159c71f70205274c3b10a43e5b90304580bdc/tests/browser/trusted-devices.mjs#L3185-L3271)
+  held a successful unlock response while the owner removed the second
+  phone. That phone's session changed from HTTP 200 to 401. Its final
+  authorization check also returned 401. Signing in again offered no
+  device unlock. The desktop and remaining phone still opened the same
+  password with only revision 1 in its history.
+- Recovery during the same delay denied the pending unlock and retired
+  the approving session. The old passphrase failed. The new passphrase
+  opened the original login at revision 1 with no trusted devices.
+
+Both jobs used simulated Android clients. Removal and recovery during a
+physical phone unlock remain open.
 
 #### Linux desktop recovery during phone unlock
 
@@ -2078,6 +2716,647 @@ acceptance of this interface is pending.
   announcement refinement. Hardware and screen-reader speech still need
   direct observation on the phone.
 
+#### Android account registration and Personal permissions
+
+A03 separates the phone’s account registration from its vault grants. The original QA 10 trial used a separate authorization form. The same-phone switch supersedes that form. An unlocked second client can still approve a request. The local Key Check result remains informational.
+
+##### Same-phone unlock switch
+
+Register once and review the suggested name. For an existing registration, verify the original app and keep the saved name. Open Personal and expand **Trusted devices for Personal**. Cancel the first attempt to turn on **Allow this phone to unlock Personal**. Check that no grant exists. Confirm the second attempt and verify a single grant using the account name with no further sign-in or passphrase. Lock, reopen by fingerprint and check the original login at revision 1. Turning the switch off ends linked sessions. Sign back in and verify that only the vault permission was removed. Leave physical acceptance open until the phone and service agree.
+
+**Isolated QA rollout.** All 28 local browser cases and 11 service and backup checks passed. The Android QA 11 unsigned build and lint passed. The bundle prepared for the installed QA 10 app passed 11 browser cases with simulated device keys, including cancellation, a late response after lock, profile separation and removal of another phone. The eight files served over HTTPS and both deployed service modules matched the tested bundle. A read-only comparison before and after rollout confirmed the existing vault, revision 1 login and account registration were unchanged. No Personal grant was created.
+
+**Samsung QA 10 switch enablement.** Passed on the original Test 3.9 app in the primary Android profile. The tester enabled **Allow this phone to unlock Personal** in the open vault and confirmed with a fingerprint. No second vault passphrase prompt appeared. A read-only check of isolated QA found exactly one new Personal permission linked to the existing account registration. The saved device name and vault scope matched. The account registration, vault and encrypted login were unchanged from the pre-test comparison. The login remained at revision 1. The new permission had no recorded unlock at that point.
+
+**Samsung QA 10 fingerprint unlock.** Passed on the original Test 3.9 app. The tester unlocked Personal with a fingerprint and confirmed the saved password still matched. The only Personal permission had no recorded use before this test. Afterward, the service recorded a successful unlock proof after approval for the same account registration, device name and Personal scope. A read-only comparison with the pre-test baseline confirmed the vault, account registration and encrypted login were unchanged. The login remained at revision 1.
+
+**Samsung QA 10 Personal permission removal.** Passed on the original Test 3.9 app. The tester turned off **Allow this phone to unlock Personal** and signed back in. The green **Device verified** bar remained visible, and Personal offered only the passphrase. A read-only check of isolated QA confirmed the Personal permission count fell from one to zero. The single Samsung account registration and the vault matched the pre-test baseline. The encrypted login was unchanged at revision 1.
+
+**Samsung QA 10 cancelled enablement.** Passed on the original Test 3.9 app. The tester switched on **Allow this phone to unlock Personal** and cancelled the system fingerprint prompt. The switch stayed off, Personal stayed open and **Device verified** stayed green. A read-only check of isolated QA confirmed that Personal still had zero device unlock permissions. The single Samsung account registration, vault and encrypted login matched the pre-test baseline. The login remained at revision 1.
+
+**Samsung QA 10 account device removal.** Passed on the original Test 3.9 app. Immediately before removal, isolated QA had one registered Samsung and one approved Personal unlock permission linked to that registration. The tester removed the Samsung from the account and saw the sign-in screen. A read-only check then found zero account registrations and zero Personal unlock permissions. The original vault and encrypted login matched the pre-test baseline. The login remained at revision 1.
+
+**Samsung QA 10 passphrase access after removal.** Passed on the original Test 3.9 app. After signing back in, the tester saw **Device not registered**, unlocked Personal with the vault passphrase and confirmed the saved password still matched. A fresh read-only check after that unlock found zero account registrations and zero Personal device unlock permissions. The vault and encrypted login matched the pre-test baseline. The only login remained at revision 1.
+
+**Samsung QA 10 device name preview and cancellation.** Passed on the original Test 3.9 app. The tester saw the Samsung model number as the suggested name, edited the field and tapped **Cancel**. The app showed **Device not registered**. A read-only check in isolated QA confirmed zero account registrations and zero Personal unlock permissions. The original vault and encrypted login matched the pre-test baseline. The only login remained at revision 1.
+
+**Samsung QA 11 automatic device name.** Passed on the signed Test 3.9 app in the primary Android profile. Before submission, the editable name in **Register this device** exactly matched the Android system device name, which differed from the model number. The comparison ran in memory and the name was omitted from the evidence. A read-only check in isolated QA confirmed zero account registrations and zero Personal unlock permissions. The original vault and encrypted login matched the pre-test baseline. The only login remained at revision 1.
+
+**Samsung QA 11 fresh account registration.** Passed on the original Test 3.9 app. The tester accepted the automatic name, confirmed with a fingerprint and saw only the passphrase option for Personal. The primary profile showed **Device verified**, **Reverify** and **Personal locked** on My vaults. A read-only comparison confirmed one fresh account registration with a label matching the Android system name and zero Personal unlock permissions. The previous permission did not return. The vault and encrypted login matched the pre-test baseline and the only login remained at revision 1. The comparison did not retain the device name.
+
+**Samsung QA 11 Personal permission with automatic name.** Passed on the original Test 3.9 app. The tester saw the suggested phone name in **Trusted devices for Personal** and confirmed the switch with a fingerprint. A read-only check found exactly one approved Personal permission linked to the new account registration. The permission label, registered name and Android system name matched exactly. The name was omitted from the evidence. The original vault and encrypted login matched the pre-test baseline, with the only login still at revision 1. The service had recorded no unlock using this new permission at the time of the check.
+
+Task 3.12 is complete for the primary Samsung profile across QA 10 and QA 11. The QA 10 clone-profile issue described below remains separate. Broader unlock and recovery qualification continues under tasks 3.8 and 3.9.
+
+Local checks passed on the task 3.9 candidate.
+
+- TypeScript and 15 targeted standalone tests covered SSO, pre-vault registration, account and provider isolation, replay, approval, independent key use, removal during unlock, backup and recovery. The new lifecycle checks exercised one Personal vault. No shared-vault unlock permission was issued.
+- Five phone-width and Android browser cases passed with simulated platform keys. The new case registered while locked, required explicit Personal approval, verified after reload, unlocked separately, revoked the account registration and reopened the unchanged revision 1 login with the passphrase. The legacy flow retained Auth Tab, locked removal and offline recovery.
+- Android release build and lint passed. The signed, isolated Test 3.9 APK passed signature, alignment, package, HTTPS return link, private activity and backup policy checks.
+
+Isolated QA 10 deployment passed the signed app and HTTPS association checks. Android reported the installed package at version 10 with the expected APK digest in the primary profile. The hosted page, modules and styles matched the candidate and anonymous access returned HTTP 401. The original encrypted vault key record and single encrypted login at revision 1 matched before and after deployment. Both account registrations and Personal permissions were empty before the attended trial.
+
+**Physical Samsung account registration passed on QA 10.** On the signed Test 3.9 app in the primary Android profile, the owner reported using a fingerprint and receiving no vault passphrase prompt during registration. Android recorded a successful platform prompt. The service accepted one account registration and one matching confirmation (both HTTP 200). The screen showed **Device verified**, **Reverify** and the next server check while Personal remained **Locked**. The owner observed the green bar. Local hardware qualification still showed **Device not tested** in this profile.
+
+The isolated service held one account device and zero Personal device grants. No vault approval or device unlock occurred during registration. The encrypted vault key record and the existing encrypted login at revision 1 matched their pre-test values.
+
+**Samsung profile follow-up on QA 10 (task 3.12).** The directory trial
+ran in Android's clone profile. The primary profile retained its existing
+account registration. In the clone, My vaults showed Device qualified,
+Device not registered and Personal locked. On two attempts the service
+issued a registration challenge (HTTP 200), Android reported successful
+biometric authentication, then Keystore returned
+`KEY_USER_NOT_AUTHENTICATED` when finishing the signing operation. Neither
+attempt produced a confirmation in the service audit. Registration in
+the clone remains unresolved. The earlier primary-profile test succeeded
+with Personal locked. The service still had the same one account device,
+zero Personal grants and the unchanged encrypted login at revision 1.
+Continue the Personal approval test in the original Android profile.
+
+**Primary-profile verification after signing back in passed.** On Test 3.9
+QA 10 the owner opened the original Samsung app and reported confirming
+with a fingerprint. The foreground activity belonged to the primary
+profile. The service accepted both account verification and confirmation
+(HTTP 200). Android showed Device verified, Reverify and Personal locked
+on My vaults. The encrypted vault key record, single login at revision 1
+and original account registration matched the pre-deployment baseline.
+Personal still had zero device grants. No second registration was needed.
+
+**Local profile and removal checks.** Two disposable browser profiles
+used separate simulated account keys. When the second profile could
+not sign, it showed an explanation and offered a registration check.
+The service received no confirmation from that profile. Refreshing the
+list preserved the original phone, which verified again while locked.
+With openWallet absent and with the adapter unreachable, removing only
+Personal access ended the vault session. Fresh account verification
+succeeded, the Personal grant list was empty and the original passphrase
+reopened the same login at revision 1. This checks the local candidate.
+The updated copy guidance has not been deployed to the phone.
+
+The profile change passed all 21 selected Android and vault navigation
+checks in Chromium. Earlier runs timed out during fixture loading and
+while awaiting post-removal sign-in. The removal check now verifies the
+old session ended, the return succeeded and Personal is locked before
+checking the next available action. Timeouts were unchanged. Type checking,
+eight standalone device and backup checks and three QA header checks passed.
+
+**Recovery and passphrase changes on the account candidate.** Disposable
+Android profiles in Chromium passed four cases with openWallet absent
+and with its provider unreachable. A replacement phone recovered Personal
+while an unlock response was pending on the first phone. The first
+phone discarded the late result and returned to sign-in. The replacement
+returned focus to Personal in My vaults, with no active kit. Both required
+fresh account verification. The old passphrase failed, the new one
+worked and the previous Personal grant list was empty. An explicit new
+approval issued a different grant and reopened the revision 1 login.
+
+Changing the vault passphrase also ended the session of a peer that had
+verified but never opened Personal. On the initiating phone the account
+registration could be verified again, and device unlock worked only
+after granting Personal access again. The synthetic login remained at
+revision 1. No physical vault was recovered or rotated for these checks.
+
+**Two-phone approval and account removal.** The owner authorized Personal
+on the first simulated phone, then approved a second verified phone by
+reviewing its name and pairing code. Each phone was eligible for its own
+grant only. Opening Account refreshed the list while the owner stayed
+signed in. Removing the second phone before its pending unlock completed
+ended its session. The late response revealed no items. Fresh sign-in on
+that phone offered registration again. The first phone retained its grant
+and reopened the original revision 1 login. Both cases passed with
+openWallet absent and with its adapter unreachable.
+
+A failed inventory refresh hid removal controls. A delayed failure from an
+earlier opening did not displace a newer list. Recovery focus returned to
+the visible Personal button instead of the hidden passphrase field. The
+expanded run passed 34 selected mobile, account, recovery and navigation
+cases in local Chromium with disposable data and simulated Android keys.
+These UI changes have not been deployed to the physical Samsung.
+
+The candidate passed type checking and all 152 default Node tests. The
+suite skipped one optional loopback SSH case. Both SSH tests then passed
+in a disposable Ubuntu container disconnected from external networks.
+The physical Samsung and its vault were outside these regression tests.
+
+**First use and authorization failures.** Local Chromium used synthetic
+Android keys with openWallet absent and with an enrolled adapter offline.
+
+| Check | Observed result |
+|---|---|
+| Verify before Personal exists | Registration and cancellation of the first setup wrote no vault. A second attempt created one Personal vault with zero grants. Explicit approval enabled a separate unlock of the revision 1 login. |
+| No supported hardware | The account bar originally reported an incomplete verification. It now explains the hardware limit and offers passphrase guidance without a retry. The passphrase opened the same login with no grant. |
+| Account recheck and Personal recheck | A manual account check and a scheduled Personal check each returned HTTP 503 while the phone remained online. Both cleared the open login. The connection explanation now survives the lock. Checking registration and verifying again issued no unlock completion. |
+| Restart and changed SSO binding | A fresh session with the same subject required verification again. A replacement subject saw no account registration. Its own registration left the prior grant ineligible. The passphrase still opened the revision 1 login. |
+| Backup and restore | The source phone unlocked before and after backup. The decrypted snapshot and staged database held zero phone registrations and zero grants. Inspection of the underlying bytes found none of the tested registration, wrap, passphrase or password values. Reusing the same phone after release required a fresh registration and a different Personal grant to reopen the original login. |
+
+The backup checks also passed for legacy vault-only enrollment in both
+wallet states. The browser exercised the real backup and restore code
+against temporary databases. These checks did not change a physical vault.
+
+Personal approval, biometric vault unlock, removal in both scopes and
+recovery remain open for attended acceptance. Earlier vault-only test receipts cover the previous flow.
+
+#### Phone emergency kit setup
+
+The owner needs a phone registered to the signed-in account and separately allowed to unlock Personal. Hardware qualification and a green verification status alone are insufficient. Manual acceptance covers both cancellations, saved-copy confirmation, renewal, passphrase fallback and unchanged item revisions. Use a disposable vault. Keep all codes and device identifiers private.
+
+| Local check | Observed result |
+| --- | --- |
+| Eligibility and cancellation | Account registration alone offered no phone kit setup. Cancelling either system confirmation left the prior vault and grant intact. |
+| Reopening Personal | Explicit saved-copy confirmation and a successful trial unlock yielded one new linked grant. Phone and existing passphrase each reopened the same revision 1 login. |
+| Interrupted activation | Removing the account device or vault permission denied activation. A changed envelope was rejected. An unreadable replacement never submitted a commit. A forced grant insert failure rolled the key update back. |
+| Recovery and retry | A repeated activation was refused. The saved code recovered the disposable vault with its original item. Losing the successful response still allowed phone unlock and a refreshed active badge. |
+
+The local Chromium tests simulated the Android system prompt. Starting from phone unlock still required a fresh confirmation. Cancelling it revealed no code and a fresh retry successfully activated the kit. The first nine phone kit cases passed on the implementation and again using the staged isolated QA UI and service modules. The targeted browser runs passed 15 distinct cases, including account and recovery checks with openWallet absent and unreachable. The standalone vault, managed recovery, trusted-device and offline service suites passed 20 tests. Live device confirmation is pending. Keep task 3.13 open until the signed client passes.
+
+The isolated Android QA rollout used the existing signed QA 11 client. The installed package matched the HTTPS app link. All 13 mounted files matched the staged bundle. The live index and three updated JavaScript assets returned HTTP 200 and matched the local candidate. Before and after the rollout, read-only comparisons matched the original vault, encrypted revision 1 login, account registration and Personal permission. No emergency kit was active. These deployment checks did not exercise a physical fingerprint, PIN or recovery code.
+
+**Signed client handoff, December 22, 2026 UTC.** A second HTTPS read
+returned 200 and matching SHA-256 digests for the QA 11 index and the
+three updated scripts (`vault.mjs`, `device-controls.mjs`, `crypto.mjs`).
+This check used the anonymous web assets only. For the signed phone
+procedure see `clients/android-vault/README.md`. The [Samsung results and
+final release steps](#samsung-kit-cancellation-activation-and-recovery)
+below cover what to resume. Keep recovery codes out of the evidence.
+
+#### Samsung kit cancellation, activation and recovery
+
+**December 23, 2026 UTC. Task 3.13, partial physical acceptance.**
+The isolated Test 3.9 service used the five changed application files
+from [code 6fb939a](https://github.com/opensoft/openPass-code/commit/6fb939adee738c67f4f4d5d80960da6dc682429b)
+on the signed QA 11 client. Both [regular](https://github.com/opensoft/openPass-code/actions/runs/51220273280)
+and [expanded non-Apple](https://github.com/opensoft/openPass-code/actions/runs/51220329850)
+workflows passed on their first attempt. The two simulated Android jobs
+each passed all 123 tests, including the four foreground expiry cases.
+
+- The Samsung operator reported cancelling the first system prompt.
+  The screen showed **Phone confirmation incomplete**, kept Personal
+  unlocked and displayed no recovery code. The operator then continued
+  through activation and recovery before the service was checked. The
+  audit contains one successful setup sequence and no separate record
+  proving the earlier cancellation. There was no intermediate snapshot.
+- The service recorded one kit activation. It retired the original
+  Personal permission and issued one replacement in the same operation.
+  Recovery consumed the kit and retired that exact replacement. No phone
+  unlock completed with the renewed permission before recovery.
+- The read-only comparison with the deployment baseline matched the
+  encrypted login at revision 1, attachments and account registration.
+  One account device remained, with zero Personal permissions and no
+  active kit. Database integrity and foreign-key checks passed.
+
+**Deferred to final release testing on December 23, 2026 UTC.** The release
+owner deferred the remaining physical checks for task 3.13. Keep the
+results above and resume on the signed Android release candidate using
+the disposable test vault. No repeat of the completed recovery is needed.
+
+1. Open Personal with the post-recovery passphrase and confirm the saved
+   test login at revision 1. Verify the registered phone and enable its
+   Personal permission again.
+2. Prepare and privately save a fresh kit. Confirm the saved copy, then
+   cancel the second system prompt for activation. Check that the saved-copy
+   box clears, the active kit state stays unchanged and the existing
+   Personal permission still works.
+3. Confirm the saved copy again and approve activation. Compare the saved
+   kit ID with the active ID. Keep the kit unused.
+4. Lock and reopen Personal separately with the renewed phone permission
+   and the passphrase in use immediately before activation. Confirm the
+   same login and revision 1 after each unlock.
+
+#### Phone recovery with two devices
+
+**December 22, 2026 UTC. Tasks 2.9, 3.9 and 3.13.** All 12 cases
+matching `^Android phone kit` in `tests/browser/trusted-devices.mjs`
+passed locally in Chromium 159 on both the working tree and the staged
+QA service and UI modules. These runs used disposable vaults and
+simulated system prompts. The 12 include the initial nine cases above.
+
+- With openWallet absent and again with it unreachable, two phones held
+  current Personal permissions. Generating the kit kept both permissions
+  and the peer session intact. Activation ended the peer session and
+  retained only the new, tested permission on the initiating phone.
+  The peer could sign in and verify its account device but could no
+  longer unlock Personal by phone.
+- The initiating phone reopened the revision 1 login. Actual recovery
+  consumed the saved kit and removed the renewed permission. The old
+  passphrase failed and the replacement reopened the original login.
+  The unavailable provider received no extra requests during activation
+  or recovery.
+- When a replacement permission could not be written, the prior kit,
+  vault and permission matched their pre-operation snapshots. Both the
+  prior phone permission and the original saved code were exercised
+  successfully. Physical Android acceptance is still open.
+
+#### Android WebView emergency kit checks
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** Two local cases passed on
+Android 14 WebView 113.0.5672.136 with an isolated HTTPS service. One
+ran without openWallet and one with the lookup adapter unreachable.
+The test used Android WebView for the interface and simulated account
+keys, vault keys on the device bridge, Auth Tab and system confirmations.
+The service used a disposable vault, its own encrypted records and
+the normal permission checks.
+
+| Action | Observation |
+| --- | --- |
+| Register without granting Personal | The phone setup button stayed hidden until Personal authorized the phone. |
+| Cancel generation | The confirmation message appeared, the code stayed unavailable and the encrypted vault matched its baseline. |
+| Cancel activation after confirming a saved copy | The checkbox cleared. The vault and prior phone permission stayed unchanged. |
+| Confirm the saved copy again and activate | The kit became active. The app cleared the displayed recovery code. The inspected API request bodies contained neither the recovery code nor the vault passphrase. |
+| Verify and reopen with the phone, then lock and use the original passphrase | Exactly one renewed permission with the same name and a new ID showed use. Both unlock routes displayed the original login at revision 1 with the expected synthetic password. |
+
+Both cases removed the emulator package and the temporary port mapping.
+Run the `^Android WebView checks emergency kit ` cases in
+`tests/browser/trusted-devices.mjs` using the isolated emulator instructions
+in `tests/qualification/android-vault/README.md`. Physical biometric or
+PIN confirmation on a signed phone remains open under task 3.13.
+
+#### Phone kit expiry and idle lock
+
+**December 22, 2026 UTC. Tasks 2.9, 3.13 and 5.2.** All 18
+`^Android phone kit ` cases passed in Chromium 159 on the local source and
+again against the staged isolated QA service and web modules. The test
+used disposable stores and simulated Android prompts. The six new cases
+used independent service and browser clocks. No system or hosted clock
+changed. The local run also passed all four account verification checks
+for manual lock and idle lock with and without Personal authorization,
+with openWallet absent and unreachable.
+
+| Case | Result |
+| --- | --- |
+| Initial setup proof | The service accepted the proof at 89,999 ms and refused it at 90,000 ms with HTTP 403. The late attempt displayed no code. Neither attempt activated a kit. |
+| Saved-copy activation | The service accepted the confirmed request at 599,999 ms and refused it at 600,000 ms with HTTP 403. Rejection preserved the vault snapshot and original permission. Success left exactly one renewed permission. |
+| Five-minute idle lock | At 301 seconds the original code was cleared, Personal locked and the account remained verified. Reopening required saved-copy confirmation again. Cancelling the prompt after reopening cleared confirmation without a commit. |
+| Expired request after idle lock | At 601 seconds reopening discarded the saved request and offered fresh setup. No expired activation was sent. Only a newly generated and explicitly confirmed copy activated. |
+
+After each service boundary check, both the phone and the original
+passphrase reopened the same synthetic revision 1 login. Both idle
+lock cases produced exactly one successful activation after explicit
+confirmation, with the login unchanged. The 13 staged file digests
+matched the deployment record. A separate anonymous HTTPS check
+matched the page and the three updated scripts. Neither result counts
+as a signed handset run. Task 3.13 remains open.
+
+#### Identifying the active kit after an interruption
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** Local Chromium 159 passed
+all 24 phone kit cases in disposable vaults. The six additional cases
+covered four interrupted replacements and two late confirmations.
+
+| Operation | Observed outcome |
+| --- | --- |
+| Phone and passphrase replacement interrupted before commit | After a fresh unlock, the active ID matched the previous copy. That copy recovered the revision 1 login. |
+| Phone and passphrase replacement interrupted after commit | The active ID matched the newly saved copy. It recovered the same revision 1 login. |
+| Setup reply delayed by 12 seconds, then 590 seconds elapsed | After idle lock and unlock, the expired request was absent. The client sent no activation. |
+| System confirmation completed after the deadline | The client discarded the request without sending it. Fresh setup succeeded in both expiry cases. |
+
+Both interruption paths cleared the displayed code and the sealed
+confirmation, locked Personal and directed the owner to compare IDs.
+All eight local service tests and three Chromium recovery and
+accessibility scenarios passed. Downloaded IDs matched the setup and
+active IDs, including for managed recovery. The managed service kept
+the recovery capsule private. Two more local mobile browser cases passed
+with openWallet absent or unreachable. A separate local check removed
+the ID field from a simulated older response. The screen asked the owner
+to retain both copies. A request that expired before a new prompt sent
+no activation and opened no prompt.
+
+On [code 454acdb](https://github.com/opensoft/openPass-code/commit/454acdb7c75848f8d55038d5ef3e8d3fdcc60c99)
+the [PR Android job](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934840335)
+and [expanded Android job](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157934908730)
+each passed the same 119 simulated Android cases, including all 24
+phone kit checks. The [account job](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934818010)
+passed 36 other device cases and 14 service rollback cases. The
+[code quality gate](https://github.com/opensoft/openPass-code/runs/157936248105)
+passed. Both the [Firefox](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934819302)
+and [Edge](https://github.com/opensoft/openPass-code/actions/runs/51140554829/job/157934818747)
+PR jobs passed. The [first expanded attempt](https://github.com/opensoft/openPass-code/actions/runs/51140575393/attempts/1)
+recorded Firefox approval focus, Edge capture and NVDA toolbar failures
+outside the kit tests. A slow dependency install consumed 15 minutes
+38 seconds of the 20-minute core job, which timed out.
+
+The [regular workflow](https://github.com/opensoft/openPass-code/actions/runs/51140554829)
+passed all eight jobs on its first attempt. The [expanded non-Apple workflow](https://github.com/opensoft/openPass-code/actions/runs/51140575393)
+passed all twelve jobs across four attempts on the same commit. Firefox
+passed on the second attempt. A Chrome 120 window lookup failed on that
+attempt. The [core tests](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157956211111)
+and [NVDA capture](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157956211595)
+passed on the third. The Edge popup connection closed while tabbing
+to Autofill. The [isolated Edge retry](https://github.com/opensoft/openPass-code/actions/runs/51140575393/job/157964759337)
+passed on the fourth. Browser automation remains intermittent. Both
+Android jobs passed on the first attempt. Signed Samsung confirmation
+remains open under task 3.13.
+
+#### Keeping Personal open past the kit deadline
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** In local Chromium 159,
+activity kept Personal open for 601 seconds on disposable vaults. Both
+phone and passphrase setup cleared the code and saved confirmation,
+removed Download and Activate, and returned keyboard focus to Emergency
+kit. Starting again produced a different ID. A delayed timer could not
+allow a late download. All three cases failed on code `454acdb` before
+the fix.
+
+A fourth case resumed a replacement after the five-minute idle lock.
+Reopening Personal with the original passphrase preserved the earlier
+deadline. The expiry notice remained visible, fresh setup was available,
+and the active kit ID, item and phone permission were unchanged.
+
+All 28 phone kit tests, three recovery and accessibility cases and two
+mobile browser cases passed locally. Four additional checks delayed
+the timer and tried View, Copy, saved-copy confirmation and Activate
+in separate sessions. All four refused the expired operation without
+an activation request or a change to the login or phone permission.
+
+The four new cases and four idle-lock cases also passed against a local
+copy of the isolated QA service with the five updated files. The live
+QA service was unchanged. These tests use simulated phone prompts.
+Signed Samsung acceptance under task 3.13 remains open.
+
+#### Expiry on an Android screen kept open
+
+**December 22, 2026 UTC. Tasks 2.9 and 3.13.** Android 14 WebView
+113.0.5672.136 passed two local touch tests on the pending expiry fix.
+One ran without a wallet adapter. The other observed an unavailable
+openWallet lookup after each of the two unlocks.
+
+- Activity kept Personal open while the isolated browser and service clocks
+  advanced 601 seconds. The expiry notice fit on screen without scrolling or
+  horizontal overflow. The old code, proposed ID, confirmation and sealed
+  request were gone. The service received no activation. The encrypted login
+  and phone permission matched their original values.
+- Fresh setup generated a different ID and submitted one activation. One
+  renewed, linked phone permission showed use. Both phone unlock and the
+  original passphrase reopened the same revision 1 login with the expected
+  synthetic password.
+
+The test used the local web module with SHA-256
+`e9ca9426699abb7a9a3affcad0ae6ec45c345d243e816240c74ba0de087976cb`
+and Node 24.21.0. The Android WebView used the loopback service and simulated
+account and device keys, Auth Tab and system prompts. The test package and
+port mapping were removed. The disposable emulator and its dedicated ADB
+server were retired. Hardware-backed confirmation on the signed Samsung
+client is still required.
+
+#### Chromium device test job
+
+**December 22, 2026 UTC. Task 5.2.** The [earlier hosted code job](https://github.com/opensoft/openPass-code/actions/runs/50738707848/job/156568719258)
+on `26e5618` used 17 minutes 35 seconds of a 20-minute job, including
+about 399 seconds for 83 Chromium device cases. The expanded suite covers
+149 cases, including 18 phone kit cases. The local workflow moves the
+complete Chromium device step into its own job alongside the core tests.
+Each job retains a 20-minute limit. The existing **openPass code tests**
+check requires both results. Workflow triggers and permissions stay the same.
+
+- The full suite passed locally with Node 24.21.0, npm 11.19.0 and
+  Chromium 159 in 19 minutes 27 seconds. All 149 cases ran with the
+  Employee picker enabled. There were no skips or cancellations.
+- A concurrent compatibility run on Node 24.24.0 passed the same 149
+  cases in 19 minutes 1 second. Both runs used simulated Android prompts
+  and disposable vaults. The timings exclude hosted runner setup.
+- Actionlint 1.7.9 passed. A local check exercised all 16 pairs of success,
+  failure, cancellation and skip outcomes. Only two successes passed the gate.
+
+The [hosted rerun](#hosted-checks-on-90a9a5e) measured job duration and
+checked the required gate. Task 3.13 still needs signed Samsung prompts.
+
+#### Device test groups and pinned rollback checks
+
+**December 22, 2026 UTC. Task 5.2.** The local workflow splits the
+earlier 149-case job using the Android name prefix and its complement.
+Each group keeps the 20-minute limit. The accounts group runs the
+[14 rollback cases](#phone-kit-activation-across-a-service-rollback)
+separately against a fixed earlier commit. The required check still
+depends on both core tests and the device job.
+
+| Local command group | Cases passed | Duration |
+| --- | ---: | ---: |
+| Android, including all 18 kit tests | 113 | 12 min 33 s |
+| Remaining browser approvals, offline and picker checks | 36 | 5 min 52 s |
+| Account and kit rollback | 14 | 3 min 8 s |
+
+Node 24.21.0, npm 11.19.0 and Chromium 159.0.8154.6 ran the two
+groups concurrently. The 149 names matched the earlier full run exactly,
+without overlap. All 163 cases passed without skips or cancellations.
+Local timings exclude runner setup. Actionlint passed. The required
+check accepted only two successes across 16 combinations of core and
+device results. The rollback step refused an absent count, fewer than
+14 passes and a failing test process with an otherwise passing count.
+See [hosted checks on 90a9a5e](#hosted-checks-on-90a9a5e) for the runner timings.
+
+| Local file | SHA-256 |
+| --- | --- |
+| `tests/browser/trusted-devices.mjs` | `e60d5bed0af2a1a3eba19be34e00977d193a62d27393680b23b4aca08ab4cb6a` |
+| `.github/workflows/test.yml` | `db12c8ffdfb49108a1efb8c4bdd6043e739adde8b9c472ee184bf2d5b9f823ed` |
+
+#### Hosted checks on 90a9a5e
+
+**December 22, 2026 UTC. Task 5.2.** The
+[expanded non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/51127615557)
+passed all 12 active jobs. The [required check](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157900378277)
+reported success for both the core and trusted device suites.
+The [PR run](https://github.com/opensoft/openPass-code/actions/runs/51127586887)
+passed all eight active jobs, including the
+[PR gate](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157904253686).
+The [PR core job](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382006)
+took 19 min 27 s of its 20 min limit, including 7 min 25 s to install
+the browsers. The job passed with 33 s to spare.
+The [SonarCloud quality gate](https://github.com/opensoft/openPass-code/runs/157890695927)
+passed for [code `90a9a5e`](https://github.com/opensoft/openPass-code/commit/90a9a5e9c2c62cc89f667312d5f30408a988d358).
+
+On `a01df24`, [Chromium](https://github.com/opensoft/openPass-code/actions/runs/51124617652/job/157878975888)
+and [Brave](https://github.com/opensoft/openPass-code/actions/runs/51124711400/job/157879310620)
+timed out waiting for Lock. Closing the approval tab left the original
+vault open without selecting it for the extension. The test now visits the
+original tab, waits for the unlocked toolbar state, locks from the popup
+and checks that the original vault hides protected content and writes no
+login. The change touched only the test. Both local reproductions passed
+after the fix.
+
+The [Brave job](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499460)
+passed four native popup cases and 26 standalone cases. The
+[Chromium job](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499749)
+passed seven native cases, the Chrome 120 fallback case and 26 standalone
+cases, including the lock check. The expanded run also passed [Firefox](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499724),
+[Edge](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499025)
+and all three Edge NVDA jobs covering
+[permission choices](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499501),
+[save and update](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499651)
+and [autofill](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499387).
+The [Android job](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382086)
+passed the build, lint and package checks for the unsigned vault.
+
+The [first expanded run](https://github.com/opensoft/openPass-code/actions/runs/51124711400)
+also hit time limits on Edge and simulated Android. Browser setup took
+15 min 40 s of that Android job. The table reports the corrected commit
+only. Times include setup and use each job's start and finish times.
+
+| Check | PR | Expanded run |
+| --- | --- | --- |
+| Simulated Android, 113 passed | [9 min 39 s](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889382049) | [8 min 33 s](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499565) |
+| Accounts, 36 passed plus 14 rollback checks | [7 min 13 s](https://github.com/opensoft/openPass-code/actions/runs/51127586887/job/157889381312) | [6 min 46 s](https://github.com/opensoft/openPass-code/actions/runs/51127615557/job/157889499568) |
+
+Both runs used a simulated Android bridge and disposable vaults. The 113
+Android cases included 18 emergency kit cases. The accounts job also
+checked account and kit rollback against code `ef0159c` from assembly
+`6fa55df` with openWallet absent and unreachable. The
+[hosted Windows launcher](../add-organization-vault-custody/picker-acceptance.md#hosted-windows-launcher)
+ran the company switch in both conditions. Signed Android confirmation
+remains open under [task 3.13](#phone-emergency-kit-setup). Apple tests
+were deferred. These checks do not qualify a live pilot or a release.
+
+#### Local broker and recovery regression
+
+**December 22, 2026 UTC. Task 5.2.** The working tree based on
+`64f71ba` passed TypeScript checking. With Node 24.24.0, the standard
+`npm test` run passed 167 cases and skipped the optional SSH integration.
+A separate disposable Ubuntu runner with only loopback networking and
+OpenSSH 9.6 verified all 46 TypeScript test files against the working
+tree, then ran the same suite with `OPENPASS_TEST_SSH_LOOPBACK=1`.
+All 168 cases passed with zero skips, including contract, lifecycle,
+broker, security, credential custody and SSH checks.
+
+The first default-parallel run timed out four fixtures and reported a
+loopback port collision. The default now runs two test files at a time.
+The OIDC fixture retries only a port collision during startup, rebuilding
+the exact callback origin before login. A regression occupies the first
+port and checks the redirect and return on the second. No login,
+authorization decision or assertion is retried. The workstation required
+interactive elevation for the optional SSH fixture, so the full run used
+the disposable runner. No host permissions changed. The [hosted checks](#hosted-checks-on-90a9a5e)
+cover the combined draft. Release qualification remains open.
+
+#### Local acceptance for the account and Personal changes
+
+**December 22, 2026 UTC. Tasks 2.5, 2.9, 3.8, 3.9, 3.12 and 5.2.**
+These local runs used Node 24.24.0 and disposable fixtures on the
+development tree based on `64f71ba`. They cover the changes as tested
+during implementation. They are separate from hosted CI, physical
+acceptance and the release candidate.
+
+| Suite | Checks passed | Coverage |
+|---|---:|---|
+| Chromium 159 with simulated Android bridges | 107 | The full trusted-device file ran in three disjoint groups. 46 with openWallet absent, 46 with it unreachable and 15 other checks. See [account and Personal results](#android-account-registration-and-personal-permissions). |
+| Standalone Chromium 159 | 59 | Accessibility, provider session renewal, offline and online policy, migration, recovery, account isolation, incident restore and sign-out. |
+| Firefox 159 | 69 | 20 approval cases using a simulated Android client, 15 wallet, recovery and policy checks, and 34 incident restore and sign-out checks. |
+| Linux desktop | 6 | Two launcher and recovery checks. Four desktop approvals with recovery or removal while the phone was unlocking. The revision 1 login survived. |
+| Android Home Screen in Pixel 7 emulation | 2 | Installation assets, background lock, recovery and sign-out. The Java 17 importer checked real browser downloads at revisions 1 and 3 in both wallet states. Its separate synthetic fixture passed two round trips and eight refusal cases. |
+| Unpacked Chromium extension 0.1.1 | 6 | One Chrome 120.0.6099.109 case and five Chromium 159.0.8154.6 cases. Both opened the native picker, exercised toolbar fallback and refused stale autofill after navigation, route change, form replacement, grant withdrawal and revision change. Chromium 159 also verified explicit save, update, exact revision 2 fill without submitting, and cancellation of pending actions by peer recovery. |
+
+The final runs above had zero skips. Two earlier Chromium fallback
+cases waited for a second account's hidden unlock form. They now require
+the first-use Personal option and the same denial of another owner's link.
+The first Firefox approval environment left the simulated Android browser
+offline. The corrected fixture confirmed the browser was online before
+running all 20 cases. The network and approval checks remained enabled.
+
+Type checking, eight targeted service and backup tests and three Android
+header tests also passed. The physical phone, deployed QA service,
+extension listing and pilot settings were unchanged by these runs.
+
+#### Removal while Personal stays locked
+
+**December 22, 2026 UTC. Tasks 3.9 and 3.12.** The local account
+candidate initially returned HTTP 200 to the next registration check
+after the desktop removed a Personal grant. The phone had signed in
+again and verified its account without opening Personal. Its new session
+held only the registration binding. Removing the grant now ends sessions
+bound to the precise registration in the deleted record as well as
+sessions bound to that Personal device. The account registration remains
+available for fresh verification.
+
+Each of the three cases below passed in local Chromium with openWallet
+absent and again with its adapter unreachable. Each used two simulated
+phones with separate keys, an independent desktop and a disposable vault.
+The tests advanced the phone clock to the next 15-second check. The
+affected phone received HTTP 401, returned to sign-in, hid verification
+and cleared the account name, device list and pairing code.
+
+| Action | Result |
+|---|---|
+| The desktop removed Personal access after a fresh sign-in and account verification | The other phone could still reverify with HTTP 200. After signing back in, the affected phone could verify its account again. Device unlock required a new grant. |
+| A verified phone removed the other registration with an approved but unused Personal grant | The removing phone stayed locked and signed in. Only its registration remained. The other phone offered registration on its next sign-in. |
+| A verified phone removed the requester after desktop review but before approval | The desktop received HTTP 403 when it tried to approve. The review closed, clearing the passphrase, checkbox and label. No grant was issued. |
+
+In all six cases the desktop retained access. The affected phone reopened
+the same login with its passphrase. The encrypted vault key record and
+the sole revision 1 login matched their original digests. No registration,
+item or account values are recorded here.
+
+All 40 selected browser checks passed, including these six cases. All
+eight additional [rollback checks](#account-device-approval-across-rollback)
+passed against the service at `ef0159c`. Type checking passed. The Node
+suite passed 154 tests and skipped the opt-in SSH session case. This
+evidence covers the local service and simulated phones. The hosted
+candidate and physical Android tests remain outstanding.
+
+#### Account verification when My vaults locks
+
+**December 22, 2026 UTC. Tasks 3.8 and 3.12.** Six local Chromium
+tests passed with disposable vaults, a simulated Android bridge and an
+independent desktop. The tests used a controlled browser clock. They did
+not change the hosted service or exercise a physical fingerprint sensor.
+
+Four tests covered both manual and five-minute idle locking after each
+way of opening Personal. Each ran with openWallet absent and again with
+its adapter unreachable.
+
+| Access before locking | Result on returning to My vaults |
+|---|---|
+| Verified account, passphrase only | Personal stayed locked with no device unlock option. The passphrase still opened the same login. |
+| Verified account and approved Personal access | The phone rechecked account and Personal access. Selecting Personal and explicitly confirming again completed a fresh unlock. |
+
+Each lock cleared the passphrase field, item list and revealed fields,
+returned focus to Personal, kept **Device verified** green and resumed
+the 15-second countdown. The independent desktop saw the same Personal
+permissions and last-use record across the lock and poll. The encrypted
+vault key record and sole login at revision 1 were unchanged.
+
+Two further tests delayed a successful response until the other check
+returned HTTP 503 with the wallet adapter unreachable. Before the fix,
+a late Personal response restored the device unlock button after account
+verification failed. The vault stayed locked. The client now discards
+that pending response. In both response orders the error stayed visible,
+device unlock stayed hidden and the delayed response scheduled no poll.
+**Check registration** followed by **Verify device** restored the option.
+Only a separate unlock opened the original login.
+
+The wider run passed 65 selected Chromium checks, including these six,
+and eight separate rollback checks against the pinned service at
+`ef0159c`. The Node suite passed 154 tests with the optional SSH test
+skipped. Type checking and all three Android header tests passed. The
+physical Samsung and hosted account-level flow still need verification.
+
+#### Android WebView account and Personal checks
+
+**December 22, 2026 UTC. Tasks 2.9, 3.8, 3.9 and 3.12.** All six
+local cases passed across two runs on an Android 14 emulator with WebView
+113.0.5672.136, Windows Node 24.21.0 and the development tree based on
+`64f71ba`. The tests used the current vault service over loopback HTTPS
+and separate browser sessions. Auth Tab callbacks, phone keys and user
+verification were simulated. Each case ran with openWallet absent and
+with an unreachable adapter.
+
+| Case | Verified behavior in both wallet states |
+|---|---|
+| Account and Personal | Registration left Personal locked, with no passphrase field and zero grants. Explicit approval added one grant eligible only on the phone. Locking and verifying again after reload left last use empty. A separate unlock set last use and opened revision 1. Removing the phone from the account ended its session and cleared the grant. The same passphrase opened the unchanged login after sign-in. |
+| Another app profile | A WebView with different keys showed the original-app guidance. Failed local signing sent no confirmation. Checking registration left Personal locked. The original client retained its one account registration and could still open revision 1. |
+| Earlier vault-only approval | The first approval check found no grant. After desktop approval, one check registered the phone while locked. A separate unlock updated last use. Removal, re-enrollment and continued access from a second phone all passed. |
+
+The first run on a Windows network path stopped before setup because the
+local certificate script could not run there. The fixture now uses its
+existing OpenSSL path on Windows shares. An early run timed out waiting for approval
+status. Touch instrumentation then identified missed unlock taps. The helper waits for
+a stable, unobscured center, sends one touch and checks for a trusted
+touch and click on the target. It does not retry the tap.
+
+The emulator runner verified removal of each temporary app and loopback
+mapping. The dedicated bridge was stopped and the disposable Android
+virtual device deleted. Host policy retained the temporary emulator
+configuration and compiler cache. No hosted vault was used.
+The 26 selected Chromium regressions passed. Type checking passed and
+the Node run passed 153 tests with the opt-in SSH case skipped. Signed
+phone, hardware and hosted release qualification remain separate.
+
 #### Android device qualification and locked verification
 
 - Android Vault QA version 5 built with the private diagnostic. App and library release lint reported no issues. The signing certificate and permissions match version 4.
@@ -2283,6 +3562,247 @@ a reason code still receives the general retry notice.
 
 These checks used a test activity and disposable browser profiles.
 The signed phone still needs the cancellation and explicit retry checks.
+
+#### Personal under an active Family
+
+**December 22, 2026 UTC. Task 2.5 and the membership portion of
+organization custody tasks 2.2 and 4.1.** The previous Android home
+screen listed an accepted Family below Personal. The service returned
+the current family ID but the Personal controls had no Family heading.
+The local candidate now labels the existing controls in place, with a
+privacy notice. A sample row never supplies that label.
+
+In Chromium 159, an organizer invited the owner of a disposable vault
+through the Family page. A separate desktop accepted the invitation
+while a simulated Android client stayed verified. The test used the
+running service's directory and two synthetic identities. It passed
+with openWallet absent and again with its adapter unreachable.
+
+| Check | Local result |
+|---|---|
+| Invitation pending | The owner could select Personal independently. |
+| Invitation accepted | The phone displayed one Personal control under the named Family and kept the unrelated shared vault separate. The organizer's own vault lookup returned no vault and the organizer had no shared grant. |
+| Navigate and resize | Enter selected Personal. The directory fit 320, 384 and 768 CSS pixels with a 64-character family ID. A separate automated accessibility scan of the 360-pixel view with a short name reported no violations on the checked WCAG rules. |
+| Organizer removed the member | On return Personal stood alone. The session stayed verified and locked. The desktop saw unchanged Personal grants. A separate device unlock reopened the original login. The vault key record and encrypted revision 1 matched the original digests. |
+| Directory failure, retry and sign-out | Chromium 159 and Firefox 159 kept Personal available on a failed lookup, preserved keyboard focus when the delayed retry arrived and cleared the Family name and control associations on sign-out. |
+
+All 31 selected browser tests passed. These comprised 16 Android bridge
+cases, two Pixel 7 emulation cases, six home and picker cases in each
+browser and one Chromium organizer accessibility case. Type checking and
+three header tests passed. The Node suite passed 154 tests, including
+membership and sponsorship, and skipped the optional SSH test.
+
+The grant in the directory check was independently shared. The separate
+[Family custody checks](../add-organization-vault-custody/family-acceptance.md)
+covered Family-owned logins, departure, key rotation and sponsorship.
+Physical client qualification remains separate.
+
+#### Household recovery with a configured approver
+
+**December 22, 2026 UTC. Organization custody task 2.2.** Three synthetic
+accounts used the local HTTPS service in separate Chromium sessions. The
+Personal owner joined a Family and requested recovery. The Family organizer
+and the configured household approver were different people.
+
+| Action | Observed result |
+|---|---|
+| Attempt approval without authority | The organizer saw no pending request. Both organizer approval and self-approval returned HTTP 403. The owner could not retrieve recovery material before approval. |
+| Approve as the designated reviewer | Approval succeeded. Both other accounts still received HTTP 403 for recovery material and neither saw the owner's vault. |
+| Submit an incorrect kit after approval | The client rejected it and cleared the input. The stored key record and encrypted login were unchanged. |
+| Use the owner's kit and a new passphrase | The service recorded one completion after two releases to the owner. The approval could no longer retrieve material. The kit was consumed and the previous Personal device grant retired. |
+| Reopen Personal | The old passphrase failed. The new one restored the same password at revision 1. The key wrap changed and the encrypted item digest stayed identical. |
+
+All six selected cases in `tests/browser/trusted-devices.mjs` passed.
+The household recovery, Personal recovery during unlock and Family directory
+flows each ran with openWallet absent and with its adapter unreachable.
+The Android bridge was simulated. No phone, hosted QA vault or live pilot
+participated.
+
+#### My vaults and first Personal creation
+
+**Android QA 10 candidate, task 2.5.** Nine local Chromium checks passed
+with disposable data and a simulated Android account bridge. My vaults
+kept the unlock form hidden until Personal was selected. Returning to the
+list cleared the passphrase. Locking returned to the list. Account device
+verification remained available on the home screen at 320, 384 and 768
+CSS pixels. The isolated preview displayed one Family row, grouped
+companies and organizations separately and gave samples no actions. A
+family membership replaced the sample. A directory failure offered Retry
+and showed no sample memberships. Three local header tests passed. The
+packaged page and assets matched the tested files.
+
+**Physical Samsung directory passed on Test 3.9, QA 10 (task 2.5).** The
+owner saw the unlock form only after selecting Personal and returned to
+My vaults. On return, Android showed Personal locked, Family, Company A
+under Companies and Organization B under Organizations. The three sample
+rows were marked Sample. No passphrase field or unlock form was visible.
+The five hosted page assets matched the tested build. A read-only check
+confirmed that the encrypted vault and its single login at revision 1
+were unchanged. The separate [account registration check](#android-account-registration-and-personal-permissions)
+below distinguishes the primary and cloned Android profiles.
+
+**December 21, 2026. Tasks 2.5 and 3.9.** The final Chromium run passed
+all 12 selected mobile, session, home and picker cases with disposable
+accounts. The 320-pixel touch test opened setup from Add vault, cancelled
+and confirmed that the passphrase cleared, then created Personal from the
+empty state. The same checks covered independent eye buttons, a visible
+inline mismatch warning, correction and exact confirmation on submit.
+
+With setup open in two sessions, only the first session wrote a vault.
+The stale form refused the second write. The original passphrase still
+opened the vault. The returning owner saw Personal locked, Already added
+in Add vault, and four non-interactive previews. Choosing a shared
+membership opened the exact locked destination. Sign-out cleared the
+directory. Earlier evidence describing Add vault as disabled applies
+only to earlier builds.
+
+The full Chromium keyboard and accessibility workflow passed in the
+isolated browser container after two local page-load timeouts. The test
+used its original assertions and deadlines.
+
+**Isolated Samsung QA deployment.** The four UI assets served over HTTPS
+matched the tested image byte for byte. The deployment and persistent
+volume claim retained their identities. A read-only comparison confirmed
+one unchanged vault identifier and encrypted key record with zero item
+revisions before and after rollout. A request without a session was
+rejected with HTTP 401. The installed Test 3.9 APK still matched the
+signed build. No existing vault was reset for first-use testing.
+
+**Physical Samsung follow-up, December 21, 2026.** The owner confirmed
+My vaults, Personal marked Already added in Add vault, and a working
+passphrase eye button. The connected Samsung had Test 3.9 in the
+foreground. Its installed APK matched the signed 0.1.0-qa.9 artifact.
+The four served UI assets still matched. A read-only check found the
+same single vault identifier and encrypted key record, with zero item
+revisions. No screen contents or passphrases were collected.
+
+**Local mismatch rehearsal.** A separate 360-pixel Chromium touch
+fixture used the same UI assets and a disposable account. With Current
+vault passphrase empty, the repeat field stayed neutral for a matching
+prefix, showed a red outline and text at the first differing character,
+and cleared both when that character was deleted. Locking cleared all
+three fields. The original passphrase reopened the vault. No vault write
+occurred during the check.
+
+**Samsung passphrase mismatch, December 21, 2026. Passed.** The owner
+observed a red outline on the repeat field as soon as the first
+mismatched character was typed. Deleting that character cleared the
+outline. The owner then locked Personal without saving. A read-only
+device check confirmed the signed Test 3.9 build in the foreground,
+Personal locked and the device still unregistered. The isolated service
+retained the same vault identifier and encrypted key record, with zero
+item revisions and zero passphrase rotation entries in the audit.
+This covers live mismatch feedback and safe exit. Device enrollment,
+removal during unlock and recovery remain separate checks.
+
+#### Samsung Test 3.9 login before enrollment
+
+**December 21, 2026. Task 3.9. Save and reopen passed.** The owner
+saved the synthetic login, reopened it and confirmed the password was
+present. Read-only device checks confirmed the signed Test 3.9 build
+in the foreground with Personal unlocked, the expected synthetic title
+visible and the device unregistered. The isolated store contained one
+item, exactly one revision at version 1 with an encrypted envelope,
+and zero trusted-device registrations. The vault identifier and
+encrypted key record matched the pre-save baseline. Password presence
+was owner-confirmed. No password was collected in this evidence.
+
+Use revision 1 as the reference for the enrollment and unlock checks.
+Enrollment and device unlock remain unverified on this installation.
+
+#### Samsung Test 3.9 first sign-in
+
+**December 21, 2026. Task 3.9, A03.1.** The owner saw the version in
+the header and **Create your personal vault** after signing in again.
+The Samsung ran Test 3.9 (version 0.1.0-qa.9) in the foreground. Its
+installed APK matched the isolated test build byte for byte by SHA-256.
+The existing Android vault app remained installed under a separate
+package.
+
+The local package checker based on code `ef0159c` verified the signed
+APK using `--isolated-qa` with the expected package and host. It passed
+signature, alignment, private Key Check, backup and transfer policy
+checks. It rejected the same APK in standard mode and with the wrong
+host. Android reported the test host as verified for Test 3.9. The
+original vault app did not list that host. These checks cover the
+compiled rules and link association. Physical transfer remains open.
+
+Eleven local tests passed, covering the isolated package and sign-in
+return filter, backup exclusions and version header.
+
+The isolated service recorded a successful Android callback and one
+successful redemption. The session, vault and recovery request lookups
+all returned HTTP 200. The only HTTP 400 during that return was for the
+page icon. No vault write occurred during sign-in.
+
+The owner then created the disposable personal vault and saw **New
+item**. Test 3.9 was in the foreground on the Samsung. The isolated
+service returned HTTP 201 for vault creation and HTTP 200 for both
+the subsequent vault and item list reads. This confirms creation.
+Device enrollment, removal during unlock and recovery still need
+separate observations on this build.
+
+**Local follow-up only.** In Chromium at 320 CSS pixels, the repeat
+field flagged the first differing character and extra characters during
+creation, passphrase changes and recovery. A matching prefix cleared
+the warning. Submitting an incomplete match produced zero vault writes.
+A complete match created one vault. The two eye buttons worked
+independently with touch and keyboard. The input kept its caret on tap
+and hid the text again on page hide and submission. The physical
+Samsung creation above preceded these controls.
+
+#### Android version header and account menu
+
+**December 21, 2026. Tasks 2.5 and 3.9. Local candidate based on
+`ef0159c`.** The version header rendered from the signed Test 3.9 APK
+matched the paired page after line ending normalization. With enlarged
+text, the account menu could open beyond the left edge when the account
+button wrapped. The browser regression reproduced this at 360 CSS pixels
+with 20-pixel text. At double text size the menu could also extend below
+a short screen.
+
+The local stylesheet keeps wrapped actions on the right and reserves
+space for both header rows. Chromium 159 on Linux and Windows showed no
+clipping in the header layout checks at 100%, 125%, 150% and 200% text
+size. The Linux browser test opened the menu at seven width and text
+size combinations. On a 360 by 575 viewport at 200%, keyboard navigation
+reached Vaults, Offline Mode, Account and Sign out in order.
+
+Fifteen selected Chromium tests passed on Linux using disposable vaults
+and simulated Android devices. They covered sign-in return and retry,
+approval feedback, verification, lock controls, device removal and
+recovery. Recovery after losing the only phone preserved the login at
+revision 1 after explicit re-enrollment, both with openWallet absent and
+with lookup unreachable. Type checking and the eleven package, policy
+and header unit tests passed. The corrected layout still needs hosted
+and physical acceptance.
+
+#### Trusted-device regression on the header candidate
+
+**December 21, 2026. Tasks 2.9, 3.8, 3.9 and 5.2.** Local code
+`64f71ba159ce603f822c52fd6d9aa5ba0291a292`. The complete
+`tests/browser/trusted-devices.mjs` suite passed 84 of 84 cases with
+zero skips in a disposable Linux container. The run used Node 24.24.0,
+Playwright 1.65.2 and Chromium 159.0.8154.6 with read-only source mounts,
+a temporary writable profile and loopback test services. The default
+suite simulates Android. It does not opt in to the WebView emulator or
+desktop launcher tests.
+
+Two earlier runs on the Linux host passed 81 and 83 cases respectively.
+The three failures in the first run involved account switching, an SSO
+binding change and backup restoration. All three passed in isolation.
+The second run timed out waiting for the saved login after enabling
+offline access, before switching accounts. All six offline account-change
+cases passed when repeated separately. The cause remains unconfirmed.
+A container run without networking was stopped because Chromium reported
+the browser offline and the app hid the approval action. The passing run
+used standard container networking and unchanged test timeouts.
+
+Separately, 29 service and security checks passed. These covered QA
+session renewal, device isolation, provider binding, suspension, recovery,
+backup, directory access, wallet lookup and broker authorization. The
+default package check also accepted a previously built unsigned standard
+QA 9 APK. This was a compatibility check on an existing artifact.
 
 #### Samsung QA 9 Keycloak return
 
@@ -3673,6 +5193,75 @@ scope. [Offline and tenant boundary implementation](https://github.com/opensoft/
 
 A04 remains partial for standard SCIM clients, directory discovery and live identity-provider integration.
 
+### Sign-in after directory changes
+
+On December 25, 2026 (Pacific), local A04 checks for task 2.9 used
+disposable HTTPS providers, synthetic accounts and isolated SQLite vaults.
+The starting points were
+[assembly 17d2142](https://github.com/opensoft/openPass/commit/17d2142dea0927929e92aed41774d2d8d7923533)
+and [code d412f81](https://github.com/opensoft/openPass-code/commit/d412f81b6eddf719b882505d773fbe312faeca5e).
+
+Before the fix, the service accepted a browser callback started before
+provisioning. It also accepted a pending Android return after suspension
+and reactivation. The simulated phone reproduced the latter with openWallet
+absent and unreachable.
+
+- The corrected service refused the old callback, a sign-in begun during
+  suspension and the old app return and its replay. Each returned HTTP 401
+  without a vault session cookie. A suspended account received no app code.
+  A second SQLite connection suspended and reactivated the account during
+  token exchange. Only a new sign-in succeeded.
+- A group removal, an identical retry and a rejected stale revision left a
+  valid Android return usable once. Suspending one tenant's member left
+  another tenant's pending sign-in usable. The connector tests verified
+  group restrictions, audit counts, session invalidation and retirement of
+  offline enrollment, shared access and item links.
+- The browsers kept the encrypted offline edit when reconnection revealed
+  the suspension. The previous 24-hour window expired both during use and
+  on simulated resume. After reactivation the pending provider page showed
+  **Could not sign in** and offered a fresh attempt.
+- The simulated Android app held an approved Work return while the connector
+  suspended and reactivated the user. The app explained how to restart.
+  The external browser stayed signed out. On web and simulated Android,
+  fresh sign-in reached locked Personal. A separate unlock recovered the
+  original password and history showed only revision 1.
+
+| Local Windows client | Coverage | Passed |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 | Directory lifecycle, offline policy and configured SSO | 6/6 |
+| Edge 159.0.4402.78 | Same web cases | 6/6 |
+| Firefox 159.0 | Same web cases | 6/6 |
+| Simulated Android bridge in Chromium 159.0.8154.6 | Work return, suspension, device recheck and SSO retry | 8/8 |
+
+Node 24.21.0 and Playwright 1.65.2 ran each case without openWallet
+and with an enrolled wallet unreachable. For the first command, set
+`OPENPASS_TEST_OFFLINE_BROWSER` and `OPENPASS_TEST_WALLET_BROWSER` to
+`chromium`, `msedge` and `firefox` in turn. Run the second with Chromium.
+
+```sh
+node --test --test-concurrency=1 \
+  --test-name-pattern='enforces the offline window|approved SSO|online-only policy suspends' \
+  tests/browser/standalone-accessibility.mjs
+node --test --test-concurrency=1 \
+  --test-name-pattern='Android rejects a pending Work|Android device trust across directory suspension|Android recheck failures and recovery|Android retries configured SSO' \
+  tests/browser/trusted-devices.mjs
+```
+
+On Linux, Node 24.24.0 passed type checking and 180 tests with zero
+failures. The opt-in SSH loopback case was skipped. The 70 focused
+passes overlap with this suite and cover directory access, organization
+policy, employee custody, backup, reporting, providers, OIDC, trusted
+devices and the QA profile. The 416 tracked code files yielded
+`142540e2f689d13ad37c3f836fbc0d961b1528563b0e3f18a9fe751958c31b2f`
+using `git ls-files -z | xargs -0 sha256sum | sha256sum`.
+
+Task 2.9 remains open for broader qualification. At RC1, repeat the
+interrupted sign-in and explicit retry on a supported browser and a
+physical Android phone with a disposable managed account. Confirm the
+previous registration cannot unlock the vault and the fresh session
+opens only the original account after separate unlock. Passkey storage
+remains in openWallet.
+
 ## Standalone organization reporting evidence
 
 On December 4, 2026, HTTPS acceptance read organization usage and access-health counts and refused member, cross-organization, and cross-tenant access. The subscriber retried from the same checkpoint and received the same event IDs. The feed included selected directory and organization actions and current managed-vault activity. The tests excluded private item activity, pre-policy shared-vault activity, credential payloads, and actor and resource identifiers. Backup acceptance preserved available event IDs and refused a cursor beyond the restored snapshot. [Implementation](https://github.com/opensoft/openPass-code/pull/38).
@@ -3683,11 +5272,106 @@ The standalone collector used the authenticated HTTPS feed and a disposable SQLi
 
 A05 remains partial for organization-wide credential-health reporting, scheduled exports, and qualification with live SIEM providers.
 
+### Reports after an account change
+
+On December 26, 2026, an isolated A05 candidate based on assembly
+989a191466caa14d42fc56536740a800969ca9b1 and [code PR #138](https://github.com/opensoft/openPass-code/pull/138)
+(final code head 591f4d0776bdf2cebf34389569ad8522d5819246) used disposable
+local accounts, vaults, identity providers and subscriber databases. The
+report page had previously allowed a refresh after an account change
+to display another tenant's figures, retained figures after expiry and
+hid its retry control on a service error.
+
+The candidate clears counts on a failed refresh, session expiry,
+sign-out request or refused original session. It stops polling after
+authorization fails, ignores a delayed response and keeps a
+keyboard-accessible retry for a temporary service error. A Personal
+login remained at revision 1, with unchanged encrypted data, during
+report tests with openWallet absent and with its enrolled adapter
+unreachable. The report contained five zero organization counts in
+those Personal-only fixtures. Narrow reflow and automated
+accessibility checks passed on the retry screen.
+
+Seven focused report-page checks passed in each of Windows Chromium
+159.0.8154.6, Edge 159.0.4402.78 and Firefox 159.0 (21 total).
+The baseline Chromium organization policy test passed separately.
+Linux browser execution did not reach assertions because the WSL
+image lacks libnspr4.so; no Linux browser pass is claimed. User testing of
+account changes, expiry and keyboard retry remains deferred to RC1.
+
+### Daily organization activity exports
+
+The isolated candidate's Linux collector tests used a disposable
+HTTPS feed and SQLite database. Ten focused tests passed, including
+date boundaries, a 21-page backlog, overlapping collectors,
+conflicting event IDs, a regressive cursor, an incomplete feed,
+a failed output write, a private mode 0600 report and an identical
+retry. Type checking passed with Node 24.24.0. The full Linux core
+suite passed 188 tests, with one optional test skipped and zero failures.
+The scheduler wrapper
+was invoked directly; no scheduler was installed and no live
+subscriber was contacted.
+
+The export contains only a completed UTC date and four scoped counts:
+successful shared item-list reads, successful shared item writes,
+denied shared access and directory suspensions. Personal vault data,
+actor identifiers and credentials are excluded. An output error or
+incomplete pull produces no report. The collector keeps its durable
+checkpoint and the wrapper refuses a conflicting or more-permissive
+existing file.
+
+On December 27, [hosted code run 52074826846](https://github.com/opensoft/openPass-code/actions/runs/52074826846)
+passed on code head 591f4d0776bdf2cebf34389569ad8522d5819246.
+The required core, Windows desktop, Chromium account and simulated
+Android, Edge, Firefox and Android provider jobs passed. The dedicated
+A05 report steps in Edge and Firefox passed; Chromium's full
+accessibility suite also passed. [Code SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=138)
+passed. Apple jobs were skipped under the current release policy.
+The first Firefox run hit its ten-minute job limit; a later run
+exposed two eight-second fixture waits in the existing SSO cases.
+The final run passed after extending those waits without dropping
+assertions. No live identity provider or SIEM was contacted.
+
+Task 2.9 remains open. Organization-wide credential-health reporting,
+a configured collector host, live SIEM provider qualification and
+RC1 user testing remain open. No QA vault, live pilot or store
+publication was involved.
+
+### Linux daily report host template
+
+On December 27, 2026, the isolated code candidate added a systemd
+service and UTC timer template for one redacted subscriber feed per
+instance. The service runs under a dedicated non-login account with a
+private state directory and receives its token through systemd's
+protected credential file. It does not put the token in the environment
+or command line. The existing exporter retains its refusal to publish
+an incomplete or conflicting daily report. `systemd-analyze verify`
+accepted the service and timer, and `systemd-analyze calendar` resolved
+the next 01:15 UTC trigger. This validates the template syntax only;
+no host, token, live feed or SIEM was configured. Task 2.9 and A05
+remain open for host installation, a completed scheduled run, backfill
+and live SIEM qualification.
+
+The published [code PR #139](https://github.com/opensoft/openPass-code/pull/139)
+at `c42a3d7237cd1418e36cd838937ce81301856305` passed the full
+[non-Apple hosted run 52078344964](https://github.com/opensoft/openPass-code/actions/runs/52078344964),
+including the new Ubuntu systemd validation step. Core, Chromium
+accounts and simulated Android, Edge, Firefox, Windows desktop and the
+Android provider build passed. [Code SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=139)
+passed. The [spec draft #119](https://github.com/opensoft/openPass-spec/pull/119)
+passed strict hosted OpenSpec validation and [spec SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-spec&pullRequest=119)
+on its first head. Apple jobs were skipped under the current release
+policy. No physical user acceptance or live subscriber run is claimed.
+
 ## Standalone family sponsorship evidence
 
 On December 4, 2026, scoped HTTPS tests use independent issuers and tenant namespaces. They exercise directory activation, a work offer, required personal acceptance, wrong-role and CSRF denial, cancellation, expired and stale offers, and replay-safe directory suspension. The personal organizer keeps the same session, encrypted record, and household roster after work admission ends. An encrypted snapshot restore clears sponsorship links and keeps the protected audit. Chromium verified offer and acceptance in separate profiles with keyboard operation and narrow reflow. The organizer unlocked the same vault after work offboarding. Signing out in a second tab then cleared the benefit page. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/40)
 
-A06 remains partial for self-service account registration and pairing, family-plan billing and conversion, and qualification with live providers. openPass works standalone, and openWallet retains passkey custody.
+On December 27, 2026, local acceptance added self-service pairing between separately configured accounts. The worker signs in through its configured provider and issues a one-use ten-minute code. A separately signed-in personal bootstrap organizer redeems it. Local tests cover code replacement, expiry, replay, wrong roles, CSRF denial, one-to-one pairing, a separate offer and acceptance, unlinking the pair after policy withdrawal, directory suspension, and preservation of the encrypted personal record. The encrypted backup test confirms restore retires the pairing along with sponsorship state. A Windows Chromium fixture exercised the actual pairing page through issue, redeem, offer, accept and removal controls. The local code suite passed 189 tests with one existing skip, and typecheck and strict OpenSpec validation passed. [Hosted run 52089568634](https://github.com/opensoft/openPass-code/actions/runs/52089568634) passed on code head `d382be8161e24d1fff80183c1d23592859faed02`, including core, Firefox, Edge, Windows desktop, Android build, and both trusted-device suites. SonarCloud passed with zero open new issues. The opt-in Apple, Brave and NVDA jobs were not run. User qualification remains deferred to RC1. [Implementation PR](https://github.com/opensoft/openPass-code/pull/140)
+
+On December 27, 2026, the isolated Personal registration candidate passed local typecheck, strict OpenSpec validation, and the full code suite (190 passed, one existing skip). A scoped HTTPS OIDC acceptance test checks the explicit same-origin confirmation, wrong-origin rejection, ordinary sign-in refusal for an unregistered subject, issuer/audience/nonce refusal without a write, separate tenants for two subjects with the same email, repeated and concurrent registration idempotency, an empty encrypted vault until explicit creation, persistence across restart, encrypted backup and restore continuity, and refusal to register a protected subject. The restored vault remains subject to the normal post-restore travel hold. The [hosted non-Apple run 52141398362](https://github.com/opensoft/openPass-code/actions/runs/52141398362) passed on [code PR #141](https://github.com/opensoft/openPass-code/pull/141): core, Chromium account and Android bridge, Edge, Firefox, Windows desktop, and Android build jobs were successful. [Code SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=141) passed. Apple, Brave and optional Edge NVDA jobs were skipped under the current policy. The provider and browser checks use synthetic fixtures; RC1 user testing and live provider qualification remain open.
+
+A06 remains partial for family-plan billing and conversion, RC1 user testing, and qualification with live providers. openPass works standalone, and openWallet retains passkey custody.
 
 ## Standalone support and assurance evidence
 
@@ -3855,6 +5539,108 @@ a release or change the assembly pins on main. A staffed private support
 drill and independent assessment of the proposed release are still due.
 The emulated checks cannot establish physical device or hosted installer
 acceptance.
+
+### Account device approval across rollback
+
+**December 22, 2026 UTC. Task 5.2.** Eight local browser cases passed.
+Each used the [pinned service](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc)
+and its own web assets, upgraded to the local account-device candidate,
+rolled back to the pin, then upgraded again. Each phase used the same
+disposable database, origin and Work identity. Two simulated Android
+profiles held separate keys. All four cases passed with openWallet
+absent and again with an unreachable adapter.
+
+On rollback the earlier vault-only phone could still read its saved
+login. The linked phone had no device unlock action. The service listed
+its grant as ineligible unless already revoked. Every service switch
+invalidated the checked session. On return, verifying a phone left
+Personal locked.
+
+| Decision | Result after upgrading again |
+|---|---|
+| Retain the Personal grant | Fresh verification made a separate device unlock possible. |
+| Remove the grant during rollback | Account verification worked. Personal required its passphrase. |
+| Recover with the emergency kit during rollback | Both grants retired. The replacement passphrase opened Personal. |
+| Revoke the linked account device before rollback | The old grant stayed absent. Registering the phone again gave no Personal access. |
+
+The single encrypted login stayed identical at revision 1. Only emergency
+recovery changed the vault key record. A separate service test restarted
+twice with a synthetic copy in the early preview format. The service
+tagged the unmarked grant once and preserved its signed record. Existing
+vault-only scopes remained unchanged.
+
+All 26 selected browser regressions passed on the candidate, including
+the separate-profile, backup, binding replacement and directory cases.
+Type checking and three Android header tests passed. The full Node run
+passed 153 tests and skipped the opt-in SSH session test. Physical
+hardware, hosted qualification, backup restore and independent release
+assessment have separate evidence requirements.
+
+### Phone kit activation across a service rollback
+
+**December 22, 2026 UTC. Tasks 2.9, 3.9 and 5.2.** All six kit cases
+and eight existing [account rollback cases](#account-device-approval-across-rollback)
+passed locally. Each used the service and web assets from the
+[code pin](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc)
+in [assembly 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f),
+then the local candidate, the pin again and finally the candidate.
+The tree digest matched all 398 Git entries. The 151 exported source,
+extension and package files matched their Git blob IDs. The final run
+installed the earlier service's own locked production dependencies.
+
+Each disposable vault started with a passphrase kit, a vault-only phone
+and one synthetic login at revision 1. A second simulated phone enrolled
+on the candidate and received a separate Personal approval. Each decision
+ran with openWallet absent and with its lookup unreachable.
+
+| Decision | Result on rollback and return |
+| --- | --- |
+| Activate by phone and retain the kit | Only the renewed grant remained. The older service kept that grant ineligible and accepted the original passphrase. After upgrading again the phone needed a fresh sign-in, verification and a separate unlock. |
+| Activate and recover on the older service | The superseded code failed before a write. The phone-generated code recovered the vault. Recovery ended the other session and consumed the kit. The old passphrase failed and the replacement worked. |
+| Stop after confirming the saved copy but before activation | Generating the proposed kit preserved the original key record and both permissions. The older service rejected the proposed code before a write and recovered with the prior kit. |
+
+The encrypted login stayed byte-identical at revision 1. After both
+recoveries, upgrading again brought back neither the consumed kit nor
+a retired Personal permission. The test used simulated device keys and
+system prompts. It does not complete signed-phone task 3.13.
+
+### Lost kit activation reply across rollback
+
+**December 23, 2026 UTC. Task 5.2, standalone local regression.** The
+candidate used [code 6fb939a](https://github.com/opensoft/openPass-code/commit/6fb939adee738c67f4f4d5d80960da6dc682429b)
+with local changes to the browser tests and the workflow test count.
+Each run used one disposable database across the earlier service, the
+candidate, the earlier service again and finally the candidate. Each
+version served its own client and used its own locked dependencies.
+
+| Earlier version | Exported source, extension and package files matched to Git | Passed |
+| --- | ---: | ---: |
+| [Published beta](https://github.com/opensoft/openPass/releases/tag/v0.2.0-beta) at [5b623b2](https://github.com/opensoft/openPass-code/commit/5b623b2697f8c5dccca409cc67e2a34dcb1d045d) | 150 | 18/18 |
+| [Assembly 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f) at [ef0159c](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc) | 151 | 18/18 |
+
+All 161 corresponding candidate files matched. Each suite covered four
+account decisions and five kit cases with openWallet absent and again
+with its lookup unreachable. The four new cases in each suite interrupted
+a phone replacement on either side of the activation commit.
+
+- Before commit, the previous kit and both permissions survived. After
+  commit, only the renewed Personal permission remained.
+- Both earlier versions accepted the original passphrase and left the
+  account-linked permission unavailable for phone unlock. After the
+  upgrade, sign-in, verification and a separate phone unlock succeeded.
+- The visible active ID matched the original copy before commit and the
+  replacement after commit. Activation was no longer offered. The
+  identified copy recovered the same encrypted login at revision 1.
+  The old passphrase failed after recovery and the new passphrase worked.
+
+Node 24.21.0 and Chromium 159 ran `tests/browser/trusted-devices.mjs`
+with `OPENPASS_TEST_ROLLBACK_ROOT` set to each earlier version and the
+filter `^Android (account|kit) rollback `. The four same-version
+interruption tests, 20 service tests for device trust, assurance and
+backup, and TypeScript checks also passed. The local workflow now
+requires at least 18 passing rollback tests against the assembly pin.
+This evidence uses simulated Android prompts. The [physical checks](#samsung-kit-cancellation-activation-and-recovery)
+remain deferred to final release testing.
 
 ### Device approval across a beta upgrade and rollback
 

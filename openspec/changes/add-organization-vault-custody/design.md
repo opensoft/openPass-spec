@@ -45,6 +45,10 @@ Preview the recipient and resulting permissions. Check the item, custody and pol
 
 Picker identity includes the service, account, organization and vault. Opening the picker preserves lock state. Switching clears the old context, search results and outstanding actions. Require independent authorization and unlock of the destination. Make the company recovery notice visible before the user confirms a save. Never silently redirect a save to Personal if the selected organization becomes unavailable.
 
+The company name and Employee lock state share one button on My vaults and in the picker. Show the owner above the login fields and again when confirming. Keep team grants separate. Reselecting the current company closes the picker without opening another vault or saving.
+
+Employee authorization ends at the earlier of session expiry and five minutes after verified authentication. Display the remaining time from the service response, including in the editor and review. Warn in the final minute. Keep the five-minute idle lock independent. Only the service can authorize a new window. Before restarting sign-in, warn that Employee will lock and discard edits. Use the ordinary sign-in flow on the web and the home screen sign-in action on Android. Do not carry a draft, authorization handle or confirmation through sign-in.
+
 ## Risks / Trade-offs
 
 - A compromised Super Admin could expose work secrets. Limit privileged operations to the assigned company, restrict key use, require fresh proof and keep a protected audit trail.

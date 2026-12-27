@@ -7,7 +7,7 @@
 
 - [x] 2.1 Render accessible text for current match, confirmed absence, account selection, locked wallet, unavailable wallet, and locally linked but unconfirmed states. Verify keyboard navigation and screen-reader announcements avoid exposing account metadata.
 - [x] 2.2 Add check-only account confirmation and separate explicit linking. Verify an unlinked login can show a match after confirmation and that only link approval creates an encrypted opaque reference.
-- [x] 2.3 Invalidate stale responses on item or account changes, expiry, wallet events, and vault lock. Test a late response, origin edit, retired reference, and local unlink while the wallet is offline.
+- [x] 2.3 Invalidate stale responses on item or account changes, expiry, wallet events, and vault lock. Test a late response, origin edit, retired reference, and local unlink while the wallet is offline. See [compatibility changes during handoff](#loss-of-wallet-compatibility-during-a-handoff).
 
 ## 3. Verify both profiles
 
@@ -251,3 +251,94 @@ also preserved password access and legacy handoff with an unsupported lookup ver
 
 Keep task 1.1 open for the released artifacts. openWallet retains all
 passkey storage and operations.
+
+### Consumer verification on ef0159c
+
+**December 21, 2026. Task 1.1 remains open.**
+[openPass assembly 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f)
+pins [code ef0159c](https://github.com/opensoft/openPass-code/commit/ef0159c71f70205274c3b10a43e5b90304580bdc).
+The local consumer tests verified the Git blob IDs and SHA-256 digests
+of the three development inputs above. All 27 lookup cases, the separate
+no-provider check, 18 reference cases and 10 handoff outcomes passed.
+Each runner rejected a mismatched digest for each of its inputs.
+
+[Chromium](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270727081),
+[Firefox](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270727087)
+and [Edge](https://github.com/opensoft/openPass-code/actions/runs/50644111779/job/156270726874)
+each passed both [fallback cases](https://github.com/opensoft/openPass-code/blob/ef0159c71f70205274c3b10a43e5b90304580bdc/tests/browser/standalone-accessibility.mjs#L3630-L3805).
+An unknown lookup version and a malformed capability preserved the
+existing handoff. When the handoff provider disconnected, the user
+could still reveal the saved password.
+
+The only published openWallet tag was still
+[wallet-v1.6](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml).
+Its inventory digest matched the December 15 check. None of the eight
+paths supplies the lookup vectors, reference schema or handoff vectors.
+[Lookup](https://github.com/opensoft/openWallet-spec/pull/24) and
+[handoff](https://github.com/opensoft/openWallet-spec/pull/25) remained
+open proposals. Repeat the consumer and provider checks when a released
+assembly includes all three artifacts. Phase 5 task 4.1 stays open.
+
+### Loss of wallet compatibility during a handoff
+
+**December 22, 2026 UTC. Tasks 1.1, 2.3 and 3.1.** In a disposable
+Chromium profile, openPass showed **Passkey in openWallet** after the wallet stopped
+advertising the supported version and the handoff returned unavailable. The service had refused the request. The local
+UI fix removes the current match, keeps the encrypted link, hides
+Continue and returns keyboard focus to Refresh. It makes no change to
+passkey storage.
+
+| Local browser | Five wallet lifecycle cases | Nine browser checks |
+| --- | --- | --- |
+| Chromium 159.0.8154.6 on Linux | 5 passed | 9 passed |
+| Firefox 159.0 on Linux | 5 passed | 9 passed |
+| Edge 159.0.4402.55 on Windows | 5 passed | 9 passed |
+
+The nine checks per browser exercised migration, onboarding and recovery
+with openWallet absent and unreachable, two legacy handoff cases and
+connected lookup. The latter used a simulated provider. Withdrawing
+support before handoff or before the lookup reply cleared the live match.
+Unlink remained available. Refresh after restoring support confirmed the
+same reference without linking again. Cancellation preserved the match.
+An older unavailable reply could not overwrite a newer successful lookup.
+Retirement blocked handoff and cleared the positive indicator before
+refresh. The legacy handoff still worked with an unknown capability or a
+malformed capability list. Disconnecting the wallet left the saved
+password readable.
+
+Each browser also exercised the five cases with the
+[development provider](https://github.com/opensoft/openWallet-code/commit/6543c62ab0bf87a9ebcea818008fdb7ff88147ac).
+Five Python files matched the commit's Git blob IDs. The fixture used
+temporary accounts, simulated consent and the provider's unmodified
+expiry. The relying party checked the signature against the original
+registration after local creation, sync, sharing, transfer and recovery.
+The same protocol exercised withdrawal and reconnection on each path.
+
+The first Firefox sharing run exceeded the 25-second wait for a match
+after account confirmation. It passed with local request status tracing
+and again without tracing. Transfer and recovery passed with tracing.
+The timeout was unchanged. Its cause remains unconfirmed.
+
+| Local file | SHA-256 |
+| --- | --- |
+| `src/human-vault/web/wallet-passkey-controls.mjs` | `0d6e81b37861e75d1305a7bdc498456bb45edd1fefb15263ac33d1b155a8e33b` |
+| `tests/browser/standalone-accessibility.mjs` | `4261e7e4497c268a7608e2cd14d3e6df8aaa5d073805f688d2a62edff9bec1e8` |
+| `tests/fixtures/openwallet-passkey-handoff.py` | `a95c07c01a4c0e9461262428435b183a548df875bc252e2f6de904c0c641792c` |
+
+**Release dependency.** The existing assembly checker verified both leg
+pins and tree digests at [openPass 6fa55df](https://github.com/opensoft/openPass/commit/6fa55dff3a14964be84a4a5218a1768abb25209f)
+and [openWallet wallet-v1.6](https://github.com/opensoft/openWallet/blob/b0af7c2ce53d63786a08a20aa3602a6f90345606/contracts/releases/wallet-v1.6.digests.yaml).
+All eight release inventory entries matched their raw Git bytes.
+The inventory still omits all three required files. The two upstream
+proposals remain open. For the [development inputs](#consumer-verification-on-ef0159c)
+the pinned and local consumers each passed 27 lookup vectors, the
+no-provider case, 18 reference vectors and 10 handoff outcomes. The
+local runners refused an incorrect digest for each input. All seven
+consumer source and test files matched the pin. The package manifest's
+test command also limits local concurrency. Six lookup and schema
+tests and nine assembly checker tests passed.
+
+These are local results. The [provider timing difference](#lookup-and-handoff-compatibility-at-8174570)
+still needs resolution upstream. Keep task 1.1 and Phase 5 tasks 4.1 and
+4.3 open pending the approved release, client qualification and external
+interoperability. These checks did not exercise a signed handset or a hosted deployment.

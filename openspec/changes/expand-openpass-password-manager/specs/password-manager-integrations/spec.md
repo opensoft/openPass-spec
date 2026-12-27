@@ -44,12 +44,35 @@ openPass SHALL provide organization administrators with usage and access-health 
 - **THEN** openPass SHALL show activity from that organization and SHALL refuse access to an ineligible account
 - **AND** the report SHALL exclude activity from personal vaults and shared vaults without a policy at the time of the event
 
+#### Scenario: Retain the administrator session while viewing reports
+
+- **WHEN** another tab opens a session or the report refreshes
+- **THEN** openPass SHALL check the original administrator session before displaying the new figures, even if a replacement account has the same organization ID
+- **AND** on session expiry, sign-out request or a refused session check, the page SHALL clear the report, stop polling and ignore pending replies
+- **AND** a failed refresh caused by a temporary service error SHALL clear the report and leave a keyboard-accessible retry for the same session
+
 #### Scenario: Resume event ingestion after failure
 
 - **WHEN** an authenticated subscriber polls after its last saved cursor
 - **THEN** openPass SHALL return a bounded page of scoped events in capture order with stable identifiers
 - **AND** a retry from the same cursor SHALL retain previously available events for replay
 - **AND** openPass SHALL refuse a cursor outside the scope or unavailable in the current database
+
+#### Scenario: Export a completed day of scoped activity
+
+- **WHEN** a scheduled subscriber requests yesterday or a specific completed UTC date
+- **THEN** the collector SHALL authenticate to the configured feed and catch up from its durable checkpoint before reporting
+- **AND** the export SHALL contain only the date and counts of successful shared item-list reads, successful shared item writes, denied shared access and directory suspensions
+- **AND** a failed, incomplete or regressive pull SHALL produce no report. A delayed response SHALL NOT move the saved cursor backwards.
+- **AND** the Linux export command SHALL publish a complete private file, preserve an identical private file on retry and fail on output errors, broader permissions or conflicting content
+
+#### Scenario: Schedule a scoped daily export on Linux
+
+- **WHEN** an operator installs the optional systemd report timer for a configured subscriber
+- **THEN** it SHALL run for a completed UTC day with a dedicated non-login account and a private state directory for that subscriber
+- **AND** the subscriber token SHALL be supplied as a protected file, not an environment value or command-line argument
+- **AND** the timer firing alone SHALL NOT count as report delivery; the service result and dated private file SHALL be checked
+- **AND** an interrupted host SHALL allow explicit backfill of missed UTC dates without overwriting a conflicting prior report
 
 ### Requirement: Standalone organization-linked family benefit
 
@@ -66,6 +89,39 @@ openPass SHALL allow an active, directory-bound organization member to offer spo
 - **WHEN** either participant unlinks the benefit or the directory suspends the work account
 - **THEN** openPass SHALL end that sponsorship without changing the personal sign-in, household membership, encrypted vault, or key ownership
 - **AND** reactivation of the work account SHALL require a new offer and new personal acceptance before sponsorship resumes
+
+#### Scenario: Pair work and personal accounts without an administrator mapping
+
+- **WHEN** an active directory-bound work member requests a pairing code from a session established through its configured work provider
+- **THEN** openPass SHALL issue one high-entropy, single-use code valid for ten minutes and invalidate the member's previous unused code
+- **AND** only a separately signed-in personal bootstrap organizer in a different tenant SHALL be able to redeem it
+- **AND** redemption SHALL create at most one active pairing for either account without granting vault, key, household or recovery authority
+- **AND** the code SHALL be stored only as a digest and SHALL NOT appear in audit events or later status reads
+- **AND** an expired, replayed or wrong-role code SHALL create no pairing
+
+#### Scenario: Register an isolated Personal account through the primary provider
+
+- **WHEN** a deployment explicitly enables Personal registration and an unbound user confirms the same-origin registration form and completes a fresh primary-provider OIDC callback
+- **THEN** openPass SHALL bind the verified issuer and immutable subject to one randomly allocated Personal tenant and bootstrap organizer scope
+- **AND** a repeated or concurrent registration for that identity SHALL resolve to the same account without creating a second tenant
+- **AND** registration SHALL create no encrypted vault, trusted device, organization membership, pairing, benefit or recovery authority
+- **AND** the user SHALL create and unlock Personal separately before storing a secret or accepting family sponsorship
+- **AND** a later ordinary sign-in with the same verified identity SHALL return to that Personal account, including after a service restart or restored backup
+
+#### Scenario: Refuse registration outside the explicit boundary
+
+- **WHEN** registration is disabled, an external origin submits the form, a non-primary provider is used, the OIDC proof is invalid, or the subject is already reserved by a protected account mapping
+- **THEN** openPass SHALL create no account and SHALL not change the mapped account's tenant or authority
+- **AND** ordinary sign-in with an unregistered identity SHALL not silently register it
+- **AND** email address and domain claims SHALL not link Personal to an organization or another Personal account
+
+#### Scenario: Unpair without changing either vault
+
+- **WHEN** either participant removes a self-service pairing
+- **THEN** openPass SHALL retire the pairing and any pending or active benefit in one transaction
+- **AND** a later pairing SHALL require a new code, work offer and personal acceptance
+- **AND** the personal account, household and encrypted vault SHALL retain their existing access and data
+- **AND** a participant SHALL still be able to remove an existing link if account policy later makes the pair ineligible, while new sponsorship is refused
 
 ### Requirement: Standalone directory lifecycle
 
@@ -85,6 +141,18 @@ openPass SHALL allow a configured directory connector to activate or suspend exp
 - **AND** the client SHALL retain only its previously approved disconnected window and suspend local unlock upon observing an online authentication denial
 - **AND** reactivation SHALL require a newer revision and fresh sign-in while retaining the owner's encrypted vault
 
+#### Scenario: Finish a pending sign-in across a directory change
+
+- **WHEN** a managed user starts sign-in before first activation, while suspended, or before a suspension followed by reactivation
+- **THEN** the original provider callback and any pending Android return SHALL be unable to create a session
+- **AND** a callback for a suspended account SHALL issue no Android return code
+- **AND** a fresh sign-in after activation SHALL leave the original vault locked until the user unlocks it separately
+
+#### Scenario: Continue sign-in without an activation change
+
+- **WHEN** a connector changes only groups, retries an accepted revision or suspends another account during sign-in
+- **THEN** openPass SHALL preserve the pending sign-in if it remains authorized and apply current permissions to subsequent requests
+
 ### Requirement: Standalone configured-provider sign-in
 
 The standalone vault SHALL allow an account to use approved external identity providers through explicit issuer and subject bindings in protected configuration. Each bound identity SHALL map to a single existing openPass account. openPass SHALL keep the existing account namespace, vault encryption, and owner privileges when a configured provider verifies that identity.
@@ -102,6 +170,15 @@ The standalone vault SHALL allow an account to use approved external identity pr
 - **THEN** openPass SHALL refuse that attempt and SHALL allow a fresh attempt only through a provider that the account policy permits
 - **AND** an SSO-required account SHALL be denied on the primary sign-in route if its policy excludes that route
 
+#### Scenario: Retry sign-in from the initiating client
+
+- **GIVEN** a standalone deployment supports browser and Android sign-in
+- **WHEN** a configured provider denies access or its token service is unavailable
+- **THEN** openPass SHALL issue neither a new session nor an app return code for that attempt
+- **AND** a matched web request SHALL offer a fresh browser sign-in subject to the same account policy
+- **AND** a matched Android request SHALL direct the user back to the app without offering a web sign-in action
+- **AND** if the original request cannot be matched, openPass SHALL explain how to restart in either client without automatically starting sign-in or reusing the callback
+
 #### Scenario: Remove a provider binding
 
 - **WHEN** an operator removes a binding or account from protected configuration and restarts the service
@@ -110,7 +187,7 @@ The standalone vault SHALL allow an account to use approved external identity pr
 
 ### Requirement: SSO authorization for trusted-device unlock
 
-openPass SHALL support opt-in online personal vault unlock on qualified devices after configured sign-in. It SHALL require a current, policy-compliant account session and independent vault-key authority. An identity assertion, browser session, administrator action or managed app installation alone SHALL NOT authorize enrollment or decryption.
+openPass SHALL support opt-in online personal vault unlock on qualified devices after configured sign-in. It SHALL require a current, policy-compliant account session and independent vault-key authority. An identity assertion, browser session, administrator action or managed app installation alone SHALL NOT authorize a vault grant or decryption.
 
 #### Scenario: Enforce account and provider boundaries
 
@@ -129,10 +206,17 @@ openPass SHALL support opt-in online personal vault unlock on qualified devices 
 #### Scenario: Separate device verification from key release
 
 - **WHEN** the owner verifies a registered phone
-- **THEN** the client SHALL sign a purpose-specific message without key agreement. The service SHALL bind the one-time challenge to the session, enrollment, provider, vault generation and current policy
+- **THEN** the client SHALL sign a purpose-specific message without key agreement. The service SHALL bind the one-time challenge to the session, account registration, provider, origin and current policy independently of any vault generation
 - **AND** the service SHALL reject expired, replayed, substituted or cross-purpose proofs and recheck enrollment at confirmation and subsequent observations
 - **AND** confirmation SHALL return only the matching scope. It SHALL NOT release an envelope, confer unlock authority or change the last-unlock record
 - **AND** the client SHALL ignore results from superseded operations
+
+#### Scenario: Keep account and vault proofs separate
+
+- **WHEN** a client uses an account device for a new vault authorization
+- **THEN** the service SHALL check the same current registration at request, approval, challenge, completion and continued use
+- **AND** account proofs SHALL NOT satisfy vault challenges. Grant removal, key replacement and recovery SHALL prevent reuse of old vault envelopes
+- **AND** an existing vault-only grant SHALL NOT implicitly register a device at account level
 
 #### Scenario: Account for device operations
 
@@ -158,6 +242,28 @@ openPass SHALL use explicitly configured organization administrator and member r
 - **THEN** openPass SHALL deny the request and SHALL preserve the existing vault key custody and owner-scoped personal vault
 - **AND** successful group, membership, and policy changes SHALL commit with scoped audit records
 
+#### Scenario: Keep the organization page bound to the administrator who opened it
+
+- **GIVEN** a signed-in administrator has opened the organization page
+- **WHEN** another tab opens the same session
+- **THEN** openPass SHALL preserve unfinished input after verifying that session
+- **AND** it SHALL bind subsequent reads and changes to the original session, including the refresh after a change
+
+#### Scenario: Close an organization page that loses authorization
+
+- **WHEN** sign-out starts, the administrator session expires or a recheck cannot confirm the original session and role
+- **THEN** openPass SHALL clear organization details, group membership, policy controls and unfinished input
+- **AND** it SHALL ignore late responses and leave any replacement session intact
+- **AND** the page SHALL recheck periodically if it misses a tab notification and enforce expiry on resume
+
+#### Scenario: Apply the latest effective role to an unfinished edit
+
+- **GIVEN** an editor has an open draft in a managed shared vault
+- **WHEN** the client observes a reduction to viewer before saving
+- **THEN** openPass SHALL clear the draft without submitting it, explain the change and move focus to the updated vault heading
+- **AND** an older access reply SHALL NOT restore edit controls
+- **AND** when the service denies further vault access, the client SHALL lock the vault, clear revealed data and remove the denied choice without selecting another vault
+
 ### Requirement: Standalone family membership
 
 The standalone service SHALL allow explicitly configured organizers to invite accounts eligible for a family in the same issuer and tenant. Invitations SHALL expire and require acceptance by the assigned account using its configured sign-in. Current organizers SHALL be able to cancel invitations, grant or withdraw a delegated organizer role, and remove family members. Family roles SHALL grant family administration only and SHALL confer no access to another person's vault, shared vault or recovery authority.
@@ -174,6 +280,18 @@ The standalone service SHALL allow explicitly configured organizers to invite ac
 - **WHEN** another account presents an invitation, a member attempts organizer actions, or a removed organizer tries to administer the family using an existing session
 - **THEN** openPass SHALL refuse the operation and preserve personal-vault access for its authorized owner
 - **AND** expired, cancelled and replaced invitations SHALL be ineligible for acceptance
+
+#### Scenario: Clear stale Family access in an open tab
+
+- **WHEN** an open Family tab observes loss of organizer authority
+- **THEN** openPass SHALL remove the organizer controls, roster and unfinished invitation, and announce the change or denied action
+- **AND** an invitation submitted after removal SHALL be refused without changing the family or the former organizer's Personal items
+
+#### Scenario: Keep a Family view bound to its original sign-in
+
+- **WHEN** the session expires, another tab signs out or the Family tab detects that its session has been replaced
+- **THEN** openPass SHALL clear the previous membership, roster and draft and discard late replies without signing out a replacement session
+- **AND** opening another view of the same confirmed session SHALL preserve an unfinished invitation
 
 ### Requirement: Managed travel authority
 
