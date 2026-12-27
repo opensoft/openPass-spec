@@ -421,7 +421,11 @@ The work member offers the benefit while directory admission is current. An auth
 
 Directory suspension ends any pending or active sponsorship and retires an unused pairing code in the work lifecycle transaction. Reprovisioning starts a new admission generation; old offers cannot be used. Restore discards current sponsorship, pairings, and unused codes while preserving the protected audit. Work enrollment, household roles, offline enrollment, recovery permissions, and vault ownership continue through their existing independent paths. No openWallet connection is required. openWallet retains passkey custody.
 
-This slice covers configured identities, self-service pairing, web onboarding, and sponsorship state. Self-service account registration, billing and paid-plan conversion, and live provider qualification remain open.
+Personal account registration is a separate, deployment-opt-in admission path on the primary provider. A user deliberately starts registration and completes the same OIDC issuer, audience, nonce, PKCE, expiry and assurance checks as sign-in. The verified immutable provider subject, never an email address or domain, binds to a randomly allocated Personal tenant and family bootstrap scope. The binding is durable and unique; retrying registration for that identity returns the same account. A subject already reserved by protected configuration cannot acquire a second account through registration. Other providers and ordinary sign-in cannot create accounts. Registration creates no encrypted vault, device enrollment, organization role, pairing or sponsorship. The user creates and unlocks Personal separately, then may redeem a work pairing code and accept a later offer. Existing protected accounts and disabled registrations retain their prior admission behavior. The protected account binding survives encrypted backup and restore; access grants and pairing state still follow their own retirement rules.
+
+The Personal registration link opens a confirmation page. The user must submit a same-origin form before the OIDC redirect; a cross-origin POST cannot start registration. This prevents an ordinary sign-in or an external link from silently registering a Personal account.
+
+This slice covers configured identities, self-service pairing, web onboarding, and sponsorship state. Self-service Personal registration, billing and paid-plan conversion, and live provider qualification remain open until their separate evidence is recorded.
 
 ### Standalone support and independent assurance
 
