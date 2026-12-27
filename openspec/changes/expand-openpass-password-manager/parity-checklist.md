@@ -60,6 +60,13 @@ Apache-2.0 license. Four source-builder unit tests and the assembly naming,
 manifest, pin and shape validators passed. The bundle is a local rehearsal;
 no RC1 tag or release was published.
 
+A disposable extraction of that exact bundle installed locked dependencies
+with `npm ci --ignore-scripts`, passed `npm run typecheck`, and passed
+`npm test`: 190 passed, one existing skip and zero failures. The test
+output includes broker acceptance, security and standalone vault cases.
+Node.js 24.24.0 and npm 11.21.3 were within the declared engine ranges.
+This is package-level automated evidence, not physical-client acceptance.
+
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
 independent security assessment and the staffed support drill. The integrated
