@@ -45,9 +45,9 @@ release decisions have separate gates.
 ## RC1 pinned source rehearsal
 
 On December 27, 2026, [draft assembly PR #124](https://github.com/opensoft/openPass/pull/124)
-recorded the `v0.2.0-rc.1` descriptor and notes. Its source-release,
-assembly validation and SonarCloud checks passed. The descriptor points to
-assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`, whose verified
+first recorded the `v0.2.0-rc.1` descriptor and notes. Its source-release,
+assembly validation and SonarCloud checks passed. That initial descriptor
+pointed to assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`, whose verified
 gitlinks and digests pin code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`
 and spec `590d7db77e4b6803ac850e29c46ddb53f597514a`. Each pinned squash
 commit has the same source tree as its passing PR head.
@@ -82,6 +82,24 @@ The direct WSL attempt ran no browser assertions because the host lacked
 `libnspr4.so`; the isolated container supplied browser dependencies.
 These automated package checks do not close physical or independent
 acceptance.
+
+### Refreshed descriptor and hosted package rehearsal
+
+Later on December 27, [the same draft PR](https://github.com/opensoft/openPass/pull/124)
+was refreshed at head `fee9c0684eb4898244818a7ec81a5ee0090c96a9`.
+Its descriptor now names assembly `e0aea3b5b2b1688624936b3dff600d48d02b73ae`,
+which pins unchanged code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`
+and spec `9addc0925a1d9c5c065192463c4c3a8be8fb9305`.
+The [hosted source-release rehearsal](https://github.com/opensoft/openPass/actions/runs/52154749490/job/161273717100)
+built the refreshed source bundle twice, verified both `SHA256SUMS` files
+and compared the assets byte for byte. [Assembly validation](https://github.com/opensoft/openPass/actions/runs/52154749606/job/161273717309)
+and [SonarCloud](https://github.com/opensoft/openPass/runs/161273893899)
+passed on that exact head. No tag, release or asset was published.
+
+The extracted Node and Chromium tests above used the earlier bundle at
+`ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`. They do not establish
+extracted-package or physical-client acceptance for the refreshed bundle.
+The draft remains open for release-owner and independent review.
 
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
