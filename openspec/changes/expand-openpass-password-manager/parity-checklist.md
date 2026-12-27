@@ -67,6 +67,22 @@ output includes broker acceptance, security and standalone vault cases.
 Node.js 24.24.0 and npm 11.21.3 were within the declared engine ranges.
 This is package-level automated evidence, not physical-client acceptance.
 
+The same extracted bundle passed 51 standalone Chromium browser cases
+and seven native toolbar cases with zero failures. A cached Playwright
+container (`mcr.microsoft.com/playwright` at SHA-256
+`02bbb2155cd7109e3e9c741941097ed1608cf8b6fa44ee2595896da2bdc1f471`)
+ran Chromium 159.0.8154.6 with Node.js 24.24.0. It had no external
+network, and the source bundle and browser cache were mounted read-only.
+Disposable loopback fixtures covered standalone sign-in, lock, recovery,
+offline access, migration, session renewal, Family pairing and wallet
+outage. The native extension run covered save and update to revision 2,
+exact autofill, cancellation, navigation, form replacement, permission
+withdrawal and stale revision refusal, including Employee isolation.
+The direct WSL attempt ran no browser assertions because the host lacked
+`libnspr4.so`; the isolated container supplied browser dependencies.
+These automated package checks do not close physical or independent
+acceptance.
+
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
 independent security assessment and the staffed support drill. The integrated
