@@ -5227,7 +5227,7 @@ A05 remains partial for organization-wide credential-health reporting, scheduled
 
 On December 26, 2026, an isolated A05 candidate based on assembly
 989a191466caa14d42fc56536740a800969ca9b1 and [code PR #138](https://github.com/opensoft/openPass-code/pull/138)
-(commit 2ab9de44128befe3d401afee0cf13df8524c6321) used disposable
+(final code head 591f4d0776bdf2cebf34389569ad8522d5819246) used disposable
 local accounts, vaults, identity providers and subscriber databases. The
 report page had previously allowed a refresh after an account change
 to display another tenant's figures, retained figures after expiry and
@@ -5271,8 +5271,19 @@ incomplete pull produces no report. The collector keeps its durable
 checkpoint and the wrapper refuses a conflicting or more-permissive
 existing file.
 
-Task 2.9 remains open. Hosted CI and SonarCloud for this isolated
-branch are pending. Organization-wide credential-health reporting,
+On December 27, [hosted code run 52074826846](https://github.com/opensoft/openPass-code/actions/runs/52074826846)
+passed on code head 591f4d0776bdf2cebf34389569ad8522d5819246.
+The required core, Windows desktop, Chromium account and simulated
+Android, Edge, Firefox and Android provider jobs passed. The dedicated
+A05 report steps in Edge and Firefox passed; Chromium's full
+accessibility suite also passed. [Code SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=138)
+passed. Apple jobs were skipped under the current release policy.
+The first Firefox run hit its ten-minute job limit; a later run
+exposed two eight-second fixture waits in the existing SSO cases.
+The final run passed after extending those waits without dropping
+assertions. No live identity provider or SIEM was contacted.
+
+Task 2.9 remains open. Organization-wide credential-health reporting,
 a configured collector host, live SIEM provider qualification and
 RC1 user testing remain open. No QA vault, live pilot or store
 publication was involved.
