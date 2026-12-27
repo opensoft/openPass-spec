@@ -66,6 +66,14 @@ openPass SHALL provide organization administrators with usage and access-health 
 - **AND** a failed, incomplete or regressive pull SHALL produce no report. A delayed response SHALL NOT move the saved cursor backwards.
 - **AND** the Linux export command SHALL publish a complete private file, preserve an identical private file on retry and fail on output errors, broader permissions or conflicting content
 
+#### Scenario: Schedule a scoped daily export on Linux
+
+- **WHEN** an operator installs the optional systemd report timer for a configured subscriber
+- **THEN** it SHALL run for a completed UTC day with a dedicated non-login account and a private state directory for that subscriber
+- **AND** the subscriber token SHALL be supplied as a protected file, not an environment value or command-line argument
+- **AND** the timer firing alone SHALL NOT count as report delivery; the service result and dated private file SHALL be checked
+- **AND** an interrupted host SHALL allow explicit backfill of missed UTC dates without overwriting a conflicting prior report
+
 ### Requirement: Standalone organization-linked family benefit
 
 openPass SHALL allow an active, directory-bound organization member to offer sponsorship to an explicitly paired personal bootstrap organizer. The work account SHALL require its bound work provider. The organizer SHALL sign in separately using the independent primary provider and a different tenant. Sponsorship SHALL require personal acceptance of the current offer within 48 hours and SHALL confer no household, vault, key, or recovery authority. openPass SHALL scope benefit status to the two participants, expose only lifecycle metadata in their views, and record committed changes in a protected audit.
