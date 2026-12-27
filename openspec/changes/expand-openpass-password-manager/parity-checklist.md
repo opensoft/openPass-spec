@@ -120,10 +120,9 @@ and [SonarCloud](https://github.com/opensoft/openPass/runs/161281724278)
 passed on the same draft head. The selected assembly remains `e0aea3b5b2b1688624936b3dff600d48d02b73ae`;
 there is still no RC1 tag or published release.
 
-
 The selected RC1 assembly pins code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`.
 The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52143622636)
-completed successfully at that exact commit. Its [Linux core job](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069271)
+completed successfully at that exact commit. Its [Ubuntu core job](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069271)
 passed the Linux desktop launcher and standalone vault test, the mobile
 Home Screen simulation and Android import checks, native Chromium toolbar
 checks, and the standalone browser accessibility checks.
@@ -139,11 +138,10 @@ passed on the same code commit.
 
 These are source-commit CI results alongside the extracted RC1 source-package
 checks above; they do not prove a signed Android installation, physical client
-behavior, or independent release acceptance. The optional Brave and Edge NVDA
-jobs were skipped in this run. Keep tasks 2.5 and 5.2 open for the remaining RC1
+behavior, or independent release acceptance. Brave and Edge NVDA
+jobs were skipped in this push run. Keep tasks 2.5 and 5.2 open for the remaining RC1
 client matrix, physical checks and release decisions. User testing remains
 deferred to RC1; Apple testing remains in the future-release scope.
-
 
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
