@@ -1176,11 +1176,13 @@ Chromium checked weak and reused passwords, expired and upcoming dates, and repo
 
 The development slice covers active Chromium personal logins and a caller-provided catalog. Automatically updated coverage, known exposed password checks, notifications, organization and shared-vault reporting, and native and extension qualification remain open. Passkey storage remains in openWallet.
 
-### Site-rule generation for automatic upgrades
+### Site-rule generation and approval binding for automatic upgrades
 
 [Draft code #142](https://github.com/opensoft/openPass-code/pull/142) adds a cryptographically random generator for a qualified site's known maximum length, allowed characters and required classes, with a strong configurable default when the maximum is unknown. It rejects unsupported lengths and contradictory rules. On code `72b8108`, the four focused password-workflow tests and typecheck passed; the local core suite had 192 passes and one existing skip. A test-only follow-up at `fd1cdaf` extended initial Firefox sign-in readiness after two unrelated hosted timeouts. The [hosted PR run](https://github.com/opensoft/openPass-code/actions/runs/52166824767) passed its required core, Edge, Firefox, Windows, Android build and trusted-device jobs on `fd1cdaf`; SonarCloud passed on that head. Draft-only Brave, Edge NVDA and Apple jobs were skipped.
 
-This is generation groundwork, not an automatic change. No site adapter, bulk approval, MFA continuation, encrypted pending operation, site acceptance check or interrupted-change recovery is qualified. Task 3.16 stays open, and no saved login or live environment was changed.
+Code `4433d82` adds a site-independent approval binding for selected active logins. It records the vault, item revision, account, exact HTTPS origin and adapter version without including a password; a changed revision, account, origin, adapter or vault fails revalidation before a future site submission. Three focused approval tests, typecheck and the local core suite passed on this revision: 195 passes and one existing skip. The [hosted run](https://github.com/opensoft/openPass-code/actions/runs/52169312189) passed its required core, Edge, Firefox, Windows, Android build and trusted-device jobs on `4433d82`; SonarCloud passed on the same head. Draft-only Brave, Edge NVDA and Apple jobs were skipped.
+
+These are generation and approval-binding foundations, not an automatic change. No qualified real-site adapter, owner-facing batch approval, MFA continuation, encrypted pending operation, site acceptance check or interrupted-change recovery is qualified. Task 3.16 stays open, and no saved login or live environment was changed.
 
 ## Standalone shared vault evidence
 
