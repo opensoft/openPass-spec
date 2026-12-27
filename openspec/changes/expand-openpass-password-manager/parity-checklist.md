@@ -42,6 +42,32 @@ release decisions have separate gates.
   contracts. Standalone access remains independent of openWallet. Passkey
   storage stays in openWallet.
 
+## RC1 pinned source rehearsal
+
+On December 27, 2026, [draft assembly PR #124](https://github.com/opensoft/openPass/pull/124)
+recorded the `v0.2.0-rc.1` descriptor and notes. Its source-release,
+assembly validation and SonarCloud checks passed. The descriptor points to
+assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`, whose verified
+gitlinks and digests pin code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`
+and spec `590d7db77e4b6803ac850e29c46ddb53f597514a`. Each pinned squash
+commit has the same source tree as its passing PR head.
+
+The local source builder produced the named bundle without a release tag.
+`sha256sum -c SHA256SUMS` passed; the bundle SHA-256 was
+`7020c27c0e79e3f9ca02dff009a8a66036ae946e1856a559d30baf3b07af9805`.
+`SOURCE-MANIFEST.json` names the three exact commits and records the added
+Apache-2.0 license. Four source-builder unit tests and the assembly naming,
+manifest, pin and shape validators passed. The bundle is a local rehearsal;
+no RC1 tag or release was published.
+
+Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
+Employee vault switching and timeout behavior, the supported client matrix,
+independent security assessment and the staffed support drill. The integrated
+profile still needs a released openWallet contract and separate acceptance.
+Apple testing remains deferred to a future release. The Chrome Web Store
+listing is draft, the live broker pilot is closed, and the existing QA vault
+was not used in this rehearsal.
+
 ## Vaults and everyday use
 
 | Evidence | Workflow | Plans | Platforms | Owner | Acceptance test | Source | Status |
