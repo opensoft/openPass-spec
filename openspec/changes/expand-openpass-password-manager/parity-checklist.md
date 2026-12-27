@@ -1176,6 +1176,12 @@ Chromium checked weak and reused passwords, expired and upcoming dates, and repo
 
 The development slice covers active Chromium personal logins and a caller-provided catalog. Automatically updated coverage, known exposed password checks, notifications, organization and shared-vault reporting, and native and extension qualification remain open. Passkey storage remains in openWallet.
 
+### Site-rule generation for automatic upgrades
+
+[Draft code #142](https://github.com/opensoft/openPass-code/pull/142) adds a cryptographically random generator for a qualified site's known maximum length, allowed characters and required classes, with a strong configurable default when the maximum is unknown. It rejects unsupported lengths and contradictory rules. On code `72b8108`, the four focused password-workflow tests and typecheck passed; the local core suite had 192 passes and one existing skip. A test-only follow-up at `fd1cdaf` extended initial Firefox sign-in readiness after two unrelated hosted timeouts. The [hosted PR run](https://github.com/opensoft/openPass-code/actions/runs/52166824767) passed its required core, Edge, Firefox, Windows, Android build and trusted-device jobs on `fd1cdaf`; SonarCloud passed on that head. Draft-only Brave, Edge NVDA and Apple jobs were skipped.
+
+This is generation groundwork, not an automatic change. No site adapter, bulk approval, MFA continuation, encrypted pending operation, site acceptance check or interrupted-change recovery is qualified. Task 3.16 stays open, and no saved login or live environment was changed.
+
 ## Standalone shared vault evidence
 
 The Chromium and HTTPS fixture created two shared vaults, assigned editor, viewer and guest roles, and verified an editor could change a login. The service denied writes by the viewer and guest, management by an editor, cross-tenant access, private-vault access by a guest, and a second active guest membership. Removing the guest blocked subsequent requests and a live browser recheck cleared the revealed password. The protected audit recorded the role, actor, target, vault and outcome. A storage check confirmed that the unlock codes and login values stayed outside server plaintext. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/28)
