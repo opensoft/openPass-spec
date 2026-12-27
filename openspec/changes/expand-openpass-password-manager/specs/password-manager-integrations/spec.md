@@ -44,12 +44,27 @@ openPass SHALL provide organization administrators with usage and access-health 
 - **THEN** openPass SHALL show activity from that organization and SHALL refuse access to an ineligible account
 - **AND** the report SHALL exclude activity from personal vaults and shared vaults without a policy at the time of the event
 
+#### Scenario: Retain the administrator session while viewing reports
+
+- **WHEN** another tab opens a session or the report refreshes
+- **THEN** openPass SHALL check the original administrator session before displaying the new figures, even if a replacement account has the same organization ID
+- **AND** on session expiry, sign-out request or a refused session check, the page SHALL clear the report, stop polling and ignore pending replies
+- **AND** a failed refresh caused by a temporary service error SHALL clear the report and leave a keyboard-accessible retry for the same session
+
 #### Scenario: Resume event ingestion after failure
 
 - **WHEN** an authenticated subscriber polls after its last saved cursor
 - **THEN** openPass SHALL return a bounded page of scoped events in capture order with stable identifiers
 - **AND** a retry from the same cursor SHALL retain previously available events for replay
 - **AND** openPass SHALL refuse a cursor outside the scope or unavailable in the current database
+
+#### Scenario: Export a completed day of scoped activity
+
+- **WHEN** a scheduled subscriber requests yesterday or a specific completed UTC date
+- **THEN** the collector SHALL authenticate to the configured feed and catch up from its durable checkpoint before reporting
+- **AND** the export SHALL contain only the date and counts of successful shared item-list reads, successful shared item writes, denied shared access and directory suspensions
+- **AND** a failed, incomplete or regressive pull SHALL produce no report. A delayed response SHALL NOT move the saved cursor backwards.
+- **AND** the Linux export command SHALL publish a complete private file, preserve an identical private file on retry and fail on output errors, broader permissions or conflicting content
 
 ### Requirement: Standalone organization-linked family benefit
 

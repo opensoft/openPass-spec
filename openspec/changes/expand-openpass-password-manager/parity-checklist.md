@@ -5223,6 +5223,60 @@ The standalone collector used the authenticated HTTPS feed and a disposable SQLi
 
 A05 remains partial for organization-wide credential-health reporting, scheduled exports, and qualification with live SIEM providers.
 
+### Reports after an account change
+
+On December 26, 2026, an isolated A05 candidate based on assembly
+989a191466caa14d42fc56536740a800969ca9b1 and [code PR #138](https://github.com/opensoft/openPass-code/pull/138)
+(commit 2ab9de44128befe3d401afee0cf13df8524c6321) used disposable
+local accounts, vaults, identity providers and subscriber databases. The
+report page had previously allowed a refresh after an account change
+to display another tenant's figures, retained figures after expiry and
+hid its retry control on a service error.
+
+The candidate clears counts on a failed refresh, session expiry,
+sign-out request or refused original session. It stops polling after
+authorization fails, ignores a delayed response and keeps a
+keyboard-accessible retry for a temporary service error. A Personal
+login remained at revision 1, with unchanged encrypted data, during
+report tests with openWallet absent and with its enrolled adapter
+unreachable. The report contained five zero organization counts in
+those Personal-only fixtures. Narrow reflow and automated
+accessibility checks passed on the retry screen.
+
+Seven focused report-page checks passed in each of Windows Chromium
+159.0.8154.6, Edge 159.0.4402.78 and Firefox 159.0 (21 total).
+The baseline Chromium organization policy test passed separately.
+Linux browser execution did not reach assertions because the WSL
+image lacks libnspr4.so; no Linux browser pass is claimed. User testing of
+account changes, expiry and keyboard retry remains deferred to RC1.
+
+### Daily organization activity exports
+
+The isolated candidate's Linux collector tests used a disposable
+HTTPS feed and SQLite database. Ten focused tests passed, including
+date boundaries, a 21-page backlog, overlapping collectors,
+conflicting event IDs, a regressive cursor, an incomplete feed,
+a failed output write, a private mode 0600 report and an identical
+retry. Type checking passed with Node 24.24.0. The full Linux core
+suite passed 188 tests, with one optional test skipped and zero failures.
+The scheduler wrapper
+was invoked directly; no scheduler was installed and no live
+subscriber was contacted.
+
+The export contains only a completed UTC date and four scoped counts:
+successful shared item-list reads, successful shared item writes,
+denied shared access and directory suspensions. Personal vault data,
+actor identifiers and credentials are excluded. An output error or
+incomplete pull produces no report. The collector keeps its durable
+checkpoint and the wrapper refuses a conflicting or more-permissive
+existing file.
+
+Task 2.9 remains open. Hosted CI and SonarCloud for this isolated
+branch are pending. Organization-wide credential-health reporting,
+a configured collector host, live SIEM provider qualification and
+RC1 user testing remain open. No QA vault, live pilot or store
+publication was involved.
+
 ## Standalone family sponsorship evidence
 
 On December 4, 2026, scoped HTTPS tests use independent issuers and tenant namespaces. They exercise directory activation, a work offer, required personal acceptance, wrong-role and CSRF denial, cancellation, expired and stale offers, and replay-safe directory suspension. The personal organizer keeps the same session, encrypted record, and household roster after work admission ends. An encrypted snapshot restore clears sponsorship links and keeps the protected audit. Chromium verified offer and acceptance in separate profiles with keyboard operation and narrow reflow. The organizer unlocked the same vault after work offboarding. Signing out in a second tab then cleared the benefit page. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/40)
