@@ -5303,6 +5303,17 @@ no host, token, live feed or SIEM was configured. Task 2.9 and A05
 remain open for host installation, a completed scheduled run, backfill
 and live SIEM qualification.
 
+The published [code PR #139](https://github.com/opensoft/openPass-code/pull/139)
+at `c42a3d7237cd1418e36cd838937ce81301856305` passed the full
+[non-Apple hosted run 52078344964](https://github.com/opensoft/openPass-code/actions/runs/52078344964),
+including the new Ubuntu systemd validation step. Core, Chromium
+accounts and simulated Android, Edge, Firefox, Windows desktop and the
+Android provider build passed. [Code SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=139)
+passed. The [spec draft #119](https://github.com/opensoft/openPass-spec/pull/119)
+passed strict hosted OpenSpec validation and [spec SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-spec&pullRequest=119)
+on its first head. Apple jobs were skipped under the current release
+policy. No physical user acceptance or live subscriber run is claimed.
+
 ## Standalone family sponsorship evidence
 
 On December 4, 2026, scoped HTTPS tests use independent issuers and tenant namespaces. They exercise directory activation, a work offer, required personal acceptance, wrong-role and CSRF denial, cancellation, expired and stale offers, and replay-safe directory suspension. The personal organizer keeps the same session, encrypted record, and household roster after work admission ends. An encrypted snapshot restore clears sponsorship links and keeps the protected audit. Chromium verified offer and acceptance in separate profiles with keyboard operation and narrow reflow. The organizer unlocked the same vault after work offboarding. Signing out in a second tab then cleared the benefit page. [Implementation and checks](https://github.com/opensoft/openPass-code/pull/40)
