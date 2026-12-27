@@ -158,6 +158,8 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **WHEN** a user opens the upgrade workflow from the vault or a credential health finding
 - **THEN** openPass SHALL identify eligible accounts and accounts that need guided changes, show which accounts would be changed, and wait for approval
 - **AND** openPass SHALL revalidate the selected account, current vault item revision, and approved HTTPS origin before submitting a change
+- **AND** a saved login without a qualified site flow, an ambiguous account, or a non-HTTPS site SHALL remain guided rather than entering an automatic batch
+- **AND** a prior health finding SHALL influence the review only while its saved item revision remains current; a site advisory alone SHALL NOT be presented as confirmed account exposure
 
 #### Scenario: Verify a supported password change
 
