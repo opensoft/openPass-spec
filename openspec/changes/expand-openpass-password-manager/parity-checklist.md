@@ -109,6 +109,40 @@ to the older `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` bundle.
 The draft remains open for release-owner and independent review; physical
 client and integrated acceptance remain separate.
 
+### Hosted client checks on the pinned RC1 code
+
+At [draft head `6d20ba6`](https://github.com/opensoft/openPass/commit/6d20ba63dece3e58fe0b5419dbc368674408707b),
+the [hosted source-release job](https://github.com/opensoft/openPass/actions/runs/52157184802/job/161281465476)
+again passed deterministic bundle construction and extraction checks, including
+typecheck, core tests, standalone Chromium and native toolbar tests.
+[Assembly validation](https://github.com/opensoft/openPass/actions/runs/52157184918/job/161281465388)
+and [SonarCloud](https://github.com/opensoft/openPass/runs/161281724278)
+passed on the same draft head. The selected assembly remains `e0aea3b5b2b1688624936b3dff600d48d02b73ae`;
+there is still no RC1 tag or published release.
+
+The selected RC1 assembly pins code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`.
+The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52143622636)
+completed successfully at that exact commit. Its [Ubuntu core job](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069271)
+passed the Linux desktop launcher and standalone vault test, the mobile
+Home Screen simulation and Android import checks, native Chromium toolbar
+checks, and the standalone browser accessibility checks.
+The [Windows desktop job](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069186)
+built the desktop app and passed its launcher, vault picker, phone approval and
+recovery checks. The [Android provider job](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069439)
+built and linted the unsigned standard and Android 12 QA packages and passed
+device qualification, cancellation, Auth Tab return and transfer checks.
+[Microsoft Edge](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238068841)
+and [Firefox](https://github.com/opensoft/openPass-code/actions/runs/52143622636/job/161238069169)
+extension and vault jobs passed. [SonarCloud](https://github.com/opensoft/openPass-code/runs/161238599210)
+passed on the same code commit.
+
+These are source-commit CI results alongside the extracted RC1 source-package
+checks above; they do not prove a signed Android installation, physical client
+behavior, or independent release acceptance. Brave and Edge NVDA
+jobs were skipped in this push run. Keep tasks 2.5 and 5.2 open for the remaining RC1
+client matrix, physical checks and release decisions. User testing remains
+deferred to RC1; Apple testing remains in the future-release scope.
+
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
 independent security assessment and the staffed support drill. The integrated
