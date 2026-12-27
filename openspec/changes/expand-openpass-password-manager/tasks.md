@@ -41,6 +41,8 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 
 - [ ] 3.13 **Remaining physical checks deferred to final release testing (December 23, 2026 UTC).** Qualify [phone emergency kit setup](parity-checklist.md#phone-emergency-kit-setup) on signed Android. Cancel each prompt, confirm saved-kit activation, then reopen Personal with the renewed phone permission and the passphrase in use immediately before activation. Verify the original item revision. Compare the saved and active kit IDs. See the [local expiry and idle-lock checks](parity-checklist.md#phone-kit-expiry-and-idle-lock) and [interrupted replacement checks](parity-checklist.md#identifying-the-active-kit-after-an-interruption). See [Samsung cancellation and recovery](parity-checklist.md#samsung-kit-cancellation-activation-and-recovery) for the partial physical result.
 
+- [x] 3.14 Implement deployment-opt-in self-service Personal registration for A06. Verify primary-provider proof, explicit intent, unique durable tenant binding, protected-account collision refusal, restart and backup continuity, and no vault or organization authority on registration. Keep user testing for RC1. See [local and hosted evidence](parity-checklist.md#standalone-family-sponsorship-evidence).
+
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [December 21 inventory and compatibility check](../show-openwallet-passkey-availability/tasks.md#consumer-verification-on-ef0159c) for the release dependency.

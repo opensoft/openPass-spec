@@ -99,6 +99,22 @@ openPass SHALL allow an active, directory-bound organization member to offer spo
 - **AND** the code SHALL be stored only as a digest and SHALL NOT appear in audit events or later status reads
 - **AND** an expired, replayed or wrong-role code SHALL create no pairing
 
+#### Scenario: Register an isolated Personal account through the primary provider
+
+- **WHEN** a deployment explicitly enables Personal registration and an unbound user confirms the same-origin registration form and completes a fresh primary-provider OIDC callback
+- **THEN** openPass SHALL bind the verified issuer and immutable subject to one randomly allocated Personal tenant and bootstrap organizer scope
+- **AND** a repeated or concurrent registration for that identity SHALL resolve to the same account without creating a second tenant
+- **AND** registration SHALL create no encrypted vault, trusted device, organization membership, pairing, benefit or recovery authority
+- **AND** the user SHALL create and unlock Personal separately before storing a secret or accepting family sponsorship
+- **AND** a later ordinary sign-in with the same verified identity SHALL return to that Personal account, including after a service restart or restored backup
+
+#### Scenario: Refuse registration outside the explicit boundary
+
+- **WHEN** registration is disabled, an external origin submits the form, a non-primary provider is used, the OIDC proof is invalid, or the subject is already reserved by a protected account mapping
+- **THEN** openPass SHALL create no account and SHALL not change the mapped account's tenant or authority
+- **AND** ordinary sign-in with an unregistered identity SHALL not silently register it
+- **AND** email address and domain claims SHALL not link Personal to an organization or another Personal account
+
 #### Scenario: Unpair without changing either vault
 
 - **WHEN** either participant removes a self-service pairing
