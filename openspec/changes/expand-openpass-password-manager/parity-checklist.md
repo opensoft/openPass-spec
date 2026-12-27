@@ -96,10 +96,18 @@ and compared the assets byte for byte. [Assembly validation](https://github.com/
 and [SonarCloud](https://github.com/opensoft/openPass/runs/161273893899)
 passed on that exact head. No tag, release or asset was published.
 
-The extracted Node and Chromium tests above used the earlier bundle at
-`ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4`. They do not establish
-extracted-package or physical-client acceptance for the refreshed bundle.
-The draft remains open for release-owner and independent review.
+At [draft head `4d7dfdb`](https://github.com/opensoft/openPass/commit/4d7dfdbb7b98794c8ef5a992175f4eda559265ae),
+the [hosted source-release job](https://github.com/opensoft/openPass/actions/runs/52156042267/job/161277849182)
+extracted the refreshed bundle built from assembly `e0aea3b5b2b1688624936b3dff600d48d02b73ae`.
+With locked dependencies and install scripts disabled, typechecking and
+`npm test` passed: 190 passes, one existing skip and zero failures.
+Chromium then passed 51 standalone browser cases and seven native toolbar
+cases with zero failures. The tests used disposable fixtures and did not
+access the existing QA vault. Assembly validation and SonarCloud passed on
+that PR head. The prior extracted results and checksum above remain tied
+to the older `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` bundle.
+The draft remains open for release-owner and independent review; physical
+client and integrated acceptance remain separate.
 
 Task 5.2 remains open for RC1 user testing, signed Android kit acceptance,
 Employee vault switching and timeout behavior, the supported client matrix,
