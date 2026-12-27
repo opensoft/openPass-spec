@@ -105,6 +105,7 @@ openPass SHALL allow an active, directory-bound organization member to offer spo
 - **THEN** openPass SHALL retire the pairing and any pending or active benefit in one transaction
 - **AND** a later pairing SHALL require a new code, work offer and personal acceptance
 - **AND** the personal account, household and encrypted vault SHALL retain their existing access and data
+- **AND** a participant SHALL still be able to remove an existing link if account policy later makes the pair ineligible, while new sponsorship is refused
 
 ### Requirement: Standalone directory lifecycle
 
