@@ -160,6 +160,7 @@ openPass SHALL let an authorized owner review incident history and material upda
 - **WHEN** a trusted source revises or corrects a notice
 - **THEN** openPass SHALL update the same incident and show what changed. Preserve unaffected completed actions. Reopen only newly applicable or invalidated steps and issue one generic update alert per material revision and site.
 - **AND** An unchanged, older or duplicate notice cannot repeat an alert or reset progress. Explain a correction or retraction and retire obsolete advice without undoing completed changes.
+- **AND** Show source revisions, holds and restorations only to the currently authorized, unlocked owner. If migration or bounded incident storage leaves older updates unavailable, say so instead of presenting the visible sequence as complete.
 
 #### Scenario: S08-D03 Distinguish dismissal and resolution
 
