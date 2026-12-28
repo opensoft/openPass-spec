@@ -84,6 +84,7 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 
 - **WHEN** a new incident matches one or more logins at the same site
 - **THEN** openPass SHALL issue one generic alert per incident and affected site, even after repeated imports, scans or device catch-up. Omit site, vault, account, data type and action details from external notifications. Keep the in-app alert available if device notifications are off.
+- **AND** A planned finding or queued delivery SHALL not count as an external alert sent. Record a delivered alert only with an idempotent provider receipt in encrypted owner history. After opt-in or interrupted delivery, retry eligible pending alerts without duplicating a delivered alert; withdraw pending delivery when its source or saved-site scope is no longer eligible.
 - **AND** Open only the internal review after current sign-in, unlock and scope checks. A stale notification, withdrawn permission or locked vault reveals no protected details. Reading an alert never completes a task.
 
 #### Scenario: S08-B05 Report incomplete coverage
