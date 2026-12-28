@@ -49,7 +49,7 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 - [ ] 3.18 Qualify [guided mitigation](specs/password-manager-integrations/spec.md#requirement-guided-breach-mitigation) with service-specific advice, explicit changes, external actions, interrupted saves and unrelated findings.
 - [ ] 3.19 Qualify [incident history](specs/password-manager-integrations/spec.md#requirement-security-incident-history) with reminders, dismissal, corrections, material updates, scope loss and selective reopening.
 
-  The [source-neutral draft model](https://github.com/opensoft/openPass-code/pull/143) covers local notice/action transitions, correction and retraction rules, generic alert text and locked redaction with synthetic inputs. Tasks 3.17–3.19 remain open until trusted-source validation, encrypted durable history, owner screens, private alert delivery and the guided site-change flow pass acceptance.
+  The [source-neutral draft model](https://github.com/opensoft/openPass-code/pull/143) covers local notice/action transitions, correction and retraction rules, generic alert text, locked redaction and an encrypted owner-scoped history store with synthetic inputs. Tasks 3.17–3.19 remain open until trusted-source validation, browser use of that history, owner screens, private alert delivery and the guided site-change flow pass acceptance.
 
 ## 4. Integrate openWallet passkeys
 
