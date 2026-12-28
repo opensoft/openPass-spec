@@ -170,6 +170,13 @@ openPass SHALL let an authorized owner review incident history and material upda
 - **THEN** openPass SHALL preserve the evidence and actual completion counts independently of the inbox state. Allow reopening a dismissed report. A material update must remain discoverable even if the original alert was dismissed.
 - **AND** Keep sensitive account, service and recovery details out of lock-screen text, navigation parameters, diagnostics and external reports.
 
+#### Scenario: S08-D04 Keep incident custody within each authorized vault
+
+- **WHEN** the same report matches logins in Personal, Family, shared or Employee vaults
+- **THEN** openPass SHALL keep each case, response state and source-update history in the matching vault's custody and encryption scope. A case from one company or vault SHALL NOT be merged into, disclosed through or restored into another.
+- **AND** A reader SHALL see only cases within the selected vault and the reader's current item or retained-custody scope, including permitted history after an affected login is archived. A current incident action or alert SHALL require current permission for that same item and vault; a prior notification or cached view grants no access.
+- **AND** On membership, grant or account loss, openPass SHALL clear the affected view and refuse further history reads, writes and external sends while retaining protected history for the vault's authorized custodians. Shared-key rotation after removing a key-holding member SHALL cover current and archived incident records before new writes resume. Employee incident history SHALL remain under company custody and its existing recovery authority, without granting the company access to Personal history.
+
 ### Requirement: Automatic password upgrades
 
 openPass SHALL let an authorized user review all active saved logins in the selected vault scope and approve a bulk password upgrade for selected accounts. It SHALL prioritize credentials with evidence of exposure, then weak or reused passwords. A reported site breach and a scheduled audit MAY suggest upgrades for review. Each batch SHALL require user approval to change passwords.
