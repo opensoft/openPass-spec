@@ -103,7 +103,7 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 
 - **WHEN** an owner enables browser or Android notifications on one installation
 - **THEN** openPass SHALL record consent for that installation inside the encrypted owner policy and SHALL NOT send on another browser profile or phone solely because monitoring or operating-system notification permission is enabled there
-- **AND** An older policy without installation consent SHALL authorize no external send. Disabling monitoring or removing that installation's consent SHALL stop its sends while retaining the private incident history.
+- **AND** An older policy without installation consent SHALL authorize no external send. Disabling monitoring SHALL clear installation consent so re-enabling checks requires a fresh device choice. Removing one installation's consent SHALL stop its sends while retaining the private incident history.
 
 #### Scenario: S08-B05 Report incomplete coverage
 
