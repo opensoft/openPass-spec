@@ -1192,7 +1192,9 @@ Brett approved HIBP's public full-catalog source policy on December 28, 2026 UTC
 
 Code `625a38f` adds a controlled HIBP attribution link beside unlocked results and a local audit planner that compares a fresh snapshot with authorized active login summaries. It plans exact-host cases once, detects source corrections without a duplicate same-revision alert, and holds retired or missing source records for review. Seven focused synthetic catalog and audit tests, typecheck and syntax checks passed locally. Its [exact-head hosted run](https://github.com/opensoft/openPass-code/actions/runs/52207125046) and SonarCloud are in progress. The planner does not persist findings, send alerts, schedule refreshes or enable the live feed.
 
-This remains a synthetic response model plus protected storage and a first owner history view. Source validation, private alert delivery, monitoring settings, coverage, and the guided site-change flow remain open, as do tasks 3.17–3.19. No live source or site was contacted, and no QA vault was changed.
+A one-time read-only compatibility fetch through the adapter retrieved the complete public catalog on December 28, 2026 UTC: 1,065 records parsed, with 881 eligible under the approved conservative policy. The request used only `/api/v3/breaches`, supplied no saved sites, accounts, passwords or API key, and did not store a snapshot or enable recurring fetches.
+
+This remains a response model plus protected storage, a first owner history view and an unconnected source adapter. Private alert delivery, monitoring settings, correction and retraction treatment, coverage, and the guided site-change flow remain open, as do tasks 3.17–3.19. No saved-site or account lookup, site change, live feed or QA vault change occurred.
 
 ### Site-rule generation and approval binding for automatic upgrades
 
