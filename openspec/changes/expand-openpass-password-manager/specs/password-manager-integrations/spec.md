@@ -72,6 +72,7 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 - **WHEN** the catalog receives a company disclosure, an advisory or a report from another source
 - **THEN** openPass SHALL validate the source, incident identity, date, revision and affected domains before issuing an actionable alert. Hold unverified reports for review. Never execute instructions from a notice.
 - **AND** Match only authorized active saved sites locally by exact hostname or explicitly covered hostname. Similar spelling, a shared suffix, a different subdomain or password reuse alone cannot establish a site match. Never send vault data or site queries to the source.
+- **AND** If a previously matched catalog entry becomes unverified, retired, ineligible or absent from a complete refresh, show that its source needs review and report incomplete coverage. Preserve the encrypted case and completed actions without issuing a new actionable alert. Retirement alone does not establish that the original breach was false. A later qualifying source revision may clear the hold; an older one cannot.
 
 #### Scenario: S08-B03 Describe the evidence
 
