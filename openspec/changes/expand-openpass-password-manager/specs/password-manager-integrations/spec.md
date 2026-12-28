@@ -99,6 +99,12 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 - **THEN** openPass SHALL keep delivery unconfirmed and retry only while current consent, source eligibility, saved-site scope and unlock still hold. Use the same opaque replacement tag on retry and record a delivered state only after operating-system acceptance and a successful versioned receipt write.
 - **AND** A withdrawn source, removed saved site, revoked permission or opt-out SHALL stop pending external sends without removing the in-app case history.
 
+#### Scenario: S08-B04c Authorize each notification installation
+
+- **WHEN** an owner enables browser or Android notifications on one installation
+- **THEN** openPass SHALL record consent for that installation inside the encrypted owner policy and SHALL NOT send on another browser profile or phone solely because monitoring or operating-system notification permission is enabled there
+- **AND** An older policy without installation consent SHALL authorize no external send. Disabling monitoring or removing that installation's consent SHALL stop its sends while retaining the private incident history.
+
 #### Scenario: S08-B05 Report incomplete coverage
 
 - **WHEN** a review cannot check every eligible login or the catalog is stale, unavailable or invalid
