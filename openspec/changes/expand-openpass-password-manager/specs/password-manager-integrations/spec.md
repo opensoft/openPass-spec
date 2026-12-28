@@ -154,6 +154,7 @@ openPass SHALL let an authorized owner review incident history and material upda
 - **WHEN** the owner opens incident history
 - **THEN** openPass SHALL show new, in-progress, deferred, completed, dismissed and updated notices, report dates, the last successful monitoring update and outstanding work. Resume the original incident and current authorized checklist.
 - **AND** Filter by current permissions and remove protected details when locked. Keep historical findings distinct from monitoring status.
+- **AND** When the last active saved login stops matching a report, retain its protected history but label the case as having no current login match. Retire current advice and block a previously delivered notification from reopening that case until a current authorized match is established.
 
 #### Scenario: S08-D02 Reconcile a revised disclosure
 
