@@ -87,6 +87,18 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 - **AND** A planned finding or queued delivery SHALL not count as an external alert sent. Record a delivered alert only with an idempotent provider receipt in encrypted owner history. After opt-in or interrupted delivery, retry eligible pending alerts without duplicating a delivered alert; withdraw pending delivery when its source or saved-site scope is no longer eligible.
 - **AND** Open only the internal review after current sign-in, unlock and scope checks. A stale notification, withdrawn permission or locked vault reveals no protected details. Reading an alert never completes a task.
 
+#### Scenario: S08-B04a Qualify browser and Android notification permission
+
+- **WHEN** the owner explicitly chooses browser or Android device notices
+- **THEN** openPass SHALL request that device's operating-system notification permission from that action and keep external delivery off if the permission is denied, dismissed or unavailable. A catalog refresh or saved finding alone SHALL NOT prompt for permission.
+- **AND** The notice title, body, replacement tag and tap target SHALL contain no site, account, vault, incident or source detail. A tap SHALL return to the ordinary sign-in entry point, where current authorization and unlock are checked before showing any incident.
+
+#### Scenario: S08-B04b Retry an uncertain notification
+
+- **WHEN** a notification send or encrypted receipt write is interrupted
+- **THEN** openPass SHALL keep delivery unconfirmed and retry only while current consent, source eligibility, saved-site scope and unlock still hold. Use the same opaque replacement tag on retry and record a delivered state only after operating-system acceptance and a successful versioned receipt write.
+- **AND** A withdrawn source, removed saved site, revoked permission or opt-out SHALL stop pending external sends without removing the in-app case history.
+
 #### Scenario: S08-B05 Report incomplete coverage
 
 - **WHEN** a review cannot check every eligible login or the catalog is stale, unavailable or invalid
