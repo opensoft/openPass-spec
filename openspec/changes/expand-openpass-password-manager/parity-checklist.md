@@ -1176,6 +1176,12 @@ Chromium checked weak and reused passwords, expired and upcoming dates, and repo
 
 The development slice covers active Chromium personal logins and a caller-provided catalog. Automatically updated coverage, known exposed password checks, notifications, organization and shared-vault reporting, and native and extension qualification remain open. Passkey storage remains in openWallet.
 
+### Synthetic incident response state
+
+[Draft code #143](https://github.com/opensoft/openPass-code/pull/143) models one prevalidated notice against active, exactly matched saved-login hosts. Its seven focused tests cover affected and reused accounts, category-specific actions, generic alert deduplication, correction and retraction, read and reminder state, owner-confirmed external actions, stale item revisions, and locked or wrong-vault redaction. The source revision is distinct from the changing saved-login scope, so a newly saved login cannot be presented as a corrected source notice. A pending action cannot return to retry or be set aside without a checked unchanged site and matching saved-item revision. On code `47e60f9`, the seven focused tests and typecheck passed locally. The full non-Apple hosted run and SonarCloud are still being checked on this head.
+
+This is an in-memory state model with synthetic inputs. It does not validate a feed, store encrypted history, deliver a private alert, show an owner-facing response screen, or change a credential. Tasks 3.17–3.19 remain open. No live source or site was contacted, and no vault was changed.
+
 ### Site-rule generation and approval binding for automatic upgrades
 
 [Draft code #142](https://github.com/opensoft/openPass-code/pull/142) adds a cryptographically random generator for a qualified site's known maximum length, allowed characters and required classes, with a strong configurable default when the maximum is unknown. It rejects unsupported lengths and contradictory rules. On code `72b8108`, the four focused password-workflow tests and typecheck passed; the local core suite had 192 passes and one existing skip. A test-only follow-up at `fd1cdaf` extended initial Firefox sign-in readiness after two unrelated hosted timeouts. The [hosted PR run](https://github.com/opensoft/openPass-code/actions/runs/52166824767) passed its required core, Edge, Firefox, Windows, Android build and trusted-device jobs on `fd1cdaf`; SonarCloud passed on that head. Draft-only Brave, Edge NVDA and Apple jobs were skipped.
