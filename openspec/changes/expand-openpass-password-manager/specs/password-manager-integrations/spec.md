@@ -197,6 +197,12 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **AND** a saved login without a qualified site flow, an ambiguous account, or a non-HTTPS site SHALL remain guided rather than entering an automatic batch
 - **AND** a prior health finding SHALL influence the review only while its saved item revision remains current; a site advisory alone SHALL NOT be presented as confirmed account exposure
 
+#### Scenario: Guide a site without a qualified automatic flow
+
+- **WHEN** a saved login needs a guided change because its site has no qualified adapter or its account is ambiguous
+- **THEN** openPass SHALL offer an owner-clicked handoff only to the validated saved HTTPS origin in a new tab without an opener or referrer; it SHALL send no saved account, password, candidate or MFA code in that handoff
+- **AND** A malformed, non-HTTPS or credential-bearing saved address SHALL receive no site link. The user SHALL confirm the site's current password before updating the saved login; the handoff SHALL NOT count as a verified change.
+
 #### Scenario: Verify a supported password change
 
 - **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
