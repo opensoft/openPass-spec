@@ -43,6 +43,11 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 
 - [x] 3.14 Implement deployment-opt-in self-service Personal registration for A06. Verify primary-provider proof, explicit intent, unique durable tenant binding, protected-account collision refusal, restart and backup continuity, and no vault or organization authority on registration. Keep user testing for RC1. See [local and hosted evidence](parity-checklist.md#standalone-family-sponsorship-evidence).
 
+[R01](../../../requirements/mobile-speckit-readiness.md#r01) reserves 3.14 for A06 self-service registration in the assembly reference. The local W2-01 design approval moved to 3.16 on 2026-12-28. Its qualification remains open.
+
+- [x] 3.16 Record design approval for [W2-01](../define-mobile-onboarding/design.md#w2-01-one-verification-clock). The revised display requires separate qualification of expiry, warnings, silent checks and lock behavior. Prior results in 3.11 cover the former countdown.
+- [ ] 3.15 During final release testing, qualify the revised display and record new evidence for the cases in 3.16.
+
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [December 21 inventory and compatibility check](../show-openwallet-passkey-availability/tasks.md#consumer-verification-on-ef0159c) for the release dependency.

@@ -1,0 +1,87 @@
+--- a/README.md
++++ b/README.md
+@@ -28,6 +28,9 @@
+ 
+ ## Product design
+ 
++- [Mobile design catalog and onboarding workflows](requirements/mobile-design-catalog.md)
++- [Adopted mobile requirements and acceptance scenarios](requirements/mobile-spec-adoption.md)
++- [Approved mobile Speckit handoff and dependency order](requirements/mobile-speckit-handoff.md)
+ - [Brainstorm overview](ideation/brainstorm/openpass-overview.md)
+ - [Agent Credential Broker MVP](specs/001-agent-credential-broker/spec.md)
+ - [Implementation plan](specs/001-agent-credential-broker/plan.md)
+--- a/openspec/changes/expand-openpass-password-manager/design.md
++++ b/openspec/changes/expand-openpass-password-manager/design.md
+@@ -372,7 +372,7 @@
+ - **Qualify locally.** Require a user gesture on the configured top-level Android Vault page to launch private Key Check. Test protected P-256 agreement, biometric AES-GCM including cancellation and refusal without a prompt, and biometric P-256 signing including altered-data rejection. After cleanup, persist only a versioned local success marker for the tested protection method in Android’s no-backup directory. Restore the label across app restarts and reboots. The return animation stays in memory. Clear the marker before a retest. Treat missing, corrupt or incompatible data as untested. Never use this result to authorize anything.
+ - **Android compatibility mode (proposed for review).** For new enrollment, prefer native hardware agreement at Keystore feature version 100 or above. Versions 40–99 can instead request explicit consent for a separate, AES-GCM-sealed P-256 agreement key. A failed native operation never selects compatibility mode. Bind ciphertext to scope, registration ID and both public keys. Require non-exportable TEE or StrongBox AES and signing keys with hardware-enforced per-operation strong biometrics and enrollment invalidation. Verification signs only the dedicated challenge. Unlock signs the server challenge, then asks again to open the agreement key. Withhold the proof until both operations succeed. Keep the current server protocol, session checks, removal and passphrase fallback.
+ - **Review boundary.** The compatibility agreement private key exists briefly in the app process during creation and use. A compromised process could expose it. Do not claim equivalent isolation to native ECDH, remote attestation or a PIN fallback. The encrypted key stays local and excluded from transfer. Require security review before release.
+-- **Verify while locked.** Registration lookup alone leaves Personal unverified. After approval from another client, offer **Verify device** as soon as the locked phone confirms its registration. Issue a 90-second challenge for an authenticated signature over the verification-only prefix and nonce. Keep the resulting status separate from unlock authority. Recheck on demand and every 15 seconds while verified. Invalidate stale replies on lock, disconnect, navigation or session change. When an already verified, device-unlocked Personal vault locks manually or after five idle minutes, immediately discard the key, decrypted content and pending operations. Keep the verification indicator green while starting a fresh authorization check for that same device and session. Continue the 15-second checks while locked. No secret, unlock proof or access deadline carries over from an unlock. Clear the indicator on loss of authority, connectivity or session. A registration lookup or passphrase alone cannot restore it. Only the separate unlock operation performs key agreement and releases an envelope.
++- **Verify while locked.** Registration lookup alone leaves Personal unverified. After approval from another client, offer **Verify device** as soon as the locked phone confirms its registration. Issue a 90-second challenge for an authenticated signature over the verification-only prefix and nonce. Keep the resulting status separate from unlock authority. Follow [W2-01](../define-mobile-onboarding/design.md#w2-01-one-verification-clock) for the approved display design. A three-minute verification ring warns at 36 seconds remaining. Recheck silently every 15 seconds. A deliberate, successful Reverify before expiry may restart the ring. Silent checks and vault lock preserve the original deadline. Expiry ends readiness and requires fresh verification. Invalidate stale replies on lock, disconnect, navigation or session change. When an already verified, device-unlocked Personal vault locks manually or after five idle minutes, immediately discard the key, decrypted content and pending operations. Keep the verification indicator green while starting a fresh authorization check for that same device and session. Continue the 15-second checks while locked. No secret, unlock proof or access deadline carries over from an unlock. Clear the indicator on loss of authority, connectivity or session. A registration lookup or passphrase alone cannot restore it. Only the separate unlock operation performs key agreement and releases an envelope.
+ - **Qualify each client.** A web app installation, Intune assignment, browser profile or offline proof supplies no device-key authority. Where protected storage and per-use verification are unavailable, explain the limitation and offer the authorized passphrase path. Keep S04 offline enrollment separate, including its explicit opt-in, passphrase requirement and 24-hour limit. Shared vault access stays online and independently authorized. No change to agent grants or wallet custody.
+ 
+ ### Standalone directory lifecycle
+@@ -425,7 +425,7 @@
+ 
+ The Personal registration link opens a confirmation page. The user must submit a same-origin form before the OIDC redirect; a cross-origin POST cannot start registration. This prevents an ordinary sign-in or an external link from silently registering a Personal account.
+ 
+-This slice covers configured identities, self-service pairing, web onboarding, and sponsorship state. Self-service Personal registration, billing and paid-plan conversion, and live provider qualification remain open until their separate evidence is recorded.
++This slice covers configured identities, self-service pairing, web onboarding, and sponsorship state. A06 records opt-in Personal registration on the configured primary provider. Billing, paid-plan conversion and live provider qualification still require separate evidence.
+ 
+ ### Standalone support and independent assurance
+ 
+--- a/openspec/changes/expand-openpass-password-manager/proposal.md
++++ b/openspec/changes/expand-openpass-password-manager/proposal.md
+@@ -13,6 +13,7 @@
+ - Preserve Android hardware qualification across restarts and propose explicit biometric compatibility mode for older eligible phones. Keep the device check independent of vault authority.
+ - Integrate openWallet for first-party passkey creation, storage, use, sharing, and transfer. OpenPass displays an opaque passkey reference and hands off through a versioned openWallet contract.
+ - Preserve verified workload identity, a current grant, and exact-request wallet proof for brokered agent use.
++- Align the two Android verification scenarios with the [approved wave-two phone design](../define-mobile-onboarding/design.md#w2-01-one-verification-clock). Only the proposed display and verification lifetime change. Prior hardware results describe the former countdown.
+ 
+ ## Capabilities
+ 
+--- a/openspec/changes/expand-openpass-password-manager/specs/human-password-vault/spec.md
++++ b/openspec/changes/expand-openpass-password-manager/specs/human-password-vault/spec.md
+@@ -419,7 +419,8 @@
+ - **GIVEN** a signed-in owner has an account-registered phone and a locked Personal vault
+ - **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
+ - **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
+-- **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
++- **AND** the client SHALL show a labeled three-minute verification ring with a warning for the last 36 seconds. Automatic authorization checks every 15 seconds SHALL be silent and SHALL NOT extend the ring, session or vault inactivity deadline
++- **AND** a successful explicit **Reverify** completed while verification is still current MAY restart the ring without opening Personal. At expiry or failed authorization the client SHALL clear readiness, ignore old replies and require fresh verification
+ - **AND** cancellation or timeout of the verification challenge, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
+ - **AND** opening Personal with the padlock SHALL require separate fresh authentication and authorization
+ 
+@@ -428,7 +429,7 @@
+ - **GIVEN** a signed-in owner has opened Personal with an enrolled device and the server still authorizes it
+ - **WHEN** the owner locks Personal or the five-minute idle timer locks it
+ - **THEN** openPass SHALL immediately discard the vault key, hide the items, clear sensitive fields and invalidate pending operations
+-- **AND** it SHALL keep **Device verified** green as it starts a fresh check of the same device and session, then resume the 15-second countdown on success without a biometric prompt
++- **AND** while verification is current it SHALL show **Device verified** with the remaining time as it starts a fresh check of the same device and session. A successful check SHALL preserve the original three-minute deadline without another biometric prompt. Neither a lock nor a late reply SHALL restore expired verification
+ - **AND** neither the lock nor its checks SHALL release a key, extend the session or change the last-unlock record. Opening Personal again SHALL require fresh local authentication and online authorization
+ - **AND** a failed check, disconnect, changed scope, revocation, session expiry or sign-out SHALL clear verified status. A late reply SHALL NOT restore it
+ - **AND** if the account or Personal check fails while locking, a late success from the other check SHALL NOT restore device unlock or restart polling. The client SHALL keep the failure visible until the owner retries or connectivity changes
+--- a/openspec/changes/expand-openpass-password-manager/tasks.md
++++ b/openspec/changes/expand-openpass-password-manager/tasks.md
+@@ -43,6 +43,11 @@
+ 
+ - [x] 3.14 Implement deployment-opt-in self-service Personal registration for A06. Verify primary-provider proof, explicit intent, unique durable tenant binding, protected-account collision refusal, restart and backup continuity, and no vault or organization authority on registration. Keep user testing for RC1. See [local and hosted evidence](parity-checklist.md#standalone-family-sponsorship-evidence).
+ 
++[R01](../../../requirements/mobile-speckit-readiness.md#r01) reserves 3.14 for A06 self-service registration in the assembly reference. The local W2-01 design approval moved to 3.16 on 2026-12-28. Its qualification remains open.
++
++- [x] 3.16 Record design approval for [W2-01](../define-mobile-onboarding/design.md#w2-01-one-verification-clock). The revised display requires separate qualification of expiry, warnings, silent checks and lock behavior. Prior results in 3.11 cover the former countdown.
++- [ ] 3.15 During final release testing, qualify the revised display and record new evidence for the cases in 3.16.
++
+ ## 4. Integrate openWallet passkeys
+ 
+ - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [December 21 inventory and compatibility check](../show-openwallet-passkey-availability/tasks.md#consumer-verification-on-ef0159c) for the release dependency.
+--- a/openspec/changes/archive/2026-12-27-improve-chromium-personal-vault/tasks.md
++++ b/openspec/changes/archive/2026-12-27-improve-chromium-personal-vault/tasks.md
+@@ -23,6 +23,6 @@
+ 
+ ## Pinned RC1 source check
+ 
+-The [RC1 source rehearsal](../expand-openpass-password-manager/parity-checklist.md#rc1-pinned-source-rehearsal) extracted assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` with code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`. On that exact source, 51 standalone Chromium browser cases and seven native toolbar cases passed. The toolbar cases covered the popup, revision-2 save, update and fill, cancellation, navigation, form replacement, permission withdrawal, stale revision and Employee isolation. These local container results do not replace attended RC1 or store-distribution checks.
++The [RC1 source rehearsal](../../expand-openpass-password-manager/parity-checklist.md#rc1-pinned-source-rehearsal) extracted assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` with code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`. On that exact source, 51 standalone Chromium browser cases and seven native toolbar cases passed. The toolbar cases covered the popup, revision-2 save, update and fill, cancellation, navigation, form replacement, permission withdrawal, stale revision and Employee isolation. These local container results do not replace attended RC1 or store-distribution checks.
+ 
+ The matching web vault and extension must ship together. Hosted QA, other browsers, screen-reader speech and distribution remain separate checks. The Chrome Web Store listing stays in draft.

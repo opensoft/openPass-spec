@@ -419,7 +419,8 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **GIVEN** a signed-in owner has an account-registered phone and a locked Personal vault
 - **WHEN** the owner chooses **Verify device** and completes the fingerprint or PIN prompt
 - **THEN** openPass SHALL verify the signed challenge and current authorization, display green **Device verified** and keep Personal locked
-- **AND** **Reverify** and the scheduled 15-second check SHALL refresh authorization without opening the vault. The countdown SHALL show time to the next check
+- **AND** the client SHALL show a labeled three-minute verification ring with a warning for the last 36 seconds. Automatic authorization checks every 15 seconds SHALL be silent and SHALL NOT extend the ring, session or vault inactivity deadline
+- **AND** a successful explicit **Reverify** completed while verification is still current MAY restart the ring without opening Personal. At expiry or failed authorization the client SHALL clear readiness, ignore old replies and require fresh verification
 - **AND** cancellation or timeout of the verification challenge, revocation or disconnection SHALL leave the vault locked and clear verification. Reconnection alone SHALL NOT verify or unlock
 - **AND** opening Personal with the padlock SHALL require separate fresh authentication and authorization
 
@@ -428,7 +429,7 @@ After SSO, qualified clients SHALL offer opt-in unlock using a non-exportable, v
 - **GIVEN** a signed-in owner has opened Personal with an enrolled device and the server still authorizes it
 - **WHEN** the owner locks Personal or the five-minute idle timer locks it
 - **THEN** openPass SHALL immediately discard the vault key, hide the items, clear sensitive fields and invalidate pending operations
-- **AND** it SHALL keep **Device verified** green as it starts a fresh check of the same device and session, then resume the 15-second countdown on success without a biometric prompt
+- **AND** while verification is current it SHALL show **Device verified** with the remaining time as it starts a fresh check of the same device and session. A successful check SHALL preserve the original three-minute deadline without another biometric prompt. Neither a lock nor a late reply SHALL restore expired verification
 - **AND** neither the lock nor its checks SHALL release a key, extend the session or change the last-unlock record. Opening Personal again SHALL require fresh local authentication and online authorization
 - **AND** a failed check, disconnect, changed scope, revocation, session expiry or sign-out SHALL clear verified status. A late reply SHALL NOT restore it
 - **AND** if the account or Personal check fails while locking, a late success from the other check SHALL NOT restore device unlock or restart polling. The client SHALL keep the failure visible until the owner retries or connectivity changes
