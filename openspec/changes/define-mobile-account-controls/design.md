@@ -201,3 +201,28 @@ Open [P27–P30 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P28 Trusted devices](coverage.md#p28) · [P28-01…P28-15](specs/mobile-account-controls/spec.md#requirement-p28-trusted-devices) | The account phone and each vault grant have independent lifetimes. Only deliberate verification can renew readiness. | Check the 36-second warning, lock with 35 seconds left and return after expiry. Compare trust, grant and session outcomes. |
 | [P29 Account activity](coverage.md#p29) · [P29-01…P29-10](specs/mobile-account-controls/spec.md#requirement-p29-account-activity) | Ending selected sessions leaves registration intact. A new session cannot join a previous retry set. | Interrupt one of several sign-outs and create a new session. Check the original identities, dates and unresolved result. |
 | [P30 Notification Center](coverage.md#p30) · [P30-01…P30-12](specs/mobile-account-controls/spec.md#requirement-p30-notification-center) | The authenticated inbox resolves events afresh. Push starts off, public text stays generic and required security email remains independent. | Deny push, cross quiet hours, repeat an alert and switch accounts. Verify redaction, delivery choices and no action on read. |
+
+## Deferred MVP review
+
+**Brett approved this design on 2026-12-29 as part of D1–D6. Delivery remains deferred.** On P27.11, keep **Keep my account** available before submission. If the account service cannot describe each retention rule or confirm owner and administrator coverage, identify the missing check and withhold final deletion. In the full design, bind a fresh review and proof to the exact decision. After submission replace the action with a check of the same request. Show closure and category-specific disposal independently. A signed-out receipt omits private data.
+
+[Three decision examples and Spec Kit mapping](../../../specs/009-mobile-account-controls/deferred-mvp.md) · [Joint review D1](../../../requirements/mobile-deferred-mvp.md#decisions). These examples preserve the approved P27-17, P27-18 and P27-22 requirements and current delivery exclusions.
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 06 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Account exit, offline exposure and private alerts.** Keep ownership, account trust, session location and notification delivery as separate decisions. A saved preference may differ from what the phone permits.
+
+The deletion checklist returns to each unresolved responsibility after a handoff. The device page separates online removal from possible offline access. Alert previews start generic, and estimated locations always have a list alternative.
+
+**Dependencies.** Use the signed-in account from 004. A 007 grant, 008 export or 011 ownership transfer settles only its own effect. Carry offline uncertainty to 010. Preserve D1 for final deletion and retained records.
+
+**Before wider use.** Require current ownership and administrator information, authoritative registration results and per-client permission reporting. Keep company-specific controls unavailable pending the Future roster. A policy-approved manual route can still be explained.
+
+[Review all 22 combinations](../../../specs/009-mobile-account-controls/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->

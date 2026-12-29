@@ -1,4 +1,16 @@
 # openPass mobile design catalog
+<!-- deferred-future:start -->
+
+[Deferred Future decisions](mobile-deferred-future.md) · [Combination register](mobile-deferred-future.csv) · **Design approved by Brett on 2026-12-29** · 228 local combinations across 55 previews. All 394 across both products remain deferred for delivery. The approved MVP and Beta decisions and delivery scope are unchanged.
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+[Deferred Beta decisions](mobile-deferred-beta.md) · [Combination register](mobile-deferred-beta.csv) · **Design approved by Brett on 2026-12-29** · 430 local combinations across 91 previews. All 489 across both products remain deferred for delivery. The previous MVP decisions and approved scope are unchanged.
+
+<!-- deferred-beta:end -->
+
+[Deferred MVP decisions](mobile-deferred-mvp.md) · [Passkey decisions](mobile-deferred-mvp.md#passkeys) · **Design approved** · 14 openPass combinations on four screens · 21 across both products. Brett approved D1–D6 on 2026-12-29 for design and specification only. All 21 remain deferred for delivery.
 
 **56 workflows · 14 proposal groups · 778 acceptance scenarios**
 
@@ -91,6 +103,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Adopted criteria M03-01 to M03-05](../openspec/changes/define-mobile-onboarding/specs/mobile-onboarding/spec.md#requirement-03-confirm-your-email)
 
 ### 04 Set up your sign-in method
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [004 · 3 combinations](../specs/004-mobile-onboarding/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-12](#w2-12-work-sign-in-and-account-discovery) · [W2-23](#w2-23-verified-passkey-handoff)
 
@@ -131,6 +148,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Shared acceptance MX-01 through MX-03](../openspec/changes/define-mobile-onboarding/specs/mobile-onboarding/spec.md#requirement-cross-screen-continuity-and-accessibility) cover safe resumption, keyboard access, enlarged text, focus, status and error announcements.
 
 ## 09 My vaults
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [004 · 3 combinations](../specs/004-mobile-onboarding/deferred-beta.md#screen-index) · [010 · 1 combinations](../specs/010-mobile-access-continuity/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-01](#w2-01-one-verification-clock)
 
@@ -219,6 +241,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Workflow and defaults](../openspec/changes/define-mobile-vault-items/design.md#screen-12-new-login) · [Acceptance P05-01 to P05-11](../openspec/changes/define-mobile-vault-items/specs/mobile-vault-items/spec.md#requirement-p05-new-login-and-generator) · [Review checklist](../openspec/changes/define-mobile-vault-items/tasks.md)
 
 ## 13 Payment cards
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [005 · 12 combinations](../specs/005-mobile-vault-items/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-13](#w2-13-card-storage-and-checkout)
 
@@ -309,6 +336,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Workflow and palette](../openspec/changes/define-mobile-organization-and-search/design.md#screen-15-collections) · [Acceptance P11-01 to P11-12](../openspec/changes/define-mobile-organization-and-search/specs/mobile-organization-and-search/spec.md#requirement-p11-collections) · [Review checklist](../openspec/changes/define-mobile-organization-and-search/tasks.md)
 
 ## 16 Smart collections
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [006 · 12 combinations](../specs/006-mobile-organization-and-search/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Design approved · Mobile OpenSpec adopted · Future in the original inventory**
 
@@ -341,6 +373,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Workflow and filter choices](../openspec/changes/define-mobile-organization-and-search/design.md#screen-16-smart-collections) · [Acceptance P12-01 to P12-12](../openspec/changes/define-mobile-organization-and-search/specs/mobile-organization-and-search/spec.md#requirement-p12-smart-collections) · [Review checklist](../openspec/changes/define-mobile-organization-and-search/tasks.md)
 
 ## 17 Identity and addresses
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [005 · 12 combinations](../specs/005-mobile-vault-items/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Design approved · Mobile OpenSpec adopted · Beta in the original inventory**
 
@@ -375,6 +412,11 @@ Open a preview for the full screen or follow its number to the decisions and cri
 [Workflow and address choices](../openspec/changes/define-mobile-vault-items/design.md#screen-17-identity-and-addresses) · [Acceptance P09-01 to P09-12](../openspec/changes/define-mobile-vault-items/specs/mobile-vault-items/spec.md#requirement-p09-identity-and-addresses) · [Review checklist](../openspec/changes/define-mobile-vault-items/tasks.md)
 
 ## 18 Checkout autofill
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [005 · 13 combinations](../specs/005-mobile-vault-items/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-13](#w2-13-card-storage-and-checkout)
 
@@ -647,6 +689,11 @@ The 27 sample states illustrate the adopted workflow. Passwords, website respons
 [Workflow and decisions](../openspec/changes/define-mobile-security-fixes/design.md#screen-23-fix-a-compromised-password) · [Acceptance P22-01 to P22-12](../openspec/changes/define-mobile-security-fixes/specs/mobile-security-fixes/spec.md#requirement-p22-compromised-passwords) · [Review checklist](../openspec/changes/define-mobile-security-fixes/tasks.md)
 
 ## 24 Fix reused passwords
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [012 · 30 combinations](../specs/012-mobile-security-fixes/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-14](#w2-14-interrupted-password-changes)
 
@@ -703,6 +750,11 @@ These 27 states use fictional logins. The preview simulates generation, site cha
 [Workflow and decisions](../openspec/changes/define-mobile-security-fixes/design.md#screen-24-fix-reused-passwords) · [Acceptance P23-01 to P23-12](../openspec/changes/define-mobile-security-fixes/specs/mobile-security-fixes/spec.md#requirement-p23-reused-passwords) · [Review checklist](../openspec/changes/define-mobile-security-fixes/tasks.md)
 
 ## 24A AI password assistant
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [012 · 40 combinations](../specs/012-mobile-security-fixes/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-14](#w2-14-interrupted-password-changes)
 
@@ -983,6 +1035,11 @@ Open **Breach monitoring → Incident history** from [24B](#24b-breach-monitorin
 The five incidents and their outcomes are fictional. These previews describe the design only.
 
 ## 25 Fix weak passwords
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [012 · 39 combinations](../specs/012-mobile-security-fixes/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-14](#w2-14-interrupted-password-changes)
 
@@ -1063,6 +1120,11 @@ Locking hides the review and cancels any outstanding fill approval. After all fo
 These previews use fictional logins, simulated website responses and sample generator settings. They establish no production password rules and make no changes to a website or vault.
 
 ## 26 Fix missing 2FA
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [012 · 48 combinations](../specs/012-mobile-security-fixes/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Design approved · 45 preview states · [Workflow](../openspec/changes/define-mobile-security-fixes/design.md#screen-26-fix-missing-2fa) · [Mobile acceptance P25-01 to P25-11](../openspec/changes/define-mobile-security-fixes/coverage.md#screen-26-fix-missing-2fa)**
 
@@ -1159,6 +1221,11 @@ An outside backup records status only. Locking conceals accounts and clears unco
 This design uses fictional logins, simulated settings, an illustrative QR pattern and sample codes. It never opens a service, requests camera access, reads the clipboard or changes a vault.
 
 ## 27 Recovery readiness
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [012 · 59 combinations](../specs/012-mobile-security-fixes/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Design approved · 45 preview states · [Workflow](../openspec/changes/define-mobile-security-fixes/design.md#screen-27-recovery-readiness) · [Mobile acceptance P26-01 to P26-12](../openspec/changes/define-mobile-security-fixes/coverage.md#screen-27-recovery-readiness)**
 
@@ -1256,6 +1323,8 @@ All accounts, website responses, clipboard actions and code values in these prev
 
 ## 28 Emergency Kit management
 
+**Design approved** · [D2 · Emergency Kit · P31.3](../specs/010-mobile-access-continuity/deferred-mvp.md) · [Joint decisions](mobile-deferred-mvp.md#decisions)
+
 **Wave two approvals** · [W2-10](#w2-10-owner-recovery-and-helper-thresholds) · [W2-15](#w2-15-supported-files-and-kit-recovery)
 
 **Design approved · 48 preview states · [Workflow](../openspec/changes/define-mobile-access-continuity/design.md#screen-28-emergency-kit-management) · [Mobile acceptance P31-01 to P31-13](../openspec/changes/define-mobile-access-continuity/coverage.md#screen-28-emergency-kit-management)**
@@ -1343,6 +1412,11 @@ All accounts, website responses, clipboard actions and code values in these prev
 The 48 states illustrate the original 11 MVP destinations under P31. All prompts, codes, files, printouts and recovery outcomes are simulated.
 
 ## 29 Trusted devices
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [009 · 4 combinations](../specs/009-mobile-account-controls/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-01](#w2-01-one-verification-clock) · [W2-04](#w2-04-session-receipts-and-private-alerts)
 
@@ -1445,6 +1519,11 @@ The 48 states illustrate the original 11 MVP destinations under P31. All prompts
 These simulated states refine the original nine MVP destinations and one Beta offline destination. The preview makes no device, permission, session or vault changes.
 
 ## 30 Offline Mode
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [010 · 69 combinations](../specs/010-mobile-access-continuity/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-07](#w2-07-offline-deadlines-and-backgrounding)
 
@@ -1539,6 +1618,11 @@ These simulated states refine the original nine MVP destinations and one Beta of
 | ![Ordinary removal pauses to resolve pending edits](mobile-previews/30-guard.png) | ![Confirm the affected Personal copy on this phone before removal](mobile-previews/30-disable.png) | ![Only the local enrollment and copy are removed after confirmation](mobile-previews/30-removed.png) |
 
 ## 31 Travel Mode
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [010 · 68 combinations](../specs/010-mobile-access-continuity/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-07](#w2-07-offline-deadlines-and-backgrounding)
 
@@ -1617,6 +1701,11 @@ These simulated states refine the original nine MVP destinations and one Beta of
 | ![Rebuilding a removed Personal copy requires a new deliberate setup in Offline Mode](mobile-previews/31-offline-off.png) | ![An eligible retained copy gets no extra time at the end of travel](mobile-previews/31-preserved.png) | ![Travel Mode is off and the owner can unlock each vault separately](mobile-previews/31-restored.png) |
 
 ## 32 Shared vaults
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [007 · 5 combinations](../specs/007-mobile-sharing/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-05](#w2-05-shared-links-and-independent-copies)
 
@@ -1703,6 +1792,16 @@ These simulated states refine the original nine MVP destinations and one Beta of
 | ![The preview explains that removing the direct role preserves group access](mobile-previews/32-direct.png) | ![Only the direct role is gone and the receipt avoids claiming complete revocation](mobile-previews/32-retained.png) | ![An inherited role routes to group management without a direct role editor](mobile-previews/32-inherited.png) |
 
 ## 33 Family and organization management
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [011 · 23 combinations](../specs/011-mobile-family-and-organization/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [011 · 2 combinations](../specs/011-mobile-family-and-organization/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-02](#w2-02-deletion-and-retained-records) · [W2-03](#w2-03-ownership-and-mandatory-removal) · [W2-12](#w2-12-work-sign-in-and-account-discovery)
 
@@ -1849,6 +1948,13 @@ These simulated states refine the original nine MVP destinations and one Beta of
 **Approved ownership policy.** Restrict successors to active organizers in that household or active admins in that company. Make the outgoing household owner a member and the outgoing company owner an admin. Retain at least one active company admin besides the owner. W2-03 sets default deadlines of seven days for new membership invitations and 24 hours for ownership transfers, subject to shorter policy limits. These states preserve five Beta and seven Future P38 destinations. The previews retain their original recommendation labels. Design and role approval do not authorize implementation or release.
 
 ## 34 Account and settings
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [009 · 5 combinations](../specs/009-mobile-account-controls/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
+
+**Design approved** · [D1 · Final review · P27.11](../specs/009-mobile-account-controls/deferred-mvp.md) · [Joint decisions](mobile-deferred-mvp.md#decisions)
 
 **Wave two approvals** · [W2-01](#w2-01-one-verification-clock) · [W2-02](#w2-02-deletion-and-retained-records) · [W2-03](#w2-03-ownership-and-mandatory-removal) · [W2-04](#w2-04-session-receipts-and-private-alerts) · [W2-06](#w2-06-optional-export-before-deletion) · [W2-12](#w2-12-work-sign-in-and-account-discovery) · [W2-23](#w2-23-verified-passkey-handoff)
 
@@ -1989,6 +2095,11 @@ These simulated states refine the original nine MVP destinations and one Beta of
 Ten original MVP routes include one reuse. The adopted ownership handoff retains its proposed Beta tier. The company example leaves Future company management in its original tier.
 
 ## 35 Account activity
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [009 · 4 combinations](../specs/009-mobile-account-controls/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-04](#w2-04-session-receipts-and-private-alerts)
 
@@ -2015,6 +2126,11 @@ Open Security → Active sessions from Screen 34 or follow a sign-in alert from 
 **Review boundary.** Screen 29 owns trusted-device changes. Location is an optional estimate. A history entry alone cannot authorize session removal.
 
 ## 36 Notification Center
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [009 · 9 combinations](../specs/009-mobile-account-controls/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-04](#w2-04-session-receipts-and-private-alerts) · [W2-16](#w2-16-breach-reports-that-lose-their-source)
 
@@ -2163,6 +2279,11 @@ Open the invitation with the intended account. Verify, decide whether to view, t
 **Review boundary.** P18 enforces the link budget. P02.5 supplies Personal unlock. P04 owns the saved login. Authentication, delivery and saving have independent outcomes.
 
 ## 42 Lost device
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [010 · 3 combinations](../specs/010-mobile-access-continuity/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-07](#w2-07-offline-deadlines-and-backgrounding)
 
@@ -2215,6 +2336,11 @@ Start with Lost my only device. Complete account recovery, regain the existing P
 **Review boundary.** Use established provider recovery, the active Emergency Kit and the Screen 06 qualification rules. Support cannot substitute for missing proof. Screen 42 owns lost-phone containment.
 
 ## 44 Import and export
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [008 · 12 combinations](../specs/008-mobile-data-portability/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-06](#w2-06-optional-export-before-deletion) · [W2-09](#w2-09-portable-backup-and-isolated-restore) · [W2-13](#w2-13-card-storage-and-checkout) · [W2-15](#w2-15-supported-files-and-kit-recovery)
 
@@ -2249,6 +2375,16 @@ Open Import & export from Account or continue from initial setup. Choose an auth
 **Review boundary.** P01 owns first-run setup. Screen 45 owns scheduled copies and recovery into isolation. Passkeys remain in openWallet. A preview format is a proposal for support.
 
 ## 45 Automatic backups and sync
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [008 · 33 combinations](../specs/008-mobile-data-portability/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [008 · 12 combinations](../specs/008-mobile-data-portability/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-07](#w2-07-offline-deadlines-and-backgrounding) · [W2-08](#w2-08-scheduled-backups-and-retention) · [W2-09](#w2-09-portable-backup-and-isolated-restore)
 
@@ -2283,6 +2419,11 @@ Review the last verified backup separately from sync activity. Change a schedule
 **Review boundary.** P36 owns archive inspection and P34 owns pending offline edits. Background execution, destination access and retention limits depend on the selected platform and policy.
 
 ## 46 Assisted recovery
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [011 · 41 combinations](../specs/011-mobile-family-and-organization/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-10](#w2-10-owner-recovery-and-helper-thresholds)
 
@@ -2313,6 +2454,11 @@ Open Recovery plans to configure helpers or request support from a replacement p
 **Review boundary.** Membership or routine administration never appoints a helper. Family and organization examples represent different requests. Approval alone cannot unlock a vault, even where the earlier sketch abbreviates owner proof.
 
 ## 47 Emergency Access
+<!-- deferred-future:start -->
+
+**Deferred Future · Design approved** · [011 · 46 combinations](../specs/011-mobile-family-and-organization/deferred-future.md#screen-index) · [Joint decisions](mobile-deferred-future.md#decisions)
+
+<!-- deferred-future:end -->
 
 **Wave two approvals** · [W2-11](#w2-11-emergency-waiting-and-access-windows)
 
@@ -2343,6 +2489,13 @@ Invite a verified beneficiary to an explicit set of eligible vaults. A later acc
 **Review boundary.** Emergency access does not establish recovery authority or ownership. The private-vault example excludes Family and company vaults. Waiting and access durations are sample policy choices.
 
 ## 48 Passkey sign-in
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [013 · 2 combinations](../specs/013-mobile-wallet-handoffs/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
+
+**Design approved** · [D5 · Passkey details and removal · X01.13 and X01.15](../specs/013-mobile-wallet-handoffs/deferred-mvp.md) · [Joint decisions](mobile-deferred-mvp.md#decisions)
 
 **Wave two approvals** · [W2-23](#w2-23-verified-passkey-handoff)
 
@@ -2377,6 +2530,11 @@ Start at a saved login or a verified site or app request. Open the optional wall
 **Review boundary.** The system provider, relying party and openWallet must support the requested operation. W01 and W03 cover wallet setup and transfer. Screen 34 controls the optional link. openPass stores only an approved reference and allowed display metadata.
 
 ## 49 Agent sign-in via openPass
+<!-- deferred-beta:start -->
+
+**Deferred Beta · Design approved** · [013 · 48 combinations](../specs/013-mobile-wallet-handoffs/deferred-beta.md#screen-index) · [Joint decisions](mobile-deferred-beta.md#decisions)
+
+<!-- deferred-beta:end -->
 
 **Wave two approvals** · [W2-24](#w2-24-independent-agent-sign-in-decisions)
 

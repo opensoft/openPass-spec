@@ -188,3 +188,22 @@ Open [P11–P16 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P14 Two-factor codes](coverage.md#p14) · [P14-01…P14-12](specs/mobile-organization-and-search/spec.md#requirement-p14-two-factor-codes) | The codes shortcut lists only eligible unlocked logins. A displayed code has no authority after access ends. | Filter same-named accounts, cross a rollover and lock one source. Verify private search, current copy and removal of inaccessible results. |
 | [P15 History, archive and trash](coverage.md#p15) · [P15-01…P15-10](specs/mobile-organization-and-search/spec.md#requirement-p15-history-archive-and-trash) | Restore creates a new authorized revision under current field policy. Archive, trash and final deletion retain distinct consequences. | Conflict a restore, deny a restricted revision and lose a deletion reply. Compare history, retention status and shortcuts against the confirmed result. |
 | [P16 Search and shortcuts](coverage.md#p16) · [P16-01…P16-09](specs/mobile-organization-and-search/spec.md#requirement-p16-search-and-shortcuts) | Search and shortcuts resolve current scope through My vaults and reuse each original action’s permission checks. | Cancel an unlock and change a role while a shortcut is open. Check that protected results disappear and no stale action runs. |
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openPass · Future 03 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Smart collections that explain each match.** Propose a private, live rule per vault. Begin in Manage on Screen 15. Preview changes immediately and persist only on Save.
+
+Use named controls for type, collection including Unfiled, tag, favorite, finding, address use, attachments and title. Explain All and Any with text and parentheses. Allow sibling groups at one depth. Keep results distinct by item identity. Never inspect private bodies, codes or contents.
+
+**Dependencies.** Use 004 for the active vault and 005 for authorized item summaries. Recompute after a change, on return and on loss of access. The rule creates no data or authority for sharing.
+
+**Before wider use.** Discard an outdated calculation. A deleted collection cannot be replaced by one of the same name. Keep built-ins immutable, prevent smart-to-smart references and reject names reserved by built-in or manual collections.
+
+[Review all 12 combinations](../../../specs/006-mobile-organization-and-search/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

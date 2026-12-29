@@ -113,3 +113,28 @@ Open [X01–X02 in the adoption record](../../../requirements/mobile-spec-adopti
 | --- | --- | --- |
 | [X01 Passkey sign-in](coverage.md#x01) · [X01-01…X01-14](specs/mobile-wallet-handoffs/spec.md#requirement-x01-passkey-sign-in) | openPass owns the selected login and its optional encrypted reference. openWallet owns account confirmation, keys and ceremonies. A lookup cannot create a link. | Expire a match, change caller, decline linking and unlink locally. Verify a bounded response, unchanged wallet key and deliberate standalone return. |
 | [X02 Agent sign-in via openPass](coverage.md#x02) · [X02-01…X02-13](specs/mobile-wallet-handoffs/spec.md#requirement-x02-agent-sign-in-via-openpass) | An enrolled broker operation requires current wallet authority and independent openPass approval for exactly the same request. A human login alone is ineligible. | Revoke immediately before and after admission. Check zero dispatches before admission, one reconciled result afterward and no credential or reusable session. |
+
+## Deferred MVP review
+
+**Brett approved this design on 2026-12-29 as part of D1–D6. Delivery remains deferred.** On X01.13, distinguish an encrypted saved link from current verification. X01.15 asks which effect the holder intends. Local unlink works without the wallet. Wallet retirement through this flow requires verified use of a distinct replacement for the same account and explicit wallet consent. The site separately confirms deregistration. A pending result never justifies replay. W01-12 and W03-15 continue to govern lookup and retired references.
+
+[Four decision examples and criterion mapping](../../../specs/013-mobile-wallet-handoffs/deferred-mvp.md) · [Cross-product requirements](../../../requirements/mobile-deferred-mvp.md#passkeys). The conditional lookup and sign-in scope does not promote X01.14 or the four deferred MVP rows.
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 14 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Replacement proof and independent sign-in decisions.** Keep passkeys in openWallet. Require verified replacement use before retirement. Keep an agent request unavailable unless the same bounded operation has current, independent authorization in both products.
+
+The holder can check a replacement without deleting a credential. For an agent request, review a private login selection and the permitted result before deciding. Recheck both authorities at use. Distinguish refusal before use, an unknown result after use and confirmed termination.
+
+**Dependencies.** Read 004, 005 and 009 together with 026–029. Review the three W12.9 returns at X02.3 without reclassifying them as openPass source rows. Apply D5 and D6 to X01.14. Keep 013 US1 and SC-001 for association, with US2 and SC-002 for the proof of actual replacement use.
+
+**Before wider use.** All 15 X01 obligations remain open. A lookup lasts at most 60 seconds and cannot authorize a link or sign-in. No X02 operation is enrolled by these examples. Without a separately authorized exact operation, refuse before credential retrieval or upstream contact. No broker dispatch, active agent permission or provider qualification follows.
+
+[Review all 50 combinations](../../../specs/013-mobile-wallet-handoffs/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->

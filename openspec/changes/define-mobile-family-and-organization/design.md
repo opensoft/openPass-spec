@@ -156,3 +156,41 @@ Open [P38–P40 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P38 Family and organizations](coverage.md#p38) · [P38-01…P38-22](specs/mobile-family-and-organization/spec.md#requirement-p38-family-and-organizations) | Membership, group paths, vault control and company custody remain distinct. A transfer changes management only after the intended successor accepts. | Expire invitations and transfers, preserve a direct Editor grant after group removal and compare both parties’ roles after acceptance and mandatory removal. |
 | [P39 Assisted recovery](coverage.md#p39) · [P39-01…P39-13](specs/mobile-family-and-organization/spec.md#requirement-p39-assisted-recovery) | An enrolled plan adds one household helper or two designated organization approvers to owner proof. A stricter minimum wins. Unsupported thresholds stay unavailable. | Count duplicate identities, deny a request and expire one at 24 hours. Check independent approval, a single consumption and no helper access. |
 | [P40 Emergency Access](coverage.md#p40) · [P40-01…P40-14](specs/mobile-family-and-organization/spec.md#requirement-p40-emergency-access) | A beneficiary gets a timed view of selected private vaults only. Acceptance starts no wait. Required notices and the service clock govern release. | Fail a notice, cancel near release and open late across a clock change. Verify the original end time, view-only controls and immediate revocation. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 08 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Ownership transfer and the last administrator.** Keep the two company cases behind the Future company roster even on Beta ownership screens. Household succession retains its distinct approved behavior.
+
+Use Northstar as a fictional organization. Alex transfers to Taylor. If Jamie ceases to qualify, show why Alex cannot leave voluntarily. An enforced company removal still takes effect immediately.
+
+**Dependencies.** Read the confirmed handoff and current administrator coverage separately. Return the result to 009 and D1. Preserve 007 direct grants and owner-only vault decisions, and keep 010 account recovery independent.
+
+**Before wider use.** Require current company membership and owner authority at each decision plus an authorized route for unattended responsibilities. A household transfer or a pending appointment cannot establish company coverage.
+
+[Review all 2 combinations](../../../specs/011-mobile-family-and-organization/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openPass · Future 08 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Company administration, recovery help and emergency viewing.** Keep three entries with independent eligibility. Ordinary administrators manage the company. A recovery helper supplies a decision only. A beneficiary can receive temporary, narrowly scoped viewing only.
+
+For Northstar verify the exact domain and review each applicant. Separate management duties from effective item rights. Require an owner and another active admin after voluntary changes. Preserve the approved household and company ownership policy.
+
+**Dependencies.** Recheck the 007 path comparison and the 009 exit gate using the current roster. Under 010 an eligible phone and current owner proof remain necessary. Neither plan bypasses managed limits or changes passkey custody.
+
+**Before wider use.** Use one authoritative result for each invitation, approval, cancellation and release. Withhold data on unknown identity, notice status, scope, policy, key authority or time. Do not disclose a protected roster to an unmatched person.
+
+[Review all 110 combinations](../../../specs/011-mobile-family-and-organization/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

@@ -239,3 +239,22 @@ Open [P04–P10 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P08 Payment cards](coverage.md#p08) · [P08-01…P08-13](specs/mobile-vault-items/spec.md#requirement-p08-payment-cards) | The initial card profile omits security codes. Earlier optional controls remain outside this profile, including for legacy records and restore. | Open an older restricted record, change policy during editing and attempt import and restore. Check that no code is exposed, propagated or silently deleted. |
 | [P09 Identity and addresses](coverage.md#p09) · [P09-01…P09-12](specs/mobile-vault-items/spec.md#requirement-p09-identity-and-addresses) | Address roles reuse records in one vault. A locally entered identity supplies no verified wallet claim. | Reuse one address across roles, detach one role and edit a conflicting record. Check the affected identities and retained links. |
 | [P10 Checkout autofill](coverage.md#p10) · [P10-01…P10-13](specs/mobile-vault-items/spec.md#requirement-p10-checkout-autofill) | Checkout previews one set of permitted fields for one destination. The owner enters any card security code at the merchant and decides whether to order. | Change shipping, remove a billing grant and switch merchant before fill. Confirm cancellation and absence of code transfer or automatic submission. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 02 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Cards, addresses and checkout.** Review the exact payment and address fields for each recipient. Leave order submission with the owner.
+
+Keep a private billing address on its card unless the owner explicitly chooses a reusable record. Show the source beside each checkout suggestion. Expose a masked field list before the single fill decision, then return control to the merchant.
+
+**Dependencies.** Start with the authorized Personal vault from 004. Preserve P08-12 import restrictions in Next. P08-13 also constrains 006 restore and 008 output even though its standalone operation remains deferred.
+
+**Before wider use.** Require per-field policy and current vault rights. Qualify browser origin, frame and form separately from Android package, signer and target. A failure on one client gives no authority on another.
+
+[Review all 37 combinations](../../../specs/005-mobile-vault-items/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->

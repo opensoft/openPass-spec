@@ -198,3 +198,47 @@ Open [P31–P35 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P33 Replacement phone](coverage.md#p33) · [P33-01…P33-10](specs/mobile-access-continuity/spec.md#requirement-p33-replacement-phone) | Replacement recovers the original Personal vault with owner proof. Enrollment on the new phone is optional and separately confirmed. | Omit each required proof in turn and decline enrollment after recovery. Check that no helper substitutes for owner proof or creates another vault. |
 | [P34 Offline Mode](coverage.md#p34) · [P34-01…P34-15](specs/mobile-access-continuity/spec.md#requirement-p34-offline-mode) | Explicit Personal enrollment is bounded by the earlier of policy expiry and 24 hours from authorized refresh. Neither sync nor verification renews it. | Sleep through expiry, roll time back and reconnect with conflicting edits. Check the lock before display and reconcile each original write. |
 | [P35 Travel Mode](coverage.md#p35) · [P35-01…P35-15](specs/mobile-access-continuity/spec.md#requirement-p35-travel-mode) | Travel exclusion takes priority over local edits and queued work. Ending travel restores only eligible access after an online check. | Reconnect an excluded phone with pending drafts. Check denial before sync, separate cleanup status and fresh offline enrollment. |
+
+## Deferred MVP review
+
+**Brett approved this design on 2026-12-29 as part of D1–D6. Delivery remains deferred.** Keep print separate from private save. For P31.3, warn about queued copies before opening the system sheet. Returning to the app leaves the proposed kit inactive and concealed. Require the owner to collect a readable copy, acknowledge it and activate separately. An unaccounted copy should lead to cancellation before submission. After an uncertain submission, lock Personal, retain both copies and check the original result. Never replay activation.
+
+[Seven print decisions and Spec Kit mapping](../../../specs/010-mobile-access-continuity/deferred-mvp.md) · [Joint review D2](../../../requirements/mobile-deferred-mvp.md#decisions). These examples leave P31.2 and the existing deadlines intact. Printing remains deferred.
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 07 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Offline Personal and lost-device limits.** Separate connection, enrollment, vault lock and time remaining. Recommend explicit selection on each phone with a maximum of 24 hours from its last successful authorized refresh, shortened by policy.
+
+Show a fixed local cutoff beside time left. Backgrounding locks immediately. Five idle minutes or a shorter policy limit also locks. The three-minute device indicator cannot extend access. A passphrase can reopen a still-valid copy. At expiry or after clock uncertainty, require a new online refresh. Never include shared vaults, passkeys, two-factor or recovery codes, sharing, autofill or account controls.
+
+**Dependencies.** Receive the menu from 004 and the device status from 009. Keep the 008 comparison separate from synchronization. Apply travel cleanup only on the effective P35 restriction. Do not infer that travel has been selected for delivery.
+
+**Before wider use.** Require protected storage, a profile-bound enrollment, enforceable passphrase protection, reliable elapsed time, current authority and a specified cleanup result. If any prerequisite is unresolved, leave the client online-only. Review edits and attachment conflicts independently of read access.
+
+[Review all 73 combinations](../../../specs/010-mobile-access-continuity/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openPass · Future 07 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Travel Mode on one phone.** Start with no vault implicitly safe. Let the owner review even an empty set. Confirm the exact local impact and require both an effective restriction and verified cleanup before showing readiness.
+
+Block voluntary loss of pending work. An effective exclusion wins before disclosure or sync, including on reconnect. Retire affected copies, drafts, keys and entry points. Require a fresh online return and rebuild only eligible locked entries.
+
+**Dependencies.** Carry 004 and 005 authority, 008 conflict status and 009 device scope into P35. Apply the approved P34 passphrase, maximum 24 hours from authorized refresh, earlier policy deadlines, immediate background lock and five-minute idle limit. No wallet link is needed.
+
+**Before wider use.** Show an unknown operation as unresolved and look it up in the original context. A confirmed restriction persists through network loss. Do not infer cleanup on another device, erase outside exports or convert ordinary offline expiry into a travel exclusion.
+
+[Review all 68 combinations](../../../specs/010-mobile-access-continuity/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->
