@@ -57,6 +57,12 @@ openPass SHALL match saved sites on an authorized device without sending saved h
 - **WHEN** the catalog is stale or unavailable, or the device cannot perform authorized checks while locked, offline, or suspended
 - **THEN** openPass SHALL show the pending or incomplete status, retain the timestamp of the last successful check, and catch up when an authorized client can resume with a current catalog
 
+#### Scenario: Catalog changes before account-wide coverage is complete
+
+- **WHEN** an authorized vault is checked against a newer catalog than earlier scopes in the same account-wide audit
+- **THEN** openPass SHALL mark those earlier scopes pending and direct the owner to recheck Personal and each pending authorized vault
+- **AND** it SHALL report account-wide completion only after the current catalog, authorized directory and every scope's current inventory receipt reconcile
+
 ### Requirement: Breach monitoring and alerts
 
 openPass SHALL offer private, opt-in monitoring for reported incidents affecting saved services (Screen 24B). Keep verification of the public report, its relevance to an owner and the status of protective actions separate.
