@@ -23,6 +23,6 @@ Verified against the changes based on openPass-code 5b623b2, using loopback HTTP
 
 ## Pinned RC1 source check
 
-The [RC1 source rehearsal](../expand-openpass-password-manager/parity-checklist.md#rc1-pinned-source-rehearsal) extracted assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` with code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`. On that exact source, 51 standalone Chromium browser cases and seven native toolbar cases passed. The toolbar cases covered the popup, revision-2 save, update and fill, cancellation, navigation, form replacement, permission withdrawal, stale revision and Employee isolation. These local container results do not replace attended RC1 or store-distribution checks.
+The [RC1 source rehearsal](../../expand-openpass-password-manager/parity-checklist.md#rc1-pinned-source-rehearsal) extracted assembly `ddcd916ad0fdbfdfe2f5b951e20fa59ff7511dc4` with code `c3ac81fc74636b75d7a1d8fee90a23eded0c23ab`. On that exact source, 51 standalone Chromium browser cases and seven native toolbar cases passed. The toolbar cases covered the popup, revision-2 save, update and fill, cancellation, navigation, form replacement, permission withdrawal, stale revision and Employee isolation. These local container results do not replace attended RC1 or store-distribution checks.
 
 The matching web vault and extension must ship together. Hosted QA, other browsers, screen-reader speech and distribution remain separate checks. The Chrome Web Store listing stays in draft.

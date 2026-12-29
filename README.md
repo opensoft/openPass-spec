@@ -28,6 +28,9 @@ Topic: `xf-project-openpass`.
 
 ## Product design
 
+- [Mobile design catalog and onboarding workflows](requirements/mobile-design-catalog.md)
+- [Adopted mobile requirements and acceptance scenarios](requirements/mobile-spec-adoption.md)
+- [Approved mobile Speckit handoff and dependency order](requirements/mobile-speckit-handoff.md)
 - [Brainstorm overview](ideation/brainstorm/openpass-overview.md)
 - [Agent Credential Broker MVP](specs/001-agent-credential-broker/spec.md)
 - [Implementation plan](specs/001-agent-credential-broker/plan.md)

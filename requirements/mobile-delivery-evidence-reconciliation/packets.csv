@@ -1,0 +1,32 @@
+step,feature,scope,packet,handoff_line,expected_plans,from_first,next_additions,eligible_task_count,eligible_path_count,scope_split_lines,extra_client_split_lines,only_other_clients_lines,keep_here_on_shared_lines,exclude_from_this_packet,shared_line_plans,guard_only,conditional,gate_lines,assignment,collection,evidence,execution
+01,004-mobile-onboarding,First,F-004-WEB,2,82,82,0,21,14,5,,,,,0,4,0,2 3 4 5,Unassigned,On hold,open,deferred
+01,004-mobile-onboarding,First,F-004-VAULT,3,99,99,0,21,14,5,,,,,0,4,0,2 3 4 5,Unassigned,On hold,open,deferred
+01,004-mobile-onboarding,Through Next,N-004-WEB,16,94,82,12,22,14,,,,,,0,4,0,2 3 4 5,Unassigned,On hold,open,deferred
+01,004-mobile-onboarding,Through Next,N-004-VAULT,17,99,99,0,21,14,,162,,162 004/T006 004/T008 004/T009 004/T010 004/T011 004/T013,162 004/T012,57,4,0,2 3 4 5,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,First,F-005-WEB,4,48,48,0,12,7,,,,,,0,0,0,6 7 8,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,First,F-005-VAULT,5,29,29,0,10,7,,19,,19 005/T006 005/T008,19 005/T009 005/T010,29,0,0,6 7 8,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,First,F-005-FILL,6,19,19,0,10,7,,19,,19 005/T009 005/T010,19 005/T006 005/T008,19,0,0,6 7 8,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,Through Next,N-005-WEB,18,61,48,13,19,13,178,,,,,0,1,0,6 7 8,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,Through Next,N-005-VAULT,19,29,29,0,10,7,,176,177 178 182 183 184 185,176 005/T006 005/T008,176 005/T009 005/T010 | 177 005/T012 005/T014 | 178 005/T016 | 182 005/T015 | 183 005/T013 | 184 005/T020 | 185 005/T017,29,0,0,6 7 8,Unassigned,On hold,open,deferred
+02,005-mobile-vault-items,Through Next,N-005-FILL,20,19,19,0,10,7,,176,177 178 182 183 184 185,176 005/T009 005/T010,176 005/T006 005/T008 | 177 005/T012 005/T014 | 178 005/T016 | 182 005/T015 | 183 005/T013 | 184 005/T020 | 185 005/T017,19,0,0,6 7 8,Unassigned,On hold,open,deferred
+03,006-mobile-organization-and-search,First,F-006-WEB,7,27,27,0,12,11,32 36,,,,,0,0,0,9 10 11,Unassigned,On hold,open,deferred
+03,006-mobile-organization-and-search,Through Next,N-006-WEB,21,92,27,65,20,15,189,,,,,0,0,0,9 10 11,Unassigned,On hold,open,deferred
+04,007-mobile-sharing,Through Next,N-007-WEB,22,150,0,150,21,15,,,,,,0,0,0,12 13 14,Unassigned,On hold,open,deferred
+05,008-mobile-data-portability,Through Next,N-008-WEB,23,57,0,57,19,15,221,,,,,0,6,0,15 16 17,Unassigned,On hold,open,deferred
+06,009-mobile-account-controls,First,F-009-WEB,8,125,125,0,21,15,,,,,,0,18,0,18 19 20,Unassigned,On hold,open,deferred
+06,009-mobile-account-controls,First,F-009-VAULT,9,141,141,0,21,15,,,,,,0,18,0,18 19 20,Unassigned,On hold,open,deferred
+06,009-mobile-account-controls,Through Next,N-009-WEB,24,136,125,11,21,15,,,,,,0,18,0,18 19 20,Unassigned,On hold,open,deferred
+06,009-mobile-account-controls,Through Next,N-009-VAULT,25,141,141,0,21,15,,,,,,0,18,0,18 19 20,Unassigned,On hold,open,deferred
+07,010-mobile-access-continuity,First,F-010-WEB,10,120,120,0,15,10,,,,,,0,0,0,21 22 23,Unassigned,On hold,open,deferred
+07,010-mobile-access-continuity,First,F-010-VAULT,11,125,125,0,15,10,,,,,,0,0,0,21 22 23,Unassigned,On hold,open,deferred
+07,010-mobile-access-continuity,Through Next,N-010-WEB,26,120,120,0,15,10,,,,,,0,0,0,21 22 23,Unassigned,On hold,open,deferred
+07,010-mobile-access-continuity,Through Next,N-010-VAULT,27,125,125,0,15,10,,,,,,0,0,0,21 22 23,Unassigned,On hold,open,deferred
+08,011-mobile-family-and-organization,Through Next,N-011-WEB,28,26,0,26,13,11,263,,,,,0,0,0,24 25 26,Unassigned,On hold,open,deferred
+09,012-mobile-security-fixes,First,F-012-WEB,12,7,7,0,8,7,,,,,,0,7,0,27 28 29,Unassigned,On hold,open,deferred
+09,012-mobile-security-fixes,First,F-012-VAULT,13,7,7,0,8,7,,,,,,0,7,0,27 28 29,Unassigned,On hold,open,deferred
+09,012-mobile-security-fixes,Through Next,N-012-WEB,29,105,7,98,16,15,284,,,,,0,9,0,27 28 29,Unassigned,On hold,open,deferred
+09,012-mobile-security-fixes,Through Next,N-012-VAULT,30,7,7,0,8,7,,,281 282 283 284 290 291 292 293,,281 012/T003 | 282 012/T004 | 283 012/T007 | 284 012/T008 | 290 012/T006 | 291 012/T005 | 292 012/T013 | 293 012/T009,0,7,0,27 28 29,Unassigned,On hold,open,deferred
+14,013-mobile-wallet-handoffs,First,F-013-WEB,14,14,14,0,8,7,144,,,,,0,14,0,30 31 32 33,Unassigned,On hold,open,deferred
+14,013-mobile-wallet-handoffs,First,F-013-VAULT,15,15,15,0,8,7,144,,,,,0,15,0,30 31 32 33,Unassigned,On hold,open,deferred
+14,013-mobile-wallet-handoffs,Through Next,N-013-WEB,31,40,14,26,13,11,,,,,,0,14,26,30 31 32 33,Unassigned,On hold,open,deferred
+14,013-mobile-wallet-handoffs,Through Next,N-013-VAULT,32,37,15,22,13,11,,,,,,0,15,22,30 31 32 33,Unassigned,On hold,open,deferred
