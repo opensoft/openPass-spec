@@ -188,6 +188,48 @@ Open [P11–P16 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P14 Two-factor codes](coverage.md#p14) · [P14-01…P14-12](specs/mobile-organization-and-search/spec.md#requirement-p14-two-factor-codes) | The codes shortcut lists only eligible unlocked logins. A displayed code has no authority after access ends. | Filter same-named accounts, cross a rollover and lock one source. Verify private search, current copy and removal of inaccessible results. |
 | [P15 History, archive and trash](coverage.md#p15) · [P15-01…P15-10](specs/mobile-organization-and-search/spec.md#requirement-p15-history-archive-and-trash) | Restore creates a new authorized revision under current field policy. Archive, trash and final deletion retain distinct consequences. | Conflict a restore, deny a restricted revision and lose a deletion reply. Compare history, retention status and shortcuts against the confirmed result. |
 | [P16 Search and shortcuts](coverage.md#p16) · [P16-01…P16-09](specs/mobile-organization-and-search/spec.md#requirement-p16-search-and-shortcuts) | Search and shortcuts resolve current scope through My vaults and reuse each original action’s permission checks. | Cancel an unlock and change a role while a shortcut is open. Check that protected results disappear and no stale action runs. |
+
+## Implementation handoff review · 2026-12-30
+
+This completes the specification and authority review in task 3.1. The
+[acceptance map](../../../specs/006-mobile-organization-and-search/acceptance.md)
+contains 67 distinct P11–P16 cases, with no adopted case excluded. The
+[shared interaction rules](#shared-interaction-rules) apply to each route,
+including reused destinations. They require named controls, text equivalents,
+focus restoration, no-write cancellation, reconciliation of uncertain effects
+and dismissal of protected state on access loss. These are design obligations,
+not observations from a supported client.
+
+| Path | Accessible result | Cancellation and uncertain response | Loss of authorization |
+| --- | --- | --- | --- |
+| P11 manual collections | P11-12 names icon, color, selection, count and move result without relying on color. | P11-01 and P11-03 leave drafts and cancelled moves unchanged; P11-11 reconciles an interrupted move before retry or success. | P11-09 and P11-11 recheck current memberships and access; a late move or Undo cannot alter another vault or restricted item. |
+| P12 Smart collections | P12-12 names group controls, filter actions, counts and errors; P12-07 explains a match without opening its item. | P12-05, P12-09 and P12-10 preserve the saved rule on Cancel; P12-11 reconciles an interrupted save and blocks a competing revision. | P12-03 and P12-11 clear disallowed results and drafts and refuse stale writes; restricted items contribute no hints or counts. |
+| P13 factor setup and fill | P13-12 labels actions, expiry and non-secret status without speaking hidden values or every timer tick. | P13-02 and P13-10 discard or defer uncommitted setup; P13-06 reconciles a lost save reply, while P13-09 never submits or retries a filled code for the owner. | P13-08 and P13-12 recheck the exact login, caller, form, revision and current request; lock or permission loss retires pending fill and setup. |
+| P14 code list | P14-12 names scope and per-login Show, Hide and Copy and restores focus when a row disappears. | P14-07 never queues a copy across rollover; P14-08 reports a failed copy without claiming success. | P14-03 and P14-04 remove rows, counts, query and pending copy when a source locks or access ends; a narrowed scope never widens silently. |
+| P15 history and lifecycle | P15-05 names the item, vault, selected versions and permitted changed fields; P15-09 announces pending or final disposition without values. | P15-04 preserves the item on Cancel; P15-06 blocks a conflicting restore; P15-09 resolves a lost deletion reply before a final receipt. | P15-05, P15-06 and P15-08 enforce current field and destination policy, hide restricted historical values and refuse a restore after grant loss. |
+| P16 search and shortcuts | P16-04 labels source and scope; P16-09 distinguishes an empty authorized result from unavailable sources in text. | P16-07 cancels a dismissed or changed-role action; P16-08 returns after a cancelled unlock without switching scope. | P16-03, P16-07 and P16-08 clear protected results and reject late shortcuts after lock or role change. |
+
+The original [route inventory](coverage.md) has 15 MVP, 12 Beta and one Future
+preview. P12 remains Future; the mixed P14 and P15 routes retain their source
+labels. This review does not promote a route to release readiness. The
+[006 feature plan](../../../specs/006-mobile-organization-and-search/plan.md)
+depends on 004 sign-in and 005 saved item authority. Current openPass-code main
+[`c3ac81f`](https://github.com/opensoft/openPass-code/tree/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab)
+contains vault, item and TOTP code paths; file presence does not establish
+P11–P16 behavior on responsive web or signed Android. Standalone code use
+requires no openWallet connection, and passkey custody remains in openWallet.
+
+For task 3.2, assign each case in the acceptance map to its corresponding
+delivery package: P11-01–12 manual membership and Undo; P12-01–12 rule
+evaluation and explanation; P13-01–12 site-confirmed factor setup, code fill
+and separate recovery storage; P14-01–12 current code list, rollover and copy;
+P15-01–10 history, archive, trash and uncertain deletion; P16-01–09 scoped
+search and shortcuts. Record the supported client and build, source vault and
+role, action, observed effect, denial or interruption and redacted result for
+each case. Responsive web checks, signed Android checks and release acceptance
+are separate evidence. Apple testing is deferred, and physical user testing
+waits for RC1. The delivery owner and client builds are not selected, so task
+3.2 remains open; task 3.3 still needs product and security review.
 <!-- deferred-future:start -->
 
 ## Deferred Future review
