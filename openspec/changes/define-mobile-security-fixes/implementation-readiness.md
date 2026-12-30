@@ -159,11 +159,12 @@ partial browser result does not mark any P21 scenario complete.
 ## P21 scoped assessment model (partial)
 
 The [scoped security model PR](https://github.com/opensoft/openPass-code/pull/146)
-at `02ab50762f08f63a949484d6a6503468808e71f9` builds a protected
+at `d64f74f87363c679e6c504a759d8937eb6309184` builds a protected
 assessment from stable vault and item identities. It counts overlapping
 findings once, limits reuse relationships to the chosen unlocked and permitted
 scope, excludes archived, trashed and restricted logins, and returns no names
-or counts if all vaults or the selected vault are locked. The existing Personal
+or counts if all vaults or the selected vault are locked or lose permission.
+It excludes inaccessible items before opening their secrets. The existing Personal
 scan uses the model for completed weak and reused counts and gives a non-secret
 reason for a weak password. Local type, syntax and focused model checks passed.
 Hosted browser and SonarCloud results for this exact head are pending.
