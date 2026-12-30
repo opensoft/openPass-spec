@@ -17,7 +17,7 @@
 
 [Required inputs and failure responses](readiness.md#evidence-from-predecessors) · [Task references for both sides](../../requirements/mobile-delivery-planning/dependencies.csv)
 
-Before implementation, identify the delivery owner and selected scope, record exclusions and obtain product and security review. The checks in [OpenSpec 3.1, 3.2, 3.3](../../openspec/changes/define-mobile-sharing/tasks.md#3-prepare-a-separate-implementation-handoff) remain open. A design example may use a fictional result. The corresponding integration stays unconfirmed until the owning service supplies current evidence.
+Before implementation, identify the delivery owner and selected scope, record exclusions and obtain product and security review. [OpenSpec 3.1](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review) is a completed specification review; [3.2 and 3.3](../../openspec/changes/define-mobile-sharing/tasks.md#3-prepare-a-separate-implementation-handoff) remain open. A design example may use a fictional result. The corresponding integration stays unconfirmed until the owning service supplies current evidence.
 
 ## Delivery sequence
 

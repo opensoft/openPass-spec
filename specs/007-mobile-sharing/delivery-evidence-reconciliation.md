@@ -53,6 +53,6 @@ These are route-level comparisons. Check each client in [comparisons](../../requ
 
 **[Rechecks](../../requirements/mobile-delivery-evidence-reconciliation/rechecks.csv)** · New in Next 5. Trace the affected plans in both scopes before any reuse.
 
-Keep [mobile items 3.1, 3.2, 3.3](../../openspec/changes/define-mobile-sharing/tasks.md) open. Use the [existing transfer sheet](../../requirements/mobile-delivery-evidence-handoff/transfer.md) only under future authorization. Identify the disputed record, applicable version, confirmed and uncertain effects, responsible authority and next permitted lookup.
+The [3.1 specification review](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review) is complete; keep [mobile items 3.2 and 3.3](../../openspec/changes/define-mobile-sharing/tasks.md) open. Use the [existing transfer sheet](../../requirements/mobile-delivery-evidence-handoff/transfer.md) only under future authorization. Identify the disputed record, applicable version, confirmed and uncertain effects, responsible authority and next permitted lookup.
 
 Previous [006](../006-mobile-organization-and-search/delivery-evidence-reconciliation.md) · Next [008](../008-mobile-data-portability/delivery-evidence-reconciliation.md)
