@@ -155,3 +155,23 @@ This is still not a full P21-03 result. The cross-vault dashboard, all-locked
 state, source-specific partial coverage, and both Android client observations
 remain unverified. Physical Android and user testing remain at RC1. This
 partial browser result does not mark any P21 scenario complete.
+
+## P21 scoped assessment model (partial)
+
+The [scoped security model PR](https://github.com/opensoft/openPass-code/pull/146)
+at `02ab50762f08f63a949484d6a6503468808e71f9` builds a protected
+assessment from stable vault and item identities. It counts overlapping
+findings once, limits reuse relationships to the chosen unlocked and permitted
+scope, excludes archived, trashed and restricted logins, and returns no names
+or counts if all vaults or the selected vault are locked. The existing Personal
+scan uses the model for completed weak and reused counts and gives a non-secret
+reason for a weak password. Local type, syntax and focused model checks passed.
+Hosted browser and SonarCloud results for this exact head are pending.
+
+This is a model and Personal-page result, not a cross-vault dashboard or a
+completed P21-01, P21-03, P21-04 or P21-07 scenario. The current pages still
+hold Personal, Employee and shared vault sessions separately; they do not yet
+feed one authorized, live multi-vault review. A site-breach hint is not proof
+of a compromised password, and account 2FA and service recovery readiness
+have no confirmed source here. No cross-vault password comparison value is
+persisted. Physical Android and user testing remain at RC1.
