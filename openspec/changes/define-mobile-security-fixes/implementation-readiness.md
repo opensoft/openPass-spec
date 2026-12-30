@@ -112,7 +112,7 @@ document review.
 
 ## Initial P21 implementation evidence (partial)
 
-The [Personal credential-health draft](https://github.com/opensoft/openPass-code/pull/144)
+The [Personal credential-health PR](https://github.com/opensoft/openPass-code/pull/144)
 at `6f6f58ba9686795e81425a82d3e3504a2ae9ded8` separates an empty
 Personal login set from no findings and explicitly names checks left
 incomplete with and without a selected site catalog. Its browser regression
@@ -125,7 +125,7 @@ live breach source, account 2FA or recovery readiness.
 Local type checking and syntax checks passed. The local Chromium run could
 not launch because this WSL image lacks `libnspr4.so`. The
 [hosted non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/52850510168)
-passed at the exact draft head, including the [Chromium accessibility
+passed at the exact code head, including the [Chromium accessibility
 step](https://github.com/opensoft/openPass-code/actions/runs/52850510168/job/163606676063)
 covering the new empty, clean and finding states, core tests, Firefox, Edge,
 Windows, trusted-device and Android build jobs. The
