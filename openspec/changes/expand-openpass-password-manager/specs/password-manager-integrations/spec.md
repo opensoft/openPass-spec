@@ -203,6 +203,12 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **THEN** openPass SHALL offer an owner-clicked handoff only to the validated saved HTTPS origin in a new tab without an opener or referrer; it SHALL send no saved account, password, candidate or MFA code in that handoff
 - **AND** A malformed, non-HTTPS or credential-bearing saved address SHALL receive no site link. The user SHALL confirm the site's current password before updating the saved login; the handoff SHALL NOT count as a verified change.
 
+#### Scenario: Prepare an approved site change
+
+- **WHEN** the owner starts an approved account on a qualified versioned site adapter
+- **THEN** openPass SHALL recheck the current vault, saved item revision, account, HTTPS origin and adapter, generate a site-rule password locally, and persist an encrypted pending attempt before handing either password to the adapter
+- **AND** stale approval, invalid site rules, a failed or uncertain pending write, or a locked vault SHALL stop the site flow. A pending write whose reply was lost SHALL remain available for explicit recovery without submitting a change.
+
 #### Scenario: Verify a supported password change
 
 - **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
