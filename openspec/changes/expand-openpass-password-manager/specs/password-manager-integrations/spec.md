@@ -98,6 +98,7 @@ openPass SHALL offer private, opt-in monitoring for reported incidents affecting
 - **WHEN** the owner explicitly chooses browser or Android device notices
 - **THEN** openPass SHALL request that device's operating-system notification permission from that action and keep external delivery off if the permission is denied, dismissed or unavailable. A catalog refresh or saved finding alone SHALL NOT prompt for permission.
 - **AND** The notice title, body, replacement tag and tap target SHALL contain no site, account, vault, incident or source detail. A tap SHALL return to the ordinary sign-in entry point, where current authorization and unlock are checked before showing any incident.
+- **AND** Because the generic tap target carries no vault or incident identity, return to a neutral in-app review entry. Do not automatically open one current case on the strength of a different notice. Require an explicit vault choice and check current authorization, unlock, consent, source, saved-site scope and delivery before opening protected history.
 
 #### Scenario: S08-B04b Retry an uncertain notification
 
