@@ -37,7 +37,8 @@ dismissal, an owner report labelled as such, or a partial result.
   cases. No live catalog, notification channel or incident completion is
   established by this review.
 - All original P21–P26 routes remain Beta. The deferred Beta review refines
-  those cases; it does not promote any route to MVP or authorize implementation.
+  those cases; that review alone does not promote any route to MVP or approve
+  this implementation handoff.
 
 ## Current dependency and client check
 

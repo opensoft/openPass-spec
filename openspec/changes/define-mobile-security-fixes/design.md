@@ -344,7 +344,7 @@ This is a source inventory at [openPass-code `c3ac81f`](https://github.com/opens
 
 All **99 adopted scenarios remain selected with no exclusions**: P21 has 27, P22 has 26, P23 has 12, P24 has 11, P25 has 11 and P26 has 12. The [acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md) gives a planned observation for each ID. Delivery evidence must pair each ID with a client and build, authorized vault scope and source revision, observed result, and the relevant cancellation, interruption or loss-of-authorization result. Record code or hosted checks separately from signed-device and release evidence. An unavailable predecessor is an explicit blocked case, not a pass or an excluded scenario.
 
-The delivery owner and selected client builds are not yet named. Task 3.2 remains open for that decision and dependency qualification. Task 3.3 still requires product and security review before implementation; this inventory neither approves delivery nor promotes any Beta route.
+The [implementation handoff](implementation-readiness.md#current-dependency-and-client-check) names Brett as delivery owner, maps evidence for all 99 scenarios and records his product and security handoff approval on 2026-12-30. Tasks 3.2 and 3.3 are complete as planning and review decisions. Selected Android builds and predecessor behavior still need qualification before any mobile acceptance claim; this inventory does not approve a deployment or promote any Beta route.
 <!-- deferred-beta:start -->
 
 ## Deferred Beta review
