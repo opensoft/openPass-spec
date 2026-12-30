@@ -63,7 +63,9 @@ browser and service checks can qualify policy and UI behavior; the signed
 Android build and attended physical-device checks at RC1 must qualify device
 behavior. Apple testing stays deferred to a future release and its cases stay
 unverified. No adopted P21–P26 scenario is excluded. The delivery owner and
-product/security reviewers are not yet named for this feature.
+product/security reviewer for this feature are Brett, as designated in the
+current planning discussion on 2026-12-30. Naming the reviewer does not
+record product or security approval of implementation.
 
 ## Planned evidence for all adopted scenarios
 
@@ -91,12 +93,13 @@ The existing [feature plan](../../../specs/012-mobile-security-fixes/plan.md#rev
 names 005, 006, 009 and 010 as direct predecessors. The
 [acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md) already
 assigns a planned observation to each of the 99 scenarios. Those are planned
-checks, not observed results. The dependency and case map above identifies
-the current baseline and proposed non-Apple evidence. Task 3.2 remains open
-until a delivery owner is named and the selected clients' predecessor behavior
-is qualified; source presence and the ordinary main CI run are insufficient.
-The S08 source and delivery dependency must be reviewed separately at its
-then-current head.
+checks, not observed results. The dependency and case map above rechecks the
+current baseline, names the delivery owner and assigns evidence to all 99
+scenarios without an exclusion; this closes the planning work in task 3.2.
+Source presence and ordinary main CI are insufficient to claim predecessor
+behavior on either selected Android client. That qualification remains a
+delivery gate, and the S08 source and delivery dependency must be reviewed
+separately at its then-current head.
 
 Task 3.3 still needs product and security review before implementation. Later
 qualification must record client, version, scenario and observed result,
