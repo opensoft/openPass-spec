@@ -64,8 +64,10 @@ Android build and attended physical-device checks at RC1 must qualify device
 behavior. Apple testing stays deferred to a future release and its cases stay
 unverified. No adopted P21–P26 scenario is excluded. The delivery owner and
 product/security reviewer for this feature are Brett, as designated in the
-current planning discussion on 2026-12-30. Naming the reviewer does not
-record product or security approval of implementation.
+current planning discussion on 2026-12-30. Brett then approved the product
+and security implementation handoff. This approval permits implementation
+planning against the adopted scenarios; it is not a client, device, live
+source, site-adapter or release acceptance result.
 
 ## Planned evidence for all adopted scenarios
 
@@ -101,8 +103,8 @@ behavior on either selected Android client. That qualification remains a
 delivery gate, and the S08 source and delivery dependency must be reviewed
 separately at its then-current head.
 
-Task 3.3 still needs product and security review before implementation. Later
-qualification must record client, version, scenario and observed result,
+Task 3.3 records Brett's product and security handoff approval on 2026-12-30.
+Later qualification must record client, version, scenario and observed result,
 including denied, interrupted and unknown outcomes. Keyboard, enlarged-text
 and screen-reader checks remain product evidence, not a result of this
 document review.
