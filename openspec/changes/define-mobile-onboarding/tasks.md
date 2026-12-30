@@ -21,8 +21,8 @@
 ## 2. Reconcile and hand off before implementation
 
 - [x] 2.1 Reconcile the two Android countdown scenarios with M06-06 and M06-07 in the mobile specification. Preserve original qualification evidence. [W2-01](design.md#w2-01-one-verification-clock) is approved for design.
-- [ ] 2.2 Compare [W2-12](design.md#w2-12-work-sign-in-and-account-discovery) with the enabled identity policy. Record allowed providers and any remaining restrictions for M02 through M04 before declaring support.
-- [ ] 2.3 Confirm the [W2-15 client and file matrix](../define-mobile-data-portability/design.md#eligible-files-and-client-limits) against actual platform support. Keep unsupported versions unavailable and record observed outcomes for M07 and M08 separately.
+- [ ] 2.2 Compare [W2-12](design.md#w2-12-work-sign-in-and-account-discovery) with the enabled identity policy. Record allowed providers and any remaining restrictions for M02 through M04 before declaring support. The [scoped comparison](identity-policy-review.md) records the hosted QA primary route and code-level provider rules; the protected account policy, work membership and M02–M04 mobile flow still need qualification.
+- [ ] 2.3 Confirm the [W2-15 client and file matrix](../define-mobile-data-portability/design.md#eligible-files-and-client-limits) against actual platform support. Keep unsupported versions unavailable and record observed outcomes for M07 and M08 separately. The [source-level comparison](file-support-review.md) identifies admitted browser formats and client gaps; device and output evidence remain due at RC1.
 - [ ] 2.4 When implementation is authorized, confirm the final feature identity and review the planned checks for every screen and MX scenario against the supported clients. Keep implementation tasks in that feature.
 - [ ] 2.5 At final release testing, link observed results for the supported non-Apple clients, including accessible navigation, interrupted actions and standalone use without openWallet. Leave untested cases open.
 
