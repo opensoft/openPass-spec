@@ -44,6 +44,24 @@ screen from dropping route-specific checks.
 
 ## Remaining handoff gates
 
+### Current dependency and evidence check · 2026-12-30
+
+The [code main snapshot](https://github.com/opensoft/openPass-code/tree/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab) contains the web vault, item controls and types, password generator, checkout client, Android vault activity and separate Android Autofill service. Their presence is a starting boundary, not proof that P04–P10 is implemented. The 004 onboarding dependency is still open for configured work sign-in and account discovery (M02–M04) and file/kit client qualification (M07–M08); see the [current 004 comparison](https://github.com/opensoft/openPass-spec/pull/131). Start no P04–P10 implementation that assumes those paths are qualified. Keep standalone password use independent of openWallet and passkeys in openWallet.
+
+The [planned acceptance map](../../../specs/005-mobile-vault-items/acceptance.md) has one distinct check for every adopted scenario: P04 10, P05 11, P06 12, P07 12, P08 13, P09 12 and P10 13, for 83 total. Each check links to its scenario and states a visible observation. Use the following evidence packages when a delivery owner is named; a package passes only after its linked individual checks have observed results.
+
+| Scenarios | Planned evidence package | Client and release boundary |
+| --- | --- | --- |
+| P04-01–10 | Masked read, timed reveal, clipboard ownership, edit revision, uncertain save, cancellation, access loss and accessible result. | Responsive web vault first; signed Android vault separately at RC1. |
+| P05-01–11 | Generator modes and limits, draft-only candidate, duplicate review, one confirmed save, missing reply and changed destination. | Responsive web vault first; signed Android vault separately at RC1. |
+| P06-01–12 | Exact browser origin and form, one-account approval, single fill, capture and update CAS; independent Android package and current signer checks, cancellation and late reply refusal. | Browser extension and Android Autofill are distinct claims. Hosted browser checks do not qualify the signed phone; physical Android acceptance remains at RC1. |
+| P07-01–12 | Note field policy, protected attachment preview and export, interrupted replacement, no-write cancellation, revocation and accessibility. | Web vault and signed Android vault need separate observations. |
+| P08-01–13 | Card field policy and masked view, restricted security-code refusal for new and legacy records, import/restore boundaries, conflict and loss of authority. | Beta item scope; no security-code storage or transfer. Do not infer checkout qualification from card storage. |
+| P09-01–12 | Address reuse, link and detach, atomic identity/address save, conflicting revision, restricted field disclosure and accessible selection. | Beta item scope; local identity data is not a verified openWallet claim. |
+| P10-01–13 | One verified merchant and field preview, omissions, changed destination or policy, uncertain fill, cancellation and no automatic purchase. | Beta checkout scope; browser and any later native Android checkout require separate target qualification. |
+
+Record each supported client and version, starting authority, action, observed effect and redacted result against its existing check. Keep absent clients and prerequisites marked pending; do not convert a hosted simulation into physical qualification. Apple testing and user testing are deferred to a future release and RC1 respectively. The Chrome Web Store listing stays draft and the live pilot stays closed. The engineering delivery owner is not yet assigned, and product and security review remain separate gates.
+
 The [feature plan](../../../specs/005-mobile-vault-items/plan.md) depends on
 004 sign-in and an authorized unlocked Personal vault. The
 [acceptance map](../../../specs/005-mobile-vault-items/acceptance.md) contains
