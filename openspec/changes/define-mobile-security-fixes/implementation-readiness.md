@@ -41,9 +41,17 @@ dismissal, an owner report labelled as such, or a partial result.
 
 ## Remaining handoff gates
 
-Task 3.2 still needs a current dependency check, named delivery owner, selected
-scenario-to-evidence plan and explicit exclusions. Task 3.3 still needs product
-and security review before implementation. Later qualification must record
-client, version, scenario and observed result, including denied, interrupted
-and unknown outcomes. Keyboard, enlarged-text and screen-reader checks remain
-product evidence, not a result of this document review.
+The existing [feature plan](../../../specs/012-mobile-security-fixes/plan.md#review-sequence)
+names 005, 006, 009 and 010 as direct predecessors. The
+[acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md) already
+assigns a planned observation to each of the 99 scenarios. Those are planned
+checks, not observed results. Before task 3.2 can close, recheck which
+predecessor behavior is actually available on each selected client, name a
+delivery owner, and record the selected evidence set and any exclusions.
+The S08 source and delivery dependency must be reviewed separately.
+
+Task 3.3 still needs product and security review before implementation. Later
+qualification must record client, version, scenario and observed result,
+including denied, interrupted and unknown outcomes. Keyboard, enlarged-text
+and screen-reader checks remain product evidence, not a result of this
+document review.
