@@ -229,6 +229,8 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **WHEN** the approved site requests MFA during the password change or verification and openPass has an authorized TOTP setup key linked to that exact account, or the user supplies a current code for the challenge
 - **THEN** openPass SHALL submit the fresh code only to the active challenge on the approved HTTPS origin and continue the same upgrade once the site accepts it
 - **AND** openPass SHALL keep codes and setup keys out of reports and logs
+- **AND** it SHALL persist an encrypted challenge-pending stage before prompting for a supplied code, recheck the active pending attempt, current item, exact site document, account and challenge deadline after the user responds, and send the code at most once for that challenge
+- **AND** a cancelled, expired, mismatched or redirected challenge, a locked vault, or a rejected code SHALL leave the old vault revision unchanged for explicit recovery. A successful MFA response SHALL still require separate verification that the site accepts the candidate password for the approved account before promotion.
 
 #### Scenario: Hand off or recover an incomplete change
 
