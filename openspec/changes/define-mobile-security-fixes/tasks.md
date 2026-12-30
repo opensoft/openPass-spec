@@ -38,7 +38,7 @@
 
 ## 3. Prepare a separate implementation handoff
 
-- [ ] 3.1 Review the [design trade-offs](design.md#risks--trade-offs), the current authority boundary and the release labels. Confirm accessible names, safe cancellation, interrupted responses and loss of authorization in each affected path.
+- [x] 3.1 Review the [design trade-offs](design.md#risks--trade-offs), the current authority boundary and the release labels. Confirm accessible names, safe cancellation, interrupted responses and loss of authorization in each affected path. See the [P21–P26 implementation handoff review](implementation-readiness.md); product evidence and delivery approval remain separate.
 - [ ] 3.2 Before implementation, recheck the approved scope against current dependencies, name the delivery owner and map every selected scenario to its planned evidence. Keep any exclusions visible.
 - [ ] 3.3 Obtain product and security review before starting implementation. Keep build, device and release evidence separate from the specification decision.
 
