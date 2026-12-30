@@ -140,13 +140,18 @@ The [credential-health recovery PR](https://github.com/opensoft/openPass-code/pu
 at `198bed645f062820c7161e4e20055640ccd34964` retains earlier findings
 when catalog validation or the latest scan fails, labels and disables those
 earlier rows, shows the last completed scan time when available, and offers a
-retry. A denied vault read locks and clears the protected report. The browser regression covers a failed first
+retry. A denied vault read locks and clears the protected report. The browser
+regression covers a failed first
 check, a failed refresh with earlier findings, a successful retry, lock during
 an in-flight scan and denied vault access. Local type checking, syntax and
-diff checks passed.
+diff checks passed. The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52859461622)
+passed at that exact head: the [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52859461622/job/163636988503)
+passed the new regression, and the aggregate, Edge, Firefox, trusted-device,
+Windows, Android build and Chrome 120 fallback checks passed. SonarCloud passed
+for code PR #145. Apple, Brave and Edge NVDA jobs were skipped and are not
+part of this evidence claim.
 
 This is still not a full P21-03 result. The cross-vault dashboard, all-locked
 state, source-specific partial coverage, and both Android client observations
-remain unverified. A passing hosted browser run for this exact code head must
-be recorded here before claiming even the browser behavior. Physical Android
-and user testing remain at RC1.
+remain unverified. Physical Android and user testing remain at RC1. This
+partial browser result does not mark any P21 scenario complete.
