@@ -269,7 +269,7 @@ Extend the on-demand review above with three linked screens. Monitoring starts o
 
 **Keep three facts separate.** A trusted public notice establishes a reported incident. A domain match indicates possible exposure for a saved account. Confirmed exposure requires evidence for that specific account or credential. The mitigation status records what the owner has done. It does not change the evidence or imply that a system is secure.
 
-**Same-site reports.** Show the validated source notice name only inside unlocked history. Keep two notices for one site as separate case IDs, encrypted records and response checklists. A confirmation, dismissal or interrupted write on one cannot credit or overwrite another; a lost write reply requires a fresh encrypted history read before retry.
+**Same-site reports.** Show the validated source notice name only inside unlocked history. Keep two notices for one site as separate case IDs, encrypted records and response checklists. A confirmation, dismissal, reminder, reopening or interrupted write on one cannot credit or overwrite another; a source correction and inbox update stay with their own case. A lost write reply requires a fresh encrypted history read before retry.
 
 **Source review.** Government advisories and vendor disclosures can inform a later source review. An unverified public post cannot trigger an actionable finding. Prefer a dated source summary inside openPass. Treat links as untrusted and never use an advisory link for login or autofill. The HIBP public full catalog is the approved initial source under the policy below. Source validation and notification delivery still require acceptance before activation.
 
