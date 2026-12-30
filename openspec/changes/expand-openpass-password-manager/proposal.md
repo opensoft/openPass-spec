@@ -15,6 +15,7 @@ People should be able to use openPass as a standalone password manager while tea
 - Preserve Android hardware qualification across restarts and propose explicit biometric compatibility mode for older eligible phones. Keep the device check independent of vault authority.
 - Integrate openWallet for first-party passkey creation, storage, use, sharing, and transfer. OpenPass displays an opaque passkey reference and hands off through a versioned openWallet contract.
 - Preserve verified workload identity, a current grant, and exact-request wallet proof for brokered agent use.
+- Align the two Android verification scenarios with the [approved wave-two phone design](../define-mobile-onboarding/design.md#w2-01-one-verification-clock). Only the proposed display and verification lifetime change. Prior hardware results describe the former countdown.
 
 ## Capabilities
 

@@ -113,6 +113,11 @@ and [hosted candidate results](parity-checklist.md#sign-out-and-password-rotatio
 
   The [source-neutral draft model](https://github.com/opensoft/openPass-code/pull/143) covers local notice/action transitions, correction and retraction rules, generic alert text, locked redaction and an encrypted owner-scoped history store with synthetic inputs. Tasks 3.17–3.19 remain open for trusted-source validation, cross-vault history and scope changes, private alert delivery, qualified guided site changes and RC1 acceptance.
 
+[R01](../../../requirements/mobile-speckit-readiness.md#r01) reserves 3.14 for A06 self-service registration. S08 uses 3.15–3.19, so W2-01 clock design approval moves to 3.20 and its final qualification to 3.21.
+
+- [x] 3.20 Record design approval for [W2-01](../define-mobile-onboarding/design.md#w2-01-one-verification-clock). The revised display requires separate qualification of expiry, warnings, silent checks and lock behavior. Prior results in 3.11 cover the former countdown.
+- [ ] 3.21 During final release testing, qualify the revised display and record new evidence for the cases in 3.20.
+
 ## 4. Integrate openWallet passkeys
 
 - [ ] 4.1 Pin the released openWallet handoff contract through its assembly. Verify account binding, supported contract versions, and allowed reference fields. See the [December 21 inventory and compatibility check](../show-openwallet-passkey-availability/tasks.md#consumer-verification-on-ef0159c) for the release dependency.

@@ -1,0 +1,72 @@
+step,receiver,source_path,approved_prior,approved_first,at_pin,first_prior,first_receiver,first_review,through_next_prior,through_next_receiver,through_next_review,evidence,execution
+02,005-mobile-vault-items,src/human-vault/server.ts,004/T021,005/T011,present,004/T021,005/T011,Same order,004/T021,005/T011,Same order,open,deferred
+02,005-mobile-vault-items,src/human-vault/store.ts,004/T019,005/T002,present,004/T019,005/T002,Same order,004/T019,005/T002,Same order,open,deferred
+02,005-mobile-vault-items,src/human-vault/web/vault-lock.mjs,004/T022,005/T021,present,004/T022,005/T021,Same order,004/T022,005/T021,Same order,open,deferred
+02,005-mobile-vault-items,src/human-vault/web/vault.mjs,004/T022,005/T011,present,004/T022,005/T011,Same order,004/T022,005/T011,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/server.ts,005/T020,006/T009,present,005/T011,006/T009,Reconcile,005/T020,006/T009,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/store.ts,005/T018,006/T002,present,005/T010,006/T002,Reconcile,005/T014,006/T002,Reconcile,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/web/crypto.mjs,004/T009,006/T011,present,,,Out,004/T009,006/T011,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/web/item-controls.mjs,005/T021,006/T015,present,005/T021,006/T020,Reconcile,005/T021,006/T015,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/web/vault-lock.mjs,005/T021,006/T021,present,005/T021,006/T021,Same order,005/T021,006/T021,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/web/vault-picker.mjs,004/T017,006/T009,present,004/T017,006/T009,Same order,004/T017,006/T009,Same order,open,deferred
+03,006-mobile-organization-and-search,src/human-vault/web/vault.mjs,005/T021,006/T009,present,005/T021,006/T009,Same order,005/T021,006/T009,Same order,open,deferred
+04,007-mobile-sharing,src/human-vault/server.ts,006/T020,007/T008,present,,,Out,006/T020,007/T008,Same order,open,deferred
+04,007-mobile-sharing,src/human-vault/store.ts,006/T019,007/T006,present,,,Out,006/T019,007/T006,Same order,open,deferred
+04,007-mobile-sharing,src/human-vault/web/vault-lock.mjs,006/T021,007/T021,present,,,Out,006/T021,007/T021,Same order,open,deferred
+04,007-mobile-sharing,src/human-vault/web/vault-picker.mjs,006/T009,007/T013,present,,,Out,006/T009,007/T013,Same order,open,deferred
+04,007-mobile-sharing,src/human-vault/web/vault.mjs,006/T021,007/T008,present,,,Out,006/T021,007/T008,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/server.ts,007/T020,008/T010,present,,,Out,007/T020,008/T010,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/store.ts,007/T012,008/T007,present,,,Out,007/T012,008/T007,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/crypto.mjs,006/T011,008/T002,present,,,Out,006/T011,008/T002,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/migration-controls.mjs,004/T012,008/T006,present,,,Out,004/T012,008/T006,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/migration.mjs,004/T012,008/T001,present,,,Out,004/T012,008/T001,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/vault-lock.mjs,007/T021,008/T021,present,,,Out,007/T021,008/T021,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/vault-picker.mjs,007/T020,008/T020,present,,,Out,007/T020,008/T020,Same order,open,deferred
+05,008-mobile-data-portability,src/human-vault/web/vault.mjs,007/T020,008/T010,present,,,Out,007/T020,008/T010,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/account-devices.ts,004/T016,009/T002,present,004/T016,009/T002,Same order,004/T016,009/T002,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/server.ts,008/T020,009/T010,present,006/T020,009/T010,Reconcile,008/T020,009/T010,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/sign-in.ts,004/T008,009/T005,present,004/T008,009/T005,Same order,004/T008,009/T005,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/store.ts,008/T018,009/T019,present,006/T019,009/T019,Reconcile,008/T018,009/T019,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/trusted-devices.ts,004/T010,009/T008,present,004/T010,009/T008,Same order,004/T010,009/T008,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/web/device-status.mjs,004/T022,009/T010,present,004/T022,009/T010,Same order,004/T022,009/T010,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/web/vault-lock.mjs,008/T021,009/T021,present,006/T021,009/T021,Reconcile,008/T021,009/T021,Same order,open,deferred
+06,009-mobile-account-controls,src/human-vault/web/vault.mjs,008/T021,009/T010,present,006/T021,009/T010,Reconcile,008/T021,009/T010,Same order,open,deferred
+07,010-mobile-access-continuity,clients/android-vault/src/main/java/one/opensoft/openpass/vault/VaultActivity.java,004/T022,010/T022,present,004/T022,010/T022,Same order,004/T022,010/T022,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/account-devices.ts,009/T012,010/T009,present,009/T012,010/T009,Same order,009/T012,010/T009,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/recovery.ts,004/T011,010/T002,present,004/T011,010/T002,Same order,004/T011,010/T002,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/server.ts,009/T020,010/T010,present,009/T020,010/T010,Same order,009/T020,010/T010,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/store.ts,009/T019,010/T020,present,,,Out,,,Out,open,deferred
+07,010-mobile-access-continuity,src/human-vault/trusted-devices.ts,009/T008,010/T011,present,009/T008,010/T011,Same order,009/T008,010/T011,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/account-devices.mjs,009/T021,010/T014,present,009/T021,010/T014,Same order,009/T021,010/T014,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/crypto.mjs,008/T008,010/T006,present,004/T009,010/T006,Reconcile,008/T008,010/T006,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/device-crypto.mjs,004/T010,010/T016,present,,,Out,,,Out,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/offline-sync.mjs,008/T016,010/T020,present,,,Out,,,Out,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/vault-lock.mjs,009/T021,010/T022,present,009/T021,010/T022,Same order,009/T021,010/T022,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/vault-picker.mjs,008/T020,010/T010,present,006/T009,010/T010,Reconcile,008/T020,010/T010,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/vault-sign-out.mjs,009/T021,010/T014,present,009/T021,010/T014,Same order,009/T021,010/T014,Same order,open,deferred
+07,010-mobile-access-continuity,src/human-vault/web/vault.mjs,009/T020,010/T010,present,009/T020,010/T010,Same order,009/T020,010/T010,Same order,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/families.ts,009/T017,011/T002,present,,,Out,009/T017,011/T002,Same order,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/organizations.ts,009/T017,011/T002,present,,,Out,009/T017,011/T002,Same order,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/recovery-requests.ts,010/T008,011/T018,present,,,Out,,,Out,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/recovery.ts,010/T008,011/T018,present,,,Out,,,Out,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/server.ts,010/T021,011/T009,present,,,Out,010/T014,011/T009,Reconcile,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/shared-vaults.ts,007/T019,011/T008,present,,,Out,,,Out,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/web/recovery-steps.mjs,010/T007,011/T019,proposed,,,Out,,,Out,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/web/shared-page.mjs,007/T021,011/T009,present,,,Out,007/T021,011/T009,Same order,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/web/vault-lock.mjs,010/T022,011/T024,present,,,Out,010/T022,011/T025,Reconcile,open,deferred
+08,011-mobile-family-and-organization,src/human-vault/web/vault.mjs,010/T021,011/T009,present,,,Out,010/T010,011/T009,Reconcile,open,deferred
+09,012-mobile-security-fixes,src/human-vault/server.ts,011/T024,012/T006,present,010/T014,012/T023,Reconcile,011/T014,012/T006,Reconcile,open,deferred
+09,012-mobile-security-fixes,src/human-vault/store.ts,010/T020,012/T002,present,009/T019,012/T002,Reconcile,009/T019,012/T002,Reconcile,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/item-controls.mjs,006/T020,012/T008,present,,,Out,006/T020,012/T008,Same order,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/password-generator.mjs,005/T008,012/T008,present,,,Out,005/T008,012/T008,Same order,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/private-inbox.mjs,009/T013,012/T023,proposed,009/T013,012/T023,Same order,009/T013,012/T023,Same order,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/totp.mjs,006/T021,012/T018,present,,,Out,,,Out,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/vault-lock.mjs,011/T025,012/T024,present,010/T022,012/T024,Reconcile,011/T025,012/T024,Same order,open,deferred
+09,012-mobile-security-fixes,src/human-vault/web/vault.mjs,011/T024,012/T006,present,,,Out,011/T009,012/T006,Reconcile,open,deferred
+14,013-mobile-wallet-handoffs,clients/android-vault/src/main/java/one/opensoft/openpass/vault/VaultActivity.java,010/T022,013/T012,present,,,Out,010/T022,013/T012,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/browser-handoff.ts,005/T020,013/T010,present,,,Out,005/T020,013/T010,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/server.ts,012/T023,013/T008,present,012/T023,013/T008,Same order,012/T023,013/T008,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/web/android-return.mjs,004/T014,013/T012,present,,,Out,004/T014,013/T012,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/web/crypto.mjs,010/T006,013/T007,present,,,Out,010/T006,013/T007,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/web/vault-lock.mjs,012/T024,013/T022,present,012/T024,013/T022,Same order,012/T024,013/T022,Same order,open,deferred
+14,013-mobile-wallet-handoffs,src/human-vault/web/vault.mjs,012/T018,013/T008,present,010/T010,013/T008,Reconcile,012/T013,013/T008,Reconcile,open,deferred
