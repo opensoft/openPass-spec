@@ -39,16 +39,64 @@ dismissal, an owner report labelled as such, or a partial result.
 - All original P21–P26 routes remain Beta. The deferred Beta review refines
   those cases; it does not promote any route to MVP or authorize implementation.
 
+## Current dependency and client check
+
+Checked on 2026-12-30 against openPass-code main
+[`c3ac81f`](https://github.com/opensoft/openPass-code/commit/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab).
+Its [hosted main run](https://github.com/opensoft/openPass-code/actions/runs/52143622636)
+passed the ordinary non-Apple code jobs. That run is a baseline health check,
+not P21–P26 acceptance. The [Android vault client](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/clients/android-vault/README.md)
+wraps the configured personal HTTPS vault; a browser Home Screen install uses
+the shared web vault. Neither is qualified for these 99 mobile scenarios.
+
+| Predecessor | Current main building block | Still needed for this feature |
+| --- | --- | --- |
+| [005 mobile vault items](../../../specs/005-mobile-vault-items/plan.md) | [Item controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/item-controls.mjs) and [password generator](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/password-generator.mjs) exist. | Bind the selected login, account, vault and revision to each website and saved-vault decision. Qualify mobile fill and review separately. |
+| [006 organization and search](../../../specs/006-mobile-organization-and-search/plan.md) | The web vault has [TOTP controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/totp.mjs) and a [vault picker](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-picker.mjs). | Recompute findings over currently authorized, unlocked scopes and keep service-code, factor and finding states distinct. |
+| [009 account controls](../../../specs/009-mobile-account-controls/plan.md) | [Account device controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/account-devices.mjs) and [sign-out controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-sign-out.mjs) exist. | Check each protected action after session, membership or device authorization changes; do not credit a cancelled service-session action. |
+| [010 access continuity](../../../specs/010-mobile-access-continuity/plan.md) | [Lock](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-lock.mjs), [offline](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/offline-page.mjs) and [managed recovery](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/managed-recovery.mjs) paths exist. | Prove that pending site and vault operations resume only under the original scope and that lock, expiry and offline transitions conceal protected values. |
+| Separate S08 source and password-change work | [Incident draft #143](https://github.com/opensoft/openPass-code/pull/143) and [password-change draft #142](https://github.com/opensoft/openPass-code/pull/142) are not merged or pinned. | Recheck their final heads and gates before using them as dependencies. No recurring live feed, real-site change adapter, physical Android notice delivery or RC1 result is qualified here. |
+
+For planning, select the shared mobile web vault in Android Chrome Home Screen
+mode and the Android vault app's WebView as separate clients. Hosted disposable
+browser and service checks can qualify policy and UI behavior; the signed
+Android build and attended physical-device checks at RC1 must qualify device
+behavior. Apple testing stays deferred to a future release and its cases stay
+unverified. No adopted P21–P26 scenario is excluded. The delivery owner and
+product/security reviewers are not yet named for this feature.
+
+## Planned evidence for all adopted scenarios
+
+The [acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md)
+holds each case's complete trigger and expected result. The ranges below are
+disjoint and cover all 99 selected IDs once (27 + 26 + 12 + 11 + 11 + 12).
+Each row needs a case-level result for each supported client; a passing shared
+module test cannot substitute for a mobile observation.
+
+| Scenario IDs | Planned evidence and client gate |
+| --- | --- |
+| P21-01–P21-12 (12) | Disposable multi-vault findings prove distinct login counts, selected scope, incomplete and unknown status, priority, authorization loss and no secret disclosure. Hosted browser UI and accessibility checks precede Android Chrome Home Screen and vault-app checks at RC1. |
+| P21-13–P21-27 (15) | Synthetic source revisions and incident records prove response steps, changed and retracted reports, protected history, neutral notification return, selective reopening and source loss. Hosted scoped browser checks precede physical Android notice/return and accessibility checks at RC1; draft S08 evidence is not a mobile pass. |
+| P22-01–P22-12 (12) | A disposable HTTPS site and encrypted pending record prove separate site acceptance, saved-vault revision and reassessment, with rejection, missing replies and permission loss. Hosted browser and contract checks precede mobile fill and review. A real-site adapter needs its own qualification before release. |
+| P22-13–P22-24 (12) | Optional assistant handoffs use simulated, untrusted replies to prove no secret transfer, exact account and origin binding, manual fallback, cancellation and late-reply refusal. Hosted browser/contract checks precede Android focus and speech checks; no assistant provider or real site is selected by this map. |
+| P22-25–P22-26 (2) | Simulated-clock and interrupted-transaction checks enforce the bounded private draft, one original operation and no second site submission. Repeat the expiry and resume path on Android at RC1. |
+| P23-01–P23-12 (12) | Disposable same-password groups across authorized vaults prove one-login-at-a-time changes, independent pending states, recomputation and no stale group credit. Hosted browser/contract checks precede both Android client modes. |
+| P24-01–P24-11 (11) | Generator, weakness and revision fixtures prove non-secret explanations, a qualified site rule, protected draft expiry and reassessment after confirmed save. Hosted browser/contract checks precede Android generator, fill and accessibility checks. |
+| P25-01–P25-11 (11) | Provider simulations distinguish confirmed 2FA from unknown and owner-reported external protection; test QR denial, same-phone setup key, provisional secret disposal, first-code confirmation and interrupted setup. Hosted tests precede physical Android camera, PIN/biometric boundary and TalkBack checks at RC1. |
+| P26-01–P26-12 (12) | Disposable service-code sets prove the two-code threshold, separate outside-report credit, protected preview, site-first replacement, revision-bound save and interrupted reconciliation. Hosted checks precede Android masking, copy/reveal, focus and lock checks. Service codes never become the Personal Emergency Kit. |
+
 ## Remaining handoff gates
 
 The existing [feature plan](../../../specs/012-mobile-security-fixes/plan.md#review-sequence)
 names 005, 006, 009 and 010 as direct predecessors. The
 [acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md) already
 assigns a planned observation to each of the 99 scenarios. Those are planned
-checks, not observed results. Before task 3.2 can close, recheck which
-predecessor behavior is actually available on each selected client, name a
-delivery owner, and record the selected evidence set and any exclusions.
-The S08 source and delivery dependency must be reviewed separately.
+checks, not observed results. The dependency and case map above identifies
+the current baseline and proposed non-Apple evidence. Task 3.2 remains open
+until a delivery owner is named and the selected clients' predecessor behavior
+is qualified; source presence and the ordinary main CI run are insufficient.
+The S08 source and delivery dependency must be reviewed separately at its
+then-current head.
 
 Task 3.3 still needs product and security review before implementation. Later
 qualification must record client, version, scenario and observed result,
