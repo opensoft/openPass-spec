@@ -109,3 +109,27 @@ Later qualification must record client, version, scenario and observed result,
 including denied, interrupted and unknown outcomes. Keyboard, enlarged-text
 and screen-reader checks remain product evidence, not a result of this
 document review.
+
+## Initial P21 implementation evidence (partial)
+
+The [Personal credential-health PR](https://github.com/opensoft/openPass-code/pull/144)
+at `6f6f58ba9686795e81425a82d3e3504a2ae9ded8` separates an empty
+Personal login set from no findings and explicitly names checks left
+incomplete with and without a selected site catalog. Its browser regression
+covers empty, clean and finding states. The draft does not implement the full
+P21 dashboard or establish a P21-03 pass: it does not preserve an earlier
+known finding through a partial scan, show a last successful check time, or
+qualify retry and scope on both Android clients. It also does not verify a
+live breach source, account 2FA or recovery readiness.
+
+Local type checking and syntax checks passed. The local Chromium run could
+not launch because this WSL image lacks `libnspr4.so`. The
+[hosted non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/52850510168)
+passed at the exact code head, including the [Chromium accessibility
+step](https://github.com/opensoft/openPass-code/actions/runs/52850510168/job/163606676063)
+covering the new empty, clean and finding states, core tests, Firefox, Edge,
+Windows, trusted-device and Android build jobs. The
+[SonarCloud PR check](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=144)
+also passed. The skipped Apple, Brave and Edge NVDA jobs are outside this
+evidence claim. Physical Android and user testing remain at RC1. No P21
+scenario is marked complete by this partial change.
