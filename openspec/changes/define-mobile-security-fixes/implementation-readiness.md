@@ -1,0 +1,111 @@
+# P21–P26 implementation handoff review
+
+This is a specification review for task 3.1. It confirms that the adopted
+requirements state the controls a later implementation must preserve. It is not
+evidence that a mobile client implements or passes those controls.
+
+The [adoption record](../../../requirements/mobile-spec-adoption.md#p21-p26)
+covers all 99 P21–P26 scenarios without exclusions. The [original route
+inventory](../../../requirements/mobile-design-catalog.md#workflow-index)
+assigns all 44 P21–P26 routes to Beta (zero MVP and zero Future). The
+[design trade-offs](design.md#risks--trade-offs) require unresolved or
+unverified work to remain visible and shared destinations to retain their
+route-specific checks. No green status follows from a screen visit, an alert
+dismissal, an owner report labelled as such, or a partial result.
+
+| Path | Accessible names and outcomes | Safe cancellation | Interrupted or uncertain response | Loss of authorization |
+| --- | --- | --- | --- | --- |
+| [P21 Security overview](specs/mobile-security-fixes/spec.md#requirement-p21-security-overview) | P21-12 names scope, counts, rows and actions; P21-17 and P21-18 announce non-secret progress. | P21-15 cancels selected service-session revocation without ending sessions; P21-24 keeps notice dismissal separate from mitigation. | P21-10 reconciles a pending change; P21-22 applies a material update once; P21-27 reopens only affected work. | P21-11 removes inaccessible rows, counts and late results; P21-25 protects incident history; P21-26 holds an ineligible source. |
+| [P22 Compromised passwords and optional navigation](specs/mobile-security-fixes/spec.md#requirement-p22-compromised-passwords) | P22-12 names steps, controls and recovery choices and restores focus; P22-24 announces handoffs without secrets. | P22-07 permits declining fill; P22-09 requires a separate vault approval; P22-22 permits pause or exit. | P22-02 handles site rejection; P22-03 reconciles a missing vault reply; P22-08 holds an unknown website result. P22-10 and P22-26 bind a bounded draft and receipt to the original login and operation. | P22-12 and P22-24 dismiss protected views and late assistant replies; P22-25 warns before an unresumable change. |
+| [P23 Reused passwords](specs/mobile-security-fixes/spec.md#requirement-p23-reused-passwords) | P23-12 gives badges, progress and actions text equivalents and restores focus. | P23-05 leaves every saved login and progress unchanged after a cancelled or rejected change. | P23-06 retains a single-login pending result; P23-07 reconciles the original operation and rejects duplicate credit. | P23-10 recomputes only authorized, unlocked members and rejects late results. The per-login change also inherits P22 controls. |
+| [P24 Weak passwords](specs/mobile-security-fixes/spec.md#requirement-p24-weak-passwords) | P24-04 labels weakness without disclosing the password; P24-10 labels controls and outcomes and restores focus. | P24-10 cancels a fill approval without a submission or save. | P24-07 resumes only the original pending update; P24-08 reruns a failed reassessment without rewriting; P24-11 retires an expired replacement. | P24-10 conceals findings and invalidates approvals on lock or permission loss. Website submission and vault update inherit P22 controls. |
+| [P25 Missing two-factor protection](specs/mobile-security-fixes/spec.md#requirement-p25-missing-two-factor-protection) | P25-04 labels unknown versus confirmed gaps; P25-11 announces non-secret outcomes without reading countdown ticks. | P25-02 and P25-10 keep recovery separate from factor setup; P25-11 clears provisional secrets on cancellation. | P25-08 reconciles a pending setup; P25-11 retains only permitted non-secret pending status. | P25-11 clears stale approvals and late callbacks on lock, sign-out or permission loss. External protection stays labelled as owner-reported under P25-09. |
+| [P26 Service recovery readiness](specs/mobile-security-fixes/spec.md#requirement-p26-recovery-readiness) | P26-12 names progress and outcomes without exposing codes. | P26-05 discards an unsubmitted draft; P26-09 gives no credit for an unconfirmed or cancelled outside report. | P26-08 reconciles a lost save against the original operation and current revision; P26-10 prevents repeated use credit. | P26-07 checks identity, write access, vault, login and revision; P26-12 clears exposed values and late callbacks after access loss. Service codes remain distinct from the Personal Emergency Kit. |
+
+## Authority and release boundary
+
+- A selected login and the current unlocked vault scope control the P21–P24
+  review. The website accepts a password change; the owner separately approves
+  the saved vault revision. Optional navigation receives no authentication
+  secrets. A change to one reused login grants no authority over another.
+- P25 distinguishes an openPass factor, an external method confirmed by the
+  owner, and service recovery codes. P26 stores service codes on the selected
+  login or labels an outside backup as owner-reported. Neither grants vault
+  Emergency Kit recovery authority.
+- The [S08 breach source and delivery policy](coverage.md#breach-response-supplement)
+  is a separate dependency. Its 13 cases are outside the 99 P21–P26 mobile
+  cases. No live catalog, notification channel or incident completion is
+  established by this review.
+- All original P21–P26 routes remain Beta. The deferred Beta review refines
+  those cases; that review alone does not promote any route to MVP or approve
+  this implementation handoff.
+
+## Current dependency and client check
+
+Checked on 2026-12-30 against openPass-code main
+[`c3ac81f`](https://github.com/opensoft/openPass-code/commit/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab).
+Its [hosted main run](https://github.com/opensoft/openPass-code/actions/runs/52143622636)
+passed the ordinary non-Apple code jobs. That run is a baseline health check,
+not P21–P26 acceptance. The [Android vault client](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/clients/android-vault/README.md)
+wraps the configured personal HTTPS vault; a browser Home Screen install uses
+the shared web vault. Neither is qualified for these 99 mobile scenarios.
+
+| Predecessor | Current main building block | Still needed for this feature |
+| --- | --- | --- |
+| [005 mobile vault items](../../../specs/005-mobile-vault-items/plan.md) | [Item controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/item-controls.mjs) and [password generator](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/password-generator.mjs) exist. | Bind the selected login, account, vault and revision to each website and saved-vault decision. Qualify mobile fill and review separately. |
+| [006 organization and search](../../../specs/006-mobile-organization-and-search/plan.md) | The web vault has [TOTP controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/totp.mjs) and a [vault picker](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-picker.mjs). | Recompute findings over currently authorized, unlocked scopes and keep service-code, factor and finding states distinct. |
+| [009 account controls](../../../specs/009-mobile-account-controls/plan.md) | [Account device controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/account-devices.mjs) and [sign-out controls](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-sign-out.mjs) exist. | Check each protected action after session, membership or device authorization changes; do not credit a cancelled service-session action. |
+| [010 access continuity](../../../specs/010-mobile-access-continuity/plan.md) | [Lock](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/vault-lock.mjs), [offline](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/offline-page.mjs) and [managed recovery](https://github.com/opensoft/openPass-code/blob/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab/src/human-vault/web/managed-recovery.mjs) paths exist. | Prove that pending site and vault operations resume only under the original scope and that lock, expiry and offline transitions conceal protected values. |
+| Separate S08 source and password-change work | [Incident draft #143](https://github.com/opensoft/openPass-code/pull/143) and [password-change draft #142](https://github.com/opensoft/openPass-code/pull/142) are not merged or pinned. | Recheck their final heads and gates before using them as dependencies. No recurring live feed, real-site change adapter, physical Android notice delivery or RC1 result is qualified here. |
+
+For planning, select the shared mobile web vault in Android Chrome Home Screen
+mode and the Android vault app's WebView as separate clients. Hosted disposable
+browser and service checks can qualify policy and UI behavior; the signed
+Android build and attended physical-device checks at RC1 must qualify device
+behavior. Apple testing stays deferred to a future release and its cases stay
+unverified. No adopted P21–P26 scenario is excluded. The delivery owner and
+product/security reviewer for this feature are Brett, as designated in the
+current planning discussion on 2026-12-30. Brett then approved the product
+and security implementation handoff. This approval permits implementation
+planning against the adopted scenarios; it is not a client, device, live
+source, site-adapter or release acceptance result.
+
+## Planned evidence for all adopted scenarios
+
+The [acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md)
+holds each case's complete trigger and expected result. The ranges below are
+disjoint and cover all 99 selected IDs once (27 + 26 + 12 + 11 + 11 + 12).
+Each row needs a case-level result for each supported client; a passing shared
+module test cannot substitute for a mobile observation.
+
+| Scenario IDs | Planned evidence and client gate |
+| --- | --- |
+| P21-01–P21-12 (12) | Disposable multi-vault findings prove distinct login counts, selected scope, incomplete and unknown status, priority, authorization loss and no secret disclosure. Hosted browser UI and accessibility checks precede Android Chrome Home Screen and vault-app checks at RC1. |
+| P21-13–P21-27 (15) | Synthetic source revisions and incident records prove response steps, changed and retracted reports, protected history, neutral notification return, selective reopening and source loss. Hosted scoped browser checks precede physical Android notice/return and accessibility checks at RC1; draft S08 evidence is not a mobile pass. |
+| P22-01–P22-12 (12) | A disposable HTTPS site and encrypted pending record prove separate site acceptance, saved-vault revision and reassessment, with rejection, missing replies and permission loss. Hosted browser and contract checks precede mobile fill and review. A real-site adapter needs its own qualification before release. |
+| P22-13–P22-24 (12) | Optional assistant handoffs use simulated, untrusted replies to prove no secret transfer, exact account and origin binding, manual fallback, cancellation and late-reply refusal. Hosted browser/contract checks precede Android focus and speech checks; no assistant provider or real site is selected by this map. |
+| P22-25–P22-26 (2) | Simulated-clock and interrupted-transaction checks enforce the bounded private draft, one original operation and no second site submission. Repeat the expiry and resume path on Android at RC1. |
+| P23-01–P23-12 (12) | Disposable same-password groups across authorized vaults prove one-login-at-a-time changes, independent pending states, recomputation and no stale group credit. Hosted browser/contract checks precede both Android client modes. |
+| P24-01–P24-11 (11) | Generator, weakness and revision fixtures prove non-secret explanations, a qualified site rule, protected draft expiry and reassessment after confirmed save. Hosted browser/contract checks precede Android generator, fill and accessibility checks. |
+| P25-01–P25-11 (11) | Provider simulations distinguish confirmed 2FA from unknown and owner-reported external protection; test QR denial, same-phone setup key, provisional secret disposal, first-code confirmation and interrupted setup. Hosted tests precede physical Android camera, PIN/biometric boundary and TalkBack checks at RC1. |
+| P26-01–P26-12 (12) | Disposable service-code sets prove the two-code threshold, separate outside-report credit, protected preview, site-first replacement, revision-bound save and interrupted reconciliation. Hosted checks precede Android masking, copy/reveal, focus and lock checks. Service codes never become the Personal Emergency Kit. |
+
+## Remaining handoff gates
+
+The existing [feature plan](../../../specs/012-mobile-security-fixes/plan.md#review-sequence)
+names 005, 006, 009 and 010 as direct predecessors. The
+[acceptance map](../../../specs/012-mobile-security-fixes/acceptance.md) already
+assigns a planned observation to each of the 99 scenarios. Those are planned
+checks, not observed results. The dependency and case map above rechecks the
+current baseline, names the delivery owner and assigns evidence to all 99
+scenarios without an exclusion; this closes the planning work in task 3.2.
+Source presence and ordinary main CI are insufficient to claim predecessor
+behavior on either selected Android client. That qualification remains a
+delivery gate, and the S08 source and delivery dependency must be reviewed
+separately at its then-current head.
+
+Task 3.3 records Brett's product and security handoff approval on 2026-12-30.
+Later qualification must record client, version, scenario and observed result,
+including denied, interrupted and unknown outcomes. Keyboard, enlarged-text
+and screen-reader checks remain product evidence, not a result of this
+document review.
