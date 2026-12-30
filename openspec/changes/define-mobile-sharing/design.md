@@ -152,3 +152,22 @@ Open [P17–P20 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P18 Share one item](coverage.md#p18) · [P18-01…P18-11](specs/mobile-sharing/spec.md#requirement-p18-share-one-item) | One same-tenant named recipient receives only the reviewed Personal login snapshot within the link deadline and view budget. | Race final delivery with revocation and refresh status. Verify a single authoritative ordering and no extra view charge. |
 | [P19 Receive an item](coverage.md#p19) · [P19-01…P19-11](specs/mobile-sharing/spec.md#requirement-p19-receive-an-item) | A deliberate view and an authorized save to another vault are separate. A committed recipient copy survives link closure. | Interrupt saving at expiry and compare the exact save receipt with the destination. Verify no reread or duplicate item. |
 | [P20 Shared vaults](coverage.md#p20) · [P20-01…P20-15](specs/mobile-sharing/spec.md#requirement-p20-shared-vaults) | Only the vault owner manages shared roles. Recompute direct and group paths first. Final removal stops access and pauses writes through required rotation. | Remove a redundant path, then that member’s final path. Interrupt rotation and verify denial, a paused write and a targeted retry. |
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openPass · Future 04 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**One member with several access paths.** Show each source and the effective result before and after a change. Preserve independent rights. Viewer and Guest cannot write. Editor cannot manage members.
+
+Keep direct grants under the vault owner. Link group changes to authorized company management. Refuse stale proposals and cancel cleanly. A final revocation ends online access immediately, including existing sessions. On notice lock affected views and clear keys, editors, previews, revealed values and fill candidates.
+
+**Dependencies.** Use the current account, vault and member identities from 004 and 005. Pass the same comparison to the company roster at 011. No group editing enters standalone Beta sharing.
+
+**Before wider use.** Protect unrelated members and data. A changed grant requires another review. Permit no writes while required key replacement remains incomplete. Never imply remote erasure of copies.
+
+[Review all 5 combinations](../../../specs/007-mobile-sharing/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

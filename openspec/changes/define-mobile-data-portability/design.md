@@ -143,3 +143,41 @@ Open [P36–P37 in the adoption record](../../../requirements/mobile-spec-adopti
 | --- | --- | --- |
 | [P36 Import and export](coverage.md#p36) · [P36-01…P36-16](specs/mobile-data-portability/spec.md#requirement-p36-import-and-export) | Migration CSV, optional encrypted Personal backup and operator snapshots have different admission rules. M08 uses the same client-specific source list. | Exercise malformed mappings, unsupported archive versions and a changed deletion-export revision. Compare skipped counts and verified output. |
 | [P37 Automatic backups and sync](coverage.md#p37) · [P37-01…P37-15](specs/mobile-data-portability/spec.md#requirement-p37-automatic-backups-and-sync) | Scheduling starts off. Successful sync proves no backup. A verified Personal restore starts in an isolated, private copy with sync off. | Miss two windows, change time zones and fail verification. Check one pending opportunity, no premature pruning and zero live overwrites. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 05 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Move data without changing the live vault.** Separate file import, encrypted backup, readable migration and live synchronization. A result from one operation cannot authorize another.
+
+Name the source format and supported version before opening a file. Show counts and omissions before importing or exporting. Keep a restored copy isolated until an explicit comparison and a separate confirmed merge.
+
+**Dependencies.** Reuse 004 file eligibility and original-operation receipts, 005 restrictions on sensitive fields and 006 duplicate and revision checks. Keep the approved encrypted path at P36.13 independent of the deferred CSV branch.
+
+**Before wider use.** Require a documented client reader and output matrix, verified destination completion and authoritative revision checks. Keep live sync off for a recovered copy. An interrupted export may leave a partial external file, so never promise its removal.
+
+[Review all 24 combinations](../../../specs/008-mobile-data-portability/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
+<!-- deferred-future:start -->
+
+## Deferred Future review
+
+**openPass · Future 05 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Encrypted schedules and private restore.** Offer an opt-in schedule only where permitted. Default to off, suggest a daily local reminder and 30 days where policy allows, and label clients limited to reminders.
+
+Separate time due, attempts, verified copies and successful sync. Encrypt before upload. Recheck authority and protection at use. A changed schedule authorizes no deletion. Protect the latest verified generation and every marked copy.
+
+**Dependencies.** Preserve the 004 source identity, 005 material restrictions and 006 duplicate comparison. Keep automatic scheduling and pruning deferred. Follow Screen 45’s private restore route and require compatible versions.
+
+**Before wider use.** Retain the original good copy after every uncertain operation. Withhold removal when listing, output or verification is incomplete. Never restore authority, live data or passkeys through a backup.
+
+[Review all 33 combinations](../../../specs/008-mobile-data-portability/deferred-future.md) · [Joint decisions](../../../requirements/mobile-deferred-future.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-future:end -->

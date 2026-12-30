@@ -329,3 +329,22 @@ Open [P21–P26 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P24 Weak passwords](coverage.md#p24) · [P24-01…P24-11](specs/mobile-security-fixes/spec.md#requirement-p24-weak-passwords) | A generated improvement still requires site acceptance, saved revision and reassessment. The same P22 draft limit applies. | Expire an interrupted change, then retry a failed reassessment after a confirmed save. Verify that only the outstanding step runs. |
 | [P25 Missing two-factor protection](coverage.md#p25) · [P25-01…P25-11](specs/mobile-security-fixes/spec.md#requirement-p25-missing-two-factor-protection) | Unknown protection is separate from a confirmed gap. External authentication and recovery readiness remain distinct from local setup. | Reject a first code, resume a pending setup and complete an external method. Check factor status independently of stored recovery codes. |
 | [P26 Recovery readiness](coverage.md#p26) · [P26-01…P26-12](specs/mobile-security-fixes/spec.md#requirement-p26-recovery-readiness) | Service recovery codes belong to the selected login. An outside backup is owner-reported. Neither is a Personal Emergency Kit. | Replace a set at the site, interrupt the save and preview a code. Check the active set, use count and provenance of readiness. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 09 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Help the owner fix one finding at a time.** Use an owner-controlled checklist. Guidance can help find a setting. Only the owner authenticates, submits the site change and approves a separate vault update. Count confirmed outcomes, never the number of screens visited.
+
+Keep website acceptance, the matching vault revision and reassessment visible as three outcomes. Never credit a second login because a reuse group disappeared. Distinguish factor enrollment from recovery readiness. Let a person return to unfinished work without repeating a site change, setup or reveal.
+
+**Dependencies.** Read the eligible login from 005 and current revision from 006. Use 009 and 010 for lost authority and interruptions. P21.1 can receive a dashboard return and P13.4 can receive service codes. Neither permits a wider action. Leave S08 automation outside these decisions.
+
+**Before wider use.** Require a verified destination, supported client, authorized record and usable result source. If navigation data cannot be isolated, offer only manual navigation. Never collect authentication input for an assistant. Keep item-level results out of locked views and alerts.
+
+[Review all 216 combinations](../../../specs/012-mobile-security-fixes/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->

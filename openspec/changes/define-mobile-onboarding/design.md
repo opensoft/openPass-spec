@@ -166,3 +166,22 @@ Open [P01–P03 in the adoption record](../../../requirements/mobile-spec-adopti
 | [P01 Welcome and onboarding](coverage.md#p01) · [M01–M08 and MX](specs/mobile-onboarding/spec.md) | Email proof precedes work discovery. Account sign-in, Personal creation, phone verification, unlock, kit activation and optional import are independent. | Return from a wrong tenant, expire a late check, interrupt kit activation and cancel import. Verify one Personal vault and preserved progress without a wallet. |
 | [P02 Vault home and lock](coverage.md#p02) · [M09-01…M09-12](specs/mobile-vault-directory/spec.md#requirement-09-my-vaults) | My vaults owns navigation and the phone indicator. Opening a vault requires current access and its own approved unlock method. | Lock one vault with verification still valid, cancel another unlock and return from settings. Compare both lock states and the original deadline. |
 | [P03 Vault contents](coverage.md#p03) · [M10-01…M10-12](specs/mobile-vault-contents/spec.md#requirement-10-personal-vault-contents) | Quick access, search and the full list reflect the same authorized items. Returning from a reused route grants no new permission. | Follow all seven inbound routes, cancel a child action and change accounts while results are visible. Check focus, list identity and removal of protected rows. |
+<!-- deferred-beta:start -->
+
+## Deferred Beta review
+
+**openPass · Beta 01 · Design approved by Brett · Delivery deferred · 2026-12-29**
+
+**Find the right account and vault.** Only a verified return can open work access. Keep Personal setup independent and make the offline menu informational until a separate opt-in.
+
+From the email screen, name the organization and its configured provider before leaving the app. On return, resolve the existing identity and vault directory before offering creation. Keep a visible route back to the original address.
+
+**Dependencies.** Start with no prerequisite feature. An organization may require its own sign-in. Check the selected account again on every return. P02.16 hands control to 010 without preparing local data.
+
+**Before wider use.** Require a discoverable verified domain, a supported identity provider and an authoritative directory. Until the relevant source is available, retain the permitted Personal route and withhold work or new-vault actions.
+
+[Review all 6 combinations](../../../specs/004-mobile-onboarding/deferred-beta.md) · [Joint decisions](../../../requirements/mobile-deferred-beta.md#decisions) · [Source coverage](coverage.md)
+
+The examples refine existing scenarios. They leave the selected clients, acceptance counts and implementation tasks unchanged.
+
+<!-- deferred-beta:end -->
