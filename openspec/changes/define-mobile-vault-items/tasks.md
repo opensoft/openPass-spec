@@ -18,7 +18,7 @@
 - [x] 2.4 Record design approval for [Screen 14 and P07-01 through P07-12](design.md#screen-14-secure-notes). Keep separate body and protected field actions, hiding on open and attachment review. Product and platform acceptance remain separate.
 - [x] 2.5 Record design approval for [Screen 13 and P08-01 through P08-11](design.md#screen-13-payment-cards). Keep single-field actions, scoped billing and separate checkout consent. Security-code storage policy and product acceptance remain separate.
 - [x] 2.6 Record design approval for [Screen 17 and P09-01 through P09-12](design.md#screen-17-identity-and-addresses). Retain distinct address roles, shared edit review, optional links and safe cancellation. Implementation and device acceptance remain separate.
-- [x] 2.7 Record design approval for [Screen 18 and P10-01 through P10-12](design.md#screen-18-checkout-autofill). Preserve separate address roles, card billing suggestions, field omissions, manual security code entry and one fill without order submission. Product qualification remains separate.
+- [x] 2.7 Record design approval for [Screen 18 and P10-01 through P10-13](design.md#screen-18-checkout-autofill). Preserve separate address roles, card billing suggestions, field omissions, manual security code entry and one fill without order submission. Product qualification remains separate.
 
 ## Formal specification decision
 
