@@ -51,5 +51,6 @@ tenant and membership for hosted QA were not exposed by this read-only check.
   outcomes. User-facing physical qualification remains at the agreed RC1 gate.
 
 The [feature acceptance map](../../../specs/004-mobile-onboarding/acceptance.md)
-contains the planned cases. Tasks 2.3–2.5 remain open for file/platform
-support, implementation authorization and observed non-Apple release evidence.
+contains the planned cases. Tasks 2.2–2.5 remain open for protected identity
+policy and mobile-flow qualification, file/platform support, implementation
+authorization and observed non-Apple release evidence.
