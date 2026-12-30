@@ -209,6 +209,14 @@ For each selected account on a supported site, openPass SHALL generate a unique 
 - **THEN** openPass SHALL recheck the current vault, saved item revision, account, HTTPS origin and adapter, generate a site-rule password locally, and persist an encrypted pending attempt before handing either password to the adapter
 - **AND** stale approval, invalid site rules, a failed or uncertain pending write, or a locked vault SHALL stop the site flow. A pending write whose reply was lost SHALL remain available for explicit recovery without submitting a change.
 
+#### Scenario: Execute and independently verify a supported change
+
+- **WHEN** a qualified adapter checks the approved account on its current HTTPS page, submits a new password, and performs a separate sign-in check for that account
+- **THEN** openPass SHALL check the current pending attempt, item revision, account, exact page origin, adapter version and unlocked authorization before each site step
+- **AND** it SHALL prepare the complete next vault revision, including any attached file, before submission and mark the encrypted pending attempt uncertain before sending the candidate
+- **AND** a submission acknowledgement alone SHALL NOT promote the password; only a successful separate site check for the same account may precede atomic vault promotion
+- **AND** a changed page or item, incomplete account check, rejected or uncertain site result, or lost authorization SHALL leave the old vault item and encrypted pending recovery state intact.
+
 #### Scenario: Verify a supported password change
 
 - **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
