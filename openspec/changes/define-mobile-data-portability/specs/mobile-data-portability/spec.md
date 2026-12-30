@@ -148,7 +148,7 @@ openPass SHALL show backup freshness independently of sync status and protect ne
 
 #### Scenario: P37-10 Isolate recovered content
 
-- **WHEN** the owner confirms selected items from P36.18
+- **WHEN** the owner confirms selected items from the P36.18 Restore preview
 - **THEN** openPass SHALL create a separate recovered copy with sync off and original live data unchanged. Keep historical sessions, permissions and trust inactive. Resolve uncertain output before retrying restoration.
 
 #### Scenario: P37-11 Coalesce missed backup windows

@@ -143,6 +143,47 @@ Open [P36–P37 in the adoption record](../../../requirements/mobile-spec-adopti
 | --- | --- | --- |
 | [P36 Import and export](coverage.md#p36) · [P36-01…P36-16](specs/mobile-data-portability/spec.md#requirement-p36-import-and-export) | Migration CSV, optional encrypted Personal backup and operator snapshots have different admission rules. M08 uses the same client-specific source list. | Exercise malformed mappings, unsupported archive versions and a changed deletion-export revision. Compare skipped counts and verified output. |
 | [P37 Automatic backups and sync](coverage.md#p37) · [P37-01…P37-15](specs/mobile-data-portability/spec.md#requirement-p37-automatic-backups-and-sync) | Scheduling starts off. Successful sync proves no backup. A verified Personal restore starts in an isolated, private copy with sync off. | Miss two windows, change time zones and fail verification. Check one pending opportunity, no premature pruning and zero live overwrites. |
+
+## Implementation handoff review · 2026-12-30
+
+This completes the specification and authority review in task 3.1. The
+[acceptance map](../../../specs/008-mobile-data-portability/acceptance.md)
+contains 31 distinct P36–P37 cases, with no adopted case excluded. The
+[shared interaction rules](#shared-interaction-rules) require labeled controls,
+text equivalents, focus restoration, no-write cancellation, reconciliation of
+unknown effects and dismissal of protected state after lock or account change.
+These are design obligations, not client test results.
+
+| Path | Accessible outcome | Cancellation and uncertain effect | Loss of authorization |
+| --- | --- | --- | --- |
+| P36 migration and export | P36-06 identifies each mapping error by row without speaking private values; P36-09 and P36-13 distinguish readable output, verified encrypted output and external custody in text. | P36-02 and P36-04 leave live data unchanged on Cancel; P36-08 reconciles every reviewed row after an interrupted import; P36-10 and P36-12 withhold success for an unverified or stale output. | P36-07 and P36-16 recheck target revision and owner authority; P36-12 refuses an export after source, access or destination changes. Unsupported archives never become generic CSV under P36-14 and P36-15. |
+| P37 backup and sync | P37-04 names vault, time zone, next due, missed and last verified times at larger text sizes; P37-09 names the selected generation and proof state. | P37-02 and P37-08 preserve both conflicting versions on Cancel; P37-10 and P37-15 reconcile an uncertain restore before retry. P37-12 prunes nothing after failed write, verification or listing. | P37-07 rejects a removed device's late update; P37-11 waits for foreground owner authority; P37-14 keeps recovered data, grants and sessions separate from the live vault. |
+
+The [route inventory](coverage.md) labels P36 Beta and P37 routes Beta or
+Future. This review does not promote either path. The
+[008 feature plan](../../../specs/008-mobile-data-portability/plan.md)
+depends on 004 sign-in, 005 item authority and 006 item navigation. Current
+openPass-code main [`c3ac81f`](https://github.com/opensoft/openPass-code/tree/c3ac81fc74636b75d7a1d8fee90a23eded0c23ab)
+includes a browser migration reader and separate encrypted backup code. The
+[draft 004 source comparison](https://github.com/opensoft/openPass-spec/pull/131)
+records bounded browser CSV and typed migration JSON, while provider archives,
+native file pickers and phone kit output remain unqualified. Source code and
+hosted browser checks do not establish a signed Android file or backup path.
+
+For task 3.2, assign each selected case in the acceptance map to one planned
+evidence package: P36-01–08 source identification, mapping, duplicate review
+and partial-import reconciliation; P36-09–16 readable export consent, encrypted
+output, deletion handoff and file-format refusal; P37-01–08 schedules,
+destinations, missed work and concurrent edits; P37-09–15 historical proof,
+isolated restore, retention and clock changes. For each ID record the exact
+client and build, source and destination, starting authority and revision,
+action, observed output or refusal, interruption outcome and redacted receipt.
+Keep responsive web, signed Android and release acceptance as separate
+evidence. Apple testing is deferred and physical user testing waits for RC1.
+openPass migration and backup formats exclude passkey material; passkey custody
+stays in openWallet, and Personal remains usable without a wallet.
+The delivery owner and client builds are not selected, so task 3.2 remains
+open; task 3.3 still requires product and security review.
 <!-- deferred-beta:start -->
 
 ## Deferred Beta review
