@@ -116,9 +116,9 @@ The [Personal credential-health PR](https://github.com/opensoft/openPass-code/pu
 at `6f6f58ba9686795e81425a82d3e3504a2ae9ded8` separates an empty
 Personal login set from no findings and explicitly names checks left
 incomplete with and without a selected site catalog. Its browser regression
-covers empty, clean and finding states. The draft does not implement the full
-P21 dashboard or establish a P21-03 pass: it does not preserve an earlier
-known finding through a partial scan, show a last successful check time, or
+covers empty, clean and finding states. At that commit, P21-03 was not
+complete: it did not preserve an earlier known finding through a partial
+scan, show a last successful check time, or
 qualify retry and scope on both Android clients. It also does not verify a
 live breach source, account 2FA or recovery readiness.
 
@@ -133,3 +133,20 @@ Windows, trusted-device and Android build jobs. The
 also passed. The skipped Apple, Brave and Edge NVDA jobs are outside this
 evidence claim. Physical Android and user testing remain at RC1. No P21
 scenario is marked complete by this partial change.
+
+## P21 scan recovery follow-up (partial)
+
+The [credential-health recovery PR](https://github.com/opensoft/openPass-code/pull/145)
+at `198bed645f062820c7161e4e20055640ccd34964` retains earlier findings
+when catalog validation or the latest scan fails, labels and disables those
+earlier rows, shows the last completed scan time when available, and offers a
+retry. A denied vault read locks and clears the protected report. The browser regression covers a failed first
+check, a failed refresh with earlier findings, a successful retry, lock during
+an in-flight scan and denied vault access. Local type checking, syntax and
+diff checks passed.
+
+This is still not a full P21-03 result. The cross-vault dashboard, all-locked
+state, source-specific partial coverage, and both Android client observations
+remain unverified. A passing hosted browser run for this exact code head must
+be recorded here before claiming even the browser behavior. Physical Android
+and user testing remain at RC1.
