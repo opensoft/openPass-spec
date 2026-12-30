@@ -30,11 +30,11 @@ These are first-story case counts by original preview tier. A single tier cannot
 
 | Open item | When it matters | Evidence still needed |
 | --- | --- | --- |
-| 3.1 | Scope review | Review of trade-offs, current authority and tiers, accessible names, cancellation, interrupted results and loss of access. |
+| 3.1 | Specification review complete | [P17–P20 authority, tiers and interaction review](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review). No delivery or qualification result. |
 | 3.2 | Before implementation | Named owner, revision, clients, tiers, dependencies, selected cases, evidence mapping and explicit exclusions. |
 | 3.3 | Before implementation | Separate recorded product and security decisions for the selected scope. Build, device and release results remain independent. |
 
-[OpenSpec 3.1, 3.2, 3.3](../../openspec/changes/define-mobile-sharing/tasks.md#3-prepare-a-separate-implementation-handoff) · [Proposed reviewer roles](../../requirements/mobile-delivery-readiness/open-reviews.csv). No person has been assigned by this review. These items remain open after design approval.
+[OpenSpec 3.1–3.3](../../openspec/changes/define-mobile-sharing/tasks.md#3-prepare-a-separate-implementation-handoff) · [Proposed reviewer roles](../../requirements/mobile-delivery-readiness/open-reviews.csv). Task 3.1 now records a specification-only review; 3.2 and 3.3 remain open. No delivery owner has been assigned by this review.
 
 ## Dependency evidence
 

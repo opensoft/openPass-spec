@@ -16,7 +16,7 @@ No owner, delivery revision, client or tier has been selected. Implementation re
 
 **Decide before relying on this scope** · Specify the authority that orders view and revoke, the selected snapshot and the outcome lookup after an interrupted response. Every first-story case touches Beta, including those also cited from MVP.
 
-**Open reviews** · 3.1 product and design reviewers (scope review) · 3.2 delivery owner to be named (before implementation) · 3.3 product and security reviewers (before implementation). See [required evidence](delivery-readiness.md#open-decisions) and the [reference revisions](delivery-baseline.md).
+**Review status** · [3.1 specification review](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review) complete, with no product or delivery qualification · 3.2 delivery owner to be named (before implementation) · 3.3 product and security reviewers (before implementation). See [required evidence](delivery-readiness.md#open-decisions) and the [reference revisions](delivery-baseline.md).
 
 ## Receive from earlier features
 

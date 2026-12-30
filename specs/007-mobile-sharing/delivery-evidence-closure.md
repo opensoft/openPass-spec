@@ -48,6 +48,6 @@ Review [comparison limits](../../requirements/mobile-delivery-evidence-reconcili
 
 No selected local plan ID is cited at a later feature step. Preserve all exclusions, outgoing constraints and any dependency on earlier work.
 
-[OpenSpec items 3.1, 3.2, 3.3](../../openspec/changes/define-mobile-sharing/tasks.md) remain open. Use [gates](../../requirements/mobile-delivery-evidence-readiness/gates.csv) for their timing, proposed reviewers and missing evidence. Keep any unresolved effect with its original authority and identify the next permitted status check.
+The [OpenSpec 3.1 specification review](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review) is complete; [items 3.2 and 3.3](../../openspec/changes/define-mobile-sharing/tasks.md) remain open. Use [gates](../../requirements/mobile-delivery-evidence-readiness/gates.csv) for their timing, proposed reviewers and missing evidence. Keep any unresolved effect with its original authority and identify the next permitted status check.
 
 Previous [006](../006-mobile-organization-and-search/delivery-evidence-closure.md) · Next [008](../008-mobile-data-portability/delivery-evidence-closure.md)

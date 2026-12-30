@@ -54,6 +54,6 @@ All 15 proposed test paths are absent at the compared code pin. Before relying o
 
 [Joint reviews](../../requirements/mobile-delivery-evidence-readiness/links.csv) · Incoming dependencies 2 · Source returns 3. Match the review ID and client. Keep incomplete sides, safe exits and conditional results separate.
 
-**Open obligations** · 007/mobile/3.1, 007/mobile/3.2, 007/mobile/3.3. See [gates.csv](../../requirements/mobile-delivery-evidence-readiness/gates.csv) for timing and proposed reviewer roles. Approval of this design records no delivery result.
+**Open obligations** · 007/mobile/3.2 and 007/mobile/3.3. The [3.1 specification review](../../openspec/changes/define-mobile-sharing/design.md#implementation-handoff-review) records no delivery result. See [gates.csv](../../requirements/mobile-delivery-evidence-readiness/gates.csv) for timing and proposed reviewer roles.
 
 Previous [006](../006-mobile-organization-and-search/delivery-evidence-readiness.md) · Next feature [008](../008-mobile-data-portability/delivery-evidence-readiness.md)
