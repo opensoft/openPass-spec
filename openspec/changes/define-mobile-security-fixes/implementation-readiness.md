@@ -562,3 +562,37 @@ still includes at most Personal, one shared vault and one Employee company,
 and lacks complete category and physical Android acceptance. T001–T004 and
 T006 remain open. No QA deployment, store publication, live pilot or release
 follows this draft; user and physical Android testing remain deferred to RC1.
+
+## P21 multi-company Employee session prerequisite (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`d5841aaed6f23a737c3d86acad51f797f50bd364` gives each Employee
+company its own session review handle. Previously, opening a second
+company invalidated the first company's handle in the same signed-in
+session. The server now validates and locks each handle by company, while
+all handles retain the original five-minute sign-in assurance deadline.
+The focused service regression checks two company handles, rejects a
+cross-company handle, locks and reopens one company without changing the
+other, rejects the earlier handle, and expires both on the original deadline.
+The focused Employee suite passed locally (11/11), as did TypeScript and
+diff checks.
+
+The first [hosted run 52954152447](https://github.com/opensoft/openPass-code/actions/runs/52954152447)
+had a repeatable Edge native popup failure across two attempts: a capture
+popup closed before its confirmation sent a vault write. The other enabled
+non-Apple jobs and SonarCloud passed. A test-only follow-up at
+`2e1eddf8b217fdfe32d1519291bf1c90786d43cc` reopens a fresh Edge
+review only when the popup has closed and the fixture observed no write.
+It still requires an explicit confirmed save and update, exact revisions,
+one item and autofill of the updated login. The
+[full hosted rerun 52957144129](https://github.com/opensoft/openPass-code/actions/runs/52957144129)
+passed at that exact head. Its core job ran the new multi-company Employee
+service regression, and its Edge job passed the native popup confirmation,
+revision and autofill checks. Firefox, Chrome 120, both trusted-device jobs,
+Windows desktop, Android build and SonarCloud passed. Apple, Brave and Edge
+NVDA jobs were skipped and are outside this evidence claim.
+
+This is a server prerequisite, not a completed all-unlocked browser scope.
+The client still selects at most one Employee and one shared source. T006,
+T001–T004, scenario acceptance, and physical Android qualification remain
+open. No QA deployment, store publication, live pilot or release follows.
