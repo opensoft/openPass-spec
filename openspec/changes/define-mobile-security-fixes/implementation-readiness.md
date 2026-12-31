@@ -741,8 +741,13 @@ earlier hosted run
 failed because its startup test treated Node's experimental warning as the
 readiness line; the test now waits for stdout and passed locally. The
 corrected [non-Apple hosted run 52977779963](https://github.com/opensoft/openPass-code/actions/runs/52977779963)
-is pending. Local Firefox failed to launch before loading the product
-(`NS_ERROR_FAILURE`); hosted Firefox remains the qualification check.
+passed on attempt 2 at the exact code head. Its first attempt had a
+native Edge popup mouse-event timeout; the Edge job alone passed on retry
+without a code change. Core, Firefox, Chrome 120, both Chromium
+trusted-device jobs, Windows desktop, Android build and SonarCloud passed.
+Apple, Brave and Edge NVDA were skipped and are outside this claim. Local
+Firefox failed to launch before loading the product (`NS_ERROR_FAILURE`);
+the hosted Firefox job passed.
 
 T001–T004 and T006 remain open. The scan-local revision is not durable
 source history, the protected progress model is not wired, and the full
