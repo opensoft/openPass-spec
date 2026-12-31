@@ -47,8 +47,8 @@ For openWallet, preserve the eight commits and eleven proposal files beyond its 
 | --- | --- | --- |
 | 3.11 | Earlier Android countdown results | Historical evidence only |
 | 3.14 | A06 explicit registration with unique tenant binding | Existing entry from the spec pin |
-| 3.16 | W2-01 display and authorization lifetime | Design approval only |
-| 3.15 | Qualification of the revised display in 3.16 | Open |
+| 3.20 | W2-01 display and authorization lifetime | Design approval only |
+| 3.21 | Qualification of the revised display in 3.20 | Open |
 
 Preserve A03 retry in the initiating client and A04 rejection of stale activation callbacks. Keep the 90-second proof challenge distinct from the 180-second display. Warn for the final 36 seconds. Silent 15-second checks and vault lock add no time. Only a successful explicit Reverify while still current can restart the ring. Expiry requires fresh verification. No verification result opens Personal.
 
@@ -60,12 +60,12 @@ A06 registration, domain discovery, work pairing and sponsorship give no implici
 
 ### B04
 
-**Keep the S08 proposals separate from the mobile baseline.** The unpinned incident spec modifies five files. Three also have local changes, namely design, proposal and tasks. Two identifiers are reused. Preserve the approved mobile numbers in this comparison. Refer to each draft by its revision, subject and original number. If both sets later enter a common document, assign unused numbers to the incoming entries, update their references together and recheck the full list.
+**Reconcile the S08 and mobile task identifiers.** The earlier mobile baseline used 3.15 for clock qualification and 3.16 for clock design approval, while S08 used those numbers for breach monitoring and automatic upgrades. The combined change retains S08 3.15–3.19 and assigns W2-01 clock design approval to 3.20 and final qualification to 3.21. The tracked review diff preserves the earlier numbers as historical evidence.
 
 | Mobile subject | Separate S08 subject | Treatment if combined later |
 | --- | --- | --- |
-| 3.15 · Clock qualification | 3.15 · Breach monitoring and audits | Preserve both open items |
-| 3.16 · Clock design approval | 3.16 · Automatic upgrades | Keep approval limited to the clock. Upgrades stay open |
+| 3.21 · Clock qualification | 3.15 · Breach monitoring and audits | Both remain open |
+| 3.20 · Clock design approval | 3.16 · Automatic upgrades | Clock design is approved; upgrades stay open |
 | No matching mobile task number | 3.17–3.19 · Alerts, mitigation and incident history | Preserve the three independent qualifications |
 
 The S08 batch proposal includes automatic site changes. Mobile P22-20 keeps submission with the owner. Keep 012 guided, with a separate decision after site acceptance and no implicit approval from navigation, an alert or an audit. Review any future change to that boundary separately. The incident, upgrade and Employee code branches overlap 12 distinct planned paths in total. The file lists identify which tasks would need a new comparison.

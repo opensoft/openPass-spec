@@ -34,6 +34,222 @@ The standalone online vault SHALL let an unlocked owner inspect active logins fo
 - **THEN** openPass SHALL show any applicable catalog advisories and identify catalog coverage without making site or external catalog requests
 - **AND** without a catalog, openPass SHALL indicate that website checks are unavailable while still permitting password checks
 
+### Requirement: Saved login breach monitoring and audits
+
+openPass SHALL let users opt in to monitoring for reported breaches affecting their active saved login domains. It SHALL refresh a trusted breach catalog automatically, match new notices as soon as they are available to the client, and support full audits on demand or on a user-selected daily or weekly schedule. A full audit SHALL check all eligible saved login domains in authorized vaults against the current catalog, including notices reported before monitoring was enabled. openPass SHALL identify which vaults and domains were covered and when the last complete audit ran.
+
+openPass SHALL match saved sites on an authorized device without sending saved hostnames, usernames, passwords, or password-derived values to the breach source. It SHALL distinguish a reported site breach from evidence that a specific account or password was exposed. Password-strength and reuse checks that need decrypted values SHALL run only in the unlocked client.
+
+#### Scenario: Alert when a newly reported breach matches a saved login
+
+- **WHEN** a trusted catalog update reports a previously unseen breach affecting an active saved login's hostname, including a notice that explicitly covers that hostname under a parent domain
+- **THEN** openPass SHALL show the affected site, report date, and source to the authorized user and alert once per breach and affected site
+- **AND** notifications outside the vault SHALL use generic text that omits the domain and credential details
+
+#### Scenario: Audit all eligible saved sites
+
+- **WHEN** the user requests a full audit or the daily or weekly audit is due
+- **THEN** openPass SHALL check the current catalog against every eligible domain in the authorized scope and report any findings, skipped logins, and the catalog's freshness
+- **AND** re-running the audit SHALL surface existing findings without issuing duplicate new-breach alerts
+
+#### Scenario: Resume after an interruption
+
+- **WHEN** the catalog is stale or unavailable, or the device cannot perform authorized checks while locked, offline, or suspended
+- **THEN** openPass SHALL show the pending or incomplete status, retain the timestamp of the last successful check, and catch up when an authorized client can resume with a current catalog
+
+#### Scenario: Catalog changes before account-wide coverage is complete
+
+- **WHEN** an authorized vault is checked against a newer catalog than earlier scopes in the same account-wide audit
+- **THEN** openPass SHALL mark those earlier scopes pending and direct the owner to recheck Personal and each pending authorized vault
+- **AND** it SHALL report account-wide completion only after the current catalog, authorized directory and every scope's current inventory receipt reconcile
+
+### Requirement: Breach monitoring and alerts
+
+openPass SHALL offer private, opt-in monitoring for reported incidents affecting saved services (Screen 24B). Keep verification of the public report, its relevance to an owner and the status of protective actions separate.
+
+#### Scenario: S08-B01 Choose monitoring and audit scope
+
+- **WHEN** an authorized owner opens monitoring settings
+- **THEN** openPass SHALL show what is compared locally, the eligible vaults, update and notification choices, the last complete audit and any gaps. Require explicit opt-in. Support on-demand, daily and weekly full audits independently of automatic catalog refresh.
+- **AND** Opening an alert or the dashboard never enables monitoring. Turning it off stops automatic checks and alerts for that owner while preserving manual review and history.
+
+#### Scenario: S08-B02 Validate the source and match locally
+
+- **WHEN** the catalog receives a company disclosure, an advisory or a report from another source
+- **THEN** openPass SHALL validate the source, incident identity, date, revision and affected domains before issuing an actionable alert. Hold unverified reports for review. Never execute instructions from a notice.
+- **AND** Match only authorized active saved sites locally by exact hostname or explicitly covered hostname. Similar spelling, a shared suffix, a different subdomain or password reuse alone cannot establish a site match. Never send vault data or site queries to the source.
+- **AND** If a previously matched catalog entry becomes unverified, retired, ineligible or absent from a complete refresh, show that its source needs review and report incomplete coverage. Preserve the encrypted case and completed actions without issuing a new actionable alert. Retirement alone does not establish that the original breach was false. A later qualifying source revision may clear the hold; an older one cannot.
+
+#### Scenario: S08-B03 Describe the evidence
+
+- **WHEN** a verified report names a service with a matching login
+- **THEN** openPass SHALL show the affected service, report date, source, known incident period or unknown status, reported data types, review priority with a reason and the in-scope accounts. Offer a safe source review separate from any sign-in action.
+- **AND** Label the report as a reported incident and the matching account as potentially exposed. Reserve confirmed exposure for specific corroborating evidence and identify exactly what it confirms. Never infer account access, password exposure or a second site breach from a domain match.
+
+#### Scenario: S08-B04 Protect alert delivery
+
+- **WHEN** a new incident matches one or more logins at the same site
+- **THEN** openPass SHALL issue one generic alert per incident and affected site, even after repeated imports, scans or device catch-up. Omit site, vault, account, data type and action details from external notifications. Keep the in-app alert available if device notifications are off.
+- **AND** A planned finding or queued delivery SHALL not count as an external alert sent. Record a delivered alert only with an idempotent provider receipt in encrypted owner history. After opt-in or interrupted delivery, retry eligible pending alerts without duplicating a delivered alert; withdraw pending delivery when its source or saved-site scope is no longer eligible.
+- **AND** Open only the internal review after current sign-in, unlock and scope checks. A stale notification, withdrawn permission or locked vault reveals no protected details. Reading an alert never completes a task.
+
+#### Scenario: S08-B04a Qualify browser and Android notification permission
+
+- **WHEN** the owner explicitly chooses browser or Android device notices
+- **THEN** openPass SHALL request that device's operating-system notification permission from that action and keep external delivery off if the permission is denied, dismissed or unavailable. A catalog refresh or saved finding alone SHALL NOT prompt for permission.
+- **AND** The notice title, body, replacement tag and tap target SHALL contain no site, account, vault, incident or source detail. A tap SHALL return to the ordinary sign-in entry point, where current authorization and unlock are checked before showing any incident.
+- **AND** Because the generic tap target carries no vault or incident identity, return to a neutral in-app review entry. Do not automatically open one current case on the strength of a different notice. Require an explicit vault choice and check current authorization, unlock, consent, source, saved-site scope and delivery before opening protected history.
+
+#### Scenario: S08-B04b Retry an uncertain notification
+
+- **WHEN** a notification send or encrypted receipt write is interrupted
+- **THEN** openPass SHALL keep delivery unconfirmed and retry only while current consent, source eligibility, saved-site scope and unlock still hold. Use the same opaque replacement tag on retry and record a delivered state only after operating-system acceptance and a successful versioned receipt write.
+- **AND** A withdrawn source, removed saved site, revoked permission or opt-out SHALL stop pending external sends without removing the in-app case history.
+
+#### Scenario: S08-B04c Authorize each notification installation
+
+- **WHEN** an owner enables browser or Android notifications on one installation
+- **THEN** openPass SHALL record consent for that installation inside the encrypted owner policy and SHALL NOT send on another browser profile or phone solely because monitoring or operating-system notification permission is enabled there
+- **AND** An older policy without installation consent SHALL authorize no external send. Disabling monitoring SHALL clear installation consent so re-enabling checks requires a fresh device choice. Removing one installation's consent SHALL stop its sends while retaining the private incident history.
+
+#### Scenario: S08-B05 Report incomplete coverage
+
+- **WHEN** a review cannot check every eligible login or the catalog is stale, unavailable or invalid
+- **THEN** openPass SHALL show the last successful audit, catalog freshness, covered and skipped scope, reason and next step. Never display an all-clear for a partial result. Recheck deferred scope when current data and authority are available.
+- **AND** Return a distinct no-matches result only for the scope actually checked. Cancel work and ignore late results on loss of access.
+
+#### Scenario: S08-B06 Review an incident safely
+
+- **WHEN** the owner reads, defers, dismisses or starts a response to an advisory
+- **THEN** openPass SHALL offer Secure my accounts, a reminder choice and source details. Keep other logins sharing a password in a separately labeled review list. Any exposure-specific action requires review in the intended account context.
+- **AND** Announce priority, evidence and actions in text, support keyboard and screen-reader use, and return focus on cancellation. No notification, publication or source link authorizes a credential change.
+
+### Requirement: Guided breach mitigation
+
+openPass SHALL offer an owner-controlled, resumable response checklist for a selected incident (Screen 24C). Keep the manual path available without openWallet or AI.
+
+#### Scenario: S08-C01 Choose relevant actions
+
+- **WHEN** the owner starts a response
+- **THEN** openPass SHALL explain each recommended step using current report details and account evidence. Offer separate password changes for affected and reused logins, session review for possible token exposure, replacement of affected factors or recovery codes and review of suspicious activity as applicable.
+- **AND** For payment, identity, API or agent exposure, offer appropriate provider or custodian guidance. Do not prescribe a password change as a complete response to every incident or imply unrelated accounts were breached.
+
+#### Scenario: S08-C02 Confirm each action
+
+- **WHEN** the owner starts a guided change for one login
+- **THEN** openPass SHALL verify the destination and target, let the owner handle sign-in, CAPTCHA and any second factor, require deliberate website submission and confirm acceptance before a separate saved-login update. Recheck the saved revision before crediting the change.
+- **AND** This wizard grants no bulk approval or standing automation authority. It cannot start the separate automatic upgrades flow implicitly. External provider steps and openWallet actions require their own authorization.
+
+#### Scenario: S08-C03 Resume pending work
+
+- **WHEN** a change is skipped, paused, denied or interrupted
+- **THEN** openPass SHALL show separate outstanding, pending and completed actions. Retain protected recovery state for an uncertain change. Before retrying, verify the site outcome, current access, original operation and vault revision. Never replay an uncertain submission or overwrite a newer revision.
+- **AND** After a confirmed save with an incomplete recheck, retry only the recheck. Do not count skipped, pending or duplicate actions as completed.
+
+#### Scenario: S08-C04 Report mitigation accurately
+
+- **WHEN** the owner reviews the checklist after acting
+- **THEN** openPass SHALL show completed and remaining steps with the evidence for each. Distinguish owner-reported external actions from verified outcomes. Require a reason for a step marked inapplicable.
+- **AND** Mark mitigation complete only when all applicable actions are resolved. Keep the evidence of exposure visible and never guarantee the service or account is safe.
+
+### Requirement: Security incident history
+
+openPass SHALL let an authorized owner review incident history and material updates without disclosing another vault’s findings (Screen 24D).
+
+#### Scenario: S08-D01 Find and resume an incident
+
+- **WHEN** the owner opens incident history
+- **THEN** openPass SHALL show new, in-progress, deferred, completed, dismissed and updated notices, report dates, the last successful monitoring update and outstanding work. Resume the original incident and current authorized checklist.
+- **AND** Filter by current permissions and remove protected details when locked. Keep historical findings distinct from monitoring status.
+- **AND** When the last active saved login stops matching a report, retain its protected history but label the case as having no current login match. Retire current advice and block a previously delivered notification from reopening that case until a current authorized match is established.
+- **AND** When separate source notices name the same site, identify each notice inside unlocked history and keep its response actions, inbox state, and source updates separate from the other notices.
+
+#### Scenario: S08-D02 Reconcile a revised disclosure
+
+- **WHEN** a trusted source revises or corrects a notice
+- **THEN** openPass SHALL update the same incident and show what changed. Preserve unaffected completed actions. Reopen only newly applicable or invalidated steps and issue one generic update alert per material revision and site.
+- **AND** An unchanged, older or duplicate notice cannot repeat an alert or reset progress. Explain a correction or retraction and retire obsolete advice without undoing completed changes.
+- **AND** Show source revisions, holds and restorations only to the currently authorized, unlocked owner. If migration or bounded incident storage leaves older updates unavailable, say so instead of presenting the visible sequence as complete.
+- **AND** Archive each prior encrypted incident revision atomically with its successor. Page protected revisions only after current vault authorization and unlock, and reconstruct source updates without silently discarding older events. Preserve an explicit incomplete label where pre-archive revisions cannot be recovered.
+
+#### Scenario: S08-D03 Distinguish dismissal and resolution
+
+- **WHEN** an owner marks an incident read, dismisses it, sets a reminder or reopens it
+- **THEN** openPass SHALL preserve the evidence and actual completion counts independently of the inbox state. Allow reopening a dismissed report. A material update must remain discoverable even if the original alert was dismissed.
+- **AND** Keep sensitive account, service and recovery details out of lock-screen text, navigation parameters, diagnostics and external reports.
+
+#### Scenario: S08-D04 Keep incident custody within each authorized vault
+
+- **WHEN** the same report matches logins in Personal, Family, shared or Employee vaults
+- **THEN** openPass SHALL keep each case, response state and source-update history in the matching vault's custody and encryption scope. A case from one company or vault SHALL NOT be merged into, disclosed through or restored into another.
+- **AND** A reader SHALL see only cases within the selected vault and the reader's current item or retained-custody scope, including permitted history after an affected login is archived. A current incident action or alert SHALL require current permission for that same item and vault; a prior notification or cached view grants no access.
+- **AND** On membership, grant or account loss, openPass SHALL clear the affected view and refuse further history reads, writes and external sends while retaining protected history for the vault's authorized custodians. Shared-key rotation after removing a key-holding member SHALL cover current and archived incident records before new writes resume. Employee incident history SHALL remain under company custody and its existing recovery authority, without granting the company access to Personal history.
+- **AND** A generic external notice return SHALL carry no vault, company, account, site or case identity. The signed-in person SHALL explicitly choose and unlock a vault before protected history opens. For Family and shared returns, openPass SHALL recheck current membership and key generation, the selected vault's notice choice and complete audit, OS permission, current source, affected item revision and delivered receipt for this installation. For an Employee return, it SHALL also recheck current Personal monitoring, the selected company grant and that person's delivered receipt. It SHALL check again before rendering history; an old notice after any loss of scope cannot reopen it.
+
+### Requirement: Automatic password upgrades
+
+openPass SHALL let an authorized user review all active saved logins in the selected vault scope and approve a bulk password upgrade for selected accounts. It SHALL prioritize credentials with evidence of exposure, then weak or reused passwords. A reported site breach and a scheduled audit MAY suggest upgrades for review. Each batch SHALL require user approval to change passwords.
+
+For each selected account on a supported site, openPass SHALL generate a unique password locally with cryptographically secure randomness. It SHALL use the longest length reliably known to be supported by the site, using the allowed characters and required composition. If the maximum is unknown, it SHALL use a strong configurable default, such as 32 characters, within known site rules.
+
+#### Scenario: Review and approve a batch
+
+- **WHEN** a user opens the upgrade workflow from the vault or a credential health finding
+- **THEN** openPass SHALL identify eligible accounts and accounts that need guided changes, show which accounts would be changed, and wait for approval
+- **AND** openPass SHALL revalidate the selected account, current vault item revision, and approved HTTPS origin before submitting a change
+- **AND** a saved login without a qualified site flow, an ambiguous account, or a non-HTTPS site SHALL remain guided rather than entering an automatic batch
+- **AND** a prior health finding SHALL influence the review only while its saved item revision remains current; a site advisory alone SHALL NOT be presented as confirmed account exposure
+
+#### Scenario: Guide a site without a qualified automatic flow
+
+- **WHEN** a saved login needs a guided change because its site has no qualified adapter or its account is ambiguous
+- **THEN** openPass SHALL offer an owner-clicked handoff only to the validated saved HTTPS origin in a new tab without an opener or referrer; it SHALL send no saved account, password, candidate or MFA code in that handoff
+- **AND** A malformed, non-HTTPS or credential-bearing saved address SHALL receive no site link. The user SHALL confirm the site's current password before updating the saved login; the handoff SHALL NOT count as a verified change.
+
+#### Scenario: Prepare an approved site change
+
+- **WHEN** the owner starts an approved account on a qualified versioned site adapter
+- **THEN** openPass SHALL recheck the current vault, saved item revision, account, HTTPS origin and adapter, generate a site-rule password locally, and persist an encrypted pending attempt before handing either password to the adapter
+- **AND** stale approval, invalid site rules, a failed or uncertain pending write, or a locked vault SHALL stop the site flow. A pending write whose reply was lost SHALL remain available for explicit recovery without submitting a change.
+
+#### Scenario: Execute and independently verify a supported change
+
+- **WHEN** a qualified adapter checks the approved account on its current HTTPS page, submits a new password, and performs a separate sign-in check for that account
+- **THEN** openPass SHALL check the current pending attempt, item revision, account, exact page origin, adapter version and unlocked authorization before each site step
+- **AND** it SHALL prepare the complete next vault revision, including any attached file, before submission and mark the encrypted pending attempt uncertain before sending the candidate
+- **AND** a submission acknowledgement alone SHALL NOT promote the password; only a successful separate site check for the same account may precede atomic vault promotion
+- **AND** a changed page or item, incomplete account check, rejected or uncertain site result, or lost authorization SHALL leave the old vault item and encrypted pending recovery state intact.
+
+#### Scenario: Verify a supported password change
+
+- **WHEN** an approved account has a supported password change flow and openPass verifies that the site accepts the new password for that account
+- **THEN** openPass SHALL promote the newly generated password to the active vault item and show the account as updated
+- **AND** openPass SHALL keep the current and candidate passwords encrypted during the pending change and prevent overlapping attempts for the same account
+- **AND** openPass SHALL keep password values out of reports, logs, and any service other than the approved site's password change and sign-in flows
+
+#### Scenario: Continue after completing MFA
+
+- **WHEN** the approved site requests MFA during the password change or verification and the owner explicitly linked a saved TOTP item to that login ID, account and approved HTTPS origin, or the user supplies a current code for the challenge
+- **THEN** openPass SHALL submit the fresh code only to the active challenge on the approved HTTPS origin and continue the same upgrade once the site accepts it
+- **AND** openPass SHALL re-read the linked login and TOTP item before code generation and before sending, refuse an archived, removed or changed link, and leave older unlinked TOTP items unlinked until the owner selects a login
+- **AND** openPass SHALL keep codes and setup keys out of reports and logs
+- **AND** it SHALL persist an encrypted challenge-pending stage before prompting for a supplied code, recheck the active pending attempt, current item, exact site document, account and challenge deadline after the user responds, and send the code at most once for that challenge
+- **AND** a cancelled, expired, mismatched or redirected challenge, a locked vault, or a rejected code SHALL leave the old vault revision unchanged for explicit recovery. A successful MFA response SHALL still require separate verification that the site accepts the candidate password for the approved account before promotion.
+
+#### Scenario: Hand off or recover an incomplete change
+
+- **WHEN** a supported MFA response is unavailable or rejected, the site needs user interaction for an authenticator prompt, CAPTCHA, or another manual step, or openPass cannot verify the result of a submission
+- **THEN** openPass SHALL show the account as needing attention or pending verification and guide the user through completion
+- **AND** openPass SHALL resume a paused MFA step once the approved site confirms the user completed the challenge
+- **AND** after an uncertain submission or interruption, openPass SHALL preserve the encrypted recovery state and require verification before retrying the change or replacing the active vault password
+
+#### Scenario: Review a pending change after unlocking
+
+- **WHEN** an owner unlocks Personal while an encrypted password change is pending
+- **THEN** openPass SHALL show a password-free recovery notice and compare the pending target with the current saved login revision, account and origin
+- **AND** a changed login or uncertain site outcome SHALL direct the owner to check the site before continuing; a failed status read SHALL warn the owner to restore the status check before changing the saved login
+- **AND** locking or signing out SHALL clear the in-memory review without submitting a site change or promoting the candidate password
+
 ### Requirement: Standalone organization reports and event access
 
 openPass SHALL provide organization administrators with usage and access-health metrics scoped to their current issuer, tenant, and organization. openPass SHALL provide an authenticated read-only event feed to each explicitly configured organization subscriber. Each emitted event SHALL contain only an opaque ID, timestamp, approved action and category, and outcome. Credential-health scans that need decrypted vault items SHALL remain in the unlocked client.

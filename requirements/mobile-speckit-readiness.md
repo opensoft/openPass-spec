@@ -55,9 +55,9 @@ The findings and recommendations below retain the reviewed wording. Each decisio
 
 **Evidence to close** · A reviewed comparison accounts for both 3.14 entries, the interpretation of the countdown and the independent provider requirements. The delivery record identifies one assembly and both matching legs. No merge, branch switch or pin change is part of this decision.
 
-**Specification revision** · The local clock approval is now 3.16. Qualification 3.15 still requires separate evidence and refers to 3.16. The registration identifier 3.14 is reserved for the A06 entry in the assembly reference. The 004 sign-in design retains browser recovery without unlocking Personal. Selecting or reconciling a delivery checkout remains deferred.
+**Specification revision** · After S08 reconciliation, the clock design approval is 3.20. Qualification 3.21 still requires separate evidence and refers to 3.20. The registration identifier 3.14 is reserved for the A06 entry in the assembly reference. The 004 sign-in design retains browser recovery without unlocking Personal. Selecting or reconciling a delivery checkout remains deferred.
 
-[Clock approval 3.16 and qualification 3.15](../openspec/changes/expand-openpass-password-manager/tasks.md) · [W2-01](../openspec/changes/define-mobile-onboarding/design.md#w2-01-one-verification-clock)
+[Clock approval 3.20 and qualification 3.21](../openspec/changes/expand-openpass-password-manager/tasks.md) · [W2-01](../openspec/changes/define-mobile-onboarding/design.md#w2-01-one-verification-clock)
 
 ### R02
 
