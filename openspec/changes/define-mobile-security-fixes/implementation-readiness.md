@@ -186,3 +186,25 @@ feed one authorized, live multi-vault review. A site-breach hint is not proof
 of a compromised password, and account 2FA and service recovery readiness
 have no confirmed source here. No cross-vault password comparison value is
 persisted. Physical Android and user testing remain at RC1.
+
+## P21–P26 implementation foundation (partial)
+
+The [foundation draft](https://github.com/opensoft/openPass-code/pull/147)
+at `bf9d8e8aba42bc8c6c212a67727ae82a26880574` adds the T001
+current-scope join and a pure T002 progress reducer. The join carries vault
+and item identity, scope and source revisions,
+scan completeness, breach-source eligibility, service evidence and
+original-device recovery capability. It excludes locked, unpermitted,
+archived, trashed and restricted logins, holds ambiguous evidence as unknown,
+and copies no password value into the joined result. The reducer keeps site,
+save and reassessment confirmations separate, rejects late results from a
+retired scope, and does not treat a dismissed notice or hidden view as a
+completed action. Local focused acceptance tests passed (7/7), as did
+TypeScript checking. Hosted checks are pending on the draft.
+
+T001 still needs integration with the live authorized inputs. T002 still
+needs protected persistence in `store.ts` and mobile flow integration. Both
+implementation task boxes in `specs/012-mobile-security-fixes/tasks.md` remain
+open. The 99 adopted scenarios, physical Android qualification and RC1 user
+testing remain open. This increment does not enable the S08 source, a real
+site adapter, the live pilot or a release.
