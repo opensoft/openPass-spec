@@ -333,8 +333,8 @@ Android and user testing deferred to RC1.
 
 ## P21 reduced-scope review warning (partial T006)
 
-[Code draft #151](https://github.com/opensoft/openPass-code/pull/151) at
-`ed1fae51acb6ac742894f55b3fc939c0bf04a8a5` adds a browser warning when an all-vault review loses a vault through
+[Code PR #151](https://github.com/opensoft/openPass-code/pull/151) at
+`4e15b3867983f91de6fb40651a6363f3ff277cf9` adds a browser warning when an all-vault review loses a vault through
 locking or withdrawn permission. The remaining eligible count and reuse groups
 are recomputed from permitted vaults, the unavailable vault's protected name
 and row are removed, and the review says that changing access is not a fix.
@@ -344,21 +344,18 @@ protected state.
 
 The focused browser flow passed in local Windows Chromium (1/1), the existing
 P21 browser view passed (1/1), and the P21 setup, record and summary model
-tests passed (15/15). Browser syntax and diff checks passed. An earlier head
-passed the full [hosted run 52910666612](https://github.com/opensoft/openPass-code/actions/runs/52910666612)
-after an isolated Edge retry. Local review found three SonarCloud issues in
-the test and summary expression; the current head removes them. SonarCloud now
-reports zero open issues on this PR. On the current
-[hosted run 52914453786](https://github.com/opensoft/openPass-code/actions/runs/52914453786),
-the [core job](https://github.com/opensoft/openPass-code/actions/runs/52914453786/job/163819447330)
-passed both P21 browser checks. Chrome 120, trusted-device, Windows desktop,
-Android build and SonarCloud passed. Firefox's initial popup-focus failure
-passed on an [isolated retry](https://github.com/opensoft/openPass-code/actions/runs/52914453786/job/163825828445).
-Edge's native toolbar automation remains red after its
-[second attempt](https://github.com/opensoft/openPass-code/actions/runs/52914453786/job/163825828213)
-and [third attempt](https://github.com/opensoft/openPass-code/actions/runs/52914453786/job/163829845989).
-The aggregate code gate is not green and the drafts remain unmerged. Apple,
-Brave and Edge NVDA were skipped and are outside this evidence claim.
+tests passed (15/15). Browser syntax and diff checks passed. Local review
+found three SonarCloud issues in the test and summary expression; the current
+head removes them. Repeated Edge failures terminated the desktop keyboard
+helper after eight seconds, so its subprocess limit is now twenty seconds
+without changing foreground, fill or no-write assertions. The final
+[hosted run 52918338752](https://github.com/opensoft/openPass-code/actions/runs/52918338752)
+passed the [core job](https://github.com/opensoft/openPass-code/actions/runs/52918338752/job/163832190939),
+including both P21 browser checks. Chrome 120, Firefox, Edge, trusted-device,
+Windows desktop, Android build and SonarCloud passed. SonarCloud reports zero
+open issues. The aggregate code check and all required non-Apple jobs are
+green. Apple, Brave and Edge NVDA were skipped and are outside this evidence
+claim.
 
 This does not complete T006. The standalone Personal page still lacks live
 shared and Employee source acquisition and cross-vault lifecycle handlers.
