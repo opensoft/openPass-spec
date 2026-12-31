@@ -291,3 +291,28 @@ review are integrated, and their scenario-level checks pass. No P21–P26
 scenario, Android device result or RC1 user test is marked complete here. The
 S08 source, real-site adapters, Chrome Web Store listing and live pilot remain
 at their separate gates.
+
+## P21 browser security review (partial)
+
+[Code draft #150](https://github.com/opensoft/openPass-code/pull/150) at
+`e8b0b59` connects the scoped overview to the standalone Personal scan. The
+view shows one distinct affected-login total, five reason groups, selected
+scope and last completed check. Categories without a confirming source say
+“Not checked” instead of zero. A finding can open its current login; reason
+actions focus the matching finding. An incomplete scan retains the previous
+check time, marks earlier counts and disables review actions while offering
+retry. Locking and permission loss clear protected rows. A synthetic browser
+test also renders an authorized two-vault model result with overlapping
+reasons, partial coverage, an interrupted source and a withdrawn selection.
+
+Local syntax, TypeScript and diff checks passed; the 12 focused T003–T004
+model tests passed. The local browser launch was unavailable because this WSL
+host lacks `libnspr4.so`. Draft #150 adds the new browser test to the hosted
+accessibility suite; its hosted result is pending.
+
+This is a T005 view increment, not the live cross-vault T006 flow. The current
+page still scans Personal only. T001–T005 and all P21 scenario checkboxes stay
+open until current authorized sources, client progress and complete browser
+acceptance are joined. The S08 source and real-site adapters remain separate;
+the Chrome Web Store listing stays draft, the live pilot closed, and physical
+Android and user testing deferred to RC1.
