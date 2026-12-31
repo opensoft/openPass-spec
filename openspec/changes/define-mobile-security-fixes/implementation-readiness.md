@@ -233,3 +233,23 @@ implementation task boxes in `specs/012-mobile-security-fixes/tasks.md` remain
 open. The 99 adopted scenarios, physical Android qualification and RC1 user
 testing remain open. This increment does not enable the S08 source, a real
 site adapter, the live pilot or a release.
+
+## T002 sealed progress storage increment (partial)
+
+[Code draft #148](https://github.com/opensoft/openPass-code/pull/148) at
+`45a2774` adds an opaque, owner-scoped Personal progress row and HTTPS
+read/write endpoint. The client seal binds ciphertext to the vault ID and
+storage version; concurrent or stale writes return a conflict. The row is
+included in an encrypted backup, supports an older snapshot without the row,
+and is re-encrypted during incident restore. The format accepts action
+metadata and rejects unexpected fields that could carry a password or code.
+
+Local focused progress-storage tests passed (2/2), including restart,
+owner isolation, stale writes and incident rekey. The standalone HTTPS vault
+test passed (7/7) with the new endpoint, the backup/restore test passed
+(16/16), and TypeScript and diff checks passed. Hosted check results are
+pending and are not represented by this local evidence. T002 remains open:
+mobile client integration must seal and persist actual confirmed actions,
+reconcile conflicts and uncertain replies, and verify lock, revocation and
+bounded resumption. T001 live-input integration and all scenario and device
+acceptance remain open. No QA deployment or pilot activation followed.

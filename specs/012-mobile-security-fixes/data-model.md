@@ -6,7 +6,7 @@
 
 ## Records and ownership
 
-These are logical records for review. Field names describe meaning and scope. Storage formats, wire names and migrations remain outside this plan.
+These are logical records for review. Field names describe meaning and scope. The protected progress storage contract below is the first implementation decision; other storage formats, wire names and migrations remain outside this plan.
 
 ### Finding
 
@@ -43,3 +43,11 @@ For an eligible protected account, two unused current local codes or a current c
 Keep private values inside their approved custody boundary. A view may retain opaque references only while authorized. On lock, remove protected contents from display, navigation and accessibility output. Keep any permitted protected continuation separate from view state.
 
 When a reply is missing, the decision remains unresolved. Match the original operation and subject before displaying a later result. Never infer that a retry is safe from the absence of a receipt. See the [interaction and return rules](contracts/interactions.md).
+
+## Protected progress storage contract
+
+T002 records confirmed site, vault-save and reassessment outcomes in a client-sealed ledger scoped to one Personal vault. The server stores only an opaque AES-GCM envelope, its monotonically increasing storage version and the owning vault ID. The envelope is bound to that vault and version as authenticated data. An authenticated owner reads it through a no-store endpoint and writes with an expected-version check. A stale write fails; a client must reread and reconcile the original operations rather than overwriting confirmed steps. The ledger contains operation and login references, receipt IDs, scope and revision values, and reconciliation state. It contains no password, candidate, recovery code or site form contents. Unknown outcomes remain unknown.
+
+The storage row is included in encrypted operator backups and is re-encrypted with the vault data key during incident restore. Older snapshots without the row remain readable. A restored view must still recheck current permission, login revision, service evidence and original-device capability before showing progress. Site-submitted candidate material remains on the originating device under the separate P22 protection and expiry rules; the server ledger is not a means to move that candidate to another device.
+
+This contract alone does not complete T002. Client integration, bounded resumption, conflict reconciliation, lock and loss-of-authorization behavior, and scenario-level evidence remain open.
