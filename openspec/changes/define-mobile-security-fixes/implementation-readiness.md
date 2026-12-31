@@ -755,3 +755,37 @@ P21–P26 scenario acceptance is unfinished. S08 and real-site adapters
 remain separate gates, with RC1 physical Android qualification pending.
 This draft does not deploy to QA, publish the store listing, open the live
 pilot or release the app.
+
+## T002 Personal progress client reconciliation (partial)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`e7f839d6e709d763244f6e5ebc62c2ab5942c3c3` adds a client for the
+existing owner-only, versioned and sealed Personal progress row. It reads
+the protected ledger before applying a model transition, seals the next
+version and writes with the expected version. When a write reply is lost,
+it rereads the original envelope. Only an exact readback confirms that
+write; a competing version is returned for reconciliation without an
+automatic replay. If access or the reread is unavailable, the client
+returns no protected ledger and awards no progress. Dismissal leaves the
+ledger unchanged. The browser asset allowlist serves the client and the
+shared progress model; it does not start an action on its own.
+
+Ten focused progress model, client and sealed-store tests passed locally,
+including lost reply, competing version, access withdrawal, secret-field
+rejection, restart, backup and incident rekey. The local core command
+passed with 216 tests, zero failures and one skip after using the Linux
+Node binary on the child-script PATH. TypeScript and the QA asset-serving
+test passed. [Hosted non-Apple run 52983486823](https://github.com/opensoft/openPass-code/actions/runs/52983486823)
+passed on attempt 2 at this exact head. The first Firefox attempt timed
+out while navigating to the initial Organization reports page before
+product behavior began; that job alone passed on retry without a code
+change. Core, Edge, Chrome 120, both Chromium trusted-device jobs,
+Windows desktop, Android build and SonarCloud passed on attempt 1.
+Apple, Brave and Edge NVDA were skipped and are outside this claim.
+
+T002 remains open: guided actions are not yet bound to this client, and
+Employee and shared-vault progress still need custody-compatible storage
+and acceptance. Current login revision, authority, service evidence and
+original-device capability must be rechecked before showing resumed
+progress. This increment does not deploy to QA, publish the store listing,
+open the live pilot or release the app.
