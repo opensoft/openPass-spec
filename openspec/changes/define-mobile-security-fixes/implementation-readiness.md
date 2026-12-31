@@ -258,3 +258,29 @@ mobile client integration must seal and persist actual confirmed actions,
 reconcile conflicts and uncertain replies, and verify lock, revocation and
 bounded resumption. T001 live-input integration and all scenario and device
 acceptance remain open. No QA deployment or pilot activation followed.
+
+## P21 finding record and summary model (partial)
+
+[Code draft #149](https://github.com/opensoft/openPass-code/pull/149) at
+`79ece249cd99bbf63d4883eaff61667fba1a0a8b` adds a Finding record bound
+to scope and login revision and a summary that counts each affected login once
+across overlapping reasons. Incomplete scans retain an earlier known weak or
+reused finding as stale, keep the last successful check time, and cannot claim
+an all-clear. A permission withdrawal removes the affected login from the
+current projection without crediting a fix. Confirmed gaps, unknown evidence,
+held breach reports, external protection and unsupported services stay
+distinct. The record carries no password or recovery code.
+
+Local focused T001–T004 acceptance tests passed (18/18), including a
+two-vault permission withdrawal and partial scan. TypeScript and staged diff
+checks passed. Hosted non-Apple checks and SonarCloud are running on the exact
+code head; their results will be recorded before this evidence is considered
+hosted qualification.
+
+This is a pure model increment. T001 and T002 still need live authorized
+inputs and client progress integration. T003 and T004 remain open until the
+Finding record is wired to those inputs, reuse groups and affected account
+review are integrated, and their scenario-level checks pass. No P21–P26
+scenario, Android device result or RC1 user test is marked complete here. The
+S08 source, real-site adapters, Chrome Web Store listing and live pilot remain
+at their separate gates.
