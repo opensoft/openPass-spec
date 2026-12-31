@@ -401,3 +401,44 @@ P21-11 can claim cross-vault acceptance. T001–T004 remain open for the same
 live-input and client-progress dependencies. No QA deployment, pilot
 activation, store publication or release follows this increment. Physical
 Android and user testing remain deferred to RC1.
+
+## P21 live Personal and shared review (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`930677d3641cef12d9b20dc290d12012aa59acfe` adds an opt-in shared-vault
+source to the standalone Personal security review. The page acquires the
+current shared directory assignment, unlocks one selected shared vault for
+the review, and checks its server authorization and key generation before
+and after decrypting its items. Results keep vault identity, so equal item
+IDs cannot cross scopes. The Personal list retains only Personal items.
+Grant withdrawal, key rotation or loss of the shared source clears its
+findings and shared key reference, reruns the available Personal scan, and
+shows an unavailable-vault warning instead of an all-clear. The shared
+unlock code is cleared from the form after use. No password comparison value
+is persisted.
+
+The real service and Windows Chromium test passed locally: the reviewer
+scanned one authorized Personal login and one authorized shared login with
+the same synthetic password, saw two reused findings, then lost the shared
+grant. The browser removed the shared finding, reduced reuse to zero in the
+available scope, kept Personal available, and displayed the incomplete-scope
+warning. The focused two-source withdrawal tests passed 2/2, including
+withdrawal during decryption. The focused review browser test, TypeScript,
+JavaScript syntax and diff checks passed. Hosted
+[run 52929796841](https://github.com/opensoft/openPass-code/actions/runs/52929796841)
+passed at this exact code head. The
+[core job](https://github.com/opensoft/openPass-code/actions/runs/52929796841/job/163869533585)
+passed the integrated standalone browser test and the full core suite.
+Chrome 120, Firefox, Edge, both trusted-device jobs, Windows desktop, the
+Android build and SonarCloud passed. Apple, Brave and Edge NVDA were skipped
+and are outside this evidence claim. No QA deployment or physical-device
+result follows from hosted tests.
+
+T006 remains open. This is one live shared source on the standalone page;
+Employee vaults and a complete authorized multi-vault view are not integrated.
+The three-second shared-source poll and on-action authorization checks limit
+stale results, but do not establish every P21 loss-of-authorization timing
+case. T001–T004 and the client and scenario acceptance cases remain open.
+S08's source and real-site adapters remain separate, the Chrome Web Store
+listing stays draft, the live pilot stays closed, and user and physical
+Android testing remain deferred to RC1.
