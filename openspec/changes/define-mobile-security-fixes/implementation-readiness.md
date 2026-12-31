@@ -684,3 +684,32 @@ both trusted-device jobs, Windows desktop, Android build and SonarCloud
 passed. Apple, Brave and Edge NVDA were skipped and are outside this claim.
 This is still partial T006 evidence. The draft does not deploy to QA,
 publish the store listing, open the live pilot or release the app.
+
+## P21 overlapping live findings and interrupted source (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`47a82433d1c28538aee150ebc2dc9774330b15fd` extends the live
+Personal and shared-vault browser case with a disposable weak password
+reused across three authorized logins. The combined review shows three
+eligible and three affected logins, with three weak and three reused
+reasons: overlapping reasons do not inflate the affected total. Each
+single-vault scope shows one affected login and no cross-vault reuse.
+
+The case interrupts one shared-vault item read. The page labels the scan
+incomplete, retains the earlier three weak and three reused findings as
+earlier results, disables their actions and offers a retry. After the
+source is available again, a fresh scan restores the three-current-login
+review. Withdrawing one shared-vault grant then removes that vault's
+finding; the remaining two eligible logins still show their weak and
+reused reasons alongside an unavailable-vault warning. No lost source is
+credited as a fix.
+
+The focused Windows Chromium live browser case passed locally (1/1), as
+did JavaScript syntax and diff checks. The
+[hosted non-Apple run 52971374761](https://github.com/opensoft/openPass-code/actions/runs/52971374761)
+is pending. T006 remains open until the Finding and progress models are
+bound to current authorized inputs and the complete scenario-level
+acceptance is verified. T001–T004 integration and RC1 physical Android
+qualification also remain open. The S08 breach source and real-site
+adapters stay in their separate gates; this draft does not deploy to QA,
+publish the store listing, open the live pilot or release the app.
