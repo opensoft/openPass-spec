@@ -362,3 +362,30 @@ shared and Employee source acquisition and cross-vault lifecycle handlers.
 T001–T004 remain open until their existing models are bound to current
 authorized inputs and scenario-level checks. No QA deployment or pilot
 activation followed; user and physical Android testing remain deferred to RC1.
+
+## P21 per-source scan guard (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`fc0de036fd7e14034c15d9972dc57fac55ad96e0` adds an authorization check
+before and after the browser decrypts each source for a security review. The
+current Personal scan uses the guard and discards a candidate result if its
+vault identity or key generation changed. The scanner assigns each login to
+its verified source, so the same item ID in two vaults remains distinct. It
+does not persist password comparison values. A source change clears the prior
+Personal review instead of presenting stale findings as a current result.
+
+The focused local browser flow passed 2/2 in Windows Chromium. Its new case
+combines two authorized sources with matching passwords, then withdraws one
+source before and after decryption. Both withdrawn candidates are discarded;
+the remaining authorized scope has no reuse finding and receives no fix
+credit. TypeScript, the 13 focused P21 setup, foundation and finding-rule
+tests, and the staged diff check passed. Hosted checks and SonarCloud are
+pending on the draft head.
+
+T006 stays open. The two-source test uses controlled browser sources; the
+standalone page still acquires only Personal. Shared and Employee vaults need
+live source acquisition and access-loss handlers before P21-01, P21-04 or
+P21-11 can claim cross-vault acceptance. T001–T004 remain open for the same
+live-input and client-progress dependencies. No QA deployment, pilot
+activation, store publication or release follows this increment. Physical
+Android and user testing remain deferred to RC1.
