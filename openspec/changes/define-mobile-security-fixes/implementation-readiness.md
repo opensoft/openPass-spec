@@ -346,10 +346,16 @@ The focused browser flow passed in local Windows Chromium (1/1), the existing
 P21 browser view passed (1/1), and the P21 setup, record and summary model
 tests passed (15/15). Browser syntax and diff checks passed. The first
 [hosted run](https://github.com/opensoft/openPass-code/actions/runs/52910050977)
-found duplicated browser setup; the tests now share a helper. SonarCloud passes
-on the corrected head. The [current hosted run](https://github.com/opensoft/openPass-code/actions/runs/52910666612)
-is still running. Its Edge toolbar automation failed before exercising this
-flow and needs an isolated retry; this is not a passing full-suite claim.
+found duplicated browser setup; the tests now share a helper. The corrected
+[hosted run](https://github.com/opensoft/openPass-code/actions/runs/52910666612)
+passed the [core job](https://github.com/opensoft/openPass-code/actions/runs/52910666612/job/163807077806),
+including both P21 browser tests. Chrome 120, Firefox, trusted-device,
+Windows desktop, Android build and SonarCloud checks passed. Edge first
+timed out in native toolbar automation; the isolated
+[retry](https://github.com/opensoft/openPass-code/actions/runs/52910666612/job/163812632216)
+passed on the unchanged code head. The aggregate code check and all required
+non-Apple jobs are green. Apple, Brave and Edge NVDA were skipped and are
+outside this evidence claim.
 
 This does not complete T006. The standalone Personal page still lacks live
 shared and Employee source acquisition and cross-vault lifecycle handlers.
