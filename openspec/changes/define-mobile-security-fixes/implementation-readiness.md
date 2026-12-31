@@ -872,7 +872,14 @@ The existing Personal test also covers locking during an in-flight scan and
 refusal of a denied item response.
 
 The focused local Windows Chromium case passed (1/1). JavaScript syntax and
-diff checks passed. This is test-only evidence for the browser paths; it does
+diff checks passed. The
+[non-Apple hosted run 53001445052](https://github.com/opensoft/openPass-code/actions/runs/53001445052)
+passed at code head c313652d7d5689ce971cb209345d8fda6fcdaaaa: aggregate
+code tests, core, Edge, Firefox, Chrome 120, both trusted-device jobs,
+Windows desktop, Android provider build and SonarCloud passed. Apple,
+Brave and Edge NVDA were skipped and are outside this claim. Strict local
+OpenSpec validation passed all 16 items. This is test-only evidence for
+the browser paths; it does
 not close P21-11 across Android Home Screen and app clients. Physical Android
 qualification remains at RC1. No QA vault, store listing, pilot or release
 state changed.
