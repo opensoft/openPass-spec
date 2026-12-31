@@ -366,7 +366,7 @@ activation followed; user and physical Android testing remain deferred to RC1.
 ## P21 per-source scan guard (partial T006)
 
 [Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
-`fc0de036fd7e14034c15d9972dc57fac55ad96e0` adds an authorization check
+`5b67953d0c93180bde42f2d73ad3ed0d5e2ade16` adds an authorization check
 before and after the browser decrypts each source for a security review. The
 current Personal scan uses the guard and discards a candidate result if its
 vault identity or key generation changed. The scanner assigns each login to
@@ -379,8 +379,14 @@ combines two authorized sources with matching passwords, then withdraws one
 source before and after decryption. Both withdrawn candidates are discarded;
 the remaining authorized scope has no reuse finding and receives no fix
 credit. TypeScript, the 13 focused P21 setup, foundation and finding-rule
-tests, and the staged diff check passed. Hosted checks and SonarCloud are
-pending on the draft head.
+tests, and the staged diff check passed. The real Personal health, recovery,
+travel and sharing browser test passed locally (1/1) in Windows Chromium. The
+first hosted run rejected the two newly authorized `GET /v1/vault` checks in
+its request-boundary assertion. The follow-up requires exactly those two
+same-origin GETs and keeps the no-write and no-external-request assertions.
+The local integrated rerun passed at the follow-up head. Hosted checks on
+that head remain pending; SonarCloud passed on the earlier head and must be
+read again for the follow-up.
 
 T006 stays open. The two-source test uses controlled browser sources; the
 standalone page still acquires only Personal. Shared and Employee vaults need
