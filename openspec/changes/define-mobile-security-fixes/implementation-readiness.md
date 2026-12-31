@@ -825,3 +825,34 @@ change, and navigating to a separate shared or Employee vault does not yet
 preserve the originating combined review. Android Home Screen and app behavior
 remain for RC1 physical qualification. S08 live source, real-site adapters,
 the Chrome Web Store listing, the live pilot and release remain separate.
+
+## P21 selected-vault withdrawal (partial P21-11)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+3dc0e58df7412b7db58380b47a0c2575c512513d closes a narrowed
+security review when the selected shared or Employee vault becomes
+unavailable. It immediately removes protected rows, counts and finding
+details, disables the ordinary scan action, and offers an explicit Review
+all available vaults action. A still-unlocked Personal item save cannot
+silently turn that held state into a broader review. Closing the selected
+source section follows the same rule. Ordinary combined reviews still
+recompute from currently available sources and mark the missing vault as
+unavailable rather than counting withdrawal as a fix.
+
+Focused local Windows Chromium shared and Employee browser cases passed
+(1/1 each). They covered loss of the selected source, no protected rows
+before the explicit action, a disabled ordinary scan, an intentional
+broader review and recomputation from remaining permitted vaults. The
+shared case also saved a disposable Personal item while the scope was
+held and confirmed that this did not bypass the explicit choice.
+TypeScript, JavaScript syntax and diff checks passed. The
+[non-Apple hosted run 52996484631](https://github.com/opensoft/openPass-code/actions/runs/52996484631)
+passed at this exact code head: aggregate core, Edge, Firefox, Chrome 120,
+both Chromium trusted-device jobs, Windows desktop and Android build passed.
+SonarCloud passed. Apple, Brave and Edge NVDA were skipped and are outside
+this claim. Local strict OpenSpec validation passed all 16 items.
+
+This is partial P21-11 evidence. Other lock, session-loss and late-result
+paths across both Android clients still require scenario-level
+qualification at RC1. This increment did not change temporary QA access, the existing QA vault,
+the store listing, the live pilot or release state.
