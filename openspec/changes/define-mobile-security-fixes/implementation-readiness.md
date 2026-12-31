@@ -528,3 +528,37 @@ recomputation, all categories, physical Android behavior and the remaining
 scenario cases are still unqualified. T006 and T001–T004 stay open. No QA
 deployment, store publication, live pilot or release follows this draft;
 user and physical Android testing remain deferred to RC1.
+
+## P21 scan publication revision guard (partial T001 and T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`b207885ad635f6e1bc8d44514b1f995857e83331` compares each included
+source's item revisions before and after a combined scan. A changed or removed
+item discards the whole candidate result before it can publish a stale finding
+or cross-vault reuse link. The Employee check also binds the effective role and
+audience, because group membership can change while the item revision stays
+the same. Only item identifiers and non-secret revision metadata enter the
+comparison; passwords remain inside the existing one-scan comparison.
+
+The first [hosted run 52949968275](https://github.com/opensoft/openPass-code/actions/runs/52949968275)
+failed its integrated Employee browser case: its display snapshot did not carry
+the revision and audience metadata required by the new guard. The follow-up
+carried those fields through that snapshot. Local JavaScript syntax, TypeScript
+and diff checks passed. Local WSL Chromium could not start because
+`libnspr4.so` was absent, so it is not counted as a local browser result.
+
+The corrected [hosted run 52951070365](https://github.com/opensoft/openPass-code/actions/runs/52951070365)
+passed at the exact code head. Its
+[core job](https://github.com/opensoft/openPass-code/actions/runs/52951070365/job/163940596196)
+passed the integrated Employee review in Chromium and Firefox, the existing
+grant-withdrawal regression, and the new changed-item, changed-audience and
+removed-login regression in Chromium. Chrome 120, Edge, Firefox, both
+trusted-device jobs, Windows desktop, Android build and SonarCloud passed.
+Apple, Brave and Edge NVDA jobs were skipped and are outside this claim.
+
+This guard checks revisions at scan publication; it does not provide an atomic
+service snapshot or complete every authorization-loss timing case. The review
+still includes at most Personal, one shared vault and one Employee company,
+and lacks complete category and physical Android acceptance. T001–T004 and
+T006 remain open. No QA deployment, store publication, live pilot or release
+follows this draft; user and physical Android testing remain deferred to RC1.
