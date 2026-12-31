@@ -968,9 +968,15 @@ The incident model acceptance passed 21/21 locally. A disposable Chromium
 test passed 1/1: two distinct notices and a reused login kept separate
 outstanding password steps; opening the affected login left both saved items
 and both encrypted incident records at revision 1. TypeScript, JavaScript
-syntax and diff checks passed. The non-Apple hosted suite was dispatched as
-[run 53023430199](https://github.com/opensoft/openPass-code/actions/runs/53023430199);
-its outcome is pending in this draft evidence.
+syntax and diff checks passed. The
+[non-Apple hosted run 53023430199, attempt 2](https://github.com/opensoft/openPass-code/actions/runs/53023430199/attempts/2)
+completed successfully on that exact code head. Aggregate core and Chromium
+accessibility, Brave, Firefox, Microsoft Edge, Windows desktop, Android
+provider build, both trusted-device jobs, all three Edge NVDA jobs, and
+SonarCloud passed. On attempt 1, Edge NVDA autofill timed out loading the
+disposable local vault page before exercising this change; only that failed
+job was rerun and passed on attempt 2. Apple and the one-shot live HIBP
+audit were skipped and are outside this claim.
 
 This is partial P21-14 evidence. The separate S08 automatic-upgrade draft
 [#142](https://github.com/opensoft/openPass-code/pull/142) has a synthetic
