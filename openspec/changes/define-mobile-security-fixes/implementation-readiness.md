@@ -274,9 +274,15 @@ still counting once. The record carries no password or recovery code.
 
 Local focused T001–T004 acceptance tests passed (19/19), including a
 two-vault permission withdrawal and partial scan. TypeScript and staged diff
-checks passed. Hosted non-Apple checks and SonarCloud are running on the exact
-code head; their results will be recorded before this evidence is considered
-hosted qualification.
+checks passed. The [hosted non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/52895354450)
+passed at the exact code head. Its [core job](https://github.com/opensoft/openPass-code/actions/runs/52895354450/job/163757081249)
+ran every new T003 and T004 case successfully. Chrome 120, Firefox, Edge,
+trusted-device, Windows desktop and Android build jobs passed, as did
+[SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=149).
+Apple, Brave and Edge NVDA jobs were skipped and are outside this evidence
+claim. The [OpenSpec validation job](https://github.com/opensoft/openPass-spec/actions/runs/52895459372/job/163757426078)
+and spec SonarCloud check passed on the draft evidence before this run-link
+update; both must pass again on the final evidence head.
 
 This is a pure model increment. T001 and T002 still need live authorized
 inputs and client progress integration. T003 and T004 remain open until the
