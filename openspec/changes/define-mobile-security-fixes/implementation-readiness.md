@@ -856,3 +856,23 @@ This is partial P21-11 evidence. Other lock, session-loss and late-result
 paths across both Android clients still require scenario-level
 qualification at RC1. This increment did not change temporary QA access, the existing QA vault,
 the store listing, the live pilot or release state.
+
+## P21 late-response rejection after access loss (partial P21-11)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+c313652 adds live browser and service regressions for a successful item
+response arriving after its authority has changed. A shared-vault scan holds
+a successful response, revokes the reviewer's real grant, then delivers the
+response. The withdrawn vault's finding and action do not reappear; the
+remaining authorized result is recomputed and the report is not an all-clear.
+A Personal scan holds a successful response, signs out in the same tab, then
+delivers it. The signed-out view has no finding actions, summary, coverage or
+detail. The same-tab action isolates session loss from background-tab locking.
+The existing Personal test also covers locking during an in-flight scan and
+refusal of a denied item response.
+
+The focused local Windows Chromium case passed (1/1). JavaScript syntax and
+diff checks passed. This is test-only evidence for the browser paths; it does
+not close P21-11 across Android Home Screen and app clients. Physical Android
+qualification remains at RC1. No QA vault, store listing, pilot or release
+state changed.
