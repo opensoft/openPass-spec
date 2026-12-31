@@ -952,3 +952,31 @@ account-exposure variant or live-source result is asserted. The two
 physical Android clients, TalkBack and notice-return paths remain RC1
 gates. The S08 draft and this mobile evidence draft remain separate; no
 vault, store listing, pilot or release state changed.
+
+## P21 bound password-change handoff (partial P21-14)
+
+The [S08 incident code draft #143](https://github.com/opensoft/openPass-code/pull/143)
+at `f8cefd9476328a219dda7851eac11c07f2976375` binds an active
+password step to one current login ID, saved revision, HTTPS origin, account,
+incident identity and vault. Opening the login re-reads the vault inventory
+before selecting it; changed, archived, mismatched-site, missing-account,
+source-held and cross-vault targets are refused. The handoff tells the owner
+to confirm the intended site's acceptance before a separate saved update.
+It does not submit a website change or mark the incident step complete.
+
+The incident model acceptance passed 21/21 locally. A disposable Chromium
+test passed 1/1: two distinct notices and a reused login kept separate
+outstanding password steps; opening the affected login left both saved items
+and both encrypted incident records at revision 1. TypeScript, JavaScript
+syntax and diff checks passed. The non-Apple hosted suite was dispatched as
+[run 53023430199](https://github.com/opensoft/openPass-code/actions/runs/53023430199);
+its outcome is pending in this draft evidence.
+
+This is partial P21-14 evidence. The separate S08 automatic-upgrade draft
+[#142](https://github.com/opensoft/openPass-code/pull/142) has a synthetic
+site-verification and saved-revision promotion protocol, but no production
+site adapter is registered. The incident handoff has not been joined to a
+verified site outcome and cannot credit a changed password. Unknown site
+outcomes, a newer edit, separate saved update, independent reuse results,
+physical Android clients and accessibility remain open. User testing waits
+for RC1; live-source and real-site qualification have separate gates.
