@@ -334,7 +334,7 @@ Android and user testing deferred to RC1.
 ## P21 reduced-scope review warning (partial T006)
 
 [Code draft #151](https://github.com/opensoft/openPass-code/pull/151) at
-`00f110684c70148e22502442836434df76cc5361` adds a browser warning when an all-vault review loses a vault through
+`9f8cc26e2cbf54ba1082170ed446261b5517da17` adds a browser warning when an all-vault review loses a vault through
 locking or withdrawn permission. The remaining eligible count and reuse groups
 are recomputed from permitted vaults, the unavailable vault's protected name
 and row are removed, and the review says that changing access is not a fix.
@@ -344,9 +344,12 @@ protected state.
 
 The focused browser flow passed in local Windows Chromium (1/1), the existing
 P21 browser view passed (1/1), and the P21 setup, record and summary model
-tests passed (15/15). Browser syntax and diff checks passed. Hosted code and
-SonarCloud checks are pending on the draft head; their exact result will be
-recorded here after completion.
+tests passed (15/15). Browser syntax and diff checks passed. The first
+[hosted run](https://github.com/opensoft/openPass-code/actions/runs/52910050977)
+found duplicated browser setup; the tests now share a helper. SonarCloud passes
+on the corrected head. The [current hosted run](https://github.com/opensoft/openPass-code/actions/runs/52910666612)
+is still running. Its Edge toolbar automation failed before exercising this
+flow and needs an isolated retry; this is not a passing full-suite claim.
 
 This does not complete T006. The standalone Personal page still lacks live
 shared and Employee source acquisition and cross-vault lifecycle handlers.
