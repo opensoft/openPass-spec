@@ -159,7 +159,7 @@ partial browser result does not mark any P21 scenario complete.
 ## P21 scoped assessment model (partial)
 
 The [scoped security model PR](https://github.com/opensoft/openPass-code/pull/146)
-at `a51631de15a561fe776d5fca1def4f0ad5023b7c` builds a protected
+at `e089b3dd774edbb9f0c7aeddabfbe1922c0bf523` builds a protected
 assessment from stable vault and item identities. It counts overlapping
 findings once, limits reuse relationships to the chosen unlocked and permitted
 scope, excludes archived, trashed and restricted logins, and returns no names
@@ -167,13 +167,17 @@ or counts if all vaults or the selected vault are locked or lose permission.
 It excludes inaccessible items before opening their secrets and represents
 unchecked categories as unknown rather than zero. The existing Personal scan
 uses the model for completed weak and reused counts and gives a non-secret
-reason for a weak password. Local type, syntax and focused model checks passed.
-The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52867453182)
-passed at that exact head. Its [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52867453182/job/163664184426)
-passed the model and Personal scan assertions, and the aggregate, Edge,
+reason for a weak password. Returned rows include only checked categories and
+authorized scope fields; narrowing to one vault removes any reuse member from
+another vault. Local type, syntax and focused model checks passed.
+The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52870445848)
+passed at that exact head on attempt 2. Its [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52870445848/job/163680971230)
+passed the model and Personal scan assertions, and the aggregate,
 Firefox, trusted-device, Windows, Android build and Chrome 120 fallback checks
-passed. SonarCloud passed for code PR #146. Apple, Brave and Edge NVDA jobs
-were skipped and are outside this evidence claim.
+passed. The first Edge attempt timed out waiting for a popup save response;
+the [Edge retry](https://github.com/opensoft/openPass-code/actions/runs/52870445848/job/163680968644)
+passed on the same head. SonarCloud passed for code PR #146. Apple, Brave and
+Edge NVDA jobs were skipped and are outside this evidence claim.
 
 This is a model and Personal-page result, not a cross-vault dashboard or a
 completed P21-01, P21-03, P21-04 or P21-07 scenario. The current pages still
