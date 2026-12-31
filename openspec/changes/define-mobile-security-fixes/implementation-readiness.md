@@ -789,3 +789,39 @@ and acceptance. Current login revision, authority, service evidence and
 original-device capability must be rechecked before showing resumed
 progress. This increment does not deploy to QA, publish the store listing,
 open the live pilot or release the app.
+
+## P21 source-checked finding detail (partial P21-02)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+9c5aafc1e180409af00378e85f3d54e52dd942f4 adds a protected,
+read-only detail for a selected current finding. It names the saved login,
+service or website, account, source vault and each checked reason without
+rendering the saved password. It states that viewing or editing a vault item
+does not prove the website accepted a change. Closing the detail returns
+focus to the originating review row. No progress or mitigation credit follows
+from opening or closing it.
+
+Opening the detail or its source action rechecks the current Personal item
+revision, the shared-vault grant and item revision, or the Employee review
+session and item listing. A changed Personal or shared item retires the
+current scan. A failed source recheck conceals the detail, disables earlier
+finding actions and offers a new scan. Withdrawal of a shared grant removes
+its visible detail and result. The browser renders saved fields as text.
+
+Focused local Windows Chromium cases for the Personal/shared review and the
+two-company Employee review passed (1/1 each). The shared case covered
+service/account/vault/reason labels, absence of password text, focus return,
+a failed source recheck, a fresh scan and grant withdrawal. JavaScript syntax,
+TypeScript and diff checks passed. The
+[non-Apple hosted run 52991424287](https://github.com/opensoft/openPass-code/actions/runs/52991424287)
+passed at this exact code head: aggregate core, Edge, Firefox, Chrome 120,
+both Chromium trusted-device jobs, Windows desktop and Android build passed.
+SonarCloud passed. Apple, Brave and Edge NVDA were skipped and are outside
+this claim. Local strict OpenSpec validation passed all 16 items with no
+failures.
+
+P21-02 remains open: there is no per-reason guided action or verified website
+change, and navigating to a separate shared or Employee vault does not yet
+preserve the originating combined review. Android Home Screen and app behavior
+remain for RC1 physical qualification. S08 live source, real-site adapters,
+the Chrome Web Store listing, the live pilot and release remain separate.
