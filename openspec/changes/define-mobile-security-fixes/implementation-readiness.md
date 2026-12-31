@@ -200,7 +200,14 @@ and copies no password value into the joined result. The reducer keeps site,
 save and reassessment confirmations separate, rejects late results from a
 retired scope, and does not treat a dismissed notice or hidden view as a
 completed action. Local focused acceptance tests passed (7/7), as did
-TypeScript checking. Hosted checks are pending on the draft.
+TypeScript checking. The [hosted non-Apple code run](https://github.com/opensoft/openPass-code/actions/runs/52877167143)
+passed at that exact head. Its [core job](https://github.com/opensoft/openPass-code/actions/runs/52877167143/job/163696719225)
+ran all seven new T001 and T002 tests successfully. The aggregate,
+Chrome 120 fallback, Firefox, Edge, trusted-device, Windows desktop and
+Android build jobs passed, as did [SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=147).
+Apple, Brave and Edge NVDA jobs were skipped and are outside this evidence
+claim. The [OpenSpec validation job](https://github.com/opensoft/openPass-spec/actions/runs/52877784078/job/163698773765)
+and SonarCloud check passed on the evidence draft.
 
 T001 still needs integration with the live authorized inputs. T002 still
 needs protected persistence in `store.ts` and mobile flow integration. Both
