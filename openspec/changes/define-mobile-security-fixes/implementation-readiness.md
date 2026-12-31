@@ -210,12 +210,13 @@ claim. The [OpenSpec validation job](https://github.com/opensoft/openPass-spec/a
 and SonarCloud check passed on the evidence draft.
 
 Local review found that a confirmed save advancing a login revision made
-its progress disappear from the current-revision view. Code head
-`8d2be8ce20a551ccd2e269c97a297e90c39dbbef` fixes that projection,
-rejects ambiguous current listings and adds a regression for the saved and
-later revisions. Focused tests (7/7), TypeScript and diff checks passed
-locally at this head. Its hosted run is pending; the preceding run does not
-qualify this follow-up commit.
+its progress disappear from the current-revision view. A follow-up also
+found that one login could start duplicate operations in the same scope.
+Current code head `f064673cd5cf895bc5957ca29ba91b7aa05a6b84` fixes both,
+rejects ambiguous current listings and adds regression assertions for the
+saved and later revisions and duplicate operations. Focused tests (7/7),
+TypeScript and diff checks passed locally at this head. Its hosted run is
+pending; the preceding run does not qualify this follow-up commit.
 
 T001 still needs integration with the live authorized inputs. T002 still
 needs protected persistence in `store.ts` and mobile flow integration. Both
