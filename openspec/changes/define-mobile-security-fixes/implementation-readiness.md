@@ -330,3 +330,26 @@ sources, client progress and complete cross-vault acceptance are joined.
 The S08 source and real-site adapters remain separate;
 the Chrome Web Store listing stays draft, the live pilot closed, and physical
 Android and user testing deferred to RC1.
+
+## P21 reduced-scope review warning (partial T006)
+
+[Code draft #151](https://github.com/opensoft/openPass-code/pull/151) at
+`00f110684c70148e22502442836434df76cc5361` adds a browser warning when an all-vault review loses a vault through
+locking or withdrawn permission. The remaining eligible count and reuse groups
+are recomputed from permitted vaults, the unavailable vault's protected name
+and row are removed, and the review says that changing access is not a fix.
+When a source is interrupted, earlier counts are marked incomplete and no
+all-clear is shown. A narrowed selection of a withdrawn vault closes to a
+protected state.
+
+The focused browser flow passed in local Windows Chromium (1/1), the existing
+P21 browser view passed (1/1), and the P21 setup, record and summary model
+tests passed (15/15). Browser syntax and diff checks passed. Hosted code and
+SonarCloud checks are pending on the draft head; their exact result will be
+recorded here after completion.
+
+This does not complete T006. The standalone Personal page still lacks live
+shared and Employee source acquisition and cross-vault lifecycle handlers.
+T001–T004 remain open until their existing models are bound to current
+authorized inputs and scenario-level checks. No QA deployment or pilot
+activation followed; user and physical Android testing remain deferred to RC1.
