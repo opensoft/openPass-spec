@@ -883,3 +883,37 @@ the browser paths; it does
 not close P21-11 across Android Home Screen and app clients. Physical Android
 qualification remains at RC1. No QA vault, store listing, pilot or release
 state changed.
+
+## P21 accessible security review (partial P21-12)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+65abfaa2385823e2c642c00b75ab2b4cd9b263e4 labels each protected
+finding row by its permitted vault, saved site hostname (or title fallback),
+account and saved login title. The priority action names the selected login,
+site when distinct, vault and account. The existing review names its active
+scope, distinct affected and eligible totals, checked versus unchecked
+category counts, and incomplete or reduced-scope state in text. The generic
+status announcement does not repeat the synthetic account or password.
+
+The focused local Windows Chromium vault case passed (1/1): a 360 px
+viewport at 200% root text size had no horizontal review-panel overflow;
+Tab and Enter dismissed the detail and returned focus to its caller; a real
+rescan retired a focused detail and moved focus to the visible Credential
+health summary. The P21 browser fixtures passed (4/4); the focused
+Employee and shared-vault browser cases each passed (1/1). Linux
+TypeScript, JavaScript syntax and diff checks passed. The initial
+[hosted run 53009633275](https://github.com/opensoft/openPass-code/actions/runs/53009633275)
+failed core because an Employee test expected the previous finding name.
+That selector and two potentially vacuous withdrawal assertions were
+corrected. The
+[final non-Apple run 53011867642](https://github.com/opensoft/openPass-code/actions/runs/53011867642)
+passed on code head 65abfaa2385823e2c642c00b75ab2b4cd9b263e4:
+aggregate code tests, core, Edge, Firefox, Chrome 120, both trusted-device
+jobs, Windows desktop, Android provider build and SonarCloud passed.
+Apple, Brave and Edge NVDA were skipped and are outside this claim.
+
+This is browser evidence only. It does not claim Android Chrome Home Screen
+or vault-app behavior, TalkBack speech, notification return or a live
+security source. Those client checks remain at RC1; Apple stays deferred.
+The QA vault, Chrome Web Store draft, live pilot and release state were not
+changed.
