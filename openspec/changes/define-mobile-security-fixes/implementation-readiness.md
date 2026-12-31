@@ -442,3 +442,46 @@ case. T001–T004 and the client and scenario acceptance cases remain open.
 S08's source and real-site adapters remain separate, the Chrome Web Store
 listing stays draft, the live pilot stays closed, and user and physical
 Android testing remain deferred to RC1.
+
+## P21 time-limited Employee review source (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`e467031345e956b5c857bb2096040b1d7b2e2604` adds an explicit Employee
+company choice to the Personal security review. The selected company uses
+its existing server authorization, session handle and five-minute sign-in
+assurance deadline. The browser checks the permitted item list before and
+after the review, reads each current revision under that handle, and keeps
+decrypted password values only in the transient scan. It does not renew the
+assurance window. Closing the section or locking Personal ends that review
+handle and clears Employee findings. A changed or withdrawn membership
+removes Employee findings, keeps authorized Personal results, and shows the
+reduced-scope warning. The existing Employee server continues to enforce
+the deadline and item permissions for every read.
+
+The real service and Windows Chromium test passed locally. One Personal
+login and one authorized Employee login with the same synthetic password
+produced two reuse findings. Closing Employee removed its result; reopening
+required a fresh review. Removing the employee's company membership then
+removed the Employee finding, left Personal unlocked and displayed the
+incomplete-scope warning. The existing standalone recovery, travel, health
+and sharing browser test also passed with this code. TypeScript, JavaScript
+syntax and diff checks passed. Local Firefox could not launch in the Windows
+sandbox before reaching app code; it is not counted as a Firefox result.
+[Hosted run 52935250693](https://github.com/opensoft/openPass-code/actions/runs/52935250693)
+passed for this exact head. Its
+[core job](https://github.com/opensoft/openPass-code/actions/runs/52935250693/job/163887695080)
+passed the Employee browser cases in both Linux Chromium and Firefox and
+the standalone accessibility suite. The server test confirming that
+Employee activity and repeated unlocks do not restart the original
+five-minute assurance window also passed locally. Chrome 120, Edge, Firefox
+extension, both trusted-device jobs, Windows desktop, Android build and
+SonarCloud passed. Apple, Brave and Edge NVDA were skipped and are outside
+this evidence claim.
+
+T006 remains open: the page can include one shared and one Employee source,
+but selection of all unlocked vaults, multiple companies, complete category
+coverage, and mobile scenario acceptance are not qualified. The browser's
+three-second source checks limit stale display but do not prove every
+permission-loss timing case. T001–T004 remain open. No QA deployment, store
+publication, live pilot or release follows this increment; user and physical
+Android testing remain deferred to RC1.
