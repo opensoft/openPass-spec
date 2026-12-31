@@ -679,6 +679,8 @@ Chromium integration case passed locally (1/1): a disposable code entered
 after a three-vault scan was cleared, and the three reuse findings remained.
 JavaScript syntax and diff checks passed. The
 [final hosted non-Apple run 52967240215](https://github.com/opensoft/openPass-code/actions/runs/52967240215)
-is pending; its result must be recorded before a full hosted claim. This is
-still partial T006 evidence. The draft does not deploy to QA, publish the
-store listing, open the live pilot or release the app.
+passed at that exact code head. Aggregate core, Edge, Firefox, Chrome 120,
+both trusted-device jobs, Windows desktop, Android build and SonarCloud
+passed. Apple, Brave and Edge NVDA were skipped and are outside this claim.
+This is still partial T006 evidence. The draft does not deploy to QA,
+publish the store listing, open the live pilot or release the app.
