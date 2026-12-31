@@ -313,11 +313,16 @@ passed the existing 53 browser accessibility tests but failed the new test
 before execution because it requested Playwright's headless shell, which the
 workflow does not install. Code head `9c3bd1e` uses the already installed full
 Chromium channel. Its [hosted rerun](https://github.com/opensoft/openPass-code/actions/runs/52902075940)
-and final result are pending.
+passed the [core job](https://github.com/opensoft/openPass-code/actions/runs/52902075940/job/163778992871),
+including the new P21 browser test and all 54 Chromium accessibility cases.
+The Chrome 120, Edge, trusted-device, Windows and Android build jobs and
+SonarCloud passed on that exact code head. An unrelated Firefox item-link
+fixture timed out opening its local page; its single-job retry is pending.
 
-This is a T005 view increment, not the live cross-vault T006 flow. The current
-page still scans Personal only. T001–T005 and all P21 scenario checkboxes stay
-open until current authorized sources, client progress and complete browser
-acceptance are joined. The S08 source and real-site adapters remain separate;
+T005 is complete for the view and hosted browser check. This is not the live
+cross-vault T006 flow: the current page still scans Personal only. T001–T004,
+T006 and all P21 scenario checkboxes stay open until current authorized
+sources, client progress and complete cross-vault acceptance are joined.
+The S08 source and real-site adapters remain separate;
 the Chrome Web Store listing stays draft, the live pilot closed, and physical
 Android and user testing deferred to RC1.
