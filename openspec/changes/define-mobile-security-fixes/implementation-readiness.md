@@ -917,3 +917,38 @@ or vault-app behavior, TalkBack speech, notification return or a live
 security source. Those client checks remain at RC1; Apple stays deferred.
 The QA vault, Chrome Web Store draft, live pilot and release state were not
 changed.
+
+## P21 protected incident checklist (partial P21-13)
+
+The [S08 code draft #143](https://github.com/opensoft/openPass-code/pull/143)
+at `85d392421ccd4331362b0502fe06b74ce42ae08f` exposes a copy of
+validated incident matches only while the selected vault is unlocked. The
+protected Personal history names the source, notice, report date and
+revision, shows independent response steps with guidance and outstanding
+versus resolved totals, and now labels a saved-service match separately
+from a login linked only by password reuse. The site-match label explicitly
+says the source has not confirmed account exposure. Relationship wording
+describes the recorded match in the past tense, including when a source is
+later held or retracted.
+
+A disposable Chromium case stored two distinct incident IDs for the same
+reported service and two saved logins, one site match and one reuse-only
+link. It checked both labels and the report date, then confirmed that
+opening the checklist left both saved items and both encrypted incident
+records at revision 1. An owner-reported session review changed only the
+chosen incident; the other stayed outstanding after refresh. The incident
+model file passed 20/20 local tests, the focused Chromium case passed 1/1,
+and Linux TypeScript and diff checks passed. The
+[hosted non-Apple run 53018350949](https://github.com/opensoft/openPass-code/actions/runs/53018350949)
+passed at the exact code head: aggregate core and Chromium accessibility,
+Brave, Firefox, Edge, Windows desktop, Android provider build, both trusted
+device jobs and all three Edge NVDA jobs passed. SonarCloud also passed.
+The one-shot live HIBP audit and Apple jobs were skipped, outside this
+evidence claim.
+
+This remains partial P21-13 evidence. The present HIBP catalog supplies
+a service match, not a verified account-exposure claim; no confirmed
+account-exposure variant or live-source result is asserted. The two
+physical Android clients, TalkBack and notice-return paths remain RC1
+gates. The S08 draft and this mobile evidence draft remain separate; no
+vault, store listing, pilot or release state changed.
