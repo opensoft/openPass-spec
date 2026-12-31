@@ -596,3 +596,89 @@ This is a server prerequisite, not a completed all-unlocked browser scope.
 The client still selects at most one Employee and one shared source. T006,
 T001–T004, scenario acceptance, and physical Android qualification remain
 open. No QA deployment, store publication, live pilot or release follows.
+
+## P21 multi-company Employee browser review (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`69d46e659cf2620ac272f5ee18be141b559ed0e1` retains an authorized
+review handle for each selected Employee company. Adding another company
+does not discard the first; the All unlocked vaults choice recomputes
+findings across Personal and both companies, and one-company scope excludes
+cross-vault reuse. Locking the Employee section ends its included handles.
+If one company loses access, its findings are removed while another
+permitted company remains in scope, and the review shows unavailable
+coverage rather than treating lost visibility as a fix.
+
+The focused Windows Chromium browser case passed locally (1/1). It saved
+disposable matching logins in Personal, Studio and Other, observed three
+affected logins in the combined review and zero reuse in Other-only scope,
+then withdrew Studio access while Other stayed selected. The remaining
+Personal and Other reuse findings remained visible alongside an unavailable
+vault warning. JavaScript syntax, TypeScript and diff checks passed. The
+[hosted non-Apple run 52962575522](https://github.com/opensoft/openPass-code/actions/runs/52962575522)
+passed SonarCloud, Chrome 120, Firefox, Windows desktop, Android build and
+both trusted-device jobs and aggregate core. Its Edge job failed an
+existing native autofill case after the popup closed and the form stayed
+blank; the separate Edge save/update case passed. This increment alone
+has no complete hosted-suite claim.
+
+T006 remains open: the client still includes at most one shared vault,
+not every unlocked shared source. The remaining source interruption,
+priority-action and full scenario cases, T001–T004 integration and RC1
+physical Android qualification also remain open. No QA deployment,
+Chrome Web Store publication, live pilot or release follows this draft.
+
+## P21 multi-shared browser review (partial T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`4d321096bfeea150a75fa288cb04deb3ad7cff8e` retains each selected
+shared vault's separate unlocked review key. Choosing another shared vault
+does not discard the first. The combined review recomputes findings across
+Personal and two shared vaults; selecting one vault excludes cross-vault
+reuse. Closing the shared section removes its review keys. A withdrawn
+shared-vault grant removes only that source's findings, keeps another
+permitted shared vault available and warns that the overall scope is
+incomplete.
+
+The focused Windows Chromium integration case passed locally (1/1). It
+created two disposable shared vaults and matching logins, observed three
+affected logins in the combined review and zero reuse in one-vault scope,
+then withdrew access to one vault. Personal and the other shared vault
+retained their reuse findings with an unavailable-vault warning. JavaScript
+syntax, TypeScript and diff checks passed. The
+[hosted non-Apple run 52964420760](https://github.com/opensoft/openPass-code/actions/runs/52964420760)
+passed at this exact head. The core job ran the two-company Employee case
+in Chromium and Firefox and the multi-shared case in Chromium. Edge,
+Firefox extension, Chrome 120, both trusted-device jobs, Windows desktop,
+Android build and SonarCloud passed. Apple, Brave and Edge NVDA jobs were
+skipped and are outside this evidence claim.
+
+T006 remains open pending combined source interruption checks,
+priority-action and full scenario acceptance, and
+physical Android qualification at RC1. T001–T004 integration also remains
+open. No QA deployment, store publication, live pilot or release follows.
+
+The P21-04 follow-up at code head
+`4bcef6a4edf85b1d56714e43098cf9fd6f986c7f` orders the review action by confirmed
+reason: compromised, reused, weak, missing two-factor and recovery. Its
+disposable browser case passed (1/1): the all-vault review chose a confirmed
+compromised Work login ahead of a weak Personal login, and Personal-only
+scope chose the Personal login without exposing Work. TypeScript, syntax
+and diff checks passed. The
+[hosted non-Apple run 52966573515](https://github.com/opensoft/openPass-code/actions/runs/52966573515)
+has Edge and Firefox extension failures in their existing popup cases. Edge
+did not fill the approved form from its native popup, and Firefox did not
+move visible keyboard focus to the approval control. These failures are
+not counted as passed, and this follow-up does not qualify a real breach
+source.
+
+At code head `e4956d7f05497bca9b3df4b06cdb734ec8dc0bc1`, an additional
+shared review guard clears the unlock-code input after every scan, including
+when the selected shared source was already included. The focused Windows
+Chromium integration case passed locally (1/1): a disposable code entered
+after a three-vault scan was cleared, and the three reuse findings remained.
+JavaScript syntax and diff checks passed. The
+[final hosted non-Apple run 52967240215](https://github.com/opensoft/openPass-code/actions/runs/52967240215)
+is pending; its result must be recorded before a full hosted claim. This is
+still partial T006 evidence. The draft does not deploy to QA, publish the
+store listing, open the live pilot or release the app.
