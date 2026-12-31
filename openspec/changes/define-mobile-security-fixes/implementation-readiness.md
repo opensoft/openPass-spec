@@ -330,3 +330,35 @@ sources, client progress and complete cross-vault acceptance are joined.
 The S08 source and real-site adapters remain separate;
 the Chrome Web Store listing stays draft, the live pilot closed, and physical
 Android and user testing deferred to RC1.
+
+## P21 reduced-scope review warning (partial T006)
+
+[Code PR #151](https://github.com/opensoft/openPass-code/pull/151) at
+`4e15b3867983f91de6fb40651a6363f3ff277cf9` adds a browser warning when an all-vault review loses a vault through
+locking or withdrawn permission. The remaining eligible count and reuse groups
+are recomputed from permitted vaults, the unavailable vault's protected name
+and row are removed, and the review says that changing access is not a fix.
+When a source is interrupted, earlier counts are marked incomplete and no
+all-clear is shown. A narrowed selection of a withdrawn vault closes to a
+protected state.
+
+The focused browser flow passed in local Windows Chromium (1/1), the existing
+P21 browser view passed (1/1), and the P21 setup, record and summary model
+tests passed (15/15). Browser syntax and diff checks passed. Local review
+found three SonarCloud issues in the test and summary expression; the current
+head removes them. Repeated Edge failures terminated the desktop keyboard
+helper after eight seconds, so its subprocess limit is now twenty seconds
+without changing foreground, fill or no-write assertions. The final
+[hosted run 52918338752](https://github.com/opensoft/openPass-code/actions/runs/52918338752)
+passed the [core job](https://github.com/opensoft/openPass-code/actions/runs/52918338752/job/163832190939),
+including both P21 browser checks. Chrome 120, Firefox, Edge, trusted-device,
+Windows desktop, Android build and SonarCloud passed. SonarCloud reports zero
+open issues. The aggregate code check and all required non-Apple jobs are
+green. Apple, Brave and Edge NVDA were skipped and are outside this evidence
+claim.
+
+This does not complete T006. The standalone Personal page still lacks live
+shared and Employee source acquisition and cross-vault lifecycle handlers.
+T001–T004 remain open until their existing models are bound to current
+authorized inputs and scenario-level checks. No QA deployment or pilot
+activation followed; user and physical Android testing remain deferred to RC1.
