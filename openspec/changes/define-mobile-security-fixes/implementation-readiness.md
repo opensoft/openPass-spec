@@ -258,3 +258,36 @@ mobile client integration must seal and persist actual confirmed actions,
 reconcile conflicts and uncertain replies, and verify lock, revocation and
 bounded resumption. T001 live-input integration and all scenario and device
 acceptance remain open. No QA deployment or pilot activation followed.
+
+## P21 finding record and summary model (partial)
+
+[Code draft #149](https://github.com/opensoft/openPass-code/pull/149) at
+`34b799bf206c10cac654cb2f507eebfdb364d212` adds a Finding record bound
+to scope and login revision and a summary that counts each affected login once
+across overlapping reasons. Incomplete scans retain an earlier known weak or
+reused finding as stale, keep the last successful check time, and cannot claim
+an all-clear. A permission withdrawal removes the affected login from the
+current projection without crediting a fix. Confirmed gaps, unknown evidence,
+held breach reports, external protection and unsupported services stay
+distinct. A login can retain references to multiple confirmed incidents while
+still counting once. The record carries no password or recovery code.
+
+Local focused T001–T004 acceptance tests passed (19/19), including a
+two-vault permission withdrawal and partial scan. TypeScript and staged diff
+checks passed. The [hosted non-Apple run](https://github.com/opensoft/openPass-code/actions/runs/52895354450)
+passed at the exact code head. Its [core job](https://github.com/opensoft/openPass-code/actions/runs/52895354450/job/163757081249)
+ran every new T003 and T004 case successfully. Chrome 120, Firefox, Edge,
+trusted-device, Windows desktop and Android build jobs passed, as did
+[SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=149).
+Apple, Brave and Edge NVDA jobs were skipped and are outside this evidence
+claim. The [OpenSpec validation job](https://github.com/opensoft/openPass-spec/actions/runs/52895459372/job/163757426078)
+and spec SonarCloud check passed on the draft evidence before this run-link
+update; both must pass again on the final evidence head.
+
+This is a pure model increment. T001 and T002 still need live authorized
+inputs and client progress integration. T003 and T004 remain open until the
+Finding record is wired to those inputs, reuse groups and affected account
+review are integrated, and their scenario-level checks pass. No P21–P26
+scenario, Android device result or RC1 user test is marked complete here. The
+S08 source, real-site adapters, Chrome Web Store listing and live pilot remain
+at their separate gates.
