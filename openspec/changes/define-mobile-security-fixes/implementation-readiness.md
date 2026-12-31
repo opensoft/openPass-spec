@@ -707,7 +707,11 @@ credited as a fix.
 The focused Windows Chromium live browser case passed locally (1/1), as
 did JavaScript syntax and diff checks. The
 [hosted non-Apple run 52971374761](https://github.com/opensoft/openPass-code/actions/runs/52971374761)
-is pending. T006 remains open until the Finding and progress models are
+passed at that exact head. The aggregate core job ran the expanded
+standalone Chromium case; Edge, Firefox, Chrome 120, both trusted-device
+jobs, Windows desktop, Android build and SonarCloud also passed. Apple,
+Brave and Edge NVDA were skipped and are outside this claim.
+T006 remains open until the Finding and progress models are
 bound to current authorized inputs and the complete scenario-level
 acceptance is verified. T001–T004 integration and RC1 physical Android
 qualification also remain open. The S08 breach source and real-site
