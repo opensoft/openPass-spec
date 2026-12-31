@@ -159,16 +159,17 @@ partial browser result does not mark any P21 scenario complete.
 ## P21 scoped assessment model (partial)
 
 The [scoped security model PR](https://github.com/opensoft/openPass-code/pull/146)
-at `d64f74f87363c679e6c504a759d8937eb6309184` builds a protected
+at `a51631de15a561fe776d5fca1def4f0ad5023b7c` builds a protected
 assessment from stable vault and item identities. It counts overlapping
 findings once, limits reuse relationships to the chosen unlocked and permitted
 scope, excludes archived, trashed and restricted logins, and returns no names
 or counts if all vaults or the selected vault are locked or lose permission.
-It excludes inaccessible items before opening their secrets. The existing Personal
-scan uses the model for completed weak and reused counts and gives a non-secret
+It excludes inaccessible items before opening their secrets and represents
+unchecked categories as unknown rather than zero. The existing Personal scan
+uses the model for completed weak and reused counts and gives a non-secret
 reason for a weak password. Local type, syntax and focused model checks passed.
-The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52865075412)
-passed at that exact head. Its [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52865075412/job/163656110588)
+The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52867453182)
+passed at that exact head. Its [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52867453182/job/163664184426)
 passed the model and Personal scan assertions, and the aggregate, Edge,
 Firefox, trusted-device, Windows, Android build and Chrome 120 fallback checks
 passed. SonarCloud passed for code PR #146. Apple, Brave and Edge NVDA jobs
