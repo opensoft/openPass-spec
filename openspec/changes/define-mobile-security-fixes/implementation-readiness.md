@@ -385,8 +385,14 @@ first hosted run rejected the two newly authorized `GET /v1/vault` checks in
 its request-boundary assertion. The follow-up requires exactly those two
 same-origin GETs and keeps the no-write and no-external-request assertions.
 The local integrated rerun passed at the follow-up head. Hosted checks on
-that head remain pending; SonarCloud passed on the earlier head and must be
-read again for the follow-up.
+that head passed in [run 52924567136](https://github.com/opensoft/openPass-code/actions/runs/52924567136).
+The [core job](https://github.com/opensoft/openPass-code/actions/runs/52924567136/job/163852454823)
+passed the affected standalone Chromium accessibility test and the full core
+suite. Firefox, Edge, Chrome 120, both trusted-device jobs, Windows desktop,
+Android build and SonarCloud also passed at the exact follow-up commit. The
+code aggregate check is green. Apple, Brave and Edge NVDA jobs were skipped
+and are outside this evidence claim. OpenSpec draft #148 passed validation
+and SonarCloud on its evidence branch.
 
 T006 stays open. The two-source test uses controlled browser sources; the
 standalone page still acquires only Personal. Shared and Employee vaults need
