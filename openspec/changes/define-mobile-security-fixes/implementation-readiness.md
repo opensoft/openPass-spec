@@ -717,3 +717,36 @@ acceptance is verified. T001–T004 integration and RC1 physical Android
 qualification also remain open. The S08 breach source and real-site
 adapters stay in their separate gates; this draft does not deploy to QA,
 publish the store listing, open the live pilot or release the app.
+
+## P21 live Finding projection (partial T001, T003, T004 and T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`2e0127875b3c39403c6a4d93afd9bbebc98f36b7` now serves the browser
+review from the same typed Finding scope, record and summary modules used
+by the mobile model tests. The existing browser scan still validates the
+vault and item revisions before publishing. The projection includes only
+currently authorized eligible logins and their current weak or reused
+results. It leaves breach matches, two-factor status and recovery status
+unknown. Changing to a single-vault selection recomputes reuse within
+that selection. The model supplies the displayed eligible, affected,
+weak and reused counts; disagreement with the scanner clears the review.
+
+The model loads only when a security review starts. A disposable browser
+case denied the model asset: the ordinary Personal vault remained usable
+while the review reported incomplete. The live Personal and two-shared-vault
+Chromium case and the two-company Employee Chromium case passed locally
+(1/1 each). The focused QA startup test and TypeScript check passed. The
+earlier hosted run
+[52977064130](https://github.com/opensoft/openPass-code/actions/runs/52977064130)
+failed because its startup test treated Node's experimental warning as the
+readiness line; the test now waits for stdout and passed locally. The
+corrected [non-Apple hosted run 52977779963](https://github.com/opensoft/openPass-code/actions/runs/52977779963)
+is pending. Local Firefox failed to launch before loading the product
+(`NS_ERROR_FAILURE`); hosted Firefox remains the qualification check.
+
+T001–T004 and T006 remain open. The scan-local revision is not durable
+source history, the protected progress model is not wired, and the full
+P21–P26 scenario acceptance is unfinished. S08 and real-site adapters
+remain separate gates, with RC1 physical Android qualification pending.
+This draft does not deploy to QA, publish the store listing, open the live
+pilot or release the app.
