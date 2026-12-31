@@ -237,7 +237,7 @@ site adapter, the live pilot or a release.
 ## T002 sealed progress storage increment (partial)
 
 [Code draft #148](https://github.com/opensoft/openPass-code/pull/148) at
-`9eccbe874efacb1082ed974c22fbd834cefb50a2` adds an opaque, owner-scoped
+`db5f0a7aa05b002cbde7b068321f3eabce11f958` adds an opaque, owner-scoped
 Personal progress row and HTTPS
 read/write endpoint. The client seal binds ciphertext to the vault ID and
 storage version; concurrent or stale writes return a conflict. The row is
@@ -245,12 +245,12 @@ included in an encrypted backup, supports an older snapshot without the row,
 and is re-encrypted during incident restore. The format accepts action
 metadata and rejects unexpected fields that could carry a password or code.
 
-Local focused progress-storage tests passed (2/2), including restart,
+Local focused progress-storage tests passed (2/2), including encrypted backup restore, restart,
 owner isolation, stale writes and incident rekey. The standalone HTTPS vault
 test passed (7/7) with the new endpoint, the backup/restore test passed
 (16/16), and TypeScript and diff checks passed.
-[SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=148) and the [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52887593935) passed at the exact head.
-The [core job](https://github.com/opensoft/openPass-code/actions/runs/52887593935/job/163731494165) ran both new T002 tests.
+[SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=148) and the [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52889984636) passed at the exact head.
+The [core job](https://github.com/opensoft/openPass-code/actions/runs/52889984636/job/163739381393) ran both new T002 tests.
 Chrome 120, Firefox, Edge, trusted-device, Windows desktop and Android build jobs passed.
 Apple, Brave and Edge NVDA were skipped and are outside this evidence claim.
 T002 remains open:
