@@ -186,3 +186,50 @@ feed one authorized, live multi-vault review. A site-breach hint is not proof
 of a compromised password, and account 2FA and service recovery readiness
 have no confirmed source here. No cross-vault password comparison value is
 persisted. Physical Android and user testing remain at RC1.
+
+## P21–P26 implementation foundation (partial)
+
+The [foundation draft](https://github.com/opensoft/openPass-code/pull/147)
+at `bf9d8e8aba42bc8c6c212a67727ae82a26880574` adds the T001
+current-scope join and a pure T002 progress reducer. The join carries vault
+and item identity, scope and source revisions,
+scan completeness, breach-source eligibility, service evidence and
+original-device recovery capability. It excludes locked, unpermitted,
+archived, trashed and restricted logins, holds ambiguous evidence as unknown,
+and copies no password value into the joined result. The reducer keeps site,
+save and reassessment confirmations separate, rejects late results from a
+retired scope, and does not treat a dismissed notice or hidden view as a
+completed action. Local focused acceptance tests passed (7/7), as did
+TypeScript checking. The [hosted non-Apple code run](https://github.com/opensoft/openPass-code/actions/runs/52877167143)
+passed at that exact head. Its [core job](https://github.com/opensoft/openPass-code/actions/runs/52877167143/job/163696719225)
+ran all seven new T001 and T002 tests successfully. The aggregate,
+Chrome 120 fallback, Firefox, Edge, trusted-device, Windows desktop and
+Android build jobs passed, as did [SonarCloud](https://sonarcloud.io/dashboard?id=opensoft_openPass-code&pullRequest=147).
+Apple, Brave and Edge NVDA jobs were skipped and are outside this evidence
+claim. The [OpenSpec validation job](https://github.com/opensoft/openPass-spec/actions/runs/52877784078/job/163698773765)
+and SonarCloud check passed on the evidence draft.
+
+Local review found that a confirmed save advancing a login revision made
+its progress disappear from the current-revision view. A follow-up also
+found that one login could start duplicate operations in the same scope.
+Current code head `f064673cd5cf895bc5957ca29ba91b7aa05a6b84` fixes both,
+rejects ambiguous current listings and adds regression assertions for the
+saved and later revisions and duplicate operations. Focused tests (7/7),
+TypeScript and diff checks passed locally at this head. The
+[hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52879589609)
+passed at this exact head on attempt 3. The [core job](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163704758985)
+ran the T001 and T002 tests and passed, as did SonarCloud, Chrome 120,
+trusted-device, Windows desktop and Android build jobs. The first Firefox
+attempt missed native popup keyboard focus, and its [retry](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163711743381)
+passed. Edge first timed out awaiting a popup save response, then missed a
+browser-owned permission prompt; its [attempt 3](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163715984768)
+passed on the unchanged head. These retries qualify the code checks but do
+not establish physical Android behavior. Apple, Brave and Edge NVDA jobs
+were skipped and are outside this evidence claim.
+
+T001 still needs integration with the live authorized inputs. T002 still
+needs protected persistence in `store.ts` and mobile flow integration. Both
+implementation task boxes in `specs/012-mobile-security-fixes/tasks.md` remain
+open. The 99 adopted scenarios, physical Android qualification and RC1 user
+testing remain open. This increment does not enable the S08 source, a real
+site adapter, the live pilot or a release.
