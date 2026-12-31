@@ -167,7 +167,12 @@ or counts if all vaults or the selected vault are locked or lose permission.
 It excludes inaccessible items before opening their secrets. The existing Personal
 scan uses the model for completed weak and reused counts and gives a non-secret
 reason for a weak password. Local type, syntax and focused model checks passed.
-Hosted browser and SonarCloud results for this exact head are pending.
+The [hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52865075412)
+passed at that exact head. Its [Chromium accessibility job](https://github.com/opensoft/openPass-code/actions/runs/52865075412/job/163656110588)
+passed the model and Personal scan assertions, and the aggregate, Edge,
+Firefox, trusted-device, Windows, Android build and Chrome 120 fallback checks
+passed. SonarCloud passed for code PR #146. Apple, Brave and Edge NVDA jobs
+were skipped and are outside this evidence claim.
 
 This is a model and Personal-page result, not a cross-vault dashboard or a
 completed P21-01, P21-03, P21-04 or P21-07 scenario. The current pages still
