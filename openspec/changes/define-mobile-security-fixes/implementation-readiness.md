@@ -485,3 +485,46 @@ three-second source checks limit stale display but do not prove every
 permission-loss timing case. T001–T004 remain open. No QA deployment, store
 publication, live pilot or release follows this increment; user and physical
 Android testing remain deferred to RC1.
+
+## P21 selected review scope (partial P21-04 and T006)
+
+[Code draft #152](https://github.com/opensoft/openPass-code/pull/152) at
+`c1e001eca71de6ad8acffe3d1d2b39e0664149d3` adds a Review scope selector
+to the standalone browser credential review. It offers all currently included
+unlocked vaults or one included vault. The selected scope recomputes eligible
+and affected login counts and reuse groups from the current candidate. A
+password match across Personal and another vault disappears from each
+single-vault review without claiming that either login was fixed. A rescan
+retains the selected scope only while that vault is still available. The
+Personal item list remains Personal-only. During a scope change, prior
+findings and counts are concealed while the shared and Employee source
+authorizations are checked again; a withdrawn source retires its findings.
+
+The focused real-service Employee browser case passed in local Windows
+Chromium (1/1): combined review showed two reused logins, Personal-only and
+Employee-only each showed zero, a rescan preserved Personal-only, and the
+combined result returned when reselected. The integrated shared-vault
+browser case also passed (1/1): narrowing to Personal or the shared vault
+removed the cross-vault reuse finding. JavaScript syntax, TypeScript and
+diff checks passed. A test-only follow-up gives Firefox and Edge sign-out
+fixtures 20 seconds for local navigation under hosted load; sign-out and
+no-write assertions remain unchanged. The final
+[hosted code run 52944131232](https://github.com/opensoft/openPass-code/actions/runs/52944131232)
+passed at the exact code head after a failed-jobs-only Firefox retry. Its
+[core job](https://github.com/opensoft/openPass-code/actions/runs/52944131232/job/163924385822)
+passed the Employee case in Linux Chromium and Firefox and the integrated
+shared-vault accessibility case in Chromium. Chrome 120, Edge, Firefox,
+both trusted-device jobs, Windows desktop, Android build and SonarCloud
+passed. The first Firefox attempt timed out waiting eight seconds for an
+unrelated Organization reports sign-in link; that case passed on the
+unchanged-head retry. An earlier run's Edge popup and Firefox sign-out
+timeouts also passed on subsequent checks. Apple, Brave and Edge NVDA
+jobs were skipped and are outside this evidence claim.
+
+This is not full P21-04 acceptance. The browser review currently includes at
+most Personal, one selected shared vault and one selected Employee company;
+it does not acquire every authorized unlocked vault. Priority-action
+recomputation, all categories, physical Android behavior and the remaining
+scenario cases are still unqualified. T006 and T001–T004 stay open. No QA
+deployment, store publication, live pilot or release follows this draft;
+user and physical Android testing remain deferred to RC1.
