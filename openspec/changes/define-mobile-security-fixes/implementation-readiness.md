@@ -262,16 +262,17 @@ acceptance remain open. No QA deployment or pilot activation followed.
 ## P21 finding record and summary model (partial)
 
 [Code draft #149](https://github.com/opensoft/openPass-code/pull/149) at
-`79ece249cd99bbf63d4883eaff61667fba1a0a8b` adds a Finding record bound
+`34b799bf206c10cac654cb2f507eebfdb364d212` adds a Finding record bound
 to scope and login revision and a summary that counts each affected login once
 across overlapping reasons. Incomplete scans retain an earlier known weak or
 reused finding as stale, keep the last successful check time, and cannot claim
 an all-clear. A permission withdrawal removes the affected login from the
 current projection without crediting a fix. Confirmed gaps, unknown evidence,
 held breach reports, external protection and unsupported services stay
-distinct. The record carries no password or recovery code.
+distinct. A login can retain references to multiple confirmed incidents while
+still counting once. The record carries no password or recovery code.
 
-Local focused T001–T004 acceptance tests passed (18/18), including a
+Local focused T001–T004 acceptance tests passed (19/19), including a
 two-vault permission withdrawal and partial scan. TypeScript and staged diff
 checks passed. Hosted non-Apple checks and SonarCloud are running on the exact
 code head; their results will be recorded before this evidence is considered
