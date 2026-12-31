@@ -986,3 +986,44 @@ verified site outcome and cannot credit a changed password. Unknown site
 outcomes, a newer edit, separate saved update, independent reuse results,
 physical Android clients and accessibility remain open. User testing waits
 for RC1; live-source and real-site qualification have separate gates.
+
+## P21 verified password result reconciliation (partial P21-14)
+
+The separate [S08 upgrade draft #142](https://github.com/opensoft/openPass-code/pull/142)
+at `b90f4ccf73b6c5e4756fec6371e36da45d569487` now returns the
+vault, HTTPS origin, account and prior saved revision only after its
+qualified synthetic site flow verifies the new password and atomically
+promotes the saved login. The changed exact-result tests passed 22/22
+locally; TypeScript and diff checks passed. The new required hosted
+synthetic browser job runs site change, pending recovery and linked
+one-time-code checks. It passed in
+[run 53029345376](https://github.com/opensoft/openPass-code/actions/runs/53029345376);
+the full non-Apple run passed on attempt 2 after a targeted rerun of
+an unrelated Edge popup confirmation timeout. The required synthetic
+upgrade browser job and the Edge popup passed on the exact head.
+SonarCloud passed.
+
+The [S08 incident draft #143](https://github.com/opensoft/openPass-code/pull/143)
+at `f08a2b2b303c203948a6458f17c6ae58c5c2f525` adds an encrypted
+compare-and-swap path for that result. It re-reads exactly one saved
+login in the unlocked vault, requires the same incident, report revision,
+login, account and site, and requires the saved revision to advance by
+one. Only then does it reconcile and credit that one password action.
+Another login linked by reuse stays outstanding. Independently completed
+non-password work on the changed login stays complete. An uncertain,
+stale, cross-vault or repeated result writes no incident completion.
+The focused incident model passed 23/23 locally; TypeScript and diff
+checks passed. Its
+[non-Apple run 53028659861](https://github.com/opensoft/openPass-code/actions/runs/53028659861)
+passed on the exact head. SonarCloud passed.
+
+This is a contract and persistence check across two draft branches.
+The incident UI does not call the verified upgrade path, and no
+production site adapter is registered. The separate guided S08-C02
+route still needs owner-handled website sign-in, challenges and
+deliberate submission, site acceptance, and a later separate saved
+update. It must never start automatic upgrades implicitly. An
+uncertain result still needs protected reconciliation. Do not treat
+the synthetic outcome as a live website change, Android client
+acceptance or a completed P21-14 scenario. Real-site qualification
+and physical client checks remain separate RC1 gates.
