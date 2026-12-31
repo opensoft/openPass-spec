@@ -215,8 +215,17 @@ found that one login could start duplicate operations in the same scope.
 Current code head `f064673cd5cf895bc5957ca29ba91b7aa05a6b84` fixes both,
 rejects ambiguous current listings and adds regression assertions for the
 saved and later revisions and duplicate operations. Focused tests (7/7),
-TypeScript and diff checks passed locally at this head. Its hosted run is
-pending; the preceding run does not qualify this follow-up commit.
+TypeScript and diff checks passed locally at this head. The
+[hosted code run](https://github.com/opensoft/openPass-code/actions/runs/52879589609)
+passed at this exact head on attempt 3. The [core job](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163704758985)
+ran the T001 and T002 tests and passed, as did SonarCloud, Chrome 120,
+trusted-device, Windows desktop and Android build jobs. The first Firefox
+attempt missed native popup keyboard focus, and its [retry](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163711743381)
+passed. Edge first timed out awaiting a popup save response, then missed a
+browser-owned permission prompt; its [attempt 3](https://github.com/opensoft/openPass-code/actions/runs/52879589609/job/163715984768)
+passed on the unchanged head. These retries qualify the code checks but do
+not establish physical Android behavior. Apple, Brave and Edge NVDA jobs
+were skipped and are outside this evidence claim.
 
 T001 still needs integration with the live authorized inputs. T002 still
 needs protected persistence in `store.ts` and mobile flow integration. Both
