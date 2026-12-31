@@ -295,7 +295,7 @@ at their separate gates.
 ## P21 browser security review (partial)
 
 [Code draft #150](https://github.com/opensoft/openPass-code/pull/150) at
-`e8b0b59` connects the scoped overview to the standalone Personal scan. The
+`9c3bd1e` connects the scoped overview to the standalone Personal scan. The
 view shows one distinct affected-login total, five reason groups, selected
 scope and last completed check. Categories without a confirming source say
 “Not checked” instead of zero. A finding can open its current login; reason
@@ -306,9 +306,14 @@ test also renders an authorized two-vault model result with overlapping
 reasons, partial coverage, an interrupted source and a withdrawn selection.
 
 Local syntax, TypeScript and diff checks passed; the 12 focused T003–T004
-model tests passed. The local browser launch was unavailable because this WSL
-host lacks `libnspr4.so`. Draft #150 adds the new browser test to the hosted
-accessibility suite; its hosted result is pending.
+model tests passed. The new browser view test passed (1/1) in local Windows
+Chromium. WSL could not launch Chromium because this host lacks `libnspr4.so`.
+The [first hosted run](https://github.com/opensoft/openPass-code/actions/runs/52900646281)
+passed the existing 53 browser accessibility tests but failed the new test
+before execution because it requested Playwright's headless shell, which the
+workflow does not install. Code head `9c3bd1e` uses the already installed full
+Chromium channel. Its [hosted rerun](https://github.com/opensoft/openPass-code/actions/runs/52902075940)
+and final result are pending.
 
 This is a T005 view increment, not the live cross-vault T006 flow. The current
 page still scans Personal only. T001–T005 and all P21 scenario checkboxes stay
